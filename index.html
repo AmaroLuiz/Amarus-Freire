@@ -46,9 +46,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="image" href="imagens/hero_banner_blue.webp" fetchpriority="high">
-  <link rel="preload" as="image" href="imagens/logo.svg" fetchpriority="high">
-  <link rel="preload" as="image" href="imagens/amarus.webp" fetchpriority="high">
-  <link rel="preload" as="image" href="imagens/freire.webp" fetchpriority="high">
   <link
     href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@700&display=swap"
     rel="stylesheet">
@@ -82,19 +79,19 @@
   ]
 }
 </script>
+  <noscript>
+    <style>
+      #preloader { display: none !important; }
+      html.is-preloading, html.is-preloading body { overflow: visible; height: auto; }
+    </style>
+  </noscript>
 </head>
 
 <body>
 
-  <div id="preloader" aria-hidden="true">
-    <div class="preloader__lockup">
-      <img class="preloader__mark" src="imagens/logo.svg" alt="" width="196" height="170" decoding="async">
-      <div class="preloader__wordmark">
-        <img class="preloader__word preloader__word--amarus" src="imagens/amarus.webp" alt="" width="921" height="133" decoding="async">
-        <img class="preloader__word preloader__word--freire" src="imagens/freire.webp" alt="" width="746" height="128" decoding="async">
-      </div>
-    </div>
-  </div>
+  <!-- tela de carregamento: a Persiana (/css/preloader.css e /js/preloader.js).
+       As faixas, o selo e os rótulos são montados pelo script. -->
+  <div id="preloader" aria-hidden="true"></div>
 
   <header class="nav" id="nav">
     <div class="nav__inner">
@@ -104,6 +101,11 @@
           <img class="nav__logo-img nav__logo-img--word" src="imagens/nomeLogo.webp" alt="" width="443" height="33" decoding="async">
         </span>
       </a>
+      <!-- atalhos sempre à vista na barra -->
+      <nav class="nav__links" aria-label="Páginas">
+        <a href="/projetos/">Projetos</a>
+        <a href="/quem-somos/">Quem somos</a>
+      </nav>
       <button class="nav__toggle" id="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false"
         aria-controls="nav-menu">
         <span></span><span></span><span></span>
@@ -114,6 +116,7 @@
 
         <ul class="nav__menu-list">
           <li><a href="#hero">Início</a></li>
+          <li><a href="/quem-somos/">Quem somos</a></li>
           <li>
             <a href="#offer">
               <span>O que fazemos</span>
@@ -124,7 +127,7 @@
           <li><a href="#contato">Contato</a></li>
         </ul>
 
-        <a class="nav__menu-outline" href="#solutions">Nossos projetos</a>
+        <a class="nav__menu-outline" href="/projetos/">Nossos projetos</a>
 
         <div class="nav__menu-actions">
           <a class="nav__menu-action" href="https://wa.me/5544920011084" target="_blank" rel="noopener">Agendar
@@ -153,7 +156,7 @@
       <div class="hero__footer">
         <span class="hero__location">Goioerê</span>
         <nav class="hero__links" aria-label="Links rápidos">
-          <a href="#solutions">Projetos</a>
+          <a href="/projetos/">Projetos</a>
           <a href="https://instagram.com/amarus_freire" target="_blank" rel="noopener">Instagram</a>
           <a href="https://wa.me/5544920011084" target="_blank" rel="noopener">WhatsApp</a>
         </nav>
@@ -1486,7 +1489,8 @@
         <nav class="site-footer__nav" aria-label="Links do rodapé">
           <a href="#solutions">Serviços</a>
           <a href="#pain">Resultados</a>
-          <a href="#solutions">Projetos</a>
+          <a href="/projetos/">Projetos</a>
+          <a href="/quem-somos/">Quem somos</a>
         </nav>
         <a class="site-footer__btn" href="https://wa.me/5544920011084" target="_blank" rel="noopener">Falar com a
           gente</a>
@@ -1505,8 +1509,8 @@
   <script src="js/home.js" defer></script>
   <script src="js/footer.js" defer></script>
 
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="js/preloader.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
   <script src="js/testimonials.js" defer></script>
   <script src="js/faq.js" defer></script>

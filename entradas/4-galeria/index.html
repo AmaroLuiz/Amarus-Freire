@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR" class="is-entering">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Entrada 4 · Galeria | Amarus Freire</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/quem-somos/fontes/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/entradas/base.css">
+  <style>
+    /* ================= ENTRADA 4 · GALERIA =================
+       O portfólio passa como um flip-book numa janela entre AMARUS e
+       FREIRE (o carregamento é o das próprias imagens). Termina em
+       Goioerê: a janela se abre até a tela inteira, uma frase sobe, e
+       a foto inteira sobe como uma página, revelando o site. */
+    #galeria { position: fixed; inset: 0; z-index: 9998; overflow: hidden; background: var(--paper); color: var(--night); font-family: var(--display); }
+    .g__top, .g__base {
+      position: absolute; left: var(--m); right: var(--m); z-index: 6;
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+      font: 500 13px/1.3 var(--display); letter-spacing: 0.14em; text-transform: uppercase;
+    }
+    .g__top { top: var(--m); }
+    .g__base { bottom: var(--m); }
+    .g__top > :nth-child(2), .g__base > :nth-child(2) { text-align: center; }
+    .g__top > :last-child, .g__base > :last-child { text-align: right; }
+    .g__rot { display: inline-block; height: 1.3em; overflow: hidden; vertical-align: bottom; }
+    .g__rot span { display: block; }
+    .g__azul { color: var(--blue); }
+
+    .g__palco { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: clamp(14px, 2vw, 36px); }
+    .g__w { margin: 0; font: 600 clamp(48px, 9.4vw, 190px)/0.8 var(--display); letter-spacing: -0.055em; overflow: hidden; padding: 0.06em 0.02em; }
+    .g__w .ch { display: inline-block; }
+    .g__w--r { color: var(--blue); }
+    .g__frame { position: relative; width: clamp(220px, 31vw, 560px); aspect-ratio: 16 / 11; flex: none; overflow: hidden; background: #dfe4ec; }
+    .g__frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; clip-path: inset(100% 0 0 0); }
+    .g__num { position: absolute; z-index: 3; right: 10px; bottom: 9px; font: 500 12px/1 var(--display); letter-spacing: 0.1em; color: #fff; mix-blend-mode: difference; font-variant-numeric: tabular-nums; }
+
+    /* Goioerê: uma camada de tela inteira, recortada no tamanho da janela */
+    .g__full { position: absolute; inset: 0; z-index: 4; overflow: hidden; clip-path: inset(50% 50% 50% 50%); visibility: hidden; }
+    .g__full img { position: absolute; inset: -6% 0; width: 100%; height: 112%; object-fit: cover; }
+    .g__full::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(3,6,11,.25) 0%, rgba(3,6,11,0) 35%, rgba(3,6,11,.55) 100%); }
+    .g__frase {
+      position: absolute; z-index: 5; left: var(--m); right: var(--m); bottom: clamp(56px, 10vh, 120px);
+      margin: 0; color: var(--paper); font: 600 clamp(44px, 8.2vw, 160px)/0.88 var(--display); letter-spacing: -0.05em;
+    }
+    .g__frase .line { display: block; overflow: hidden; padding-bottom: 0.05em; }
+    .g__frase .line > span { display: inline-block; transform: translateY(110%); }
+    .g__frase em { font-style: normal; color: var(--sky); }
+    .grao--escuro { filter: invert(1); opacity: 0.07; }
+
+    @media (max-width: 760px) {
+      .g__palco { flex-direction: column; gap: 18px; }
+      .g__frame { width: 72vw; }
+      .g__w { font-size: 19vw; }
+      .g__top > :nth-child(2), .g__base > :nth-child(2) { display: none; }
+      .g__top, .g__base { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+<!--HERO-->
+  <main class="hero">
+    <header class="hero__nav" data-in>
+      <a class="hero__brand" href="/"><svg viewBox="152 170 711 616" aria-hidden="true"><path d="M 638.54 756.25 C639.17,757.89 637.23,758.00 606.24,758.00 L 573.26 758.00 L 543.26 704.25 C526.76,674.69 496.05,619.67 475.00,582.00 C453.96,544.33 424.61,491.77 409.78,465.21 C391.980,433.31 383.04,416.35 383.46,415.25 C385.37,410.25 507.44,198.05 508.01,198.71 C509.07,199.92 630.80,413.32 631.56,415.28 C632.17,416.90 626.79,417.00 541.11,417.00 C491.00,417.00 450.00,417.26 450.00,417.57 C450.00,417.88 467.39,449.27 488.63,487.32 C509.88,525.37 542.34,583.50 560.76,616.50 C579.18,649.50 604.07,694.05 616.06,715.50 C628.06,736.95 638.18,755.29 638.54,756.25 ZM 831.00 757.58 C831.00,757.81 803.84,758.00 770.65,758.00 L 710.31 758.00 L 693.24 728.75 C683.86,712.66 658.59,669.44 637.09,632.70 C615.59,595.960 598.00,565.70 598.00,565.46 C598.00,565.22 613.37,564.91 632.16,564.76 L 666.33 564.50 L 673.17 544.00 C676.94,532.72 680.27,522.71 680.58,521.75 C681.10,520.10 678.09,520.00 626.82,519.98 C596.94,519.98 572.01,519.64 571.41,519.23 C570.81,518.83 564.90,509.27 558.27,498.00 L 546.22 477.50 L 606.86 477.24 C640.21,477.10 667.62,477.33 667.76,477.74 C667.91,478.16 683.70,505.27 702.85,538.00 C789.82,686.63 831.00,757.19 831.00,757.58 Z" fill="#0B0B0B"/><path d="M 526.97 757.25 C526.97,757.66 449.79,758.00 355.44,758.00 C261.22,758.00 184.29,757.66 184.29,757.25 L 184.29 757.25 C195.01,737.77 355.41,458.01 355.85,458.03 C356.34,458.06 412.17,555.18 426.84,581.52 L 429.18 585.72 L 411.02 617.47 C401.03,634.93 392.61,649.84 392.32,650.60 C391.88,651.75 397.97,652.02 429.61,652.24 L 467.42 652.50 L 497.18 704.50 C513.55,733.10 526.95,756.84 526.97,757.25 Z" fill="#2A4FFB"/></svg>Amarus Freire</a>
+      <nav class="hero__links"><a href="/projetos/">Projetos</a><a href="/quem-somos/">Quem somos</a><a href="#">Contato</a></nav>
+    </header>
+    <div class="hero__body">
+      <p class="hero__kicker" data-in>Agência digital · Goioerê, PR</p>
+      <h1 class="hero__title">
+        <span class="line"><span>Marketing,</span></span>
+        <span class="line"><span>software e</span></span>
+        <span class="line"><span><em>automação.</em></span></span>
+      </h1>
+    </div>
+    <footer class="hero__foot" data-in>
+      <p>Sites, sistemas e fluxos automáticos que fazem a sua empresa vender mais e trabalhar menos.</p>
+      <p>Role para ver ↓</p>
+    </footer>
+  </main>
+  <div class="demo"><a href="/entradas/">Todas as entradas</a><button type="button" onclick="location.reload()">Ver de novo</button></div>
+<!--/HERO-->
+  <div id="galeria" aria-hidden="true">
+    <div class="g__top">
+      <span>Amarus Freire</span>
+      <span class="g__rot"><span data-nome>Portfólio</span></span>
+      <span>Trabalhos selecionados</span>
+    </div>
+    <div class="g__palco">
+      <h2 class="g__w g__w--l" data-split>Amarus</h2>
+      <div class="g__frame">
+        <img src="/projetos/img/capa-af-arquitetura-800.webp" data-nome="AF Arquitetura" alt="">
+        <img src="/projetos/img/af-marcenaria/05-960.webp" data-nome="AF Marcenaria" alt="">
+        <img src="/projetos/img/capa-af-estetica-800.webp" data-nome="AF Estética" alt="">
+        <img src="/projetos/img/capa-japa-arte-800.webp" data-nome="Japa Arte" alt="">
+        <img src="/projetos/img/af-arquitetura/04-960.webp" data-nome="AF Arquitetura" alt="">
+        <img src="/projetos/img/capa-af-marcenaria-800.webp" data-nome="AF Marcenaria" alt="">
+        <img src="/projetos/img/af-estetica/06-960.webp" data-nome="AF Estética" alt="">
+        <img src="/imagens/primeiraPc.webp" data-nome="Sistemas" alt="">
+        <span class="g__num">(000)</span>
+      </div>
+      <h2 class="g__w g__w--r" data-split>Freire</h2>
+    </div>
+    <div class="g__full"><img src="/projetos/img/goioere-aerea.webp" alt=""></div>
+    <p class="g__frase">
+      <span class="line"><span>Feito em Goioerê,</span></span>
+      <span class="line"><span>pensado para <em>vender.</em></span></span>
+    </p>
+    <div class="g__base">
+      <span>Goioerê · PR</span>
+      <span class="g__azul">Marketing · Software · Automação</span>
+      <span>©2026</span>
+    </div>
+    <div class="grao grao--escuro"></div>
+  </div>
+  <script src="/entradas/entrada.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
+  <script src="/entradas/4-galeria/galeria.js"></script>
+</body>
+</html>

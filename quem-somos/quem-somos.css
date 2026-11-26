@@ -1,0 +1,1305 @@
+/* =================================================================
+   /quem-somos: Amarus Freire
+   Página isolada: este arquivo só é carregado aqui.
+   Linguagem de cartaz: campos de cor chapada encostados um no outro,
+   letra enorme e pesada, frases curtas. Cores e fontes da marca.
+   ================================================================= */
+
+/* ---------- fontes da marca, servidas daqui (os mesmos arquivos do Google Fonts) ---------- */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(/quem-somos/fontes/space-grotesk-latin.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/quem-somos/fontes/inter-latin.woff2) format('woff2');
+}
+/* só as letras que o menu ("Nossos projetos") e o rodapé ("SALVE!") usam */
+@font-face {
+  font-family: 'JetBrains Mono'; /* taste-skill-ignore: menu da marca, reaproveitado como pedido */
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/quem-somos/fontes/jetbrains-mono-menu.woff2) format('woff2');
+  unicode-range: U+20-21, U+41, U+43-45, U+47, U+4a, U+4c, U+4e-50, U+52-54, U+56, U+61, U+63-65, U+67, U+6a, U+6e-70, U+72-74;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/quem-somos/fontes/playfair-display-salve.woff2) format('woff2');
+  unicode-range: U+20-21, U+41, U+43-45, U+47, U+4a, U+4c, U+4e-50, U+52-54, U+56, U+61, U+63-65, U+67, U+6a, U+6e-70, U+72-74;
+}
+
+:root {
+  /* cor (marca) */
+  --night: #03060B;
+  --surface-1: #080D15;
+  --surface-2: #0D1420;
+  --blue: #155EE7;
+  --blue-deep: #0F4FCB;
+  --sky: #6E9CF5;
+  --paper: #F5F7FA;
+  --grey: #AAB2C0;
+
+  /* tipo: Space Grotesk nos títulos, Inter no texto */
+  --display: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --text: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --fs-name: 16.5vw;                        /* nomes curtos da equipe */
+  --fs-poster: clamp(60px, 10.9vw, 210px); /* abertura, nomes longos, manifesto */
+  --fs-head: clamp(44px, 7.6vw, 140px);    /* títulos das seções */
+  --fs-word: clamp(32px, 5.3vw, 96px);     /* valores, cidades */
+  --fs-state: clamp(21px, 2vw, 30px);      /* frases de apoio, citações */
+  --fs-body: 18px;
+  --fs-small: 16px;
+
+  /* espaço: uma margem só, de ponta a ponta */
+  --m: clamp(16px, 1.8vw, 28px);
+  --g: clamp(12px, 1.4vw, 20px);
+  --section: clamp(104px, 12vw, 200px);
+
+  /* movimento */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --t-press: 140ms;
+  --t-hover: 180ms;
+  --t-ui: 240ms;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --fs-name: 25vw;
+    --fs-poster: 11.2vw;
+    --fs-head: 8.7vw;
+    --fs-word: 7.3vw;
+    --fs-state: 19px;
+    --fs-body: 17px;
+    --m: 16px;
+    --section: 96px;
+  }
+}
+
+/* ---------- campos de cor: cada painel é uma cor, com a sua tinta ---------- */
+.f-night   { --field: var(--night);     --ink: var(--paper); --soft: var(--grey); }
+.f-surface { --field: var(--surface-2); --ink: var(--paper); --soft: var(--grey); }
+.f-blue    { --field: var(--blue);      --ink: var(--paper); --soft: #E4EBFC; }
+.f-sky     { --field: var(--sky);       --ink: var(--night); --soft: #14203A; }
+.f-paper   { --field: var(--paper);     --ink: var(--night); --soft: #4A5361; }
+.f-night, .f-surface, .f-blue, .f-sky, .f-paper { background-color: var(--field); color: var(--ink); }
+
+/* ---------- base ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--night);
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--paper);
+  font-family: var(--text);
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+h1, h2, h3, p, ul, ol, figure, blockquote { margin: 0; padding: 0; }
+h1, h2, h3 { font-weight: inherit; hyphens: none; text-wrap: balance; }
+p { text-wrap: pretty; }
+ul, ol { list-style: none; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+q { quotes: "“" "”"; }
+mark { color: inherit; background: none; }
+
+::selection { background: var(--blue); color: #fff; }
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+.f-blue :focus-visible { outline-color: var(--paper); }
+[tabindex="-1"]:focus { outline: none; }
+[hidden] { display: none !important; }
+
+.skip {
+  position: fixed;
+  left: var(--m);
+  top: 12px;
+  z-index: 100;
+  padding: 12px 18px;
+  background: var(--paper);
+  color: var(--night);
+  font-weight: 500;
+  transform: translateY(-160%);
+  transition: transform var(--t-ui) var(--ease-out);
+}
+.skip:focus { transform: none; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* a letra de cartaz: Space Grotesk no peso mais forte, apertada */
+.hero__title,
+.team__title,
+.person__name,
+.manifesto__line,
+.values__title,
+.value__word,
+.services__title,
+.tile__big,
+.region__title,
+.row__name,
+.cta__title,
+.cta__word {
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.88;
+}
+
+/* linhas de título que sobem de trás da própria linha de base */
+.line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+.line > span { display: block; }
+
+/* ---------- botão: um formato só, reto, cor cheia ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0 28px;
+  background: var(--blue);
+  color: #fff;
+  font-family: var(--text);
+  font-weight: 600;
+  font-size: var(--fs-body);
+  line-height: 1.2;
+  text-align: center;
+  transition: background-color var(--t-hover) ease, color var(--t-hover) ease, transform var(--t-press) var(--ease-out);
+}
+.btn:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { background: var(--paper); color: var(--night); }
+}
+
+/* link de texto: sublinhado que acende com a mão */
+.person__link,
+.services__status a,
+.cta__reset {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  transition: text-decoration-color var(--t-hover) ease, color var(--t-hover) ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .person__link:hover,
+  .services__status a:hover,
+  .cta__reset:hover { text-decoration-color: currentColor; }
+}
+
+/* ---------- navegação: a mesma da página inicial ----------
+   Cópia das regras de nav de /css/hero.css (aquele arquivo também
+   estiliza a abertura da home, por isso não é carregado aqui).
+   Se a navbar da home mudar, copie o trecho "NAV" de hero.css para cá. */
+.nav {
+  --white: #F5F7FA;
+  --muted: #AAB2C0;
+  --blue: #155EE7;
+  --blue-text: #6E9CF5;
+  --bg-void: #03060B;
+  --border: rgba(255, 255, 255, 0.10);
+  --border-blue: rgba(21, 94, 231, 0.30);
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace; /* taste-skill-ignore: menu da marca, reaproveitado como pedido */
+  font-size: 16px;
+  line-height: normal; /* como na página inicial */
+}
+/* =================================================================
+   NAV
+   ================================================================= */
+.nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: clamp(16px, 2.4vw, 28px) clamp(16px, 3vw, 32px) 0;
+    pointer-events: none;
+}
+
+/* .nav__inner (the pill) and .nav__menu (the panel) share the exact
+   same width and sit flush against each other with zero gap, so
+   together they read as ONE continuous card — not two separate
+   floating pieces. :has() lets the pill react to the panel's open
+   state (its sibling) to square off the seam between them. */
+.nav__inner {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    width: min(400px, 100%);
+    padding: 10px 10px 10px 22px;
+    background: rgba(8, 13, 21, 0.9);
+    border-radius: 3px;
+    backdrop-filter: blur(14px); /* taste-skill-ignore: menu da marca, reaproveitado como pedido */
+    -webkit-backdrop-filter: blur(14px); /* taste-skill-ignore: menu da marca, reaproveitado como pedido */
+}
+
+/* divider line under the pill, only while the menu is open */
+.nav__inner:has(.nav__toggle.is-open) {
+    border-bottom: 1px solid var(--border); /* taste-skill-ignore: menu da marca, reaproveitado como pedido */
+}
+
+.nav__logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--white);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+/* Icon mark and wordmark crossfade in place, on a loop — the stage's
+   own size is fixed (sized for the wider wordmark) so neither image
+   swapping in ever shifts the toggle button next to it. */
+.nav__logo-stage {
+    position: relative;
+    width: clamp(80px, 10.6vw, 112px);
+    height: 22px;
+}
+
+.nav__logo-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    opacity: 0;
+    animation: nav-logo-fade 7s ease-in-out infinite;
+}
+
+.nav__logo-img--word {
+    animation-delay: -3.5s;
+}
+
+@keyframes nav-logo-fade {
+    0%, 42% {
+        opacity: 1;
+    }
+    50%, 92% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+.nav__toggle {
+    pointer-events: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 5px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid transparent; /* taste-skill-ignore: menu da marca, reaproveitado como pedido */
+    background: transparent;
+    cursor: pointer;
+    padding: 0 10px;
+    transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.nav__toggle:hover,
+.nav__toggle:focus-visible {
+    border-color: var(--border);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.nav__toggle span {
+    display: block;
+    width: 18px;
+    height: 1.5px;
+    background: var(--white);
+    transition: transform 0.35s cubic-bezier(.16, .8, .3, 1), opacity 0.25s ease, width 0.25s ease;
+}
+
+.nav__toggle span:nth-child(2) {
+    width: 12px;
+}
+
+/* open state: collapses to a single dash ("−"), not an "X" */
+.nav__toggle.is-open span:nth-child(1) {
+    opacity: 0;
+}
+
+.nav__toggle.is-open span:nth-child(2) {
+    width: 18px;
+}
+
+.nav__toggle.is-open span:nth-child(3) {
+    opacity: 0;
+}
+
+.nav__menu {
+    pointer-events: none;
+    width: min(400px, 100%);
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s cubic-bezier(.16, .8, .3, 1);
+    z-index: 49;
+}
+
+.nav__menu.is-open {
+    pointer-events: auto;
+    grid-template-rows: 1fr;
+}
+
+.nav__menu-panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+    max-height: calc(100vh - clamp(76px, 9vw, 96px) - 24px);
+    overflow-y: auto;
+    background: rgba(8, 13, 21, 0.9);
+
+    border-top: none;
+    border-radius: 0 0 20px 20px;
+    backdrop-filter: blur(18px); /* taste-skill-ignore: menu da marca, reaproveitado como pedido */
+    -webkit-backdrop-filter: blur(18px); /* taste-skill-ignore: menu da marca, reaproveitado como pedido */
+    box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.65); /* taste-skill-ignore: menu da marca, reaproveitado como pedido */
+}
+
+/* -------- link list -------- */
+.nav__menu-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav__menu-list li {
+    border-bottom: 1px solid var(--border); /* taste-skill-ignore: menu da marca, reaproveitado como pedido */
+}
+
+.nav__menu-list a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 24px;
+    color: var(--white);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(16px, 2vw, 19px);
+    transition: background 0.2s ease, color 0.2s ease, padding-left 0.2s ease;
+}
+
+.nav__menu-list a:hover,
+.nav__menu-list a:focus-visible {
+    background: rgba(21, 94, 231, 0.1);
+    color: var(--blue-text);
+    padding-left: 30px;
+}
+
+/* -------- pitch-style outline link + action pair -------- */
+.nav__menu-outline {
+    margin: 12px 20px 0;
+    padding: 12px;
+    text-align: center;
+    border: 1px solid var(--border); /* taste-skill-ignore: menu da marca, reaproveitado como pedido */
+    border-radius: 14px;
+    color: var(--muted);
+    text-decoration: none;
+    font-family: var(--font-mono); /* taste-skill-ignore: menu da marca, reaproveitado como pedido */
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.nav__menu-outline:hover,
+.nav__menu-outline:focus-visible {
+    border-color: var(--border-blue);
+    color: var(--white);
+}
+
+.nav__menu-actions {
+    display: flex;
+    gap: 10px;
+    padding: 10px 20px 14px;
+}
+
+.nav__menu-action {
+    flex: 1 1 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Its sibling ("Agendar conversa") wraps to two lines at this
+       width, stretching both buttons to match via the row's default
+       align-items:stretch — without this, a one-line label like
+       "Começar projeto" just sits at the top of that taller box
+       instead of centered in it. */
+    text-align: center;
+    padding: 13px 14px;
+    border-radius: 12px;
+    background: transparent;
+    border: 1px solid var(--border); /* taste-skill-ignore: menu da marca, reaproveitado como pedido */
+    color: var(--white);
+    text-decoration: none;
+    font-family: var(--font-mono); /* taste-skill-ignore: menu da marca, reaproveitado como pedido */
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: transform 0.2s cubic-bezier(.16, .8, .3, 1), background 0.2s ease, border-color 0.2s ease;
+}
+
+.nav__menu-action--solid {
+    background: var(--white);
+    color: var(--bg-void);
+    border-color: var(--white);
+}
+
+.nav__menu-action:hover,
+.nav__menu-action:focus-visible {
+    transform: translateY(-2px);
+    border-color: var(--border-blue);
+}
+
+.nav__menu-action--solid:hover,
+.nav__menu-action--solid:focus-visible {
+    background: var(--blue);
+    color: var(--white);
+    border-color: var(--blue);
+}
+
+@media (max-width: 520px) {
+  .nav__inner { gap: 16px; padding: 8px 8px 8px 16px; }
+  .nav__menu-list a { padding: 16px 18px; font-size: 18px; }
+  .nav__menu-actions { flex-direction: column; }
+}
+
+/* -------- atalhos sempre à vista: Projetos e Quem somos --------
+   Ficam na própria barra, entre o logo e o botão do menu, para as duas
+   páginas serem alcançadas com um toque, sem abrir o menu. A barra e o
+   painel do menu continuam com a mesma largura (um cartão só). */
+.nav__inner,
+.nav__menu {
+    width: min(480px, 100%);
+}
+
+.nav__inner {
+    gap: 8px;
+}
+
+.nav__links {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-left: auto;
+}
+
+.nav__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+    padding: 0 12px;
+    border-radius: 3px;
+    color: var(--white);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1;
+    white-space: nowrap;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nav__links a:hover,
+.nav__links a:focus-visible {
+    background: rgba(21, 94, 231, 0.18);
+    color: var(--blue-text);
+}
+
+/* a página em que a pessoa está */
+.nav__links a[aria-current="page"] {
+    color: var(--blue-text);
+}
+
+@media (max-width: 400px) {
+    .nav__inner { gap: 4px; }
+    .nav__links a { padding: 0 8px; }
+}
+
+@media (max-width: 350px) {
+    .nav__logo-stage { width: 64px; }
+    .nav__links a { padding: 0 6px; font-size: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav__logo-img { animation: none !important; opacity: 0 !important; }
+  .nav__logo-img--word { opacity: 1 !important; }
+}
+
+/* =================================================================
+   ABERTURA: o AF em pontos, encostado no título enorme
+   ================================================================= */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 0 var(--m) 28px;
+  overflow: clip;
+  background: var(--night);
+  color: var(--paper);
+}
+
+.hero__canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* a caixa do logo: o canvas desenha o AF exatamente aqui.
+   Sem JavaScript, é o próprio logo desenhado que aparece. */
+.hero__mark {
+  position: absolute;
+  z-index: 1;
+  right: 8vw;
+  top: 29svh;
+  width: min(45vw, 74svh);
+  aspect-ratio: 711 / 616;
+  height: auto;
+}
+.af-live .hero__mark,
+.motion .hero__mark { visibility: hidden; }
+/* se o canvas não puder desenhar, o desenho chapado volta */
+.af-falhou .hero__mark { visibility: visible; }
+/* sem JavaScript, o desenho chapado fica um pouco abaixo do título */
+html:not(.js) .hero__mark { top: 42svh; width: min(36vw, 60svh); }
+
+.hero__title {
+  position: relative;
+  z-index: 2;
+  padding-top: max(15svh, 104px);
+  font-size: var(--fs-poster);
+  pointer-events: none;
+}
+.hero__title .line--b { text-align: right; }
+
+.hero__base {
+  position: relative;
+  z-index: 2;
+  grid-row: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
+.hero__lede {
+  max-width: 26ch;
+  font-size: var(--fs-state);
+  line-height: 1.3;
+  font-weight: 500;
+}
+.hero__cta { flex: none; }
+
+@media (max-width: 767px) {
+  .hero { padding-bottom: 20px; }
+  .hero__title { padding-top: max(14svh, 96px); }
+  .hero__title .line--b { text-align: left; }
+  .hero__mark {
+    right: auto;
+    left: 50%;
+    top: 32svh;
+    width: min(94vw, 50svh);
+    transform: translateX(-50%);
+  }
+  .hero__base { display: block; }
+  .hero__lede { max-width: 30ch; }
+  .hero__cta { display: flex; width: 100%; margin-top: 20px; }
+}
+
+/* =================================================================
+   EQUIPE
+   ================================================================= */
+.team__intro {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--g);
+  padding: var(--section) var(--m) calc(var(--section) * 0.8);
+}
+.team__title {
+  grid-column: 1 / -1;
+  font-size: var(--fs-head);
+}
+.team__lede {
+  grid-column: 6 / -1;
+  margin-top: clamp(48px, 6vw, 96px);
+  max-width: 44ch;
+  font-size: var(--fs-state);
+  line-height: 1.32;
+  font-weight: 500;
+}
+
+/* o realce chapado das palavras que importam */
+.hl {
+  padding: 0 0.14em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.hl--paper { background: var(--paper); color: var(--night); }
+.hl--night { background: var(--night); color: var(--paper); }
+.hl--sky   { background: var(--sky);   color: var(--night); }
+
+/* uma pessoa: a foto em pé sangrando por duas bordas, o nome enorme ao lado */
+.person {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--g);
+  overflow: clip;
+}
+.person__photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.person__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: 50% 40%;
+}
+.person__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-top: clamp(72px, 9vw, 150px);
+}
+.person__name {
+  font-size: var(--fs-poster);
+  padding-bottom: 0.08em;
+}
+.person__name > span { display: block; }
+.person__role {
+  margin-top: clamp(20px, 2.2vw, 36px);
+  font-size: var(--fs-state);
+  line-height: 1.3;
+  font-weight: 600;
+}
+.person__quote {
+  margin-top: 16px;
+  max-width: 24ch;
+  font-size: var(--fs-state);
+  line-height: 1.3;
+}
+/* o bloco da legenda sobre uma faixa de cor chapada */
+.person__bar {
+  margin-top: auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 40px;
+  flex-wrap: wrap;
+  padding: clamp(22px, 2.2vw, 34px) var(--m);
+}
+.person__does { max-width: 34ch; }
+
+/* foto à direita */
+.person--right { padding-left: var(--m); }
+.person--right .person__photo { grid-column: 8 / -1; grid-row: 1; margin-right: 0; }
+.person--right .person__text { grid-column: 1 / 8; grid-row: 1; }
+.person--right .person__bar { margin-left: calc(-1 * var(--m)); margin-right: calc(-1 * var(--g)); }
+.person--right .person__photo { margin-left: 0; }
+
+/* foto à esquerda */
+.person--left { padding-right: var(--m); }
+.person--left .person__photo { grid-column: 1 / 6; grid-row: 1; }
+.person--left .person__text { grid-column: 6 / -1; grid-row: 1; }
+.person--left .person__bar { margin-right: calc(-1 * var(--m)); margin-left: calc(-1 * var(--g)); }
+
+/* o mascote: menor, a foto entra pela direita */
+.person--small { padding-left: var(--m); }
+.person--small .person__photo { grid-column: 10 / -1; grid-row: 1; }
+.person--small .person__text { grid-column: 1 / 10; grid-row: 1; padding-bottom: clamp(48px, 6vw, 96px); justify-content: center; padding-top: clamp(48px, 6vw, 96px); }
+.person--small .person__name { font-size: var(--fs-head); }
+
+.person__bar { min-height: clamp(120px, 13vw, 200px); }
+
+@media (max-width: 900px) {
+  .person,
+  .person--right,
+  .person--left,
+  .person--small {
+    display: block;
+    padding: 0;
+  }
+  .person__photo { width: 100%; }
+  .person--small .person__photo { width: 62%; margin-left: auto; }
+  .person__text { padding: 28px var(--m) 0; }
+  .person--small .person__text { padding: 28px var(--m) 56px; }
+  .person__bar,
+  .person--right .person__bar,
+  .person--left .person__bar {
+    margin: 40px calc(-1 * var(--m)) 0;
+    min-height: 0;
+  }
+  .team__lede { grid-column: 1 / -1; }
+}
+
+/* =================================================================
+   MANIFESTO: a frase corre de lado enquanto a página desce
+   ================================================================= */
+.manifesto { position: relative; }
+.manifesto__stage {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(40px, 6vw, 96px);
+  padding: var(--section) var(--m);
+  overflow: clip;
+}
+.manifesto__line {
+  font-size: clamp(24px, 5vw, 92px);
+  line-height: 0.95;
+}
+.manifesto__rest {
+  margin-top: clamp(28px, 3vw, 48px);
+  max-width: 34ch;
+  font-size: var(--fs-state);
+  line-height: 1.32;
+  font-weight: 500;
+}
+
+/* com movimento: a frase fica numa linha só, no tamanho de cartaz,
+   e o palco segura a tela enquanto ela atravessa */
+.motion .manifesto[data-ready] .manifesto__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.motion .manifesto[data-ready] .manifesto__line {
+  font-size: var(--fs-poster);
+  white-space: nowrap;
+  width: max-content;
+  will-change: transform;
+}
+
+@media (max-width: 767px) {
+  .motion .manifesto[data-ready] .manifesto__line { font-size: 15vw; }
+}
+
+/* =================================================================
+   VALORES: seis peças de larguras diferentes que se encaixam.
+   O <li> é o lugar da peça na parede (a rolagem o leva até lá);
+   .value__piece é a peça colorida (a mão a solta um pouco).
+   ================================================================= */
+.values {
+  padding: var(--section) 0;
+  overflow: clip; /* as peças chegam de fora da parede */
+}
+.values__title {
+  font-size: var(--fs-head);
+  padding: 0 var(--m);
+  margin-bottom: clamp(48px, 6vw, 96px);
+}
+.values__wall {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+.value {
+  position: relative;
+  display: flex;
+}
+.value__piece {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  min-height: clamp(260px, 23vw, 400px);
+  padding: clamp(22px, 2.2vw, 36px);
+}
+.value:nth-child(1) { grid-column: span 5; }
+.value:nth-child(2) { grid-column: span 4; }
+.value:nth-child(3) { grid-column: span 3; }
+.value:nth-child(4) { grid-column: span 3; }
+.value:nth-child(5) { grid-column: span 4; }
+.value:nth-child(6) { grid-column: span 5; }
+.value__word { font-size: var(--fs-word); }
+.value__line {
+  max-width: 22ch;
+  font-size: var(--fs-state);
+  line-height: 1.3;
+  font-weight: 500;
+}
+
+/* a mão sobre a parede: todas as peças se soltam um pouco, para fora do
+   centro, e a peça apontada sai mais; as frestas mostram o fundo escuro */
+.value:nth-child(1) { --hx: -12px; --hy: -9px;  --hr: -1.6deg; }
+.value:nth-child(2) { --hx: 0px;   --hy: -13px; --hr: 1.1deg; }
+.value:nth-child(3) { --hx: 12px;  --hy: -9px;  --hr: 1.8deg; }
+.value:nth-child(4) { --hx: -12px; --hy: 9px;   --hr: 1.6deg; }
+.value:nth-child(5) { --hx: 0px;   --hy: 13px;  --hr: -1.1deg; }
+.value:nth-child(6) { --hx: 12px;  --hy: 9px;   --hr: -1.6deg; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .value__piece { transition: transform 520ms var(--ease-out); }
+  .values__wall:hover .value__piece {
+    transform: translate(calc(var(--hx) * 0.3), calc(var(--hy) * 0.3)) rotate(calc(var(--hr) * 0.3));
+  }
+  .values__wall .value:hover { z-index: 1; }
+  .values__wall .value:hover .value__piece {
+    transform: translate(var(--hx), var(--hy)) rotate(var(--hr));
+    transition-duration: 380ms;
+  }
+}
+
+@media (max-width: 900px) {
+  .values__wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .value:nth-child(n) { grid-column: span 2; }
+  .value__piece { min-height: 0; padding: 28px var(--m) 32px; gap: 40px; }
+  .value__word { font-size: var(--fs-head); }
+}
+
+/* =================================================================
+   SERVIÇOS: a parede de telas, cada uma com o seu par de serviços
+   ================================================================= */
+.services { padding: var(--section) 0 calc(var(--section) * 0.6); }
+.services__head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--g);
+  align-items: end;
+  padding: 0 var(--m);
+  margin-bottom: clamp(48px, 5vw, 80px);
+}
+.services__title { grid-column: 1 / 8; font-size: var(--fs-head); }
+.services__lede {
+  grid-column: 8 / -1;
+  max-width: 36ch;
+  font-size: var(--fs-state);
+  line-height: 1.32;
+  font-weight: 500;
+}
+
+.wall {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  padding: 0 8px;
+}
+.tile {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+.tile--svc { background: var(--surface-2); }
+
+/* a tela do trabalho */
+.tile__pic,
+.tile__pic picture {
+  position: absolute;
+  inset: 0;
+}
+.tile__pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0%;
+  transition: transform 700ms var(--ease-out);
+}
+
+/* o bloco inteiro é o botão; a legenda fica numa faixa chapada embaixo */
+.tile__btn {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: stretch;
+  color: var(--paper);
+  transition: transform var(--t-press) var(--ease-out);
+}
+.tile__btn:focus-visible { outline-offset: -6px; outline-color: var(--paper); }
+.tile__name,
+.tile__who {
+  display: block;
+  background: var(--night);
+  padding: 0 clamp(14px, 1.3vw, 20px);
+  transition: background-color var(--t-hover) ease, color var(--t-hover) ease;
+}
+.tile__name {
+  padding-top: clamp(14px, 1.2vw, 18px);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(17px, 1.55vw, 24px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+.tile__who {
+  padding-top: 6px;
+  padding-bottom: clamp(14px, 1.2vw, 18px);
+  font-size: var(--fs-small);
+  color: var(--grey);
+}
+/* o sinal do canto: + para incluir, − para tirar */
+.tile__mark {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 52px;
+  height: 52px;
+  background: var(--paper);
+  color: var(--night);
+  transition: background-color var(--t-hover) ease, color var(--t-hover) ease;
+}
+.tile__mark::before,
+.tile__mark::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 20px;
+  height: 3px;
+  margin: -1.5px 0 0 -10px;
+  background: currentColor;
+  transition: transform var(--t-ui) var(--ease-out);
+}
+.tile__mark::after { transform: rotate(90deg); }
+
+/* incluído: a faixa fica azul e o sinal vira − */
+.tile.is-on .tile__name,
+.tile.is-on .tile__who { background: var(--blue); color: var(--paper); }
+.tile.is-on .tile__mark { background: var(--blue); color: var(--paper); }
+.tile.is-on .tile__mark::after { transform: rotate(0deg); }
+
+.tile__btn:active { transform: scale(0.985); }
+@media (hover: hover) and (pointer: fine) {
+  .tile--svc:hover .tile__pic img { transform: scale(1.04); }
+  .tile--svc:hover .tile__mark { background: var(--blue); color: var(--paper); }
+}
+
+/* os blocos de palavra: um sinal grande e uma frase */
+.tile--word {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(18px, 1.6vw, 26px);
+}
+.tile__big {
+  font-size: var(--fs-head);
+}
+.tile__cap {
+  max-width: 22ch;
+  font-size: var(--fs-small);
+  line-height: 1.4;
+  font-weight: 500;
+}
+.tile__link {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+.tile__link .tile__cap { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+.tile__link .tile__big { transition: transform var(--t-ui) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .tile__link:hover .tile__big { transform: translateX(12px); }
+}
+
+.services__status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding: 28px var(--m) 0;
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .services__title,
+  .services__lede { grid-column: 1 / -1; }
+  .services__lede { margin-top: 28px; }
+}
+@media (max-width: 767px) {
+  .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 0 6px; }
+  .tile__mark { width: 44px; height: 44px; }
+  .tile__mark::before, .tile__mark::after { width: 16px; margin-left: -8px; }
+  .tile__name { font-size: 15px; padding-top: 12px; }
+  .tile__who { font-size: 13px; padding-bottom: 12px; }
+  .tile--word { padding: 14px; }
+  .tile__big { font-size: 17vw; }
+  .tile__cap { font-size: 14px; }
+}
+
+/* =================================================================
+   GOIOERÊ E REGIÃO: a cidade grande na tela, as cidades em linhas
+   ================================================================= */
+.region__view {
+  position: relative;
+}
+.region__photo {
+  position: relative;
+  height: min(92svh, 64vw);
+  overflow: hidden;
+}
+.region__photo picture,
+.region__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.region__img {
+  object-fit: cover;
+  object-position: 50% 55%;
+  transform-origin: 50% 60%;
+}
+.region__bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: min(58vw, 860px);
+  padding: clamp(28px, 3vw, 48px) var(--m) clamp(28px, 3vw, 44px);
+}
+.region__title { font-size: var(--fs-head); }
+.region__lede {
+  margin-top: 20px;
+  max-width: 34ch;
+  font-size: var(--fs-state);
+  line-height: 1.32;
+  font-weight: 500;
+}
+.region__hint {
+  padding: clamp(56px, 6vw, 96px) var(--m) 24px;
+  font-weight: 500;
+  color: var(--grey);
+}
+
+/* as cidades: linhas inteiras, em dois tons, todas do mesmo tamanho */
+.rows { padding-top: clamp(56px, 6vw, 96px); }
+.rows__item { position: relative; }
+.rows__item:nth-child(odd) { background: var(--surface-1); }
+.rows__item:nth-child(even) { background: var(--surface-2); }
+.row {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  min-height: clamp(88px, 10vw, 156px);
+  padding: 0 var(--m) clamp(18px, 1.8vw, 28px);
+  color: var(--paper);
+  transition: background-color var(--t-hover) ease;
+}
+.row__name {
+  font-size: var(--fs-word);
+  line-height: 0.95;
+  transition: transform var(--t-ui) var(--ease-out);
+}
+.row__note {
+  flex: none;
+  font-size: var(--fs-body);
+  font-weight: 500;
+  color: var(--grey);
+  padding-bottom: 0.2em;
+}
+.row:focus-visible { outline-offset: -4px; outline-color: var(--paper); }
+.row[aria-pressed="true"] { background: var(--blue); }
+.row[aria-pressed="true"] .row__note { color: var(--paper); }
+.row:active .row__name { transform: translateX(6px); }
+
+/* a foto redonda no fim da linha de Goioerê */
+.row__pic {
+  position: absolute;
+  right: var(--m);
+  top: 50%;
+  width: clamp(72px, 8vw, 124px);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.row__pic img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.rows__item:first-child .row__note { margin-right: calc(clamp(72px, 8vw, 124px) + 24px); }
+
+@media (hover: hover) and (pointer: fine) {
+  .rows:hover .rows__item .row__name { opacity: 0.55; }
+  .rows .rows__item:hover .row__name { opacity: 1; transform: translateX(12px); }
+  .rows .row__name { transition: transform var(--t-ui) var(--ease-out), opacity var(--t-hover) ease; }
+}
+
+@media (max-width: 767px) {
+  .region__photo { height: auto; aspect-ratio: 4 / 5; }
+  .region__bar { position: relative; width: 100%; }
+  .row { min-height: 84px; padding-bottom: 18px; }
+  .row__note { font-size: 14px; }
+  .row__pic { width: 56px; }
+  .rows__item:first-child .row__note { margin-right: 72px; }
+}
+
+/* =================================================================
+   FECHAMENTO: a mensagem pronta e a faixa que manda
+   ================================================================= */
+.cta__top {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--g);
+  padding: var(--section) var(--m) clamp(72px, 8vw, 128px);
+}
+.cta__title { grid-column: 1 / -1; font-size: var(--fs-head); }
+.cta__msg {
+  grid-column: 6 / -1;
+  margin-top: clamp(48px, 6vw, 96px);
+}
+.cta__to {
+  font-weight: 600;
+  color: var(--soft);
+}
+.cta__text {
+  margin-top: 12px;
+  max-width: 36ch;
+  font-size: var(--fs-state);
+  line-height: 1.34;
+  font-weight: 500;
+}
+.cta__reset {
+  margin-top: 20px;
+  min-height: 44px;
+  color: var(--soft);
+}
+
+/* a faixa inteira é o link */
+.cta__band {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto 1fr auto;
+  min-height: 62svh;
+  padding: clamp(18px, 1.6vw, 26px) var(--m) 0;
+  overflow: hidden;
+}
+.cta__next {
+  grid-column: 1;
+  grid-row: 1;
+  max-width: 30ch;
+  font-size: var(--fs-state);
+  line-height: 1.3;
+  font-weight: 500;
+}
+.cta__arrow {
+  grid-column: 2;
+  grid-row: 1;
+  width: 48px;
+  height: 48px;
+  transition: transform var(--t-ui) var(--ease-out);
+}
+.cta__word {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  font-size: 26.5vw;
+  line-height: 0.76;
+  letter-spacing: -0.06em;
+  margin-left: -0.04em;
+  padding-bottom: 0;
+  margin-bottom: 0;
+  height: 0.74em;
+}
+/* passar a mão: a faixa e a palavra trocam de cor na hora */
+.cta__band:hover,
+.cta__band:focus-visible { background: var(--paper); color: var(--blue); }
+.cta__band:focus-visible { outline: 4px solid var(--night); outline-offset: -8px; }
+@media (hover: hover) and (pointer: fine) {
+  .cta__band:hover .cta__arrow { transform: translate(6px, -6px); }
+}
+
+@media (max-width: 767px) {
+  .cta__msg { grid-column: 1 / -1; }
+  .cta__band { min-height: 46svh; }
+  .cta__next { font-size: 17px; }
+  .cta__arrow { width: 32px; height: 32px; }
+}
+
+/* =================================================================
+   RODAPÉ: o mesmo da página inicial (estilos em /css/footer.css);
+   aqui só as variáveis que aquele arquivo usa e o crédito das fotos
+   ================================================================= */
+.site-footer {
+  --white: #F5F7FA;
+  --font-display: var(--display);
+  --font-body: var(--text);
+  z-index: 1;
+  font-size: 16px;
+  line-height: normal; /* como na página inicial */
+}
+.site-footer .site-footer__credits { margin-top: 6px; line-height: 1.5; }
+.site-footer__credits a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.site-footer :focus-visible { outline-color: #fff; }
+/* sem JavaScript, as frases do rodapé aparecem de uma vez */
+html:not(.js) .site-footer__cta-line1,
+html:not(.js) .site-footer__cta-line2 { opacity: 1; transform: none; }
+
+/* =================================================================
+   MOVIMENTO: estados de partida. Só valem com html.motion (posto pelo
+   script do <head> quando há JavaScript e o visitante não pediu menos
+   movimento). Sem isso, tudo já aparece no lugar.
+   ================================================================= */
+.motion [data-rise] { opacity: 0; transform: translateY(24px); }
+.motion .line > [data-line] { transform: translateY(105%); }
+/* o título da abertura já nasce no lugar (por baixo da tela de carregamento); só desliza de lado */
+.motion .hero__title .line > [data-line] { transform: none; }
+.motion [data-shutter] { clip-path: inset(0 0 100% 0); }
+.motion .tile { opacity: 0; transform: translateY(40px); }
+.motion .rows__item { clip-path: inset(0 100% 0 0); }
+.motion .region__bar { clip-path: inset(100% 0 0 0); }

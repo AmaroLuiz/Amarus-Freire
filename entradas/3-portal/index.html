@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR" class="is-entering">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Entrada 3 · Portal | Amarus Freire</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/quem-somos/fontes/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/entradas/base.css">
+  <style>
+    /* ================= ENTRADA 3 · PORTAL =================
+       Three.js. As três peças do AF chegam do escuro, em 3D, e se
+       encaixam conforme a página carrega; a marca gira, voa contra a
+       câmera e um portal circular se abre no centro, revelando a página. */
+    #portal { position: fixed; inset: 0; z-index: 9998; background: var(--night); color: var(--paper); font-family: var(--display); }
+    #portal canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .p__ui { position: absolute; inset: 0; padding: var(--m); display: grid; grid-template-rows: auto 1fr auto; pointer-events: none; }
+    .p__top, .p__bottom { display: flex; justify-content: space-between; align-items: end; font: 500 13px/1.5 var(--display); letter-spacing: 0.14em; text-transform: uppercase; }
+    .p__top span:last-child, .p__dica { color: var(--sky); }
+    .p__num { font: 600 clamp(56px, 8vw, 140px)/0.8 var(--display); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; text-transform: none; }
+    .p__num small { display: block; margin-bottom: 14px; font: 500 13px/1 var(--display); letter-spacing: 0.14em; text-transform: uppercase; color: var(--grey); }
+    .p__barra { position: relative; width: min(28vw, 320px); height: 1px; margin-bottom: 0.6em; background: rgba(245,247,250,.16); }
+    .p__barra b { position: absolute; inset: 0; background: var(--paper); transform: scaleX(0); transform-origin: 0 50%; }
+    .p__anel { position: fixed; left: 50%; top: 50%; width: 0; height: 0; border: 1.5px solid var(--sky); border-radius: 50%; transform: translate(-50%, -50%); opacity: 0; z-index: 9999; pointer-events: none; }
+  </style>
+  <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+  </script>
+</head>
+<body>
+<!--HERO-->
+  <main class="hero">
+    <header class="hero__nav" data-in>
+      <a class="hero__brand" href="/"><svg viewBox="152 170 711 616" aria-hidden="true"><path d="M 638.54 756.25 C639.17,757.89 637.23,758.00 606.24,758.00 L 573.26 758.00 L 543.26 704.25 C526.76,674.69 496.05,619.67 475.00,582.00 C453.96,544.33 424.61,491.77 409.78,465.21 C391.980,433.31 383.04,416.35 383.46,415.25 C385.37,410.25 507.44,198.05 508.01,198.71 C509.07,199.92 630.80,413.32 631.56,415.28 C632.17,416.90 626.79,417.00 541.11,417.00 C491.00,417.00 450.00,417.26 450.00,417.57 C450.00,417.88 467.39,449.27 488.63,487.32 C509.88,525.37 542.34,583.50 560.76,616.50 C579.18,649.50 604.07,694.05 616.06,715.50 C628.06,736.95 638.18,755.29 638.54,756.25 ZM 831.00 757.58 C831.00,757.81 803.84,758.00 770.65,758.00 L 710.31 758.00 L 693.24 728.75 C683.86,712.66 658.59,669.44 637.09,632.70 C615.59,595.960 598.00,565.70 598.00,565.46 C598.00,565.22 613.37,564.91 632.16,564.76 L 666.33 564.50 L 673.17 544.00 C676.94,532.72 680.27,522.71 680.58,521.75 C681.10,520.10 678.09,520.00 626.82,519.98 C596.94,519.98 572.01,519.64 571.41,519.23 C570.81,518.83 564.90,509.27 558.27,498.00 L 546.22 477.50 L 606.86 477.24 C640.21,477.10 667.62,477.33 667.76,477.74 C667.91,478.16 683.70,505.27 702.85,538.00 C789.82,686.63 831.00,757.19 831.00,757.58 Z" fill="#0B0B0B"/><path d="M 526.97 757.25 C526.97,757.66 449.79,758.00 355.44,758.00 C261.22,758.00 184.29,757.66 184.29,757.25 L 184.29 757.25 C195.01,737.77 355.41,458.01 355.85,458.03 C356.34,458.06 412.17,555.18 426.84,581.52 L 429.18 585.72 L 411.02 617.47 C401.03,634.93 392.61,649.84 392.32,650.60 C391.88,651.75 397.97,652.02 429.61,652.24 L 467.42 652.50 L 497.18 704.50 C513.55,733.10 526.95,756.84 526.97,757.25 Z" fill="#2A4FFB"/></svg>Amarus Freire</a>
+      <nav class="hero__links"><a href="/projetos/">Projetos</a><a href="/quem-somos/">Quem somos</a><a href="#">Contato</a></nav>
+    </header>
+    <div class="hero__body">
+      <p class="hero__kicker" data-in>Agência digital · Goioerê, PR</p>
+      <h1 class="hero__title">
+        <span class="line"><span>Marketing,</span></span>
+        <span class="line"><span>software e</span></span>
+        <span class="line"><span><em>automação.</em></span></span>
+      </h1>
+    </div>
+    <footer class="hero__foot" data-in>
+      <p>Sites, sistemas e fluxos automáticos que fazem a sua empresa vender mais e trabalhar menos.</p>
+      <p>Role para ver ↓</p>
+    </footer>
+  </main>
+  <div class="demo"><a href="/entradas/">Todas as entradas</a><button type="button" onclick="location.reload()">Ver de novo</button></div>
+<!--/HERO-->
+  <div id="portal" aria-hidden="true">
+    <div class="p__ui">
+      <div class="p__top"><span>Amarus Freire</span><span>Marketing · Software · Automação</span></div>
+      <div></div>
+      <div class="p__bottom">
+        <div class="p__num"><small>Montando a marca</small><span data-n>000</span></div>
+        <div><div class="p__barra"><b></b></div><span class="p__dica">Mova o mouse</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="p__anel" aria-hidden="true"></div>
+  <script src="/entradas/entrada.js"></script>
+  <script>
+    /* trava de segurança: se o Three.js não carregar, mostra a página */
+    setTimeout(function () {
+      var p = document.getElementById('portal');
+      if (p && !p.dataset.vivo) { p.remove(); Entrada.revelarAbertura(); }
+    }, 6000);
+  </script>
+  <script type="module" src="/entradas/3-portal/portal.js"></script>
+</body>
+</html>

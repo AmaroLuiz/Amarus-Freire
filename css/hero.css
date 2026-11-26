@@ -441,6 +441,64 @@
     }
 }
 
+/* -------- atalhos sempre à vista: Projetos e Quem somos --------
+   Ficam na própria barra, entre o logo e o botão do menu, para as duas
+   páginas serem alcançadas com um toque, sem abrir o menu. A barra e o
+   painel do menu continuam com a mesma largura (um cartão só). */
+.nav__inner,
+.nav__menu {
+    width: min(480px, 100%);
+}
+
+.nav__inner {
+    gap: 8px;
+}
+
+.nav__links {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-left: auto;
+}
+
+.nav__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+    padding: 0 12px;
+    border-radius: 3px;
+    color: var(--white);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1;
+    white-space: nowrap;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nav__links a:hover,
+.nav__links a:focus-visible {
+    background: rgba(21, 94, 231, 0.18);
+    color: var(--blue-text);
+}
+
+/* a página em que a pessoa está */
+.nav__links a[aria-current="page"] {
+    color: var(--blue-text);
+}
+
+@media (max-width: 400px) {
+    .nav__inner { gap: 4px; }
+    .nav__links a { padding: 0 8px; }
+}
+
+@media (max-width: 350px) {
+    .nav__logo-stage { width: 64px; }
+    .nav__links a { padding: 0 6px; font-size: 13px; }
+}
+
+
 /* =================================================================
    Reduced motion
    ================================================================= */

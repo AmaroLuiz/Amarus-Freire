@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Entradas · propostas | Amarus Freire</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/entradas/base.css">
+  <style>
+    body { overflow: auto; background: var(--night); color: var(--paper); }
+    .lista { min-height: 100svh; padding: var(--m); display: grid; grid-template-rows: auto 1fr; gap: clamp(32px, 6vh, 80px); }
+    .lista header { display: flex; justify-content: space-between; font: 500 13px/1.5 var(--display); letter-spacing: 0.14em; text-transform: uppercase; }
+    .lista header span:last-child { color: var(--sky); }
+    .lista ol { list-style: none; margin: 0; padding: 0; align-self: end; border-top: 1px solid rgba(245,247,250,.14); }
+    .lista li { border-bottom: 1px solid rgba(245,247,250,.14); }
+    .lista a {
+      display: grid; grid-template-columns: 0.4fr 3fr 2fr auto; align-items: baseline; gap: var(--m);
+      padding: clamp(18px, 3vh, 34px) 0; color: inherit; text-decoration: none;
+    }
+    .lista .n { font: 500 14px/1 var(--display); color: var(--grey); font-variant-numeric: tabular-nums; }
+    .lista h2 { margin: 0; font: 600 clamp(44px, 8.5vw, 150px)/0.9 var(--display); letter-spacing: -0.05em; transition: transform 500ms var(--ease-out), color 240ms var(--ease-out); }
+    .lista p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--grey); max-width: 42ch; }
+    .lista .tec { font: 500 13px/1 var(--display); letter-spacing: 0.14em; text-transform: uppercase; color: var(--sky); white-space: nowrap; }
+    .lista a:hover h2 { transform: translateX(0.12em); color: var(--blue); }
+    @media (max-width: 760px) {
+      .lista a { grid-template-columns: auto 1fr; }
+      .lista p, .lista .tec { grid-column: 2; }
+    }
+  </style>
+</head>
+<body>
+  <main class="lista">
+    <header><span>Amarus Freire · Entradas</span><span>9 propostas</span></header>
+    <ol>
+      <li><a href="/entradas/1-mare/">
+        <span class="n">01</span><h2>Maré</h2>
+        <p>A tela é noite. Uma maré azul sobe enquanto a página carrega (o mouse levanta a onda), cobre tudo, o AF aparece e a maré baixa revelando o site.</p>
+        <span class="tec">WebGL · shader</span></a></li>
+      <li><a href="/entradas/2-cortina/">
+        <span class="n">02</span><h2>Cortina</h2>
+        <p>AMARUS e FREIRE entram letra a letra em 3D; a linha entre eles carrega. No fim, as palavras se afastam e a linha abre em colunas azuis que sobem como cortina.</p>
+        <span class="tec">GSAP · tipografia</span></a></li>
+      <li><a href="/entradas/3-portal/">
+        <span class="n">03</span><h2>Portal</h2>
+        <p>As três peças do AF, em 3D de porcelana e azul, chegam do escuro e se encaixam com o carregamento. A marca gira, voa contra a câmera e um portal se abre no centro.</p>
+        <span class="tec">Three.js · 3D</span></a></li>
+      <li><a href="/entradas/4-galeria/">
+        <span class="n">04</span><h2>Galeria</h2>
+        <p>Os trabalhos passam como um flip-book numa janela entre AMARUS e FREIRE. A última imagem é Goioerê: a janela se abre até a tela inteira, a frase sobe e a foto sobe como uma página.</p>
+        <span class="tec">GSAP · imagens reais</span></a></li>
+      <li><a href="/entradas/5-particulas/">
+        <span class="n">05</span><h2>Partículas</h2>
+        <p>16 mil partículas giram como uma galáxia, viram o AF, depois AMARUS FREIRE, e explodem contra a câmera num clarão. O mouse empurra as partículas.</p>
+        <span class="tec">Three.js · shader · bloom</span></a></li>
+      <li><a href="/entradas/6-codigo/">
+        <span class="n">06</span><h2>Código</h2>
+        <p>Um terminal cria o projeto, uma automação se desenha e trabalha (lead → WhatsApp → CRM → venda), e o esqueleto do site aparece sobre a página real, que é "renderizada" bloco a bloco.</p>
+        <span class="tec">GSAP · DrawSVG · Scramble</span></a></li>
+      <li><a href="/entradas/7-persiana/">
+        <span class="n">07</span><h2>Persiana</h2>
+        <p>Família da Cortina. Sete faixas com o nome correm em sentidos alternados e freiam conforme carrega; um selo azul conta no centro. No fim, cada faixa sai para o seu lado, a noite e o azul por baixo.</p>
+        <span class="tec">GSAP · letreiros</span></a></li>
+      <li><a href="/entradas/8-contador/">
+        <span class="n">08</span><h2>Contador</h2>
+        <p>Família da Cortina. Um contador gigante de rolo, como odômetro, cortado pela linha fina entre AMARUS e FREIRE. Em 100, a tela se parte na linha: metade sobe, metade desce, o azul abre por último.</p>
+        <span class="tec">GSAP · odômetro</span></a></li>
+      <li><a href="/entradas/9-colunas/">
+        <span class="n">09</span><h2>Colunas</h2>
+        <p>Família da Cortina. AMARUSFREIRE tem 12 letras: 12 colunas giram como caça-níquel e travam uma a uma com o carregamento. Depois o nome faz uma onda e as colunas saem alternadas.</p>
+        <span class="tec">GSAP · caça-níquel</span></a></li>
+    </ol>
+  </main>
+</body>
+</html>
