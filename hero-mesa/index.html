@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Teste de hero: mesa de produção | Amarus Freire</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/quem-somos/fontes/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/quem-somos/fontes/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="img/poster-provisorio.webp" fetchpriority="high">
+  <link rel="stylesheet" href="mesa.css">
+</head>
+<body>
+
+  <!-- PÁGINA DE TESTE (não está ligada ao site). Hero com vídeo de fundo,
+       na estrutura do awmedia.marketing, com a mesa de produção da Amarus Freire.
+       Enquanto não existir video/mesa.mp4, aparece a imagem provisória. -->
+
+  <header class="barra">
+    <a class="barra__logo" href="/" aria-label="Amarus Freire, início">
+      <img src="/imagens/logoBranca.webp" alt="" width="125" height="111">
+      <img class="barra__nome" src="/imagens/nomeLogo.webp" alt="Amarus Freire" width="443" height="33">
+    </a>
+    <nav class="barra__links" aria-label="Páginas">
+      <a href="/projetos/">Projetos</a>
+      <a href="/quem-somos/">Quem somos</a>
+    </nav>
+    <a class="barra__cta" href="https://wa.me/5544920011084" target="_blank" rel="noopener">Pedir orçamento</a>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="Abertura">
+      <div class="hero__midia" aria-hidden="true">
+        <video class="hero__video" muted loop playsinline preload="none"
+          poster="img/poster-provisorio.webp"
+          data-mp4="video/mesa.mp4" data-webm="video/mesa.webm"></video>
+      </div>
+      <div class="hero__sombra" aria-hidden="true"></div>
+      <div class="hero__grao" aria-hidden="true"></div>
+
+      <div class="hero__conteudo">
+        <p class="hero__selo">Sites · Marketing · Automação<span class="hero__cidade"> &nbsp;·&nbsp; Goioerê, PR</span></p>
+
+        <h1 class="hero__titulo">
+          <span class="linha"><span class="linha__in">Empresas pequenas</span></span>
+          <span class="linha"><span class="linha__in">merecem software de</span></span>
+          <span class="linha"><span class="linha__in cromado">grandes empresas.</span></span>
+        </h1>
+
+        <p class="hero__texto">
+          Sistemas, marketing e automação feitos sob medida, peça por peça.
+          Construídos por quem programa, não por quem terceiriza.
+        </p>
+
+        <div class="hero__acoes">
+          <a class="botao botao--claro" href="https://wa.me/5544920011084" target="_blank" rel="noopener">Pedir orçamento</a>
+          <a class="botao botao--vidro" href="/projetos/">Ver projetos</a>
+        </div>
+      </div>
+
+      <div class="hero__rolar" aria-hidden="true">
+        <span>Role</span>
+        <i></i>
+      </div>
+
+      <button class="hero__pausa" type="button" aria-label="Pausar vídeo de fundo" hidden>
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor"/></svg>
+      </button>
+    </section>
+
+    <section class="depois">
+      <p>Aqui continua o resto da home.</p>
+    </section>
+  </main>
+
+  <script src="mesa.js" defer></script>
+</body>
+</html>

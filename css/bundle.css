@@ -529,13 +529,23 @@
 
 /* =================================================================
    PAIN — light "problem statement" break before the dark solutions
-   section, zig-zagging left/right down the page.
+   section. Four rows (text + illustrated card) hung on a central
+   line that draws itself on scroll, then a bridge that fades into
+   the dark section. Reveal states are gated behind html.js (set by
+   an inline script in <head>) so nothing hides without JavaScript.
    ================================================================= */
+.pain,
+.pain *,
+.pain *::before,
+.pain *::after { box-sizing: border-box; }
+
+.pain { --pain-ease: cubic-bezier(.16, .8, .3, 1); }
+
 .pain {
     position: relative;
     background: #f4f4f4;
     color: #0a0a0a;
-    padding: clamp(90px, 12vw, 160px) 0;
+    padding: clamp(90px, 10vw, 140px) 0 0;
     overflow: hidden;
 }
 
@@ -543,95 +553,356 @@
     max-width: 1280px;
     margin: 0 auto;
     padding: 0 clamp(20px, 5vw, 64px);
+}
+
+/* ----- rótulo do topo ----- */
+.pain__eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 0 clamp(56px, 7vw, 88px);
+    font: 500 12px/1 var(--font-mono);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: #6b6b6b;
+}
+.pain__eyebrow span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--blue);
+    box-shadow: 0 0 0 4px rgba(21, 94, 231, .16);
+}
+
+/* ----- trilha com a linha central ----- */
+.pain__track {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: clamp(90px, 14vw, 220px);
+    gap: clamp(90px, 11vw, 170px);
+    --p: 0;
 }
 
-.pain__block {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    max-width: 520px;
-    opacity: 0;
-    transform: translateY(36px);
-    transition: opacity 0.9s cubic-bezier(.16, .8, .3, 1), transform 0.9s cubic-bezier(.16, .8, .3, 1);
+.pain__line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    margin-left: -1px;
+    background: rgba(10, 10, 10, .12);
 }
 
-.pain__block.is-in {
-    opacity: 1;
-    transform: translateY(0);
+.pain__line-fill {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, var(--blue), #6E9CF5);
+    transform-origin: top;
+    transform: scaleY(var(--p));
+    will-change: transform;
 }
 
-.pain__block--right {
-    align-self: flex-end;
-    text-align: left;
+/* ----- cada linha: texto + visual ----- */
+.pain__row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: clamp(64px, 9vw, 140px);
+    align-items: center;
 }
 
-.pain__block--left {
-    align-self: flex-start;
+.pain__text { grid-column: 2; grid-row: 1; justify-self: start; max-width: 460px; }
+.pain__visual { grid-column: 1; grid-row: 1; justify-self: end; width: 100%; max-width: 460px; }
+
+.pain__row--flip .pain__text { grid-column: 1; justify-self: end; }
+.pain__row--flip .pain__visual { grid-column: 2; justify-self: start; }
+
+/* ----- bolinha numerada sobre a linha ----- */
+.pain__node {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: #f4f4f4;
+    border: 2px solid rgba(10, 10, 10, .14);
+    color: #8a8f98;
+    font: 500 13px/1 var(--font-mono);
+    transition: background .4s ease, border-color .4s ease, color .4s ease, box-shadow .4s ease;
+}
+.pain__row.is-active .pain__node {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+    box-shadow: 0 0 0 7px rgba(21, 94, 231, .14);
 }
 
-.pain__block--narrow {
-    max-width: 420px;
-}
+/* ----- texto ----- */
+.pain__text { display: flex; flex-direction: column; gap: 18px; }
 
 .pain__title {
+    margin: 0;
     font-family: var(--font-display);
     font-weight: 700;
     font-size: clamp(28px, 3.6vw, 46px);
     line-height: 1.15;
     letter-spacing: -0.01em;
-    margin: 0;
-    color: #0a0a0a;
 }
 
 .pain__desc {
-    font-family: var(--font-body);
-    font-size: 14px;
+    margin: 0;
+    font-size: 15px;
     line-height: 1.7;
     color: #6b6b6b;
-    margin: 0;
-    max-width: 460px;
+}
+
+/* ----- entrada suave dos blocos ----- */
+.js .pain [data-reveal] {
     opacity: 0;
-    transform: translateY(18px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
-    transition-delay: 0.15s;
+    transform: translateY(34px);
+    transition: opacity .9s var(--pain-ease), transform .9s var(--pain-ease);
 }
-
-.pain__block.is-in .pain__desc {
-    opacity: 1;
-    transform: translateY(0);
-}
+.js .pain [data-reveal].is-in { opacity: 1; transform: none; }
 
 /* =================================================================
-   RESPONSIVE — stack full-width on narrower screens
+   1) CARTÕES VISUAIS
    ================================================================= */
-@media (max-width: 720px) {
-    .pain__block,
-    .pain__block--right,
-    .pain__block--left,
-    .pain__block--narrow {
-        align-self: stretch;
-        max-width: none;
-        text-align: left;
-    }
+.pain-card {
+    background: #fff;
+    border: 1px solid rgba(10, 10, 10, .08);
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 40px 70px -40px rgba(10, 10, 10, .35), 0 2px 6px rgba(10, 10, 10, .04);
+}
 
-    .pain__desc {
-        max-width: none;
-    }
+.pain-card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 16px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid rgba(10, 10, 10, .07);
+    font: 500 11px/1 var(--font-mono);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #8a8f98;
+}
+.pain-card__tag {
+    padding: 5px 8px;
+    border-radius: 999px;
+    background: #f1f2f5;
+    letter-spacing: .04em;
+    text-transform: none;
+    white-space: nowrap;
+}
+
+.pain-card__foot {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px dashed rgba(10, 10, 10, .14);
+    font: 500 13px/1.4 var(--font-display);
+    color: #0a0a0a;
+}
+.js .pain-card__foot { opacity: 0; transition: opacity .7s ease var(--d, 1s); }
+.js .is-in .pain-card__foot { opacity: 1; }
+
+/* ----- cartão 1: lista de tarefas ----- */
+.pain-tasks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.pain-tasks li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: #2a2d33;
+}
+.pain-tasks__box {
+    position: relative;
+    flex: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    border: 2px solid #c9ccd2;
+    background: #fff;
+    transition: background .35s ease, border-color .35s ease;
+}
+.pain-tasks__box::after {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 1px;
+    width: 5px;
+    height: 10px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg) scale(0);
+    transition: transform .3s var(--pain-ease);
+}
+.is-in .pain-tasks__box { background: var(--blue); border-color: var(--blue); transition-delay: var(--d); }
+.is-in .pain-tasks__box::after { transform: rotate(45deg) scale(1); transition-delay: calc(var(--d) + .1s); }
+
+.pain-loop { display: inline-block; color: var(--blue); font-weight: 700; animation: pain-spin 3.2s linear infinite; }
+@keyframes pain-spin { to { transform: rotate(360deg); } }
+
+/* ----- barras (funil e concorrência) ----- */
+.pain-funnel, .pain-versus { display: flex; flex-direction: column; gap: 18px; }
+
+.pain-funnel__label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: #4b4f57;
+}
+.pain-funnel__label b { font: 600 14px/1 var(--font-display); color: #0a0a0a; }
+
+.pain-bar { height: 12px; border-radius: 8px; background: #eef0f3; overflow: hidden; }
+.pain-bar__fill {
+    display: block;
+    height: 100%;
+    width: var(--w);
+    border-radius: 8px;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1.2s var(--pain-ease) var(--d, .5s);
+}
+.is-in .pain-bar__fill { transform: scaleX(1); }
+
+/* ----- cartão 3: perfil de rede social ----- */
+.pain-profile { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.pain-profile__avatar {
+    flex: none;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #e3e5e9;
+    position: relative;
+    overflow: hidden;
+}
+.pain-profile__avatar::before,
+.pain-profile__avatar::after { content: ""; position: absolute; left: 50%; background: #c4c8cf; transform: translateX(-50%); }
+.pain-profile__avatar::before { top: 12px; width: 16px; height: 16px; border-radius: 50%; }
+.pain-profile__avatar::after { top: 32px; width: 32px; height: 28px; border-radius: 50%; }
+.pain-profile__info { flex: 1; display: flex; flex-direction: column; gap: 7px; }
+.pain-profile__info b { font: 600 14px/1 var(--font-display); }
+.pain-sk { display: block; height: 7px; border-radius: 4px; background: #e8eaee; }
+
+.pain-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.pain-grid i {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    border-radius: 8px;
+    font: 700 11px/1 var(--font-display);
+    font-style: normal;
+    opacity: 0;
+    transform: scale(.8);
+    transition: opacity .5s ease var(--d), transform .5s var(--pain-ease) var(--d);
+}
+.is-in .pain-grid i { opacity: 1; transform: none; }
+
+/* ----- cartão 4: concorrente x sua empresa ----- */
+.pain-versus__row .pain-funnel__label { justify-content: flex-start; margin-bottom: 8px; font-weight: 600; color: #0a0a0a; }
+.pain-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.pain-chips em {
+    font: 500 11px/1 var(--font-body);
+    font-style: normal;
+    padding: 6px 9px;
+    border-radius: 999px;
+    background: #f1f2f5;
+    color: #8a8f98;
+}
+.pain-chips em.on { background: rgba(21, 94, 231, .10); color: #1148b8; }
+
+/* =================================================================
+   3) PONTE PARA A PRÓXIMA SEÇÃO
+   ================================================================= */
+.pain__bridge {
+    position: relative;
+    z-index: 1;
+    margin-top: clamp(40px, 6vw, 80px);
+    text-align: center;
+}
+.pain__bridge p {
+    margin: 0 auto;
+    max-width: 760px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(26px, 3.4vw, 42px);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+}
+.pain__arrow {
+    display: inline-block;
+    margin-top: 22px;
+    font: 400 26px/1 var(--font-display);
+    color: var(--blue);
+    animation: pain-bob 1.8s ease-in-out infinite;
+}
+@keyframes pain-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+
+.pain__fade {
+    height: clamp(160px, 20vw, 260px);
+    margin-top: -40px;
+    background: linear-gradient(to bottom, #f4f4f4 0%, #c3cde4 35%, #1b2c52 72%, #03060B 100%);
 }
 
 /* =================================================================
-   Reduced motion
+   MOBILE — linha à esquerda, tudo empilhado
+   ================================================================= */
+@media (max-width: 860px) {
+    .pain__eyebrow { justify-content: flex-start; padding-left: 64px; }
+
+    .pain__line { left: 22px; }
+    .pain__row,
+    .pain__row--flip {
+        grid-template-columns: 1fr;
+        row-gap: 28px;
+        padding-left: 64px;
+        align-items: start;
+    }
+    .pain__text,
+    .pain__row--flip .pain__text { grid-column: 1; grid-row: 1; justify-self: stretch; max-width: none; }
+    .pain__visual,
+    .pain__row--flip .pain__visual { grid-column: 1; grid-row: 2; justify-self: stretch; max-width: none; }
+
+    .pain__node {
+        top: 0;
+        left: 22px;
+        width: 44px;
+        height: 44px;
+        transform: translate(-50%, 0);
+        font-size: 12px;
+    }
+
+    .pain__bridge { text-align: left; padding-left: 64px; }
+}
+
+/* =================================================================
+   Movimento reduzido: tudo já aparece no estado final
    ================================================================= */
 @media (prefers-reduced-motion: reduce) {
-    .pain__block,
-    .pain__desc {
-        transition: none !important;
-        opacity: 1 !important;
-        transform: none !important;
-    }
+    html { scroll-behavior: auto; }
+    .js .pain [data-reveal],
+    .js .pain-card__foot,
+    .pain-grid i,
+    .pain-bar__fill,
+    .pain-tasks__box,
+    .pain-tasks__box::after,
+    .pain__node { transition: none !important; }
+    .js .pain [data-reveal] { opacity: 1; transform: none; }
+    .js .pain-card__foot { opacity: 1; }
+    .pain-grid i { opacity: 1; transform: none; }
+    .pain-bar__fill { transform: none; }
+    .pain-tasks__box { background: var(--blue); border-color: var(--blue); }
+    .pain-tasks__box::after { transform: rotate(45deg) scale(1); }
+    .pain-loop, .pain__arrow { animation: none; }
 }
 
 /* ============ home.css ============ */
@@ -2920,4 +3191,87 @@ html.is-preloading body {
 
 @media (max-width: 760px) {
     .pl__base span:last-child { display: none; }
+}
+
+
+/* ============ motion.css ============ */
+
+/* =================================================================
+   MOTION — estados "antes" da camada de animação (/js/motion.js).
+   Tudo fica sob html.mo-on, que o script só liga quando a animação
+   vai rodar (sem JS ou com "reduzir movimento", nada é escondido).
+   ================================================================= */
+
+/* ---------- letras dos títulos ---------- */
+/* a palavra é uma "máscara": a letra sobe de baixo dela. O padding
+   com margem negativa evita cortar acentos e caudas (g, p, ç). */
+.mo-on .mo-w {
+    display: inline-block;
+    vertical-align: top;
+    overflow: hidden;
+    padding: 0.12em 0.05em 0.18em;
+    margin: -0.12em -0.05em -0.18em;
+}
+
+.mo-on .mo-c {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(115%) rotate(6deg);
+    transform-origin: 0 100%;
+    transition:
+        transform 0.95s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--ci, 0) * var(--step, 24ms)),
+        opacity 0.45s ease calc(var(--ci, 0) * var(--step, 24ms));
+}
+
+.mo-on .mo-split.mo-in .mo-c {
+    opacity: 1;
+    transform: none;
+}
+
+/* ---------- elementos que entram com a Web Animations API ---------- */
+.mo-on .mo-r:not(.mo-in) {
+    opacity: 0;
+}
+
+/* ---------- hero ---------- */
+/* a linha do rodapé se desenha da esquerda para a direita */
+.mo-on .hero__footer {
+    border-top-color: transparent;
+    background-image: linear-gradient(var(--border), var(--border));
+    background-repeat: no-repeat;
+    background-position: 0 0;
+    background-size: 0% 1px;
+    transition: background-size 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.9s;
+}
+
+.mo-on .hero__footer.mo-in {
+    background-size: 100% 1px;
+}
+
+.hero__inner {
+    will-change: transform, opacity;
+}
+
+/* ---------- soluções: a foto assenta quando o card entra ---------- */
+.mo-on .visual .art-frame img {
+    transform: scale(1.22);
+    transition: transform 1.8s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i, 0) * 90ms + 0.15s);
+}
+
+.mo-on .visual.is-in .art-frame img {
+    transform: scale(1);
+}
+
+.mo-on .visual__tag {
+    opacity: 0;
+    transition: opacity 0.8s ease calc(var(--i, 0) * 90ms + 0.7s);
+}
+
+.mo-on .visual.is-in .visual__tag {
+    opacity: 1;
+}
+
+/* ---------- resultados: os números não "pulam" de largura ao contar ---------- */
+.results__metric {
+    font-variant-numeric: tabular-nums;
 }
