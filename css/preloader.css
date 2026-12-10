@@ -1,12 +1,13 @@
 @charset "UTF-8";
 
 /* =================================================================
-   PRELOADER — brand entrance. Mark slides in from the right, then
-   each line of the wordmark follows, settling into the final
-   lockup. Once the site has loaded, the mark grows to fill the
-   screen, opening onto the hero. Locked to prefers-reduced-motion
-   and removed from the DOM once played, so it never lingers to
-   block layout or clicks.
+   PRELOADER — a Persiana.
+   Sete faixas com o nome e os serviços correm em sentidos alternados
+   (vazadas e cheias); um selo azul conta o carregamento e as faixas
+   freiam conforme ele avança. No fim, cada faixa sai para o seu lado —
+   a noite e logo atrás o azul — e abre a página como uma persiana.
+   As faixas são montadas por /js/preloader.js (sem bibliotecas). O
+   elemento sai do documento quando termina.
    ================================================================= */
 html.is-preloading,
 html.is-preloading body {
@@ -19,47 +20,89 @@ html.is-preloading body {
     inset: 0;
     z-index: 9999;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(135deg, #1961E7 0%, #9DA6C4 60%, #4961FF 100%);
-}
-
-.preloader__lockup {
-    display: flex;
-    align-items: center;
-    gap: clamp(16px, 3vw, 32px);
-}
-
-.preloader__mark {
-    display: block;
-    width: clamp(100px, 17vw, 190px);
-    height: auto;
-    opacity: 0;
-    will-change: transform, opacity;
-}
-
-.preloader__wordmark {
-    display: flex;
     flex-direction: column;
-    gap: clamp(4px, 1vw, 10px);
+    overflow: hidden;
+    background: #F5F7FA;          /* papel até as faixas saírem */
+    color: #F5F7FA;
+    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
 }
 
-.preloader__word {
-    display: block;
-    width: clamp(200px, 30vw, 380px);
-    height: auto;
-    opacity: 0;
-    will-change: transform, opacity;
+.pl__row { position: relative; flex: 1; overflow: hidden; }
+.pl__azul,
+.pl__noite { position: absolute; left: 0; right: 0; top: -1px; bottom: -1px; will-change: transform; }
+.pl__azul { background: #155EE7; }
+.pl__noite {
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: #03060B;
+    border-bottom: 1px solid rgba(110, 156, 245, 0.12);
 }
-
-.preloader__word--freire {
-    width: clamp(170px, 25.5vw, 323px);
+.pl__track { display: flex; flex: none; white-space: nowrap; will-change: transform; }
+.pl__track span {
+    padding-right: 0.35em;
+    font-size: calc(100vh / 7 * 0.92);
+    font-size: calc(100svh / 7 * 0.92);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(245, 247, 250, 0.42);
 }
+.pl__track i {
+    display: inline-block;
+    margin-left: 0.35em;
+    font-size: 0.5em;
+    font-style: normal;
+    color: #155EE7;
+    -webkit-text-stroke: 0;
+    transform: translateY(-0.08em);
+}
+/* a faixa do meio é cheia: Amarus Freire */
+.pl__row--meio .pl__track span { color: #F5F7FA; -webkit-text-stroke: 0; }
+.pl__row--meio .pl__track b { font-weight: 600; color: #155EE7; }
 
-@media (prefers-reduced-motion: reduce) {
+.pl__ui {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: clamp(16px, 1.8vw, 28px);
+    pointer-events: none;
+}
+.pl__top,
+.pl__base {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+.pl__top span,
+.pl__base span { padding: 6px 10px; background: #03060B; }
+.pl__top span:last-child { color: #6E9CF5; }
+.pl__selo {
+    place-self: center;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 18px 12px 14px;
+    border-radius: 999px;
+    background: #155EE7;
+    box-shadow: 0 0 0 8px rgba(21, 94, 231, 0.18);
+    font-size: clamp(22px, 2.4vw, 34px);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+}
+.pl__selo svg { width: 30px; height: auto; }
+.pl__selo small { font-size: 12px; font-weight: 500; line-height: 1.2; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.8; }
 
-    .preloader__mark,
-    .preloader__word {
-        transform: none;
-    }
+@media (max-width: 760px) {
+    .pl__base span:last-child { display: none; }
 }

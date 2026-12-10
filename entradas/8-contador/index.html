@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR" class="is-entering">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Entrada 8 · Contador | Amarus Freire</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/quem-somos/fontes/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/entradas/base.css">
+  <style>
+    /* ================= ENTRADA 8 · CONTADOR =================
+       Família da Cortina. Um contador gigante de rolo (cada dígito é
+       uma fita) atravessado pela linha fina; AMARUS em cima, FREIRE
+       embaixo. Em 100, a tela se parte na linha: a metade de cima sobe,
+       a de baixo desce, e uma faixa azul abre por último. */
+    #contador { position: fixed; inset: 0; z-index: 9998; overflow: hidden; font-family: var(--display); color: var(--paper); }
+    .ct__azul { position: absolute; left: 0; right: 0; height: 50%; background: var(--blue); }
+    .ct__azul--cima { top: 0; }
+    .ct__azul--baixo { bottom: 0; }
+    .ct__metade { position: absolute; inset: 0; background: var(--night); }
+    .ct__metade--cima { clip-path: inset(0 0 50% 0); }
+    .ct__metade--baixo { clip-path: inset(50% 0 0 0); }
+    .ct__palco { position: absolute; inset: 0; padding: var(--m); display: grid; grid-template-rows: auto 1fr auto; }
+    .ct__top, .ct__base { display: flex; justify-content: space-between; align-items: end; font: 500 13px/1.4 var(--display); letter-spacing: .14em; text-transform: uppercase; }
+    .ct__top span:last-child { color: var(--sky); }
+    .ct__meio { position: relative; align-self: center; display: flex; flex-direction: column; align-items: center; }
+    .ct__nome { display: flex; justify-content: space-between; width: 100%; font: 600 clamp(15px, 1.5vw, 22px)/1 var(--display); letter-spacing: .5em; text-transform: uppercase; overflow: hidden; padding: .2em 0; }
+    .ct__nome .ch { display: inline-block; }
+    .ct__nome--baixo { color: var(--sky); }
+    .ct__num { position: relative; display: flex; align-items: flex-start; margin: clamp(8px, 1.6vh, 18px) 0; font: 600 clamp(150px, 34vw, 600px)/0.78 var(--display); letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
+    .ct__dig { position: relative; height: 0.9em; overflow: hidden; }
+    .ct__fita { display: flex; flex-direction: column; will-change: transform; }
+    .ct__fita span { display: block; height: 0.9em; line-height: 0.9; text-align: center; }
+    .ct__pct { font-size: 0.22em; line-height: 1; margin: 0.12em 0 0 0.08em; color: var(--blue); letter-spacing: 0; }
+    .ct__linha { position: absolute; left: calc(-1 * var(--m)); right: calc(-1 * var(--m)); top: 50%; height: 1px; background: rgba(245,247,250,.14); }
+    .ct__linha b { position: absolute; inset: 0; background: var(--paper); transform: scaleX(0); transform-origin: 0 50%; }
+    .ct__ticker { display: flex; gap: .5em; }
+    .ct__janela { display: inline-block; height: 1.4em; overflow: hidden; color: var(--paper); }
+    .ct__janela span { display: block; height: 1.4em; }
+    @media (max-width: 760px) { .ct__nome { letter-spacing: .3em; } }
+  </style>
+</head>
+<body>
+<!--HERO-->
+  <main class="hero">
+    <header class="hero__nav" data-in>
+      <a class="hero__brand" href="/"><svg viewBox="152 170 711 616" aria-hidden="true"><path d="M 638.54 756.25 C639.17,757.89 637.23,758.00 606.24,758.00 L 573.26 758.00 L 543.26 704.25 C526.76,674.69 496.05,619.67 475.00,582.00 C453.96,544.33 424.61,491.77 409.78,465.21 C391.980,433.31 383.04,416.35 383.46,415.25 C385.37,410.25 507.44,198.05 508.01,198.71 C509.07,199.92 630.80,413.32 631.56,415.28 C632.17,416.90 626.79,417.00 541.11,417.00 C491.00,417.00 450.00,417.26 450.00,417.57 C450.00,417.88 467.39,449.27 488.63,487.32 C509.88,525.37 542.34,583.50 560.76,616.50 C579.18,649.50 604.07,694.05 616.06,715.50 C628.06,736.95 638.18,755.29 638.54,756.25 ZM 831.00 757.58 C831.00,757.81 803.84,758.00 770.65,758.00 L 710.31 758.00 L 693.24 728.75 C683.86,712.66 658.59,669.44 637.09,632.70 C615.59,595.960 598.00,565.70 598.00,565.46 C598.00,565.22 613.37,564.91 632.16,564.76 L 666.33 564.50 L 673.17 544.00 C676.94,532.72 680.27,522.71 680.58,521.75 C681.10,520.10 678.09,520.00 626.82,519.98 C596.94,519.98 572.01,519.64 571.41,519.23 C570.81,518.83 564.90,509.27 558.27,498.00 L 546.22 477.50 L 606.86 477.24 C640.21,477.10 667.62,477.33 667.76,477.74 C667.91,478.16 683.70,505.27 702.85,538.00 C789.82,686.63 831.00,757.19 831.00,757.58 Z" fill="#0B0B0B"/><path d="M 526.97 757.25 C526.97,757.66 449.79,758.00 355.44,758.00 C261.22,758.00 184.29,757.66 184.29,757.25 L 184.29 757.25 C195.01,737.77 355.41,458.01 355.85,458.03 C356.34,458.06 412.17,555.18 426.84,581.52 L 429.18 585.72 L 411.02 617.47 C401.03,634.93 392.61,649.84 392.32,650.60 C391.88,651.75 397.97,652.02 429.61,652.24 L 467.42 652.50 L 497.18 704.50 C513.55,733.10 526.95,756.84 526.97,757.25 Z" fill="#2A4FFB"/></svg>Amarus Freire</a>
+      <nav class="hero__links"><a href="/projetos/">Projetos</a><a href="/quem-somos/">Quem somos</a><a href="#">Contato</a></nav>
+    </header>
+    <div class="hero__body">
+      <p class="hero__kicker" data-in>Agência digital · Goioerê, PR</p>
+      <h1 class="hero__title">
+        <span class="line"><span>Marketing,</span></span>
+        <span class="line"><span>software e</span></span>
+        <span class="line"><span><em>automação.</em></span></span>
+      </h1>
+    </div>
+    <footer class="hero__foot" data-in>
+      <p>Sites, sistemas e fluxos automáticos que fazem a sua empresa vender mais e trabalhar menos.</p>
+      <p>Role para ver ↓</p>
+    </footer>
+  </main>
+  <div class="demo"><a href="/entradas/">Todas as entradas</a><button type="button" onclick="location.reload()">Ver de novo</button></div>
+<!--/HERO-->
+  <div id="contador" aria-hidden="true">
+    <div class="ct__azul ct__azul--cima"></div>
+    <div class="ct__azul ct__azul--baixo"></div>
+    <!-- o conteúdo é montado uma vez e clonado nas duas metades -->
+    <div class="ct__metade ct__metade--cima">
+      <div class="ct__palco">
+        <div class="ct__top"><span>Estúdio digital</span><span>Goioerê · PR — 2026</span></div>
+        <div class="ct__meio">
+          <div class="ct__nome" data-split>Amarus</div>
+          <div class="ct__num"><span class="ct__dig"></span><span class="ct__dig"></span><span class="ct__dig"></span><span class="ct__pct">%</span></div>
+          <div class="ct__nome ct__nome--baixo" data-split>Freire</div>
+          <div class="ct__linha"><b></b></div>
+        </div>
+        <div class="ct__base">
+          <div class="ct__ticker">Fazemos
+            <span class="ct__janela"><span>marketing</span><span>software</span><span>automação</span><span>sites</span><span>marketing</span></span>
+          </div>
+          <span>Carregando</span>
+        </div>
+      </div>
+    </div>
+    <div class="grao" style="opacity:.05"></div>
+  </div>
+  <script src="/entradas/entrada.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
+  <script src="/entradas/8-contador/contador.js"></script>
+</body>
+</html>
