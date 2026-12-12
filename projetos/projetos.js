@@ -26,11 +26,15 @@
   var state = { filter: null, open: -1 };
   var lenis = null;
   var gl = null;
+  var openCase = null; // abre a janela de um projeto (definido em setupCase)
 
   function run() {
     var projects = readProjects();
 
     renderFacts(projects);
+    var vitrine = renderVitrine(projects);
+    var next = document.querySelector('[data-next-chapter]');
+    if (next && projects.length) next.textContent = 'Capítulo ' + String(projects.length + 1).padStart(2, '0') + ': o seu';
     var cats = categories(projects);
     renderFilters(cats, projects);
     renderServiceLinks(cats);
@@ -40,7 +44,9 @@
 
     setupFilters(projects, cards);
     setupCase(projects);
-    setupIndexPreview(rows);
+    setupCaminho(projects);
+    var preview = setupIndexPreview(rows);
+    setupCountUp();
     setupWhatsAppTracking();
     var year = document.getElementById('copyright-year');
     if (year) year.textContent = String(new Date().getFullYear());
@@ -51,7 +57,7 @@
 
     setupReveals();
     setupFooter();
-    setupLoop(projects, cards);
+    setupLoop(projects, cards, vitrine, preview);
   }
 
   /* ---------------------------------------------------------------
@@ -143,24 +149,131 @@
     var box = document.querySelector('[data-facts]');
     if (!box) return;
     var n = projects.length;
-    var cities = [];
-    projects.forEach(function (p) { if (p.cidade && cities.indexOf(p.cidade) < 0) cities.push(p.cidade); });
+    var telas = projects.reduce(function (t, p) { return t + p.telas.length; }, 0);
     var years = projects.map(function (p) { return p.ano; }).filter(Boolean);
     var min = Math.min.apply(null, years), max = Math.max.apply(null, years);
 
+    // [número, sufixo, texto]; o número sobe do zero quando aparece na tela
     var facts = [
-      [n + (n === 1 ? ' projeto' : ' projetos'), 'reunidos nesta página, do mais novo ao mais antigo'],
-      [cities.length + (cities.length === 1 ? ' cidade' : ' cidades'), joinPt(cities)],
-      [years.length ? (min === max ? String(min) : min + '–' + max) : '—', 'anos de trabalho que você vê aqui'],
-      ['Goioerê, PR', 'onde cada projeto é desenhado, programado e publicado']
+      [n, '', n === 1 ? 'projeto nesta página, com cliente, cidade e ano' : 'projetos nesta página, com cliente, cidade e ano'],
+      [telas, '', 'telas desenhadas uma a uma, do celular ao computador'],
+      [years.length ? max : null, years.length && min !== max ? min + '–' : '', 'o ano dos projetos que você vê aqui'],
+      [100, '%', 'feito em Goioerê, PR: layout, código e textos na mesma mesa']
     ];
+    if (!telas) facts.splice(1, 1);
     facts.forEach(function (f, k) {
       var li = el('li');
       li.style.setProperty('--i', k);
-      li.appendChild(el('strong', null, f[0]));
-      li.appendChild(el('span', null, f[1]));
+      li.appendChild(el('span', 'facts__n', String(k + 1).padStart(2, '0')));
+      var strong = el('strong');
+      if (f[0] === null) strong.textContent = '—';
+      else {
+        var num = el('span', null, String(f[0]));
+        num.dataset.count = f[0];
+        // ano não conta do zero: sobe só os últimos anos
+        if (f[0] > 1900) num.dataset.from = f[0] - 6;
+        if (f[1] && f[1] !== '%') strong.appendChild(document.createTextNode(f[1]));
+        strong.appendChild(num);
+        if (f[1] === '%') strong.appendChild(el('span', 'facts__suf', '%'));
+      }
+      li.appendChild(strong);
+      li.appendChild(el('span', 'facts__txt', f[2]));
       box.appendChild(li);
     });
+  }
+
+  // números contam do zero até o valor (uma vez, quando a lista aparece)
+  function setupCountUp() {
+    var box = document.querySelector('[data-facts]');
+    if (!box || reduce || !('IntersectionObserver' in window)) return;
+    var nums = box.querySelectorAll('[data-count]');
+    nums.forEach(function (n) { n.textContent = n.dataset.from || '0'; });
+    var io = new IntersectionObserver(function (en) {
+      if (!en[0].isIntersecting) return;
+      io.disconnect();
+      var t0 = performance.now();
+      (function tick(now) {
+        var t = Math.min(1, (now - t0) / 1600);
+        var e = 1 - Math.pow(1 - t, 4);
+        nums.forEach(function (n) {
+          var from = Number(n.dataset.from || 0), to = Number(n.dataset.count);
+          n.textContent = String(Math.round(from + (to - from) * e));
+        });
+        if (t < 1) requestAnimationFrame(tick);
+      })(t0);
+    }, { rootMargin: '0px 0px -15% 0px' });
+    io.observe(box);
+  }
+
+  /* ---------------------------------------------------------------
+     Vitrine: as capas dos sites em janelas de navegador, numa faixa
+     inclinada que desliza de lado conforme a página rola.
+     --------------------------------------------------------------- */
+  function renderVitrine(projects) {
+    var box = document.querySelector('[data-vitrine]');
+    if (!box || !projects.length) return null;
+    var track = el('div', 'vitrine__trilho');
+    var list = projects.slice(0, 8);
+    // poucos projetos: repete as capas (só como enfeite) para encher a faixa
+    var fill = list.slice();
+    while (fill.length < 6) fill = fill.concat(list);
+    fill.forEach(function (p, k) {
+      var copy = k >= list.length;
+      var b = el('button', 'vit');
+      b.type = 'button';
+      b.style.setProperty('--k', k);
+      if (copy) { b.tabIndex = -1; b.setAttribute('aria-hidden', 'true'); }
+      else {
+        b.dataset.open = p.i;
+        b.dataset.cursor = 'Ver projeto';
+        b.setAttribute('aria-haspopup', 'dialog');
+        b.setAttribute('aria-label', 'Ver o projeto ' + p.cliente);
+      }
+      if (copy) b.dataset.open = p.i;
+      var bar = el('span', 'vit__bar');
+      bar.appendChild(el('i')); bar.appendChild(el('i')); bar.appendChild(el('i'));
+      var host = '';
+      try {
+        var u = p.link ? new URL(p.link) : null;
+        host = u ? (u.host + u.pathname).replace(/^www\./, '').replace(/\/$/, '') : '';
+      } catch (e) { host = ''; }
+      bar.appendChild(el('span', 'vit__url', host || p.cliente.toLowerCase().replace(/\s+/g, '') + '.com.br'));
+      b.appendChild(bar);
+      // as janelas ficam fora da tela de lado (a faixa desliza), e o
+      // carregamento "lazy" do navegador não as pegaria a tempo: todas
+      // carregam juntas quando a vitrine chega perto (ver abaixo)
+      var img = new Image();
+      img.alt = '';
+      img.decoding = 'async';
+      img.width = 1600;
+      img.height = 1000;
+      if (p.capaPequena) {
+        img.dataset.srcset = p.capaPequena + ' 800w, ' + p.capa + ' 1600w';
+        img.sizes = '(max-width: 767px) 80vw, 34vw';
+      }
+      img.dataset.src = p.capa;
+      b.appendChild(img);
+      var cap = el('span', 'vit__cap');
+      cap.appendChild(el('span', 'vit__name', p.cliente));
+      cap.appendChild(el('span', 'vit__cat', p.servicos[0] || p.categoria));
+      b.appendChild(cap);
+      track.appendChild(b);
+    });
+    box.appendChild(track);
+    function load() {
+      track.querySelectorAll('img[data-src]').forEach(function (img) {
+        if (img.dataset.srcset) img.srcset = img.dataset.srcset;
+        img.src = img.dataset.src;
+        img.removeAttribute('data-src');
+      });
+    }
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (en) {
+        if (en[0].isIntersecting) { io.disconnect(); load(); }
+      }, { rootMargin: '800px 0px' });
+      io.observe(box);
+    } else load();
+    return { box: box, track: track };
   }
 
   function joinPt(list) {
@@ -285,72 +398,103 @@
      --------------------------------------------------------------- */
   function renderIndex(projects) {
     var box = document.querySelector('[data-index]');
-    var frame = document.querySelector('[data-frame]');
+    var float = document.querySelector('[data-float]');
+    var count = document.querySelector('[data-index-count]');
     if (!box) return [];
+    var floatIn = null;
+    if (float) { floatIn = el('span', 'index__float-in'); float.appendChild(floatIn); }
+    if (count) count.textContent = String(projects.length).padStart(2, '0') + (projects.length === 1 ? ' projeto' : ' projetos');
     var sorted = projects.slice().sort(function (a, b) { return (b.ano || 0) - (a.ano || 0) || a.i - b.i; });
+    var porAno = {};
+    sorted.forEach(function (p) { porAno[p.ano] = (porAno[p.ano] || 0) + 1; });
     var lastYear = null;
-    var rows = sorted.map(function (p, k) {
+    var k = 0;
+    var rows = sorted.map(function (p, n) {
+      if (p.ano !== lastYear) {
+        // cabeçalho do ano: "2026 ........ 4 projetos"
+        var h = el('li', 'index__year');
+        h.style.setProperty('--i', k++);
+        h.appendChild(el('span', null, p.ano ? String(p.ano) : 'Sem ano'));
+        h.appendChild(el('span', null, porAno[p.ano] + (porAno[p.ano] === 1 ? ' projeto' : ' projetos')));
+        box.appendChild(h);
+        lastYear = p.ano;
+      }
       var li = el('li');
-      li.style.setProperty('--i', k);
-      var first = p.ano !== lastYear;
-      if (first && k > 0) li.className = 'is-group';
-      lastYear = p.ano;
-
+      li.style.setProperty('--i', k++);
       var b = el('button', 'row');
       b.type = 'button';
       b.dataset.open = p.i;
       b.setAttribute('aria-haspopup', 'dialog');
-      var y = el('span', 'row__year');
-      if (first) y.textContent = String(p.ano);
-      else y.appendChild(el('span', 'visually-hidden', String(p.ano)));
-      b.appendChild(y);
-      var name = el('span', 'row__name', p.cliente + ' ');
-      name.appendChild(el('span', 'row__cat', p.categoria));
+      b.appendChild(el('span', 'row__num', String(n + 1).padStart(2, '0')));
+      var th = el('span', 'row__thumb');
+      var ti = new Image();
+      ti.alt = ''; ti.loading = 'lazy'; ti.decoding = 'async'; ti.width = 800; ti.height = 500;
+      ti.src = p.capaPequena || p.capa;
+      th.appendChild(ti);
+      b.appendChild(th);
+      var name = el('span', 'row__name', p.cliente);
       b.appendChild(name);
+      b.appendChild(el('span', 'row__tags', (p.servicos.length ? p.servicos.slice(0, 3) : [p.categoria]).join(' · ')));
       var city = el('span', 'row__city', p.cidade);
-      city.appendChild(arrowSvg());
       b.appendChild(city);
+      var go = el('span', 'row__go');
+      go.appendChild(arrowSvg());
+      b.appendChild(go);
       li.appendChild(b);
       box.appendChild(li);
 
-      if (frame) {
+      if (float) {
         var img = new Image();
-        img.className = 'index__preview';
         img.alt = '';
-        img.setAttribute('aria-hidden', 'true');
-        img.loading = 'lazy';
         img.decoding = 'async';
         img.width = 1600;
         img.height = 1000;
         if (p.capaPequena) {
           img.srcset = p.capaPequena + ' 800w, ' + p.capa + ' 1600w';
-          img.sizes = '(max-width: 767px) 60vw, 40vw';
+          img.sizes = '420px';
         }
-        img.src = p.capa;
+        img.src = p.capaPequena || p.capa;
         img.dataset.i = p.i;
-        frame.appendChild(img);
+        floatIn.appendChild(img);
       }
       return { el: b, p: p };
     });
     return rows;
   }
 
+  // a capa do projeto acompanha o mouse enquanto ele passa pelas linhas
   function setupIndexPreview(rows) {
-    var frame = document.querySelector('[data-frame]');
+    var float = document.querySelector('[data-float]');
     var list = document.querySelector('[data-index]');
-    if (!frame || !list) return;
-    var previews = frame.querySelectorAll('.index__preview');
+    if (!float || !list || !finePointer) return null;
+    var imgs = float.querySelectorAll('img');
+    var x = 0, y = 0, tx = 0, ty = 0, rot = 0, on = false, placed = false;
     function show(i) {
-      if (gl) { gl.frameTo(i); return; }
-      previews.forEach(function (img) { img.classList.toggle('is-on', String(i) === img.dataset.i); });
+      on = i !== null;
+      float.classList.toggle('is-on', on);
+      imgs.forEach(function (img) { img.classList.toggle('is-on', String(i) === img.dataset.i); });
     }
     rows.forEach(function (r) {
       r.el.addEventListener('pointerenter', function () { show(r.p.i); });
-      r.el.addEventListener('focus', function () { show(r.p.i); });
+    });
+    list.addEventListener('pointermove', function (e) {
+      tx = e.clientX; ty = e.clientY;
+      if (!placed) { x = tx; y = ty; placed = true; }
     });
     list.addEventListener('pointerleave', function () { show(null); });
-    list.addEventListener('focusout', function (e) { if (!list.contains(e.relatedTarget)) show(null); });
+    window.addEventListener('scroll', function () { if (on && !list.matches(':hover')) show(null); }, { passive: true });
+    return {
+      update: function () {
+        if (!on && !float.classList.contains('is-on')) return;
+        var dx = tx - x;
+        x += dx * (reduce ? 1 : 0.16);
+        y += (ty - y) * (reduce ? 1 : 0.16);
+        rot += (Math.max(-8, Math.min(8, dx * 0.08)) - rot) * 0.12;
+        float.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + rot.toFixed(2) + 'deg)';
+      }
+    };
   }
+
 
   /* ---------------------------------------------------------------
      Filtro: aplica, reorganiza e ajusta a mensagem do WhatsApp
@@ -741,15 +885,22 @@
       if (card) {
         var media = card.querySelector('.proj__media');
         source = { el: media, img: media.querySelector('img') };
+      } else if (opener.classList.contains('vit')) {
+        var vi = opener.querySelector('img');
+        source = { el: vi, img: vi };
       } else if (opener.closest('[data-index]')) {
-        var frame = document.querySelector('[data-frame]');
-        if (frame) source = { el: frame, img: frame.querySelector('.index__preview[data-i="' + i + '"]') };
+        // sai da capa que acompanha o mouse; no celular, da miniatura da linha
+        var fl = document.querySelector('[data-float].is-on img.is-on');
+        var th = opener.querySelector('.row__thumb img');
+        var pick = fl || (th && th.offsetWidth ? th : null);
+        if (pick) source = { el: pick, img: pick };
       }
       open(i, source);
     });
     dlg.querySelectorAll('[data-case-close]').forEach(function (b) {
       b.addEventListener('click', closeCase);
     });
+    openCase = open;
     // Esc também fecha com a saída suave
     dlg.addEventListener('cancel', function (e) {
       e.preventDefault();
@@ -832,11 +983,12 @@
      Laço único: Lenis -> WebGL -> cursor -> foto da abertura
      (tudo no mesmo quadro, para as capas não "escorregarem" do texto)
      --------------------------------------------------------------- */
-  function setupLoop(projects, cards) {
+  function setupLoop(projects, cards, vitrine, preview) {
     var motion = root.classList.contains('motion');
-    var cursor = finePointer && !reduce ? makeCursor() : null;
-    var dots = finePointer && !reduce && window.innerWidth >= 768 ? makeDots() : null;
+    // o cursor do site agora é o notebook (js/cursor-notebook.js)
+    var cursor = null;
     var heroImg = document.querySelector('.hero__photo img');
+    var drift = vitrine && motion && !reduce;
     var parallax = motion && !reduce && heroImg;
 
     var lastY = window.scrollY;
@@ -853,8 +1005,17 @@
       lastY = y;
       vel += (Math.max(-1, Math.min(1, dy / 70)) - vel) * 0.18;
 
-      if (dots) dots.update();
       if (gl) gl.update(now / 1000, dt, vel);
+      if (preview) preview.update();
+      if (drift) {
+        // a faixa da vitrine anda de lado enquanto atravessa a tela
+        var r = vitrine.box.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < window.innerHeight) {
+          var t = (window.innerHeight - r.top) / (window.innerHeight + r.height);
+          var span = Math.max(0, vitrine.track.scrollWidth - vitrine.box.clientWidth * 0.75);
+          vitrine.track.style.transform = 'translate3d(' + (-t * span).toFixed(1) + 'px,0,0)';
+        }
+      }
       if (cursor) cursor.update();
       if (parallax) {
         var p = Math.min(1.2, y / window.innerHeight);
@@ -869,9 +1030,58 @@
     // Desktop com mouse e sem "reduzir movimento": rolagem suave + WebGL
     if (finePointer && !reduce) {
       loadLenis();
-      if (canUseWebGL()) startWebGL(cards);
+      // com o caminho ativo os cards ficam escondidos: o WebGL cuida só do índice
+      if (canUseWebGL() && !root.classList.contains('caminho')) startWebGL(cards);
     }
     setupAnchors();
+  }
+
+  /* ---------------------------------------------------------------
+     O caminho (caminho.js): as telas dos sites formam um rabisco 3D
+     que a pessoa percorre ao rolar. Só com WebGL e sem "reduzir
+     movimento"; se algo falhar, os cards de sempre continuam.
+     --------------------------------------------------------------- */
+  function setupCaminho(projects) {
+    var box = document.querySelector('[data-caminho]');
+    if (!box || reduce || !projects.length) return;
+    var nav = navigator;
+    if (nav.connection && nav.connection.saveData) return;
+    if (nav.deviceMemory && nav.deviceMemory < 2) return;
+    try {
+      var c = document.createElement('canvas');
+      var ctx = c.getContext('webgl2') || c.getContext('webgl');
+      if (!ctx) return;
+      var lose = ctx.getExtension('WEBGL_lose_context');
+      if (lose) lose.loseContext();
+    } catch (e) { return; }
+
+    root.classList.add('caminho');
+    var css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = new URL('caminho.css', BASE).href;
+    document.head.appendChild(css);
+
+    function desistir(err) {
+      if (err) console.warn('[projetos] caminho indisponível, usando os cards.', err);
+      root.classList.remove('caminho');
+      box.hidden = true;
+      if (lenis && typeof lenis.resize === 'function') lenis.resize();
+    }
+    import(new URL('caminho.js', BASE).href)
+      .then(function (mod) {
+        var caminho = mod.criarCaminho({
+          raiz: box,
+          projetos: projects,
+          abrir: function (i, source) { if (openCase) openCase(i, source); },
+          whatsapp: waLink(GENERIC_MSG),
+          rolar: function (y) {
+            if (lenis && typeof lenis.scrollTo === 'function') lenis.scrollTo(y, { duration: 2.4 });
+            else window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+          }
+        });
+        if (!caminho) desistir();
+      })
+      .catch(desistir);
   }
 
   function loadLenis() {
@@ -950,95 +1160,6 @@
     gl = null;
     root.classList.remove('webgl');
     document.querySelectorAll('.gl-on').forEach(function (n) { n.classList.remove('gl-on'); });
-  }
-
-  /* ---------------------------------------------------------------
-     Campo de pontos: uma malha discreta no fundo escuro. Perto do mouse
-     os pontos se afastam um pouco e acendem em azul, como um ímã.
-     Só aparece onde o fundo da página é escuro (as seções com cor
-     própria ficam por cima). Só com mouse e sem "reduzir movimento".
-     --------------------------------------------------------------- */
-  function makeDots() {
-    var canvas = document.createElement('canvas');
-    var ctx = canvas.getContext && canvas.getContext('2d');
-    if (!ctx) return null;
-    canvas.className = 'dots';
-    canvas.setAttribute('aria-hidden', 'true');
-    document.body.insertBefore(canvas, document.body.firstChild);
-
-    var GAP = 30;       // distância entre os pontos
-    var RADIUS = 200;   // alcance do mouse
-    var PUSH = 12;      // quanto os pontos se afastam
-    var W = 0, H = 0, dpr = 1, cols = 0, rows = 0;
-    var tx = -9999, ty = -9999, mx = -9999, my = -9999;
-    var power = 0, target = 0, shift = -1, dirty = true;
-
-    function size() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = document.documentElement.clientWidth;
-      H = window.innerHeight;
-      canvas.width = Math.round(W * dpr);
-      canvas.height = Math.round(H * dpr);
-      canvas.style.width = W + 'px';
-      canvas.style.height = H + 'px';
-      cols = Math.ceil(W / GAP) + 1;
-      rows = Math.ceil(H / GAP) + 2;
-      dirty = true;
-    }
-
-    function draw() {
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, W, H);
-      ctx.fillStyle = 'rgba(170, 178, 192, 0.17)';
-      var near = [];
-      var r2 = RADIUS * RADIUS;
-      for (var r = 0; r < rows; r++) {
-        var y = r * GAP - shift;
-        for (var c = 0; c < cols; c++) {
-          var x = c * GAP + GAP / 2;
-          var dx = x - mx, dy = y - my, d2 = dx * dx + dy * dy;
-          if (power > 0.01 && d2 < r2) { near.push(x, y, dx, dy, d2); continue; }
-          ctx.fillRect(x - 0.6, y - 0.6, 1.2, 1.2);
-        }
-      }
-      for (var k = 0; k < near.length; k += 5) {
-        var d = Math.sqrt(near[k + 4]) || 1;
-        var t = Math.pow(1 - d / RADIUS, 2) * power;
-        var px = near[k] + (near[k + 2] / d) * PUSH * t;
-        var py = near[k + 1] + (near[k + 3] / d) * PUSH * t;
-        ctx.fillStyle = 'rgba(110, 156, 245, ' + (0.17 + 0.78 * t).toFixed(3) + ')';
-        ctx.beginPath();
-        ctx.arc(px, py, 0.7 + 1.4 * t, 0, 6.2832);
-        ctx.fill();
-      }
-    }
-
-    size();
-    window.addEventListener('resize', size);
-    window.addEventListener('pointermove', function (e) {
-      if (e.pointerType && e.pointerType !== 'mouse') return;
-      tx = e.clientX;
-      ty = e.clientY;
-      if (mx < -999) { mx = tx; my = ty; }
-      target = 1;
-    }, { passive: true });
-    document.documentElement.addEventListener('pointerleave', function () { target = 0; });
-    window.addEventListener('blur', function () { target = 0; });
-
-    return {
-      update: function () {
-        if (root.classList.contains('sheet-open')) return; // a página do projeto cobre tudo
-        var s = (window.scrollY * 0.3) % GAP;               // a malha anda devagar com a rolagem
-        var settled = Math.abs(tx - mx) < 0.3 && Math.abs(ty - my) < 0.3 && Math.abs(target - power) < 0.003;
-        if (settled && s === shift && !dirty) return;        // nada mudou: não redesenha
-        mx += (tx - mx) * 0.16;
-        my += (ty - my) * 0.16;
-        power += (target - power) * 0.08;
-        shift = s;
-        dirty = false;
-        draw();
-      }
-    };
   }
 
   /* ---------------------------------------------------------------

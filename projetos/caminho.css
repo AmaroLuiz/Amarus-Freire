@@ -1,0 +1,171 @@
+/* =================================================================
+   /projetos — O CAMINHO (ver caminho.js)
+   Só vale quando o <html> tem a classe "caminho" (posta por
+   projetos.js). Sem ela, a página mostra os cards de sempre.
+   ================================================================= */
+.caminho[hidden] { display: none; }
+
+html.caminho .work__list,
+html.caminho .filters,
+html.caminho .work__count,
+html.caminho .hero__services { display: none; }
+/* o caminho já abre com título próprio: o cabeçalho dos cards fica só para leitores de tela */
+html.caminho .work__head {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+} /* filtros por serviço não valem para o caminho */
+
+.caminho {
+  position: relative;
+  height: 975vh;
+  /* ocupa a largura toda, mesmo dentro da seção com margens */
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-top: 12vh;
+}
+.caminho__palco {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: #04070c;
+  color: var(--ink);
+}
+.caminho__cena { display: block; width: 100%; height: 100%; touch-action: pan-y; }
+
+/* ambiente: vinheta + grão de filme por cima do 3D */
+.caminho__vinheta {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 75% 70% at 50% 45%, transparent 50%, rgba(0, 0, 0, .6) 100%);
+}
+.caminho__grao {
+  position: absolute; inset: -100%; pointer-events: none; opacity: .55;
+  background-size: 220px 220px;
+  animation: caminho-grao .9s steps(6) infinite;
+}
+@keyframes caminho-grao {
+  0% { transform: translate(0, 0); } 20% { transform: translate(-4%, 3%); } 40% { transform: translate(3%, -5%); }
+  60% { transform: translate(-6%, -2%); } 80% { transform: translate(5%, 4%); } 100% { transform: translate(0, 0); }
+}
+
+/* abertura: o rabisco se desenha enquanto as telas carregam */
+.caminho__abertura {
+  position: absolute; inset: 0; display: grid; place-content: center; justify-items: center;
+  text-align: center; pointer-events: none; padding: 0 var(--m);
+  background: radial-gradient(ellipse at center, rgba(4, 7, 12, .55), rgba(4, 7, 12, .2) 70%);
+}
+.caminho__rabisco { width: min(560px, 80vw); height: auto; overflow: visible; margin-bottom: 28px; }
+.caminho__rabisco-traco {
+  fill: none; stroke: var(--accent); stroke-width: 12; stroke-linecap: round; stroke-linejoin: round;
+}
+.caminho__abertura-titulo {
+  font-family: var(--display); font-size: var(--fs-lg); line-height: 1; letter-spacing: -0.03em;
+  margin: 0; text-shadow: 0 4px 40px rgba(0, 0, 0, .7);
+}
+.caminho__abertura-dica { color: var(--soft); margin: 14px 0 0; font-size: var(--fs-sm); }
+
+/* mapa no canto */
+.caminho__mapa {
+  position: absolute; right: var(--m); top: 110px; width: 220px; height: auto;
+  overflow: visible; cursor: pointer;
+}
+.caminho__mapa-fundo { fill: none; stroke: #2a3446; stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
+.caminho__mapa-feito { fill: none; stroke: var(--accent); stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
+.caminho__mapa-ponto { fill: var(--ink); }
+.caminho__mapa:hover .caminho__mapa-fundo { stroke: #3a4660; }
+
+/* atalho "Ir para o final" logo abaixo do mapa */
+.caminho__pular {
+  position: absolute; right: var(--m); top: 200px;
+  background: none; border: 0; padding: 6px 0; cursor: pointer;
+  color: var(--soft); font: inherit; font-size: var(--fs-sm);
+  text-decoration: underline; text-underline-offset: 4px;
+  transition: color var(--t-hover) ease;
+}
+.caminho__pular:hover { color: var(--ink); }
+.caminho__pular:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 4px; }
+
+/* legenda da tela atual */
+.caminho__hud { position: absolute; left: var(--m); bottom: var(--m); pointer-events: none; max-width: 50vw; }
+.caminho__hud-cliente {
+  font-family: var(--display); font-size: clamp(28px, 3.4vw, 52px); line-height: 1; margin: 0 0 8px;
+  letter-spacing: -0.02em; text-shadow: 0 2px 24px rgba(0, 0, 0, .8);
+}
+.caminho__hud-tela { color: var(--soft); font-size: 15px; margin: 0; text-shadow: 0 1px 12px rgba(0, 0, 0, .9); }
+.caminho__hud-num { color: var(--accent-ink); font-variant-numeric: tabular-nums; margin-right: 10px; }
+
+/* capítulos */
+.caminho__capitulos {
+  position: absolute; right: var(--m); bottom: var(--m);
+  display: flex; gap: 6px;
+}
+.caminho__cap {
+  display: grid; grid-template-columns: auto 1fr; column-gap: 8px; row-gap: 8px; align-items: baseline;
+  width: 148px; padding: 10px 12px; text-align: left;
+  background: rgba(10, 17, 28, .72); border: 1px solid #1b2433; border-radius: 10px;
+  color: var(--soft); font: inherit; font-size: 12px; cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: border-color var(--t-hover) ease, color var(--t-hover) ease;
+}
+.caminho__cap:hover, .caminho__cap.is-on { color: var(--ink); border-color: #2f3d55; }
+.caminho__cap:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+.caminho__cap-num { color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+.caminho__cap-nome { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.caminho__cap-barra { grid-column: 1 / -1; height: 2px; background: #1b2433; border-radius: 2px; overflow: hidden; }
+.caminho__cap-barra span { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); }
+
+/* final: o desenho visto de cima */
+.caminho__revela {
+  position: absolute; left: 0; right: 0; top: max(13vh, 120px); padding: 0 var(--m);
+  text-align: center; pointer-events: none; opacity: 0;
+}
+.caminho__revela-titulo { font-family: var(--display); font-size: var(--fs-md); margin: 0; letter-spacing: -0.01em; }
+.caminho__revela-conta { color: var(--soft); font-size: 15px; margin: 10px 0 0; text-wrap: balance; }
+.caminho__fim {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 18vh var(--m) 9vh; text-align: center;
+  background: linear-gradient(to top, rgba(3, 6, 11, .92) 30%, rgba(3, 6, 11, 0));
+  opacity: 0; transform: translateY(16px); pointer-events: none; visibility: hidden;
+  transition: opacity .8s var(--ease-out), transform .8s var(--ease-out), visibility 0s .8s;
+}
+.caminho__fim.is-on {
+  opacity: 1; transform: none; pointer-events: auto; visibility: visible;
+  transition: opacity .8s var(--ease-out), transform .8s var(--ease-out), visibility 0s;
+}
+.caminho__fim-titulo {
+  text-wrap: balance;
+  font-family: var(--display); font-size: var(--fs-lg); line-height: .95; letter-spacing: -0.03em; margin: 0 0 26px;
+}
+.caminho__fim-acoes { display: flex; gap: 22px; justify-content: center; align-items: center; flex-wrap: wrap; }
+.caminho__fim-link { color: var(--soft); text-decoration: underline; text-underline-offset: 4px; }
+.caminho__fim-link:hover { color: var(--ink); }
+
+/* de onde decola a imagem quando uma tela é clicada (usado pela janela do projeto) */
+.caminho__origem { position: fixed; pointer-events: none; visibility: hidden; border-radius: 0; }
+
+/* telas médias: os capítulos ocupam a base e a legenda sobe */
+@media (max-width: 1199px) {
+  .caminho__capitulos { left: var(--m); right: var(--m); }
+  .caminho__cap { flex: 1; width: auto; min-width: 0; }
+  .caminho__hud { bottom: calc(var(--m) + 64px); }
+}
+
+/* celular: tudo menor e empilhado; capítulos viram só números */
+@media (max-width: 767px) {
+  .caminho { height: 750vh; margin-top: 8vh; }
+  .caminho__mapa { width: 120px; top: 84px; }
+  .caminho__pular { top: 132px; font-size: 13px; }
+  .caminho__hud { bottom: 76px; max-width: calc(100vw - 2 * var(--m)); }
+  .caminho__hud-cliente { font-size: 26px; }
+  .caminho__hud-tela { font-size: 13px; }
+  .caminho__capitulos { left: var(--m); right: var(--m); bottom: 18px; }
+  .caminho__cap { flex: 1; width: auto; grid-template-columns: 1fr; padding: 8px; }
+  .caminho__cap-nome { display: none; }
+  .caminho__revela { top: max(11vh, 96px); }
+  .caminho__fim { padding-bottom: 7vh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caminho__grao { animation: none; }
+}

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rascunho: caminho dos projetos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#03060B; --ink:#F5F7FA; --soft:#AAB2C0; --accent:#155EE7; --accent-ink:#6E9CF5;
+          --display:'Space Grotesk',Arial,sans-serif; --text:'Inter',Arial,sans-serif; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--text); }
+  .stub { min-height:60vh; display:grid; place-items:center; text-align:center; padding:40px; }
+  .stub h1, .stub h2 { font-family:var(--display); font-size:clamp(48px,8vw,120px); margin:0; letter-spacing:-0.03em; }
+  .stub p { color:var(--soft); max-width:520px; }
+  .trilha { position:relative; height:1400vh; }
+  .palco { position:sticky; top:0; height:100vh; overflow:hidden; }
+  canvas { display:block; width:100%; height:100%; }
+
+  /* ambiente: vinheta + grão de filme por cima do 3D */
+  .vinheta { position:absolute; inset:0; pointer-events:none;
+             background:radial-gradient(ellipse 75% 70% at 50% 45%, transparent 50%, rgba(0,0,0,.6) 100%); }
+  .grao { position:absolute; inset:-100%; pointer-events:none; opacity:.55; background-size:220px 220px;
+          animation:grao .9s steps(6) infinite; }
+  @keyframes grao { 0%{transform:translate(0,0)} 20%{transform:translate(-4%,3%)} 40%{transform:translate(3%,-5%)}
+                    60%{transform:translate(-6%,-2%)} 80%{transform:translate(5%,4%)} 100%{transform:translate(0,0)} }
+  @media (prefers-reduced-motion: reduce) { .grao { animation:none; } }
+
+  .hud { position:absolute; left:28px; bottom:28px; pointer-events:none; }
+  .hud__cliente { font-family:var(--display); font-size:clamp(28px,3.4vw,52px); line-height:1; margin:0 0 8px; text-shadow:0 2px 24px rgba(0,0,0,.8); }
+  .hud__tela { color:var(--soft); font-size:15px; margin:0; text-shadow:0 1px 12px rgba(0,0,0,.9); }
+  .hud__num { color:var(--accent-ink); font-variant-numeric:tabular-nums; margin-right:10px; }
+  .mapa { position:absolute; right:24px; top:24px; width:220px; opacity:.85; }
+  .intro { position:absolute; inset:0; display:grid; place-items:center; text-align:center; pointer-events:none; }
+  .intro h2 { font-family:var(--display); font-size:clamp(56px,9vw,140px); margin:0; letter-spacing:-0.03em; text-shadow:0 4px 40px rgba(0,0,0,.7); }
+  .intro p { color:var(--soft); margin:12px 0 0; }
+
+  /* final: o desenho visto de cima */
+  .revela { position:absolute; left:0; right:0; top:9vh; text-align:center; pointer-events:none; opacity:0; }
+  .revela p { font-family:var(--display); font-size:clamp(22px,2.4vw,36px); margin:0; letter-spacing:-0.01em; }
+  .revela span { display:block; color:var(--soft); font-family:var(--text); font-size:15px; margin-top:10px; letter-spacing:0; }
+  .fim { position:absolute; left:0; right:0; bottom:0; padding:0 24px 9vh; text-align:center; opacity:0; pointer-events:none;
+         transition:opacity .8s, transform .8s; transform:translateY(16px);
+         background:linear-gradient(to top, rgba(3,6,11,.92) 30%, rgba(3,6,11,0)); padding-top:18vh; }
+  .fim.on { opacity:1; pointer-events:auto; transform:none; }
+  .fim h2 { font-family:var(--display); font-size:clamp(44px,6vw,96px); margin:0 0 24px; letter-spacing:-0.03em; line-height:.95; }
+  .btn { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; padding:16px 28px; border-radius:999px; font-weight:500; }
+
+  .modal { position:fixed; inset:0; background:rgba(3,6,11,.8); display:none; place-items:center; z-index:10; }
+  .modal.on { display:grid; }
+  .modal__box { background:#0A111C; border:1px solid #1b2433; border-radius:16px; max-width:560px; padding:32px; }
+  .modal__box h2 { font-family:var(--display); font-size:32px; margin:0 0 8px; }
+  .modal__box p { color:var(--soft); line-height:1.6; }
+  .modal__box button { background:none; border:1px solid #2a3446; color:var(--ink); padding:10px 18px; border-radius:999px; cursor:pointer; }
+  .tag { position:fixed; top:12px; left:50%; transform:translateX(-50%); background:#ffd54a; color:#1a1400; font-size:12px; padding:4px 10px; border-radius:6px; z-index:20; }
+</style>
+</head>
+<body>
+<span class="tag">Rascunho para aprovação, não é a página final</span>
+<section class="stub"><div><h1>Feito em Goioerê</h1><p>(aqui fica o topo atual da página /projetos; role para entrar no caminho)</p></div></section>
+
+<section class="trilha" id="trilha">
+  <div class="palco">
+    <canvas id="cena"></canvas>
+    <div class="vinheta"></div>
+    <div class="grao" id="grao"></div>
+    <div class="intro" id="intro"><div><h2>Projetos</h2><p>Role para percorrer o caminho</p></div></div>
+    <svg class="mapa" id="mapa" viewBox="90 50 1060 350" aria-hidden="true">
+      <path id="mapaPath" fill="none" stroke="#2a3446" stroke-width="10" stroke-linecap="round"/>
+      <path id="mapaFeito" fill="none" stroke="#155EE7" stroke-width="10" stroke-linecap="round"/>
+      <circle id="mapaPonto" r="16" fill="#F5F7FA"/>
+    </svg>
+    <div class="hud" id="hud">
+      <p class="hud__cliente" id="hudCliente"></p>
+      <p class="hud__tela"><span class="hud__num" id="hudNum"></span><span id="hudTela"></span></p>
+    </div>
+    <div class="revela" id="revela"><p>Todo site começa num rabisco.</p><span id="revelaConta"></span></div>
+    <div class="fim" id="fim"><h2>Seu projeto,<br>feito aqui.</h2><a class="btn" href="#">Começar projeto</a></div>
+  </div>
+</section>
+
+<section class="stub"><div><h2>Todos os projetos, ano a ano</h2><p>(o índice atual continua aqui embaixo)</p></div></section>
+
+<div class="modal" id="modal"><div class="modal__box"><h2 id="mTitulo"></h2><p id="mTela" style="color:var(--accent-ink)"></p><p id="mDesc"></p><button id="mFechar">Fechar</button></div></div>
+
+<script src="../lista-de-projetos.js"></script>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
+const $ = id => document.getElementById(id);
+const { clamp, lerp, smootherstep } = THREE.MathUtils;
+
+/* ---------- o traço do desenho (px da imagem 1160x420) ---------- */
+const TRACO = [[115,120],[135,180],[160,235],[230,285],[320,330],[410,360],[510,372],[600,345],[680,300],[740,240],[768,170],[745,105],[680,75],[610,95],[565,160],[565,240],[600,295],[660,330],[740,345],[840,330],[920,318],[975,312],[1020,282],[1070,256],[1125,245]];
+// altura (fora do papel): o laço sobe para passar POR CIMA do próprio caminho
+const ALT  = [0,0,0,0,0,0,0,0.2,1.2,2.6,4,5,5.6,5.8,5.8,5.6,5.2,4.4,3,1.6,0.6,0,0,0,0];
+const ESC = 0.16;
+const CHAO = -1.1; // o papel fica abaixo da trilha: as telas flutuam
+const pts = TRACO.map(([x,y],i)=> new THREE.Vector3((x-620)*ESC, -(y-230)*ESC, ALT[i]*1.4));
+const curva = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
+const L = curva.getLength();
+
+/* mapa 2D no canto */
+const dMapa = 'M' + TRACO.map(p=>p.join(',')).join(' L');
+$('mapaPath').setAttribute('d', dMapa); $('mapaFeito').setAttribute('d', dMapa);
+const mapaLen = $('mapaFeito').getTotalLength();
+$('mapaFeito').style.strokeDasharray = mapaLen;
+
+/* ---------- telas em sequência, agrupadas por cliente ---------- */
+const telas = [];
+window.PROJETOS.forEach((p,pi)=> p.telas.forEach((t,ti)=> telas.push({ p, pi, t, ti, cel: t.formato === 'celular' })));
+$('revelaConta').textContent = `Você acabou de percorrer ${telas.length} telas de ${window.PROJETOS.length} sites feitos em Goioerê.`;
+const GAP = 0.45, GAP_CLIENTE = 3.2;
+const tam = t => t.cel ? { w:1.15, h:2.5 } : { w:3.2, h:2.0 }; // w atravessa o caminho, h vai ao longo dele
+let soma = 0; telas.forEach((x,i)=>{ if(i && x.pi!==telas[i-1].pi) soma += GAP_CLIENTE; soma += tam(x).h + GAP; });
+const margem = 6; const k = (L - margem*2) / soma;
+let s = margem;
+telas.forEach((x,i)=>{ if(i && x.pi!==telas[i-1].pi) s += GAP_CLIENTE*k; const {h} = tam(x); x.s = s + h*k/2; s += (h+GAP)*k; });
+
+/* ---------- renderer / cena ---------- */
+const canvas = $('cena');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const aniso = renderer.capabilities.getMaxAnisotropy();
+const scene = new THREE.Scene();
+const FUNDO = 0x04070c;
+scene.background = new THREE.Color(FUNDO);
+scene.fog = new THREE.Fog(FUNDO, 14, 55);
+const cam = new THREE.PerspectiveCamera(55, 1, 0.1, 600);
+
+const UP = new THREE.Vector3(0,0,1);
+function moldura(u){ // ponto, tangente, lado, normal no comprimento u
+  const t = clamp(u/L, 0, 1);
+  const P = curva.getPointAt(t), T = curva.getTangentAt(t).normalize();
+  const R = new THREE.Vector3().crossVectors(T, UP).normalize();
+  const N = new THREE.Vector3().crossVectors(R, T).normalize();
+  return { P, T, R, N };
+}
+
+/* ---------- texturas geradas (sem arquivos extras) ---------- */
+function canvasTex(w, h, desenha){
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  desenha(c.getContext('2d'), w, h);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; return tex;
+}
+// papel grafite: manchas suaves + fibras + grão (repete sem emenda)
+const texPapel = canvasTex(1024, 1024, (g, W)=>{
+  g.fillStyle = '#141a23'; g.fillRect(0,0,W,W);
+  const rnd = Math.random;
+  for(let i=0;i<70;i++){
+    const x=rnd()*W, y=rnd()*W, r=90+rnd()*260, claro = rnd()<0.45;
+    for(const ox of [-W,0,W]) for(const oy of [-W,0,W]){
+      const gr = g.createRadialGradient(x+ox,y+oy,0,x+ox,y+oy,r);
+      gr.addColorStop(0, claro ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.07)'); gr.addColorStop(1,'rgba(0,0,0,0)');
+      g.fillStyle = gr; g.fillRect(x+ox-r, y+oy-r, r*2, r*2);
+    }
+  }
+  for(let i=0;i<5000;i++){
+    const x=rnd()*W, y=rnd()*W, a=rnd()*Math.PI, l=3+rnd()*18;
+    g.strokeStyle = rnd()<0.6 ? `rgba(255,255,255,${0.015+rnd()*0.045})` : `rgba(0,0,0,${0.05+rnd()*0.1})`;
+    g.lineWidth = 0.4+rnd()*0.8;
+    g.beginPath(); g.moveTo(x,y); g.quadraticCurveTo(x+Math.cos(a+0.6)*l*0.5, y+Math.sin(a+0.6)*l*0.5, x+Math.cos(a)*l, y+Math.sin(a)*l); g.stroke();
+  }
+  const img = g.getImageData(0,0,W,W), d = img.data;
+  for(let i=0;i<d.length;i+=4){ const n=(rnd()-0.5)*14; d[i]+=n; d[i+1]+=n; d[i+2]+=n; }
+  g.putImageData(img,0,0);
+});
+texPapel.wrapS = texPapel.wrapT = THREE.RepeatWrapping; texPapel.anisotropy = aniso;
+// sombra macia: miolo do tamanho da tela, borda desfocada
+const SOMBRA_MIOLO = 0.5;
+const texSombra = canvasTex(256, 256, (g)=>{
+  g.filter = 'blur(26px)'; g.fillStyle = '#000'; g.fillRect(64,64,128,128);
+});
+// brilho redondo (luz da tela em foco e poeira)
+const texBrilho = canvasTex(128, 128, (g)=>{
+  const gr = g.createRadialGradient(64,64,0,64,64,64);
+  gr.addColorStop(0,'rgba(255,255,255,1)'); gr.addColorStop(0.35,'rgba(255,255,255,.35)'); gr.addColorStop(1,'rgba(255,255,255,0)');
+  g.fillStyle = gr; g.fillRect(0,0,128,128);
+});
+
+/* ---------- o papel ---------- */
+const papel = new THREE.Mesh(new THREE.PlaneGeometry(520, 320), new THREE.MeshBasicMaterial({ map:texPapel }));
+texPapel.repeat.set(520/64, 320/64);
+papel.position.set(0, 0, CHAO);
+scene.add(papel);
+
+/* ---------- o traço no papel: lápis fraco inteiro + tinta azul que vai sendo desenhada ---------- */
+function fitaNoPapel(largura, z, tremor){
+  const N = 1400, pos = [], idx = [];
+  const pl = curva.getSpacedPoints(N);
+  for(let i=0;i<=N;i++){
+    const a = pl[Math.max(0,i-1)], b = pl[Math.min(N,i+1)];
+    const dir = new THREE.Vector2(b.x-a.x, b.y-a.y).normalize();
+    const lado = new THREE.Vector2(-dir.y, dir.x);
+    // pressão da caneta: a largura varia um pouco, e afina nas pontas
+    const ponta = Math.min(1, i/30, (N-i)/30);
+    const w = largura * (0.82 + 0.18*Math.sin(i*0.05) + tremor*Math.sin(i*0.37)) * (0.35 + 0.65*ponta);
+    pos.push(pl[i].x + lado.x*w/2, pl[i].y + lado.y*w/2, z, pl[i].x - lado.x*w/2, pl[i].y - lado.y*w/2, z);
+    if(i<N){ const j=i*2; idx.push(j, j+1, j+2, j+1, j+3, j+2); }
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx);
+  return { geo, N };
+}
+const lapis = fitaNoPapel(0.35, CHAO+0.01, 0.15);
+scene.add(new THREE.Mesh(lapis.geo, new THREE.MeshBasicMaterial({ color:0x2b3340, transparent:true, opacity:.8, depthWrite:false })));
+const tinta = fitaNoPapel(1.0, CHAO+0.02, 0.08);
+const tintaMesh = new THREE.Mesh(tinta.geo, new THREE.MeshBasicMaterial({ color:0x2f6bf0, transparent:true, opacity:.92, depthWrite:false }));
+scene.add(tintaMesh);
+
+/* ---------- telas + sombras ---------- */
+const loader = new THREE.TextureLoader();
+const malhas = [];
+const geoSombra = new THREE.PlaneGeometry(1, 1);
+telas.forEach(x=>{
+  const { w, h } = tam(x);
+  const geo = new THREE.PlaneGeometry(w*k, h*k);
+  const mat = new THREE.MeshBasicMaterial({ color:0x1b2433, side:THREE.DoubleSide });
+  loader.load('../' + (x.t.imagemPequena || x.t.imagem), tex=>{
+    tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = aniso; mat.map = tex; mat.needsUpdate = true; x.pronta = true;
+  });
+  const m = new THREE.Mesh(geo, mat);
+  const { P, T, R, N } = moldura(x.s);
+  m.matrix.makeBasis(R, T, N).setPosition(P); // topo da imagem aponta para frente no caminho
+  m.matrixAutoUpdate = false;
+  m.userData = x;
+  m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color:0x2a3446 })));
+  scene.add(m); malhas.push(m);
+  x.luz = 0.35;
+
+  // sombra no papel: quanto mais alta a tela, maior, mais deslocada e mais fraca
+  const alt = P.z - CHAO;
+  const sm = new THREE.Mesh(geoSombra, new THREE.MeshBasicMaterial({ map:texSombra, transparent:true, depthWrite:false, opacity: clamp(0.85/(1+alt*0.22), 0.15, 0.85) }));
+  const espalha = 1 + alt*0.06;
+  sm.scale.set(w*k/SOMBRA_MIOLO*espalha, h*k/SOMBRA_MIOLO*espalha, 1);
+  sm.rotation.z = Math.atan2(T.y, T.x) - Math.PI/2;
+  sm.position.set(P.x + alt*0.35, P.y - alt*0.45, CHAO + 0.03);
+  sm.renderOrder = 1;
+  scene.add(sm);
+});
+
+/* ---------- luz da tela em foco, no papel ---------- */
+const brilho = new THREE.Mesh(new THREE.PlaneGeometry(1,1), new THREE.MeshBasicMaterial({
+  map:texBrilho, color:0x9fbcff, transparent:true, opacity:.22, blending:THREE.AdditiveBlending, depthWrite:false }));
+brilho.scale.set(9, 9, 1); brilho.position.z = CHAO + 0.04; brilho.renderOrder = 2;
+scene.add(brilho);
+
+/* ---------- poeira no ar ---------- */
+const NP = 1600, poeiraBase = new Float32Array(NP*3), poeiraFase = new Float32Array(NP);
+for(let i=0;i<NP;i++){
+  poeiraBase[i*3]   = (Math.random()-0.5)*190;
+  poeiraBase[i*3+1] = (Math.random()-0.5)*70;
+  poeiraBase[i*3+2] = CHAO + Math.random()*14;
+  poeiraFase[i] = Math.random()*Math.PI*2;
+}
+const geoPoeira = new THREE.BufferGeometry();
+geoPoeira.setAttribute('position', new THREE.BufferAttribute(poeiraBase.slice(), 3));
+const matPoeira = new THREE.PointsMaterial({ map:texBrilho, size:0.16, sizeAttenuation:true, color:0xc9d6ff,
+  transparent:true, opacity:.55, depthWrite:false, blending:THREE.AdditiveBlending });
+scene.add(new THREE.Points(geoPoeira, matPoeira));
+
+/* ---------- grão de filme (CSS, gerado aqui) ---------- */
+{
+  const c = document.createElement('canvas'); c.width = c.height = 220;
+  const g = c.getContext('2d'), img = g.createImageData(220,220);
+  for(let i=0;i<img.data.length;i+=4){ const v = Math.random()*255; img.data[i]=img.data[i+1]=img.data[i+2]=v; img.data[i+3]=Math.random()*22; }
+  g.putImageData(img,0,0);
+  $('grao').style.backgroundImage = `url(${c.toDataURL()})`;
+}
+
+/* ---------- vista de cima (o desenho inteiro) ---------- */
+const caixa = new THREE.Box3().setFromPoints(pts);
+const centro = caixa.getCenter(new THREE.Vector3()); centro.z = CHAO;
+function alturaVistaDeCima(){
+  const tg = Math.tan(THREE.MathUtils.degToRad(cam.fov/2));
+  const w = (caixa.max.x - caixa.min.x) + 14, h = (caixa.max.y - caixa.min.y) + 14;
+  return Math.max(h/2/tg, w/2/(tg*cam.aspect)) * 1.08;
+}
+
+/* ---------- rolagem -> posição ---------- */
+const trilha = $('trilha');
+let alvo = 0, atual = 0;
+function lerRolagem(){
+  const r = trilha.getBoundingClientRect();
+  alvo = clamp(-r.top / (trilha.offsetHeight - innerHeight), 0, 1);
+}
+addEventListener('scroll', lerRolagem, { passive:true });
+window.__pular = v => { alvo = atual = v; primeiro = true; }; // só para testes
+
+function redimensionar(){
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  renderer.setSize(w, h, false); cam.aspect = w/h; cam.updateProjectionMatrix();
+}
+addEventListener('resize', redimensionar); redimensionar(); lerRolagem();
+
+/* clique abre detalhes */
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
+let hover = null;
+canvas.addEventListener('pointermove', e=>{
+  mouse.set(e.offsetX/canvas.clientWidth*2-1, -(e.offsetY/canvas.clientHeight)*2+1);
+  ray.setFromCamera(mouse, cam);
+  const hit = ray.intersectObjects(malhas, false)[0];
+  hover = hit ? hit.object : null;
+  canvas.style.cursor = hover ? 'pointer' : '';
+});
+canvas.addEventListener('click', ()=>{
+  if(!hover) return;
+  const x = hover.userData;
+  $('mTitulo').textContent = x.p.cliente; $('mTela').textContent = x.t.legenda; $('mDesc').textContent = x.p.descricao;
+  $('modal').classList.add('on');
+});
+$('mFechar').onclick = ()=> $('modal').classList.remove('on');
+
+/* ---------- loop ---------- */
+const FIM_TRILHA = 0.84;          // até aqui a câmera anda no caminho
+const ALTURA = 3.2, ATRAS = 4.2, FRENTE = 4.5;
+const camPos = new THREE.Vector3(), camAlvo = new THREE.Vector3(), camUp = new THREE.Vector3(0,0,1);
+const cimaPos = new THREE.Vector3(), cimaUp = new THREE.Vector3(0,1,0);
+let ultimoCliente = -1, primeiro = true, tinta01 = 0;
+const relogio = new THREE.Clock();
+
+function quadro(){
+  const tempo = relogio.getElapsedTime();
+  atual += (alvo - atual) * 0.08;
+  const anda = clamp(atual / FIM_TRILHA, 0, 1);
+  const rev = smootherstep(atual, FIM_TRILHA + 0.01, 0.95); // 0 = na trilha, 1 = desenho visto de cima
+
+  const uIni = telas[0].s - 3, uFim = telas[telas.length-1].s + 2;
+  const u = uIni + (uFim - uIni) * anda;
+
+  // câmera seguindo a trilha
+  const a = moldura(u - ATRAS), b = moldura(u + FRENTE), c = moldura(u);
+  const pos = a.P.clone().addScaledVector(a.N, ALTURA);
+  const olha = b.P.clone().addScaledVector(b.N, 0.2);
+  if(primeiro){ camPos.copy(pos); camAlvo.copy(olha); camUp.copy(c.N); primeiro=false; }
+  camPos.lerp(pos, 0.15); camAlvo.lerp(olha, 0.15); camUp.lerp(c.N, 0.1).normalize();
+
+  // mistura com a vista de cima
+  cimaPos.set(centro.x, centro.y - 0.001, CHAO + alturaVistaDeCima());
+  cam.position.copy(camPos).lerp(cimaPos, rev);
+  cam.up.copy(camUp).lerp(cimaUp, rev).normalize();
+  cam.lookAt(camAlvo.clone().lerp(centro, rev));
+  scene.fog.near = lerp(14, 500, rev); scene.fog.far = lerp(55, 900, rev);
+
+  // tela em foco
+  const foco = u + 1.5; let ativo = 0, melhor = 1e9;
+  telas.forEach((x,i)=>{ const d = Math.abs(x.s - foco); if(d<melhor){ melhor=d; ativo=i; } });
+  malhas.forEach((m,i)=>{
+    const x = telas[i], d = Math.abs(x.s - foco);
+    let luz = m === hover ? 1 : clamp(1.15 - d/9, 0.35, 1);
+    luz = lerp(luz, 1, rev);
+    x.luz += (luz - x.luz) * 0.15;
+    if(x.pronta) m.material.color.setScalar(x.luz);
+  });
+
+  // luz no papel embaixo da tela em foco
+  const ta = telas[ativo], pa = moldura(ta.s).P;
+  brilho.position.x += (pa.x - brilho.position.x) * 0.12;
+  brilho.position.y += (pa.y - brilho.position.y) * 0.12;
+  brilho.material.opacity = 0.22 * (1 - rev);
+
+  // poeira flutuando
+  const arr = geoPoeira.attributes.position.array;
+  for(let i=0;i<NP;i++){
+    const f = poeiraFase[i];
+    arr[i*3]   = poeiraBase[i*3]   + Math.sin(tempo*0.15 + f)*0.6;
+    arr[i*3+1] = poeiraBase[i*3+1] + Math.cos(tempo*0.12 + f*1.3)*0.6;
+    arr[i*3+2] = poeiraBase[i*3+2] + Math.sin(tempo*0.2 + f*0.7)*0.35;
+  }
+  geoPoeira.attributes.position.needsUpdate = true;
+  matPoeira.opacity = 0.55 * (1 - rev);
+
+  // tinta: acompanha a câmera; no final termina de desenhar sozinha
+  const frac = clamp(u/L, 0, 1);
+  const caneta = clamp((u + 10)/L, 0, 1); // a tinta vai na frente, abrindo o caminho
+  const alvoTinta = Math.max(caneta, rev > 0 ? 1 : 0);
+  tinta01 += (alvoTinta - tinta01) * (rev > 0 ? 0.04 : 0.2);
+  tinta.geo.setDrawRange(0, Math.floor(tinta01 * tinta.N) * 6);
+
+  // HUD
+  if(ta.pi !== ultimoCliente){ $('hudCliente').textContent = ta.p.cliente; ultimoCliente = ta.pi; }
+  $('hudNum').textContent = String(ativo+1).padStart(2,'0') + '/' + telas.length;
+  $('hudTela').textContent = ta.t.legenda;
+  $('hud').style.opacity = 1 - rev;
+  $('mapa').style.opacity = 0.85 * (1 - rev);
+  $('mapaFeito').style.strokeDashoffset = mapaLen * (1-frac);
+  const mp = $('mapaFeito').getPointAtLength(mapaLen*frac);
+  $('mapaPonto').setAttribute('cx', mp.x); $('mapaPonto').setAttribute('cy', mp.y);
+
+  $('intro').style.opacity = Math.max(0, 1 - atual*30);
+  $('revela').style.opacity = smootherstep(atual, 0.92, 0.95);
+  $('fim').classList.toggle('on', atual > 0.965);
+
+  renderer.render(scene, cam);
+  requestAnimationFrame(quadro);
+}
+quadro();
+</script>
+</body>
+</html>

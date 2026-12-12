@@ -103,6 +103,7 @@
       html.is-preloading, html.is-preloading body { overflow: visible; height: auto; }
     </style>
   </noscript>
+  <link rel="stylesheet" href="/css/cursor-notebook.css">
 </head>
 
 <body id="topo">
@@ -215,15 +216,18 @@
       </div>
     </section>
 
-    <!-- ============ NÚMEROS (calculados a partir da lista de projetos) ============ -->
+    <!-- ============ NÚMEROS + VITRINE (calculados a partir da lista de projetos) ============ -->
     <section class="intro" aria-labelledby="intro-title">
       <div class="intro__top">
-        <h2 class="intro__title" id="intro-title" data-rv>Trabalho recente</h2>
-        <p class="intro__note" data-rv>Cada projeto tem cliente, cidade e ano. Filtre pelo serviço que você procura e abra um projeto para ver o que foi entregue.</p>
+        <p class="kicker" data-rv>Trabalho recente</p>
+        <h2 class="intro__title" id="intro-title" data-rv>Sites que dá orgulho <em>mandar o link.</em></h2>
+        <p class="intro__note" data-rv>Cada tela foi desenhada para a empresa do cliente, não tirada de um modelo pronto. Toque em um site para ver o projeto completo.</p>
       </div>
       <ul class="facts" data-facts>
         <!-- preenchido por projetos.js -->
       </ul>
+      <!-- as capas dos sites em janelas de navegador (projetos.js) -->
+      <div class="vitrine" data-vitrine></div>
     </section>
 
     <!-- ============ PROJETOS (cards grandes) ============ -->
@@ -243,6 +247,10 @@
         </figure>
       </div>
 
+      <!-- o caminho: as telas dos sites formando um rabisco 3D (caminho.js).
+           Fica vazio e escondido quando o aparelho não roda; aí valem os cards abaixo. -->
+      <div class="caminho" data-caminho hidden></div>
+
       <div class="work__list" data-work>
         <!-- cards criados por projetos.js a partir de lista-de-projetos.js -->
       </div>
@@ -256,30 +264,58 @@
 
     <!-- ============ ÍNDICE ANO A ANO ============ -->
     <section class="index" id="indice" aria-labelledby="index-title" tabindex="-1">
-      <h2 class="index__title" id="index-title" data-rv><span>Todos os projetos,</span> <span>ano a ano</span></h2>
-      <div class="index__body">
-        <figure class="index__frame" data-frame>
-          <img class="index__default" src="/projetos/img/goioere-bairros.webp" width="960" height="1200" loading="lazy" decoding="async"
-            alt="Bairros de Goioerê vistos do alto, com casas de telhado vermelho, árvores e as lavouras no horizonte">
-          <!-- prévias das capas, criadas por projetos.js -->
-        </figure>
-        <p class="index__label" aria-hidden="true">Índice</p>
-        <ul class="index__rows" data-index>
-          <!-- linhas criadas por projetos.js -->
-        </ul>
+      <div class="index__head">
+        <h2 class="index__title" id="index-title" data-rv>Todos os projetos, <span>ano a ano</span></h2>
+        <p class="index__count" data-index-count data-rv></p>
       </div>
+      <ul class="index__rows" data-index>
+        <!-- linhas criadas por projetos.js -->
+      </ul>
+      <!-- capa que acompanha o mouse sobre as linhas (projetos.js) -->
+      <div class="index__float" data-float aria-hidden="true"></div>
     </section>
 
-    <!-- ============ FECHAMENTO (cores invertidas) ============ -->
-    <section class="cta" id="contato" aria-labelledby="cta-title" tabindex="-1" data-ink="dark">
-      <h2 class="cta__title" id="cta-title" data-rv><span>Seu projeto,</span> <span>feito aqui.</span></h2>
-      <div class="cta__base">
-        <div class="cta__text">
-          <p class="cta__lede" data-rv>Conte o que sua empresa precisa. Respondemos no WhatsApp em poucas horas, sem compromisso.</p>
-          <p class="cta__msg" data-rv>Mensagem pronta: <q data-msg>Olá! Vi o portfólio da Amarus Freire e quero conversar sobre um projeto para a minha empresa.</q></p>
+    <!-- ============ FECHAMENTO: o próximo capítulo ============ -->
+    <section class="cta" id="contato" aria-labelledby="cta-title" tabindex="-1">
+      <div class="cta__glow" aria-hidden="true"></div>
+      <div class="cta__copy">
+        <p class="kicker" data-rv><span class="cta__live" aria-hidden="true"></span> <span data-next-chapter>Próximo capítulo</span></p>
+        <h2 class="cta__title" id="cta-title" data-rv><span>Bora tirar o seu</span> <span>site do <em>rabisco?</em></span></h2>
+        <p class="cta__lede" data-rv>Conte o que sua empresa precisa. Respondemos no WhatsApp em poucas horas, sem compromisso.</p>
+        <div class="cta__actions" data-rv>
+          <a class="cta__btn" href="https://wa.me/5544920011084?text=Ol%C3%A1!%20Vi%20o%20portf%C3%B3lio%20da%20Amarus%20Freire%20e%20quero%20conversar%20sobre%20um%20projeto%20para%20a%20minha%20empresa."
+            target="_blank" rel="noopener" data-wa data-wa-main data-origem="fechamento">
+            <svg class="cta__wa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>
+            <span>Conversar no WhatsApp</span>
+            <svg class="cta__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M19 5H9M19 5v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <p class="cta__note">Resposta em poucas horas · Sem compromisso</p>
         </div>
-        <a class="btn btn--big" href="https://wa.me/5544920011084?text=Ol%C3%A1!%20Vi%20o%20portf%C3%B3lio%20da%20Amarus%20Freire%20e%20quero%20conversar%20sobre%20um%20projeto%20para%20a%20minha%20empresa."
-          target="_blank" rel="noopener" data-wa data-wa-main data-origem="fechamento" data-rv>Conversar no WhatsApp</a>
+        <ol class="cta__steps" data-rv>
+          <li><b>01</b><span>Você conta o que precisa</span></li>
+          <li><b>02</b><span>A gente rabisca e desenha</span></li>
+          <li><b>03</b><span>Seu site vai para o ar</span></li>
+        </ol>
+      </div>
+
+      <!-- o rabisco de um site novo se desenhando, com a mensagem pronta -->
+      <div class="cta__stage" data-rv>
+        <div class="sketch" aria-hidden="true">
+          <div class="sketch__bar"><i></i><i></i><i></i><span>suaempresa.com.br</span></div>
+          <svg class="sketch__draw" viewBox="0 0 480 300" focusable="false">
+            <path pathLength="1" d="M28 30h46M330 30h22M366 30h22M402 30h50"/>
+            <path pathLength="1" d="M28 92c40-2 120 2 190-1M28 122c30 1 90-1 150 1"/>
+            <path pathLength="1" d="M28 154h170M28 168h140M28 182h156"/>
+            <path class="sketch__btn" pathLength="1" d="M30 208h106v34H30z"/>
+            <path pathLength="1" d="M262 70h190v150H262zM262 70l190 150M452 70 262 220"/>
+            <path pathLength="1" d="M28 266h120M180 266h120M332 266h120"/>
+          </svg>
+        </div>
+        <p class="bubble">
+          <span class="bubble__label">Mensagem pronta</span>
+          <q data-msg>Olá! Vi o portfólio da Amarus Freire e quero conversar sobre um projeto para a minha empresa.</q>
+          <svg class="bubble__check" viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6.5 4.5 10 11 2.5M7.5 10 14 2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </p>
       </div>
     </section>
 
@@ -444,13 +480,13 @@
     <div class="case__flight" aria-hidden="true" hidden data-case-flight></div>
   </dialog>
 
-  <div class="cursor" aria-hidden="true" data-cursor-el><span class="cursor__label" data-cursor-label></span></div>
 
   <!-- 1) A lista de projetos (o arquivo que o dono edita)  2) a página -->
   <script src="/projetos/lista-de-projetos.js"></script>
   <script src="/js/hero.js" defer></script>
   <script src="/js/preloader.js" defer></script>
   <script src="/projetos/projetos.js" defer></script>
+  <script src="/js/cursor-notebook.js" defer></script>
 </body>
 
 </html>
