@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#03060B">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Teste do cursor notebook | Amarus Freire</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="cursor-notebook.css">
+  <style>
+    :root {
+      --bg-void: #03060B;
+      --surface: #080D15;
+      --blue: #155EE7;
+      --blue-text: #6E9CF5;
+      --white: #F5F7FA;
+      --muted: #AAB2C0;
+      --border: rgba(255, 255, 255, 0.10);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg-void);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    section {
+      min-height: 100vh;
+      display: grid;
+      align-content: center;
+      gap: 28px;
+      padding: 80px clamp(20px, 6vw, 96px);
+    }
+
+    .eyebrow {
+      margin: 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--blue-text);
+    }
+
+    h1, h2 {
+      margin: 0;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.02;
+      max-width: 15ch;
+    }
+
+    h1 { font-size: clamp(44px, 7vw, 96px); }
+    h2 { font-size: clamp(34px, 5vw, 64px); }
+
+    p { margin: 0; max-width: 56ch; font-size: 18px; line-height: 1.6; color: var(--muted); }
+
+    .row { display: flex; flex-wrap: wrap; gap: 14px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 18px 30px;
+      border-radius: 999px;
+      background: var(--blue);
+      color: var(--white);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+      text-decoration: none;
+    }
+
+    .btn--ghost { background: transparent; border: 1px solid rgba(255, 255, 255, .28); }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; max-width: 1100px; }
+
+    .card {
+      display: block;
+      padding: 28px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .card b { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 22px; margin-bottom: 8px; }
+    .card span { color: var(--muted); font-size: 15px; line-height: 1.5; }
+
+    .light { background: #F2F4F7; color: #0D1420; }
+    .light p { color: #4A5262; }
+    .light .eyebrow { color: var(--blue); }
+    .light .btn--ghost { color: #0D1420; border-color: rgba(13, 20, 32, .3); }
+  </style>
+</head>
+
+<body>
+
+  <section>
+    <h1>Mexa o mouse pela tela.</h1>
+    <p>O cursor virou um notebook. Ele digita na própria tela e vai soltando pedaços de código por onde passa.
+      Passe por cima de um botão: a tela acende em azul. Clique: sai uma rajada de código.</p>
+    <div class="row">
+      <a class="btn" href="#projetos">Começar projeto</a>
+      <a class="btn btn--ghost" href="#projetos">Ver projetos</a>
+    </div>
+  </section>
+
+  <section id="projetos">
+    <h2>Faça movimentos rápidos e lentos.</h2>
+    <p>Quanto mais rápido, mais código sai, e o notebook inclina na direção do movimento.</p>
+    <div class="cards">
+      <a class="card" href="#projetos"><b>Sistemas web</b><span>Painéis, áreas de cliente e integrações.</span></a>
+      <a class="card" href="#projetos"><b>Marketing digital</b><span>Tráfego pago, conteúdo e métricas.</span></a>
+      <a class="card" href="#projetos"><b>Automações</b><span>WhatsApp, n8n e atendimento.</span></a>
+    </div>
+  </section>
+
+  <section class="light" data-nbc-light>
+    <h2>Aqui o código cai escuro.</h2>
+    <p>Em fundo claro as cores trocam sozinhas para continuar legível.</p>
+    <div class="row"><a class="btn" href="#projetos">Falar no WhatsApp</a><a class="btn btn--ghost" href="#projetos">Quem somos</a></div>
+  </section>
+
+  <script src="cursor-notebook.js"></script>
+</body>
+
+</html>

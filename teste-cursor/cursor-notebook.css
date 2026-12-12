@@ -1,0 +1,119 @@
+@charset "UTF-8";
+
+/* =================================================================
+   Cursor notebook — um notebook no lugar da seta, que vai soltando
+   pedaços de código (com cores de sintaxe) por onde passa.
+   Só liga com mouse de verdade (pointer: fine); no toque não existe.
+   ================================================================= */
+
+html.nbc-on,
+html.nbc-on * {
+    cursor: none !important;
+}
+
+.nbc {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483000;
+    pointer-events: none;
+    overflow: hidden;
+    contain: strict;
+}
+
+.nbc.is-out .nbc__laptop { opacity: 0; }
+
+/* ---------- o notebook ---------- */
+.nbc__laptop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 44px;
+    height: 32px;
+    /* o "bico" do cursor é o canto de cima à esquerda da tampa */
+    transform-origin: 4px 1px;
+    will-change: transform;
+    transition: opacity .25s ease;
+    filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .45));
+}
+
+.nbc__laptop svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.nbc__lid { fill: #0D1420; stroke: #C9D1DE; stroke-width: 1.2; }
+
+.nbc__screen {
+    fill: #03060B;
+    transition: fill .25s ease;
+}
+
+.nbc__light {
+    fill: #155EE7;
+    opacity: 0;
+    transition: opacity .25s ease;
+}
+
+.nbc__base { fill: #F5F7FA; }
+.nbc__notch { fill: #8F99AA; }
+
+/* linhas de código digitando na tela */
+.nbc__code rect {
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation: nbc-type 2.4s steps(6, end) infinite;
+}
+
+.nbc__code rect:nth-child(1) { fill: #6E9CF5; animation-delay: 0s; }
+.nbc__code rect:nth-child(2) { fill: #F5F7FA; animation-delay: .3s; }
+.nbc__code rect:nth-child(3) { fill: #5FD4FF; animation-delay: .6s; }
+.nbc__code rect:nth-child(4) { fill: #AAB2C0; animation-delay: .9s; }
+
+@keyframes nbc-type {
+    0% { transform: scaleX(0); }
+    55%, 85% { transform: scaleX(1); }
+    100% { transform: scaleX(0); }
+}
+
+.nbc__glyph {
+    fill: #F5F7FA;
+    font: 600 8px 'JetBrains Mono', monospace;
+    opacity: 0;
+    transition: opacity .2s ease;
+}
+
+/* sobre algo clicável: a tela acende em azul e mostra </> */
+.nbc.is-hov .nbc__screen { fill: #0A2A6B; }
+.nbc.is-hov .nbc__light { opacity: .55; }
+.nbc.is-hov .nbc__code { opacity: 0; }
+.nbc.is-hov .nbc__glyph { opacity: 1; }
+
+/* ---------- pedaços de código soltos ---------- */
+.nbc__tok {
+    position: absolute;
+    top: 0;
+    left: 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+    white-space: pre;
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+.nbc__tok--kw { color: #6E9CF5; }
+.nbc__tok--str { color: #5FD4FF; }
+.nbc__tok--num { color: #5FD4FF; }
+.nbc__tok--tag { color: #F5F7FA; }
+.nbc__tok--fn { color: #F5F7FA; }
+.nbc__tok--id { color: #C9D1DE; }
+.nbc__tok--punct { color: #8F99AA; }
+
+/* em seções claras os pedaços ficam escuros para continuar legíveis */
+.nbc__tok.is-light { color: #0D1420; }
+.nbc__tok.is-light.nbc__tok--kw { color: #155EE7; }
+.nbc__tok.is-light.nbc__tok--str,
+.nbc__tok.is-light.nbc__tok--num { color: #0B7FB0; }
