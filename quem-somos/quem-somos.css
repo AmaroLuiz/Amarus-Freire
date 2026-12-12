@@ -162,7 +162,7 @@ mark { color: inherit; background: none; }
 }
 
 /* a letra de cartaz: Space Grotesk no peso mais forte, apertada */
-.hero__title,
+.slide__title,
 .team__title,
 .person__name,
 .manifesto__line,
@@ -171,9 +171,8 @@ mark { color: inherit; background: none; }
 .services__title,
 .tile__big,
 .region__title,
-.row__name,
-.cta__title,
-.cta__word {
+.region__name,
+.cta__title {
   font-family: var(--display);
   font-weight: 700;
   letter-spacing: -0.045em;
@@ -585,86 +584,189 @@ mark { color: inherit; background: none; }
 }
 
 /* =================================================================
-   ABERTURA: o AF em pontos, encostado no título enorme
+   ABERTURA: três fotos que se alternam sozinhas, uma barrinha para cada
    ================================================================= */
 .hero {
+  --dur: 6s; /* o script lê data-intervalo do <section> e põe aqui */
   position: relative;
-  min-height: 100svh;
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  padding: 0 var(--m) 28px;
+  height: 100svh;
+  min-height: 560px;
   overflow: clip;
   background: var(--night);
   color: var(--paper);
 }
+.hero__kicker {
+  position: absolute;
+  z-index: 3;
+  left: var(--m);
+  top: max(13svh, 96px);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: rgba(245, 247, 250, 0.82);
+}
 
-.hero__canvas {
+.hero__slides { position: absolute; inset: 0; }
+.slide {
   position: absolute;
   inset: 0;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 900ms var(--ease-out), visibility 0s linear 900ms;
+}
+.slide.is-on {
   z-index: 1;
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 900ms var(--ease-out);
+}
+.slide__pic,
+.slide__pic picture,
+.slide__pic img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  pointer-events: none;
 }
-
-/* a caixa do logo: o canvas desenha o AF exatamente aqui.
-   Sem JavaScript, é o próprio logo desenhado que aparece. */
-.hero__mark {
+.slide__pic img { object-fit: cover; }
+/* escurece o topo (menu) e a base (texto), para as letras lerem em qualquer foto */
+.slide__pic::after {
+  content: "";
   position: absolute;
-  z-index: 1;
-  right: 8vw;
-  top: 29svh;
-  width: min(45vw, 74svh);
-  aspect-ratio: 711 / 616;
-  height: auto;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(3, 6, 11, 0.6) 0%, rgba(3, 6, 11, 0) 28%, rgba(3, 6, 11, 0.1) 48%, rgba(3, 6, 11, 0.9) 100%);
 }
-.af-live .hero__mark,
-.motion .hero__mark { visibility: hidden; }
-/* se o canvas não puder desenhar, o desenho chapado volta */
-.af-falhou .hero__mark { visibility: visible; }
-/* sem JavaScript, o desenho chapado fica um pouco abaixo do título */
-html:not(.js) .hero__mark { top: 42svh; width: min(36vw, 60svh); }
+/* a foto da vez se afasta devagar enquanto está na tela */
+@media (prefers-reduced-motion: no-preference) {
+  .slide.is-on .slide__pic img { animation: slide-afasta calc(var(--dur) + 1.5s) linear both; }
+  .hero.is-paused .slide.is-on .slide__pic img { animation-play-state: paused; }
+}
+@keyframes slide-afasta {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
 
-.hero__title {
-  position: relative;
+.slide__text {
+  position: absolute;
   z-index: 2;
-  padding-top: max(15svh, 104px);
-  font-size: var(--fs-poster);
-  pointer-events: none;
+  left: var(--m);
+  right: var(--m);
+  bottom: clamp(104px, 14svh, 140px);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--g);
+  align-items: end;
 }
-.hero__title .line--b { text-align: right; }
-
-.hero__base {
-  position: relative;
-  z-index: 2;
-  grid-row: 3;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 32px;
-}
-.hero__lede {
-  max-width: 26ch;
-  font-size: var(--fs-state);
-  line-height: 1.3;
+.slide__n {
+  grid-column: 1 / -1;
+  margin-bottom: 14px;
   font-weight: 500;
+  color: var(--sky);
+  font-variant-numeric: tabular-nums;
+}
+.slide__title {
+  grid-column: 1 / 9;
+  font-size: min(7.6vw, 13svh);
+}
+.slide__lede {
+  grid-column: 9 / -1;
+  max-width: 32ch;
+  padding-bottom: 0.3em;
+  font-size: var(--fs-state);
+  line-height: 1.32;
+  font-weight: 500;
+}
+
+/* a base: as barrinhas (uma por foto), o pausar e o WhatsApp */
+.hero__base {
+  position: absolute;
+  z-index: 3;
+  left: var(--m);
+  right: var(--m);
+  bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.hero__steps {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 0;
+  color: rgba(245, 247, 250, 0.6);
+  text-align: left;
+  transition: color var(--t-hover) ease;
+}
+.step__bar {
+  display: block;
+  height: 3px;
+  overflow: hidden;
+  background: rgba(245, 247, 250, 0.25);
+}
+.step__fill {
+  display: block;
+  height: 100%;
+  background: var(--paper);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.step.is-done .step__fill { transform: scaleX(1); }
+.step.is-on { color: var(--paper); }
+.step.is-on .step__fill { animation: step-enche var(--dur) linear forwards; }
+.hero.is-paused .step.is-on .step__fill { animation-play-state: paused; }
+@keyframes step-enche {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.step__label { font-size: 14px; font-weight: 500; line-height: 1.3; }
+.step:focus-visible { outline-offset: 4px; outline-color: var(--paper); }
+@media (hover: hover) and (pointer: fine) {
+  .step:hover { color: var(--paper); }
+}
+
+.hero__pause {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(245, 247, 250, 0.35);
+  color: var(--paper);
+  transition: background-color var(--t-hover) ease, border-color var(--t-hover) ease;
+}
+.hero__pause svg { width: 18px; height: 18px; fill: currentColor; }
+.hero__play-i { display: none; }
+.hero__pause[aria-pressed="true"] .hero__pause-i { display: none; }
+.hero__pause[aria-pressed="true"] .hero__play-i { display: inline; }
+.hero__pause:focus-visible { outline-color: var(--paper); }
+@media (hover: hover) and (pointer: fine) {
+  .hero__pause:hover { background: rgba(245, 247, 250, 0.12); border-color: var(--paper); }
 }
 .hero__cta { flex: none; }
 
+/* sem JavaScript, fica a primeira foto, sem barrinhas */
+html:not(.js) .hero__steps,
+html:not(.js) .hero__pause { visibility: hidden; }
+
+@media (max-width: 900px) {
+  .slide__title,
+  .slide__lede { grid-column: 1 / -1; }
+  .slide__lede { margin-top: 18px; }
+}
 @media (max-width: 767px) {
-  .hero { padding-bottom: 20px; }
-  .hero__title { padding-top: max(14svh, 96px); }
-  .hero__title .line--b { text-align: left; }
-  .hero__mark {
-    right: auto;
-    left: 50%;
-    top: 32svh;
-    width: min(94vw, 50svh);
-    transform: translateX(-50%);
-  }
-  .hero__base { display: block; }
-  .hero__lede { max-width: 30ch; }
-  .hero__cta { display: flex; width: 100%; margin-top: 20px; }
+  .slide__text { bottom: 168px; }
+  .slide__title { font-size: 13vw; }
+  .hero__base { flex-wrap: wrap; bottom: 18px; gap: 10px 12px; }
+  .hero__steps { flex: 1 1 0; gap: 6px; }
+  .step__label { display: none; }
+  .hero__pause { width: 44px; height: 44px; }
+  .hero__cta { flex: 1 1 100%; }
 }
 
 /* =================================================================
@@ -767,26 +869,18 @@ html:not(.js) .hero__mark { top: 42svh; width: min(36vw, 60svh); }
 .person--left .person__text { grid-column: 6 / -1; grid-row: 1; }
 .person--left .person__bar { margin-right: calc(-1 * var(--m)); margin-left: calc(-1 * var(--g)); }
 
-/* o mascote: menor, a foto entra pela direita */
-.person--small { padding-left: var(--m); }
-.person--small .person__photo { grid-column: 10 / -1; grid-row: 1; }
-.person--small .person__text { grid-column: 1 / 10; grid-row: 1; padding-bottom: clamp(48px, 6vw, 96px); justify-content: center; padding-top: clamp(48px, 6vw, 96px); }
-.person--small .person__name { font-size: var(--fs-head); }
 
 .person__bar { min-height: clamp(120px, 13vw, 200px); }
 
 @media (max-width: 900px) {
   .person,
   .person--right,
-  .person--left,
-  .person--small {
+  .person--left {
     display: block;
     padding: 0;
   }
   .person__photo { width: 100%; }
-  .person--small .person__photo { width: 62%; margin-left: auto; }
   .person__text { padding: 28px var(--m) 0; }
-  .person--small .person__text { padding: 28px var(--m) 56px; }
   .person__bar,
   .person--right .person__bar,
   .person--left .person__bar {
@@ -1085,190 +1179,333 @@ html:not(.js) .hero__mark { top: 42svh; width: min(36vw, 60svh); }
 }
 
 /* =================================================================
-   GOIOERÊ E REGIÃO: a cidade grande na tela, as cidades em linhas
+   GOIOERÊ E REGIÃO: o mapa no meio; ao rolar, as cidades acendem
+   da mais perto para a mais longe
    ================================================================= */
-.region__view {
-  position: relative;
+.region { padding-top: var(--section); }
+.region__head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--g);
+  align-items: end;
+  padding: 0 var(--m);
 }
-.region__photo {
-  position: relative;
-  height: min(92svh, 64vw);
-  overflow: hidden;
-}
-.region__photo picture,
-.region__img {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.region__img {
-  object-fit: cover;
-  object-position: 50% 55%;
-  transform-origin: 50% 60%;
-}
-.region__bar {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: min(58vw, 860px);
-  padding: clamp(28px, 3vw, 48px) var(--m) clamp(28px, 3vw, 44px);
-}
-.region__title { font-size: var(--fs-head); }
+.region__title { grid-column: 1 / 8; font-size: var(--fs-head); }
 .region__lede {
-  margin-top: 20px;
-  max-width: 34ch;
+  grid-column: 8 / -1;
+  max-width: 36ch;
   font-size: var(--fs-state);
   line-height: 1.32;
   font-weight: 500;
 }
-.region__hint {
-  padding: clamp(56px, 6vw, 96px) var(--m) 24px;
+
+/* o palco: nome da cidade | mapa | legenda. Com movimento, ele segura a tela
+   enquanto a página desce (a altura do trilho é posta pelo script) */
+.region__track { position: relative; }
+.region__stage {
+  display: grid;
+  /* a coluna do mapa: quadrada, no máximo 44% da largura e o que couber na altura */
+  grid-template-columns: minmax(230px, 1fr) min(44vw, calc(100svh - 170px)) minmax(140px, 1fr);
+  align-items: center;
+  gap: clamp(20px, 3vw, 56px);
+  height: 100svh;
+  min-height: 560px;
+  padding: clamp(80px, 10svh, 112px) var(--m) clamp(24px, 4svh, 48px);
+}
+.motion .region[data-ready] .region__stage {
+  position: sticky;
+  top: 0;
+}
+.region__now,
+.region__legend { position: relative; z-index: 1; }
+
+.region__count {
   font-weight: 500;
   color: var(--grey);
+  font-variant-numeric: tabular-nums;
 }
-
-/* as cidades: linhas inteiras, em dois tons, todas do mesmo tamanho */
-.rows { padding-top: clamp(56px, 6vw, 96px); }
-.rows__item { position: relative; }
-.rows__item:nth-child(odd) { background: var(--surface-1); }
-.rows__item:nth-child(even) { background: var(--surface-2); }
-.row {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-  width: 100%;
-  min-height: clamp(88px, 10vw, 156px);
-  padding: 0 var(--m) clamp(18px, 1.8vw, 28px);
-  color: var(--paper);
-  transition: background-color var(--t-hover) ease;
-}
-.row__name {
-  font-size: var(--fs-word);
+.region__name {
+  margin-top: 14px;
+  font-size: clamp(28px, 3.2vw, 68px);
   line-height: 0.95;
-  transition: transform var(--t-ui) var(--ease-out);
 }
-.row__note {
-  flex: none;
-  font-size: var(--fs-body);
+.region__name > span { display: block; }
+.region__note {
+  min-height: 1.4em;
+  margin-top: 18px;
+  font-size: var(--fs-state);
   font-weight: 500;
-  color: var(--grey);
-  padding-bottom: 0.2em;
+  color: var(--sky);
 }
-.row:focus-visible { outline-offset: -4px; outline-color: var(--paper); }
-.row[aria-pressed="true"] { background: var(--blue); }
-.row[aria-pressed="true"] .row__note { color: var(--paper); }
-.row:active .row__name { transform: translateX(6px); }
 
-/* a foto redonda no fim da linha de Goioerê */
-.row__pic {
-  position: absolute;
-  right: var(--m);
-  top: 50%;
-  width: clamp(72px, 8vw, 124px);
+.region__map {
+  width: 100%;
   aspect-ratio: 1;
-  transform: translateY(-50%);
+  justify-self: center;
+}
+.region__map svg {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  /* as bordas do recorte somem no fundo escuro */
+  -webkit-mask-image: radial-gradient(closest-side, #000 80%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 80%, transparent 100%);
+}
+.region__shapes path {
+  fill: var(--surface-2);
+  stroke: var(--night);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  transition: fill 400ms var(--ease-out);
+}
+/* as cidades atendidas, em quatro estados: atendida, já vista, a da vez e a escolhida */
+.region__shapes [data-map-city] { fill: #1C2C4E; cursor: pointer; }
+.region__shapes [data-map-city].is-seen { fill: #24407C; }
+.region__shapes [data-map-city].is-active { fill: var(--blue); transition-duration: 120ms; }
+.region__shapes [data-map-city].is-picked { fill: var(--sky); }
+@media (hover: hover) and (pointer: fine) {
+  .region__shapes [data-map-city]:not(.is-active):not(.is-picked):hover { fill: #2D4E94; }
+}
+/* sem JavaScript, as cidades atendidas já aparecem em azul */
+html:not(.js) .region__shapes [data-map-city] { fill: #24407C; }
+
+/* o raio de 70 km e a casa (o centro de Goioerê) */
+.region__ring {
+  fill: none;
+  stroke: var(--sky);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 7;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.8;
   pointer-events: none;
 }
-.row__pic img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
-.rows__item:first-child .row__note { margin-right: calc(clamp(72px, 8vw, 124px) + 24px); }
-
-@media (hover: hover) and (pointer: fine) {
-  .rows:hover .rows__item .row__name { opacity: 0.55; }
-  .rows .rows__item:hover .row__name { opacity: 1; transform: translateX(12px); }
-  .rows .row__name { transition: transform var(--t-ui) var(--ease-out), opacity var(--t-hover) ease; }
+.region__home {
+  fill: var(--paper);
+  stroke: var(--night);
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
 }
 
-@media (max-width: 767px) {
-  .region__photo { height: auto; aspect-ratio: 4 / 5; }
-  .region__bar { position: relative; width: 100%; }
-  .row { min-height: 84px; padding-bottom: 18px; }
-  .row__note { font-size: 14px; }
-  .row__pic { width: 56px; }
-  .rows__item:first-child .row__note { margin-right: 72px; }
+.region__legend {
+  justify-self: end;
+  display: grid;
+  gap: 14px;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--grey);
+}
+.region__legend li { display: flex; align-items: center; gap: 12px; }
+.region__key { flex: none; width: 22px; height: 14px; }
+.region__key--now { background: var(--blue); }
+.region__key--on { background: #24407C; }
+.region__key--ring { height: 0; border-top: 2px dashed var(--sky); }
+
+/* todas as cidades, para tocar (e para quem não vê o mapa) */
+.region__all { padding: clamp(40px, 5vw, 80px) var(--m) clamp(48px, 6vw, 96px); }
+.region__all-title {
+  margin-bottom: 20px;
+  font-size: var(--fs-state);
+  font-weight: 500;
+}
+.region__cities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.city {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 14px;
+  background: var(--surface-2);
+  color: var(--paper);
+  transition: background-color var(--t-hover) ease, color var(--t-hover) ease;
+}
+.city__name {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(15px, 1.2vw, 19px);
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+.city__note { font-size: 13px; font-weight: 500; color: var(--grey); }
+.city[aria-pressed="true"] { background: var(--blue); }
+.city[aria-pressed="true"] .city__note { color: var(--paper); }
+.city:active { transform: scale(0.97); }
+.city:focus-visible { outline-offset: 2px; outline-color: var(--paper); }
+@media (hover: hover) and (pointer: fine) {
+  .city:hover { background: #1C2C4E; }
+  .city[aria-pressed="true"]:hover { background: var(--blue); }
+}
+
+/* o telefone, numa faixa inteira no fim */
+@media (max-width: 900px) {
+  .region__title,
+  .region__lede { grid-column: 1 / -1; }
+  .region__lede { margin-top: 24px; }
+  .region__stage {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 14px;
+    min-height: 520px;
+    padding-top: 92px;
+    padding-bottom: 20px;
+  }
+  .region__name { font-size: clamp(32px, 9vw, 60px); margin-top: 6px; }
+  .region__note { margin-top: 8px; font-size: 17px; }
+  .region__map { width: auto; height: 100%; max-width: 100%; }
+  .region__legend { justify-self: start; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; }
+  .region__key { width: 16px; height: 10px; }
+  .city { min-height: 40px; padding: 8px 12px; }
 }
 
 /* =================================================================
-   FECHAMENTO: a mensagem pronta e a faixa que manda
+   FECHAMENTO: a conversa de WhatsApp, já escrita.
+   Fundo escuro, para o degradê do rodapé entrar como um fecho, sem
+   duas faixas de azul diferentes encostadas.
    ================================================================= */
-.cta__top {
+.cta {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--g);
-  padding: var(--section) var(--m) clamp(72px, 8vw, 128px);
+  align-items: end;
+  padding: var(--section) var(--m);
 }
-.cta__title { grid-column: 1 / -1; font-size: var(--fs-head); }
-.cta__msg {
-  grid-column: 6 / -1;
-  margin-top: clamp(48px, 6vw, 96px);
-}
-.cta__to {
-  font-weight: 600;
-  color: var(--soft);
-}
-.cta__text {
-  margin-top: 12px;
-  max-width: 36ch;
+.cta__copy { grid-column: 1 / 7; }
+.cta__title { font-size: var(--fs-head); }
+.cta__lede {
+  margin-top: clamp(28px, 3vw, 48px);
+  max-width: 34ch;
   font-size: var(--fs-state);
-  line-height: 1.34;
+  line-height: 1.32;
   font-weight: 500;
+  color: var(--soft);
 }
 .cta__reset {
   margin-top: 20px;
   min-height: 44px;
-  color: var(--soft);
+  color: var(--grey);
 }
 
-/* a faixa inteira é o link */
-.cta__band {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  grid-template-rows: auto 1fr auto;
-  min-height: 62svh;
-  padding: clamp(18px, 1.6vw, 26px) var(--m) 0;
-  overflow: hidden;
+.chat {
+  grid-column: 8 / -1;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-1);
+  border: 1px solid rgba(245, 247, 250, 0.08);
 }
-.cta__next {
-  grid-column: 1;
-  grid-row: 1;
-  max-width: 30ch;
-  font-size: var(--fs-state);
-  line-height: 1.3;
+.chat__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  background: var(--surface-2);
+}
+.chat__avatar {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  padding: 10px;
+  border-radius: 50%;
+  background: var(--blue);
+  object-fit: contain;
+}
+.chat__name {
+  display: block;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.2;
+}
+.chat__status { display: block; font-size: 14px; color: var(--grey); }
+
+.chat__body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 300px;
+  padding: 20px;
+  background-image: radial-gradient(rgba(245, 247, 250, 0.06) 1px, transparent 1.2px);
+  background-size: 18px 18px;
+}
+.chat__day {
+  align-self: center;
+  padding: 4px 10px;
+  font-size: 13px;
+  color: var(--grey);
+  background: var(--surface-2);
+}
+.chat__bubble {
+  max-width: 86%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: var(--fs-body);
+  line-height: 1.45;
+}
+.chat__bubble--in {
+  align-self: flex-start;
+  border-top-left-radius: 2px;
+  background: var(--surface-2);
+}
+.chat__bubble--out {
+  align-self: flex-end;
+  margin-top: auto;
+  padding-bottom: 8px;
+  border-top-right-radius: 2px;
+  background: var(--blue);
+  color: #fff;
+  font-size: clamp(18px, 1.5vw, 22px);
   font-weight: 500;
+  line-height: 1.38;
+  transform-origin: 100% 100%;
 }
-.cta__arrow {
-  grid-column: 2;
-  grid-row: 1;
-  width: 48px;
-  height: 48px;
+.chat__text { quotes: none; }
+.chat__time {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.78);
+}
+.chat__time svg { width: 17px; height: 12px; color: #BFD3FF; }
+
+.chat__send {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 68px;
+  padding: 0 22px;
+  background: var(--paper);
+  color: var(--night);
+  font-weight: 600;
+  font-size: var(--fs-body);
+  transition: background-color var(--t-hover) ease, color var(--t-hover) ease;
+}
+.chat__arrow {
+  flex: none;
+  width: 26px;
+  height: 26px;
   transition: transform var(--t-ui) var(--ease-out);
 }
-.cta__word {
-  grid-column: 1 / -1;
-  grid-row: 3;
-  font-size: 26.5vw;
-  line-height: 0.76;
-  letter-spacing: -0.06em;
-  margin-left: -0.04em;
-  padding-bottom: 0;
-  margin-bottom: 0;
-  height: 0.74em;
-}
-/* passar a mão: a faixa e a palavra trocam de cor na hora */
-.cta__band:hover,
-.cta__band:focus-visible { background: var(--paper); color: var(--blue); }
-.cta__band:focus-visible { outline: 4px solid var(--night); outline-offset: -8px; }
+.chat__send:active { background: var(--sky); }
+.chat__send:focus-visible { outline-offset: -5px; outline-color: var(--blue); }
 @media (hover: hover) and (pointer: fine) {
-  .cta__band:hover .cta__arrow { transform: translate(6px, -6px); }
+  .chat__send:hover { background: var(--blue); color: #fff; }
+  .chat__send:hover .chat__arrow { transform: translateX(5px); }
 }
 
-@media (max-width: 767px) {
-  .cta__msg { grid-column: 1 / -1; }
-  .cta__band { min-height: 46svh; }
-  .cta__next { font-size: 17px; }
-  .cta__arrow { width: 32px; height: 32px; }
+@media (max-width: 900px) {
+  .cta__copy,
+  .chat { grid-column: 1 / -1; }
+  .chat { margin-top: clamp(40px, 8vw, 64px); }
+  .chat__body { min-height: 260px; padding: 16px; }
 }
 
 /* =================================================================
@@ -1297,9 +1534,5 @@ html:not(.js) .site-footer__cta-line2 { opacity: 1; transform: none; }
    ================================================================= */
 .motion [data-rise] { opacity: 0; transform: translateY(24px); }
 .motion .line > [data-line] { transform: translateY(105%); }
-/* o título da abertura já nasce no lugar (por baixo da tela de carregamento); só desliza de lado */
-.motion .hero__title .line > [data-line] { transform: none; }
 .motion [data-shutter] { clip-path: inset(0 0 100% 0); }
 .motion .tile { opacity: 0; transform: translateY(40px); }
-.motion .rows__item { clip-path: inset(0 100% 0 0); }
-.motion .region__bar { clip-path: inset(100% 0 0 0); }

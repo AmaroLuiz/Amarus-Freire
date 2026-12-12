@@ -1,11 +1,12 @@
 /* =================================================================
    /quem-somos: Amarus Freire
    1. A equipe: nomes, links diretos e o tamanho dos nomes
-   2. A mensagem do WhatsApp que se monta pelo caminho
-   3. O AF em pontos (canvas), que reage ao mouse, ao dedo e à inclinação
-   4. Rodapé (frases e ano)
-   5. Google Analytics: evento "click_whatsapp"
-   6. Movimento (GSAP + ScrollTrigger, os mesmos da página inicial)
+   2. A mensagem do WhatsApp que se monta pelo caminho (e a conversa do fim)
+   3. A abertura: três fotos que se trocam sozinhas
+   4. O mapa da região: uma cidade por vez
+   5. Rodapé (frases e ano)
+   6. Google Analytics: evento "click_whatsapp"
+   7. Movimento (GSAP + ScrollTrigger, os mesmos da página inicial)
    ================================================================= */
 (function () {
   'use strict';
@@ -14,6 +15,7 @@
   var WA = 'https://wa.me/5544920011084';
   var MENSAGEM_PADRAO = 'Olá! Vi a página Quem somos da Amarus Freire e quero conversar sobre um projeto para a minha empresa.';
   var parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var comMouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
   var $ = function (s, ctx) { return [].slice.call((ctx || document).querySelectorAll(s)); };
 
   /* -----------------------------------------------------------------
@@ -66,7 +68,7 @@
       var nome = s.textContent.replace(/[ \t\r\n]+/g, ' ').trim();
       var palavras = nome.split(' ');
       var escolhido = degraus[2];
-      for (var d = h.closest('.person--small') ? 2 : 0; d < degraus.length; d++) {
+      for (var d = 0; d < degraus.length; d++) {
         var tam = degraus[d];
         var cabe = largura(nome, tam) <= coluna;
         /* em duas linhas, só a partir do tamanho de cartaz */
@@ -83,8 +85,8 @@
 
   /* -----------------------------------------------------------------
      2. A MENSAGEM
-     O visitante toca nos serviços (Serviços) e na cidade (Região);
-     o fechamento mostra a mensagem pronta, endereçada a quem faz.
+     O visitante toca nos serviços (Serviços) e na cidade (mapa);
+     o fechamento mostra a conversa com a mensagem pronta, para quem faz.
      ----------------------------------------------------------------- */
   var estado = { servicos: [], cidade: null };
 
@@ -92,26 +94,24 @@
     texto: document.querySelector('[data-msg-text]'),
     para: document.querySelector('[data-msg-to]'),
     proximo: document.querySelector('[data-msg-next]'),
-    palavra: document.querySelector('[data-msg-word]'),
-    botao: document.querySelector('[data-msg-button]'),
+    balao: document.querySelector('[data-msg-bubble]'),
+    hora: document.querySelector('[data-chat-time]'),
     limpar: document.querySelector('[data-reset]'),
     status: document.querySelector('[data-status-text]'),
     statusLink: document.querySelector('[data-status-link]'),
     links: $('[data-msg-link]'),
     servicos: $('.tile--svc'),
-    cidades: $('[data-city]')
+    cidades: $('[data-city]'),
+    noMapa: $('[data-map-city]')
   };
 
-  /* a palavra da faixa ocupa a largura toda, sem passar de 26,5% da tela */
-  function ajustarPalavra() {
-    if (!el.palavra || !el.botao) return;
-    var caixa = el.palavra.parentNode;
-    var cs = getComputedStyle(el.botao);
-    var livre = el.botao.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    var porPx = largura(el.palavra.textContent, 100, -0.06) / 100;
-    if (!livre || !porPx) return;
-    caixa.style.fontSize = Math.floor(Math.min(window.innerWidth * 0.265, livre * 0.98 / porPx)) + 'px';
+  /* a hora do balão é a de agora, como numa conversa de verdade */
+  function marcarHora() {
+    if (!el.hora) return;
+    var d = new Date();
+    el.hora.textContent = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
   }
+  marcarHora();
 
   function juntar(lista) {
     if (lista.length < 2) return lista.join('');
@@ -138,28 +138,25 @@
     return { texto: texto, para: para, nomes: nomes };
   }
 
+  var primeira = true;
   function atualizar() {
     var m = montar();
     var href = WA + '?text=' + encodeURIComponent(m.texto);
     el.links.forEach(function (a) { a.href = href; });
 
     var escolheu = estado.servicos.length || estado.cidade;
-    if (el.texto) el.texto.textContent = m.texto;
-    if (el.para) el.para.textContent = m.para ? 'Sua mensagem para ' + m.para + ':' : (escolheu ? 'Sua mensagem:' : 'Mensagem pronta:');
-    if (el.proximo) el.proximo.textContent = m.para ? 'Mandar para ' + m.para + ' no WhatsApp, com a mensagem pronta.' : 'Abre o WhatsApp com essa mensagem pronta.';
-    if (el.limpar) el.limpar.hidden = !escolheu;
-
-    /* a palavra enorme da faixa vira o nome de quem vai receber */
-    if (el.palavra) {
-      var nova = m.nomes.length === 1 ? m.nomes[0] : (m.nomes.length > 1 ? 'Equipe' : 'Mandar');
-      if (el.palavra.textContent !== nova) {
-        el.palavra.textContent = nova;
-        ajustarPalavra();
-        if (window.gsap && root.classList.contains('motion-ready')) {
-          window.gsap.fromTo(el.palavra, { yPercent: 105 }, { yPercent: 0, duration: 0.7, ease: 'expo.out', overwrite: true });
-        }
+    if (el.texto && el.texto.textContent !== m.texto) {
+      el.texto.textContent = m.texto;
+      marcarHora();
+      /* o balão "chega" de novo quando a mensagem muda */
+      if (!primeira && el.balao && window.gsap && !parado) {
+        window.gsap.fromTo(el.balao, { scale: 0.92, opacity: 0.4 }, { scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(2)', overwrite: true });
       }
     }
+    /* o topo da conversa mostra com quem a pessoa vai falar */
+    if (el.para) el.para.textContent = m.nomes.length === 1 ? m.nomes[0] + ', da Amarus Freire' : 'Amarus Freire';
+    if (el.proximo) el.proximo.textContent = m.para ? 'Mandar para ' + m.para + ' no WhatsApp' : 'Enviar no WhatsApp';
+    if (el.limpar) el.limpar.hidden = !escolheu;
 
     var n = estado.servicos.length;
     if (el.status) {
@@ -168,6 +165,7 @@
         : (n === 1 ? '1 serviço na sua mensagem' : n + ' serviços na sua mensagem') + (m.para ? ', para ' + m.para + '.' : '.');
     }
     if (el.statusLink) el.statusLink.hidden = !escolheu;
+    primeira = false;
   }
 
   function marcarServico(li, on) {
@@ -191,20 +189,31 @@
     });
   });
 
+  /* a cidade escolhida: a lista e o mapa mostram a mesma */
+  function marcarCidades() {
+    el.cidades.forEach(function (b) {
+      var on = b.getAttribute('data-city') === estado.cidade;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var n = b.querySelector('[data-city-note]');
+      if (n) n.textContent = on ? 'sua cidade, já na mensagem' : (n.getAttribute('data-original') || '');
+    });
+    el.noMapa.forEach(function (p) {
+      p.classList.toggle('is-picked', p.getAttribute('data-map-city') === estado.cidade);
+    });
+  }
+  function escolherCidade(cidade) {
+    estado.cidade = estado.cidade === cidade ? null : cidade;
+    marcarCidades();
+    atualizar();
+  }
   el.cidades.forEach(function (btn) {
     var nota = btn.querySelector('[data-city-note]');
     if (nota) nota.setAttribute('data-original', nota.textContent);
-    btn.addEventListener('click', function () {
-      var cidade = btn.getAttribute('data-city');
-      estado.cidade = estado.cidade === cidade ? null : cidade;
-      el.cidades.forEach(function (b) {
-        var on = b.getAttribute('data-city') === estado.cidade;
-        b.setAttribute('aria-pressed', on ? 'true' : 'false');
-        var n = b.querySelector('[data-city-note]');
-        if (n) n.textContent = on ? 'sua cidade' : (n.getAttribute('data-original') || '');
-      });
-      atualizar();
-    });
+    btn.addEventListener('click', function () { escolherCidade(btn.getAttribute('data-city')); });
+  });
+  /* tocar na cidade, no próprio mapa, faz o mesmo que tocar na lista */
+  el.noMapa.forEach(function (p) {
+    p.addEventListener('click', function () { escolherCidade(p.getAttribute('data-map-city')); });
   });
 
   if (el.limpar) {
@@ -212,11 +221,7 @@
       estado.servicos = [];
       estado.cidade = null;
       el.servicos.forEach(function (li) { marcarServico(li, false); });
-      el.cidades.forEach(function (b) {
-        b.setAttribute('aria-pressed', 'false');
-        var n = b.querySelector('[data-city-note]');
-        if (n) n.textContent = n.getAttribute('data-original') || '';
-      });
+      marcarCidades();
       atualizar();
     });
   }
@@ -232,343 +237,148 @@
   }
 
   /* -----------------------------------------------------------------
-     3. O AF EM PONTOS
-     Os pontos são tirados do próprio desenho do logo (o <svg> da
-     abertura), em duas camadas com profundidade, e ligados como a
-     constelação da página inicial. O mouse afasta os pontos e gira o
-     logo; no celular, o dedo e a inclinação do aparelho fazem o mesmo.
-     Ao rolar, o AF se desfaz de volta na constelação.
+     3. A ABERTURA
+     Três fotos que se trocam sozinhas. Quem marca o tempo é a barrinha
+     da foto da vez (uma animação de CSS com a duração de data-intervalo):
+     quando ela enche, entra a próxima. Pausar, sair da tela ou trocar de
+     aba congela a barrinha; quem pediu menos movimento começa pausado.
      ----------------------------------------------------------------- */
-  var af = (function () {
-    var canvas = document.querySelector('[data-af]');
-    var caixa = document.querySelector('[data-af-box]');
-    var hero = document.querySelector('.hero');
-    if (!canvas || !caixa || !hero || !canvas.getContext || typeof Path2D === 'undefined') return null;
-    var ctx = canvas.getContext('2d');
-    if (!ctx) return null;
-    var tracos = caixa.querySelectorAll('path');
-    if (tracos.length < 2) return null;
+  var abertura = (function () {
+    var hero = document.querySelector('[data-slides]');
+    if (!hero) return null;
+    var fotos = $('[data-slide]', hero);
+    var passos = $('[data-go]', hero);
+    var pausa = hero.querySelector('[data-pause]');
+    var segundos = parseFloat(hero.getAttribute('data-intervalo')) || 6;
+    hero.style.setProperty('--dur', segundos + 's');
+    var atual = 0, pausado = parado, fora = false;
+    /* o relógio só começa quando a tela de carregamento sai */
+    var esperando = !!document.getElementById('preloader');
+    if (esperando) window.addEventListener('preloader:done', function () { esperando = false; mostrar(0, false); marcarPausa(); }, { once: true });
 
-    var toque = matchMedia('(pointer: coarse)').matches;
-    var celular = toque || window.innerWidth < 768;
-    var N = celular ? 680 : 1500;
-    var VIZ = celular ? 0.068 : 0.046;   /* raio das ligações, em alturas do logo */
-    var PROF = 0.075;                     /* meia espessura do logo */
-    var F = 2.4;                          /* distância da câmera */
-
-    var mx = new Float32Array(N), my = new Float32Array(N), mz = new Float32Array(N);
-    var pc = new Uint8Array(N), cor = new Uint8Array(N);
-    var sx = new Float32Array(N), sy = new Float32Array(N);
-    var atraso = new Float32Array(N), raio = new Float32Array(N);
-    var ox = new Float32Array(N), oy = new Float32Array(N), vx = new Float32Array(N), vy = new Float32Array(N);
-    var X = new Float32Array(N), Y = new Float32Array(N), K = new Float32Array(N);
-    var pares = new Uint16Array(0);
-
-    /* --- 1º passo: os pontos, tirados do próprio desenho do logo --- */
-    function amostrar() {
-      var VBX = 152, VBY = 170, VBW = 711, VBH = 616;
-      var ah = 150, esc = ah / VBH, aw = Math.ceil(VBW * esc);
-      var off = document.createElement('canvas');
-      off.width = aw; off.height = ah;
-      var o = off.getContext('2d', { willReadFrequently: true });
-      o.setTransform(esc, 0, 0, esc, -VBX * esc, -VBY * esc);
-      o.fillStyle = '#ff0000'; o.fill(new Path2D(tracos[0].getAttribute('d')));
-      o.fillStyle = '#00ff00'; o.fill(new Path2D(tracos[1].getAttribute('d')));
-      var px = o.getImageData(0, 0, aw, ah).data;
-      /* um mapa de peças (0 vazio, 1 a peça clara, 2 o triângulo azul) */
-      var total = aw * ah, mapa = new Uint8Array(total), i, q;
-      for (i = 0, q = 0; i < total; i++, q += 4) if (px[q + 3] >= 140) mapa[i] = px[q] > px[q + 1] ? 1 : 2;
-      /* borda: o vizinho é vazio ou da outra peça (o desenho tem folga nas margens) */
-      var miolo = [], borda = [];
-      for (var y = 1; y < ah - 1; y++) {
-        for (var x = 1, k = y * aw + 1; x < aw - 1; x++, k++) {
-          var p = mapa[k];
-          if (!p) continue;
-          if (mapa[k + 1] !== p || mapa[k - 1] !== p || mapa[k + aw] !== p || mapa[k - aw] !== p) borda.push(x, y, p);
-          else miolo.push(x, y, p);
-        }
-      }
-      var nBorda = Math.round(N * 0.4);
-      for (i = 0; i < N; i++) {
-        var deBorda = i < nBorda;
-        var fonte = deBorda ? borda : miolo;
-        var j = Math.floor(Math.random() * (fonte.length / 3)) * 3;
-        var qx = fonte[j] + Math.random() - 0.5, qy = fonte[j + 1] + Math.random() - 0.5;
-        q = fonte[j + 2];
-        mx[i] = (qx - aw / 2) / ah;
-        my[i] = (qy - ah / 2) / ah;
-        var zoff = q === 2 ? -0.07 : 0.0;     /* o triângulo azul fica na frente */
-        mz[i] = (deBorda ? (Math.random() * 2 - 1) * PROF : (Math.random() < 0.5 ? -PROF : PROF)) + zoff;
-        pc[i] = q;
-        cor[i] = q === 2 ? (Math.random() < 0.55 ? 2 : 3) : 1;
-        sx[i] = Math.random();
-        sy[i] = Math.random();
-        atraso[i] = Math.random() * 0.55 + (my[i] + 0.5) * 0.35;
-        raio[i] = (deBorda ? 1.15 : 0.9) + Math.random() * 0.75;
+    function marcarPausa() {
+      var parada = pausado || fora || esperando || document.hidden;
+      hero.classList.toggle('is-paused', parada);
+      if (pausa) {
+        pausa.setAttribute('aria-pressed', pausado ? 'true' : 'false');
+        pausa.setAttribute('aria-label', pausado ? 'Continuar a troca das fotos' : 'Pausar a troca das fotos');
       }
     }
 
-    /* --- 2º passo: as ligações, entre vizinhos próximos (grade de busca) --- */
-    function ligar() {
-      var grade = {}, cel = VIZ, i, t;
-      /* chave numérica da célula (as coordenadas do logo ficam bem dentro de ±50 células) */
-      var chave = function (a, b, c) { return (a + 50) * 10000 + (b + 50) * 100 + (c + 50); };
-      for (i = 0; i < N; i++) {
-        var k = chave(Math.floor(mx[i] / cel), Math.floor(my[i] / cel), Math.floor(mz[i] / cel));
-        (grade[k] || (grade[k] = [])).push(i);
-      }
-      var lista2 = [];
-      var LIG = celular ? 2 : 3;
-      var perto = [];
-      for (i = 0; i < N; i++) {
-        var gx = Math.floor(mx[i] / cel), gy = Math.floor(my[i] / cel), gz = Math.floor(mz[i] / cel);
-        perto.length = 0;
-        for (var a = -1; a <= 1; a++) for (var bb = -1; bb <= 1; bb++) for (var c = -1; c <= 1; c++) {
-          var lista = grade[chave(gx + a, gy + bb, gz + c)];
-          if (!lista) continue;
-          for (t = 0; t < lista.length; t++) {
-            var jj = lista[t];
-            if (jj <= i || pc[jj] !== pc[i]) continue;
-            var dx = mx[i] - mx[jj], dy = my[i] - my[jj], dz = mz[i] - mz[jj];
-            var d2 = dx * dx + dy * dy + dz * dz;
-            if (d2 < VIZ * VIZ) perto.push(d2, jj);
-          }
-        }
-        var usados = 0;
-        while (perto.length && usados < LIG) {
-          var menor = 0;
-          for (t = 2; t < perto.length; t += 2) if (perto[t] < perto[menor]) menor = t;
-          lista2.push(i, perto[menor + 1]);
-          perto.splice(menor, 2);
-          usados++;
-        }
-      }
-      pares = new Uint16Array(lista2);
+    /* a entrada do texto da foto: o título sobe linha por linha, a frase chega */
+    function entrar(foto) {
+      var gsap = window.gsap;
+      if (!gsap || !root.classList.contains('motion')) return;
+      gsap.fromTo($('[data-line]', foto), { y: 0, yPercent: 105 }, { yPercent: 0, duration: 1, ease: 'expo.out', stagger: 0.1, delay: 0.15, overwrite: true });
+      gsap.fromTo($('[data-rise]', foto), { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'expo.out', delay: 0.4, overwrite: true });
     }
 
-    /* --- a constelação de fundo, a mesma da página inicial --- */
-    var M = celular ? 26 : 54;
-    var fx = new Float32Array(M), fy = new Float32Array(M), fvx = new Float32Array(M), fvy = new Float32Array(M);
-    for (var i = 0; i < M; i++) {
-      fx[i] = Math.random(); fy[i] = Math.random();
-      fvx[i] = (Math.random() - 0.5) * 0.00012; fvy[i] = (Math.random() - 0.5) * 0.00012;
-    }
-
-    /* --- medidas --- */
-    var W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, celular ? 1.6 : 2);
-    var CX = 0, CY = 0, S = 0;
-    function medir() {
-      var r = hero.getBoundingClientRect();
-      var c = caixa.getBoundingClientRect();
-      W = Math.round(r.width); H = Math.round(r.height);
-      canvas.width = Math.round(W * DPR);
-      canvas.height = Math.round(H * DPR);
-      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-      S = c.height;
-      CX = c.left - r.left + c.width / 2;
-      CY = c.top - r.top + c.height / 2;
-    }
-
-    /* --- mão, dedo e inclinação --- */
-    var mao = { x: -9999, y: -9999, ativa: false, ate: 0 };
-    var giro = { y: 0, x: 0, alvoY: 0, alvoX: 0 };
-    var inclinou = 0;
-    function posicao(cx, cy) {
-      var r = canvas.getBoundingClientRect();
-      mao.x = cx - r.left; mao.y = cy - r.top;
-      mao.ativa = true;
-      giro.alvoY = Math.max(-1, Math.min(1, (mao.x - CX) / (W * 0.5))) * 0.55;
-      giro.alvoX = Math.max(-1, Math.min(1, (mao.y - CY) / (H * 0.5))) * -0.32;
-    }
-    if (!toque) {
-      window.addEventListener('mousemove', function (e) { posicao(e.clientX, e.clientY); acordar(); }, { passive: true });
-      document.addEventListener('mouseleave', function () { mao.ativa = false; giro.alvoX = giro.alvoY = 0; });
-    }
-    hero.addEventListener('touchstart', function (e) { var t = e.touches[0]; if (t) posicao(t.clientX, t.clientY); acordar(); }, { passive: true });
-    hero.addEventListener('touchmove', function (e) { var t = e.touches[0]; if (t) posicao(t.clientX, t.clientY); }, { passive: true });
-    hero.addEventListener('touchend', function () { mao.ate = performance.now() + 350; }, { passive: true });
-
-    function inclinar(e) {
-      if (e.gamma == null) return;
-      inclinou = performance.now();
-      if (mao.ativa) return;
-      giro.alvoY = Math.max(-1, Math.min(1, e.gamma / 28)) * 0.6;
-      giro.alvoX = Math.max(-1, Math.min(1, ((e.beta || 45) - 45) / 30)) * -0.35;
-    }
-    window.addEventListener('deviceorientation', inclinar, { passive: true });
-    /* iPhone: a inclinação só funciona depois que a pessoa toca no logo */
-    if (toque && window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === 'function') {
-      var pediu = false;
-      hero.addEventListener('click', function (e) {
-        if (pediu) return;
-        var c = caixa.getBoundingClientRect();
-        if (e.clientX < c.left || e.clientX > c.right || e.clientY < c.top || e.clientY > c.bottom) return;
-        pediu = true;
-        DeviceOrientationEvent.requestPermission().catch(function () {});
+    function mostrar(i, anima) {
+      i = (i + fotos.length) % fotos.length;
+      atual = i;
+      fotos.forEach(function (f, k) { f.classList.toggle('is-on', k === i); });
+      passos.forEach(function (b, k) {
+        b.classList.toggle('is-on', k === i);
+        b.classList.toggle('is-done', k < i);
+        if (k === i) b.setAttribute('aria-current', 'true');
+        else b.removeAttribute('aria-current');
+        /* recomeça a barrinha do zero */
+        var enche = b.querySelector('.step__fill');
+        enche.style.animation = 'none';
+        void enche.offsetWidth;
+        enche.style.animation = '';
       });
+      /* a foto seguinte já vem carregando, para a troca não piscar */
+      var prox = fotos[(i + 1) % fotos.length].querySelector('img');
+      if (prox && prox.loading === 'lazy') prox.loading = 'eager';
+      if (anima) entrar(fotos[i]);
     }
 
-    /* --- o desenho de cada quadro --- */
-    var inicio = -1, saida = 0, rodando = false, visivel = true, montado = parado;
-    var CORES = ['', '245,247,250', '21,94,231', '110,156,245'];
-
-    function quadro(agora) {
-      rodando = false;
-      if (inicio < 0) inicio = agora;
-      var tempo = (agora - inicio) / 1000;
-      if (mao.ate && agora > mao.ate) { mao.ativa = false; mao.ate = 0; if (performance.now() - inclinou > 1500) giro.alvoX = giro.alvoY = 0; }
-
-      var balanco = parado ? 0 : Math.sin(tempo * 0.5) * 0.2;
-      giro.y += (giro.alvoY + balanco + saida * 1.1 - giro.y) * 0.06;
-      giro.x += (giro.alvoX + (parado ? 0 : Math.sin(tempo * 0.37) * 0.05) - giro.x) * 0.06;
-      var cyR = Math.cos(giro.y), syR = Math.sin(giro.y), cxR = Math.cos(giro.x), sxR = Math.sin(giro.x);
-
-      var sai = saida * saida * (3 - 2 * saida);
-      var RAIO = S * 0.24, R2 = RAIO * RAIO;
-      var montando = false;
-
-      for (var i = 0; i < N; i++) {
-        var x1 = mx[i] * cyR + mz[i] * syR;
-        var z1 = -mx[i] * syR + mz[i] * cyR;
-        var y1 = my[i] * cxR - z1 * sxR;
-        var z2 = my[i] * sxR + z1 * cxR;
-        var k = F / (F + z2);
-        var px1 = CX + x1 * S * k, py1 = CY + y1 * S * k;
-
-        var a = montado ? 1 : Math.max(0, Math.min(1, (tempo - atraso[i]) / 1.5));
-        if (a < 1) montando = true;
-        a = a === 1 ? 1 : 1 - Math.pow(2, -10 * a);
-        var mix = a * (1 - sai);
-        var qx = sx[i] * W, qy = sy[i] * H - sai * H * 0.12;
-        var xx = qx + (px1 - qx) * mix, yy = qy + (py1 - qy) * mix;
-
-        if (!parado) {
-          if (mao.ativa) {
-            var dx = xx - mao.x, dy = yy - mao.y, d2 = dx * dx + dy * dy;
-            if (d2 < R2) {
-              var d = Math.sqrt(d2) || 1, f = 1 - d / RAIO;
-              f = f * f * 2.6;
-              vx[i] += dx / d * f; vy[i] += dy / d * f;
-            }
-          }
-          vx[i] = (vx[i] - ox[i] * 0.045) * 0.88;
-          vy[i] = (vy[i] - oy[i] * 0.045) * 0.88;
-          ox[i] += vx[i]; oy[i] += vy[i];
-        }
-        X[i] = xx + ox[i]; Y[i] = yy + oy[i]; K[i] = k;
-      }
-      if (!montando && !montado) montado = true;
-
-      ctx.clearRect(0, 0, W, H);
-
-      /* fundo: a constelação que anda devagar */
-      var luz = 1 - sai * 0.4;
-      ctx.lineWidth = 1;
-      ctx.strokeStyle = 'rgba(21,94,231,' + (0.16 * luz) + ')';
-      ctx.beginPath();
-      var LD = Math.min(W, H) * 0.2, LD2 = LD * LD;
-      for (i = 0; i < M; i++) {
-        if (!parado) {
-          fx[i] += fvx[i]; fy[i] += fvy[i];
-          if (fx[i] < 0 || fx[i] > 1) fvx[i] *= -1;
-          if (fy[i] < 0 || fy[i] > 1) fvy[i] *= -1;
-        }
-        for (var j = i + 1; j < M; j++) {
-          var ex = (fx[i] - fx[j]) * W, ey = (fy[i] - fy[j]) * H;
-          if (ex * ex + ey * ey < LD2) { ctx.moveTo(fx[i] * W, fy[i] * H); ctx.lineTo(fx[j] * W, fy[j] * H); }
-        }
-      }
-      ctx.stroke();
-      ctx.fillStyle = 'rgba(170,178,192,' + (0.5 * luz) + ')';
-      ctx.beginPath();
-      for (i = 0; i < M; i++) { ctx.moveTo(fx[i] * W + 1.3, fy[i] * H); ctx.arc(fx[i] * W, fy[i] * H, 1.3, 0, 6.2832); }
-      ctx.fill();
-
-      /* as ligações do logo */
-      var fio = Math.max(0, Math.min(1, (tempo - 1.2) / 0.9));
-      if (montado) fio = 1;
-      fio *= (1 - sai);
-      if (fio > 0.01) {
-        for (var peca = 1; peca <= 2; peca++) {
-          ctx.strokeStyle = peca === 1 ? 'rgba(245,247,250,' + (0.13 * fio) + ')' : 'rgba(110,156,245,' + (0.3 * fio) + ')';
-          ctx.beginPath();
-          for (var q = 0; q < pares.length; q += 2) {
-            var p1 = pares[q], p2 = pares[q + 1];
-            if (pc[p1] !== peca) continue;
-            ctx.moveTo(X[p1], Y[p1]); ctx.lineTo(X[p2], Y[p2]);
-          }
-          ctx.stroke();
-        }
-      }
-
-      /* os pontos: três cores, dois brilhos (o que está atrás é mais apagado) */
-      for (var c = 1; c <= 3; c++) {
-        for (var frente = 0; frente <= 1; frente++) {
-          ctx.fillStyle = 'rgba(' + CORES[c] + ',' + ((frente ? 0.95 : 0.5) * luz) + ')';
-          ctx.beginPath();
-          for (i = 0; i < N; i++) {
-            if (cor[i] !== c || (K[i] > 1) !== !!frente) continue;
-            var r = raio[i] * K[i] * (celular ? 1.15 : 1);
-            ctx.moveTo(X[i] + r, Y[i]);
-            ctx.arc(X[i], Y[i], r, 0, 6.2832);
-          }
-          ctx.fill();
-        }
-      }
-
-      if (!parado && visivel && !document.hidden) agendar();
-    }
-
-    function agendar() { if (!rodando) { rodando = true; requestAnimationFrame(quadro); } }
-    function acordar() { if (visivel && !parado) agendar(); }
-
-    /* o preparo é dividido em duas tarefas curtas, feitas enquanto a tela de
-       carregamento ainda está na frente; o desenho começa quando ela sai */
-    var pronto = false, pedido = false, iniciado = false;
-    var depois = window.requestIdleCallback || function (fn) { return setTimeout(fn, 1); };
-    depois(function () {
-      amostrar();
-      setTimeout(function () {
-        ligar();
-        pronto = true;
-        if (pedido) comecar();
-      }, 0);
-    }, { timeout: 1500 });
-    function iniciar() { pedido = true; if (pronto) comecar(); }
-    function comecar() {
-      if (iniciado) return;
-      iniciado = true;
-      medir();
-      root.classList.add('af-live');
-      agendar();
-      new IntersectionObserver(function (e) {
-        visivel = e[0].isIntersecting;
-        if (visivel) agendar();
-      }).observe(hero);
-      document.addEventListener('visibilitychange', function () { if (!document.hidden) acordar(); });
-      var espera;
-      window.addEventListener('resize', function () {
-        clearTimeout(espera);
-        espera = setTimeout(function () { medir(); agendar(); }, 150);
+    passos.forEach(function (b, k) {
+      b.addEventListener('click', function () { mostrar(k, true); });
+      b.querySelector('.step__fill').addEventListener('animationend', function () {
+        if (k === atual) mostrar(atual + 1, true);
       });
+    });
+    if (pausa) pausa.addEventListener('click', function () { pausado = !pausado; marcarPausa(); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) { fora = !e[0].isIntersecting; marcarPausa(); }).observe(hero);
     }
+    document.addEventListener('visibilitychange', marcarPausa);
 
-    return {
-      iniciar: iniciar,
-      /* 0 com a abertura inteira na tela, 1 quando ela já saiu */
-      saida: function (v) { saida = v; if (parado) return; acordar(); }
-    };
+    marcarPausa();
+    mostrar(0, false);
+    return { primeira: function () { return fotos[0]; }, entrar: entrar };
+  })();
+
+  /* -----------------------------------------------------------------
+     4. O MAPA DA REGIÃO
+     A cidade "da vez" acende em azul no mapa, o nome dela aparece grande
+     e o mapa se aproxima dela. Com movimento, quem conduz é a rolagem;
+     sem, é a mão (passar ou focar uma cidade da lista).
+     ----------------------------------------------------------------- */
+  var mapa = (function () {
+    var secao = document.querySelector('[data-region]');
+    var svg = secao && secao.querySelector('[data-map]');
+    if (!secao || !svg) return null;
+    var botoes = $('[data-step]', secao);
+    var nomeEl = secao.querySelector('[data-region-name]');
+    var notaEl = secao.querySelector('[data-region-note]');
+    var numEl = secao.querySelector('[data-region-n]');
+    var formas = {};
+    el.noMapa.forEach(function (p) { formas[p.getAttribute('data-map-city')] = p; });
+    /* a lista já vem da mais perto para a mais longe; data-km é a distância
+       em linha reta do centro de Goioerê */
+    var cidades = botoes.map(function (b, k) {
+      var km = b.getAttribute('data-km');
+      return { nome: b.getAttribute('data-city'), nota: k === 0 ? 'a nossa casa' : 'a ' + km + ' km de Goioerê, em linha reta' };
+    });
+    var atual = -1;
+
+    function ir(i, comAnimacao) {
+      i = Math.max(0, Math.min(cidades.length - 1, i));
+      if (i === atual) return;
+      var antes = atual;
+      atual = i;
+      var gsap = window.gsap;
+      cidades.forEach(function (c, k) {
+        var f = formas[c.nome];
+        if (!f) return;
+        f.classList.toggle('is-active', k === i);
+        f.classList.toggle('is-seen', k < i);
+      });
+      if (numEl) numEl.textContent = ('0' + (i + 1)).slice(-2);
+      if (notaEl) notaEl.textContent = cidades[i].nota;
+      if (!nomeEl) return;
+      nomeEl.textContent = cidades[i].nome;
+      /* a rolagem passa rápido por 34 cidades: o nome só dá um pequeno salto */
+      if (comAnimacao && gsap && !parado && antes >= 0) {
+        var dir = i > antes ? 1 : -1;
+        gsap.fromTo(nomeEl, { yPercent: 40 * dir, opacity: 0.3 }, { yPercent: 0, opacity: 1, duration: 0.35, ease: 'expo.out', overwrite: true });
+      }
+    }
+    ir(0, false);
+
+    /* passar a mão numa cidade do mapa também a mostra */
+    el.noMapa.forEach(function (p) {
+      if (!comMouse) return;
+      p.addEventListener('mouseenter', function () {
+        var k = -1;
+        cidades.forEach(function (c, j) { if (c.nome === p.getAttribute('data-map-city')) k = j; });
+        if (k >= 0) ir(k, true);
+      });
+    });
+
+    return { secao: secao, total: cidades.length, ir: ir };
   })();
 
   function comecarAbertura(fn) {
     if (document.getElementById('preloader')) window.addEventListener('preloader:done', fn, { once: true });
     else fn();
   }
-  if (af) comecarAbertura(af.iniciar);
-  else root.classList.add('af-falhou');
 
   /* -----------------------------------------------------------------
-     4. RODAPÉ
+     5. RODAPÉ
      ----------------------------------------------------------------- */
   var ano = document.getElementById('copyright-year');
   if (ano) ano.textContent = new Date().getFullYear();
@@ -586,7 +396,7 @@
   }
 
   /* -----------------------------------------------------------------
-     5. GOOGLE ANALYTICS: todo botão ou link de WhatsApp da página
+     6. GOOGLE ANALYTICS: todo botão ou link de WhatsApp da página
      ----------------------------------------------------------------- */
   document.addEventListener('click', function (e) {
     var a = e.target.closest ? e.target.closest('[data-wa]') : null;
@@ -602,14 +412,14 @@
   });
 
   /* -----------------------------------------------------------------
-     6. MOVIMENTO
+     7. MOVIMENTO
      Só roda com html.motion (há JavaScript e o visitante não pediu menos
      movimento). Os estados de partida estão no fim de quem-somos.css;
      se o GSAP não carregar, a classe sai e tudo aparece no lugar.
      ----------------------------------------------------------------- */
   window.addEventListener('resize', (function () {
     var t;
-    return function () { clearTimeout(t); t = setTimeout(function () { ajustarNomes(); ajustarPalavra(); }, 120); };
+    return function () { clearTimeout(t); t = setTimeout(ajustarNomes, 120); };
   })());
 
   if (!root.classList.contains('motion') || !window.gsap || !window.ScrollTrigger) {
@@ -633,24 +443,11 @@
     if (l.length) gsap.fromTo(l, { y: 0, yPercent: 105 }, { yPercent: 0, duration: 0.95, ease: SAI, stagger: 0.11, scrollTrigger: umaVez(titulo, start || 'top 88%') });
   };
 
-  /* abertura: o título já está pintado por baixo da tela de carregamento;
-     as duas linhas chegam de lados opostos quando ela sai (e se afastam de
-     novo quando a página desce) */
-  var linhaA = document.querySelector('.hero__title .line--a [data-line]');
-  var linhaB = document.querySelector('.hero__title .line--b [data-line]');
-  gsap.set(linhaA, { xPercent: -9 });
-  gsap.set(linhaB, { xPercent: 9 });
+  /* abertura: quando a tela de carregamento sai, o texto da primeira foto entra
+     e o botão do WhatsApp chega junto */
   comecarAbertura(function () {
-    gsap.timeline()
-      .to([linhaA, linhaB], { xPercent: 0, duration: 1.2, ease: SAI, stagger: 0.1 }, 0.05)
-      .fromTo('.hero [data-rise]', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: SAI, stagger: 0.08 }, 0.4);
-  });
-  /* ao rolar, as duas linhas do título se afastam e o AF se desfaz */
-  gsap.to('.hero__title .line--a', { xPercent: -7, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-  gsap.to('.hero__title .line--b', { xPercent: 7, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-  ST.create({
-    trigger: '.hero', start: 'top top', end: 'bottom 15%',
-    onUpdate: function (s) { if (af) af.saida(s.progress); }
+    if (abertura) abertura.entrar(abertura.primeira());
+    gsap.fromTo('.hero__base [data-rise]', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: SAI, delay: 0.5 });
   });
 
   var fila = [];
@@ -673,8 +470,7 @@
         gsap.fromTo(nome, { xPercent: 16 * lado }, { xPercent: 0, ease: 'none', scrollTrigger: { trigger: p, start: 'top bottom', end: 'top 25%', scrub: true } });
       }
       subir($('[data-rise]', p), p, 'top 55%', 0.2);
-  });
-
+    });
   });
   fila.push(function () {
     /* manifesto: a frase atravessa a tela enquanto o palco segura */
@@ -742,7 +538,6 @@
         });
       });
     });
-
   });
   fila.push(function () {
     /* serviços: os blocos chegam em lotes, linha a linha, e a tela assenta */
@@ -756,23 +551,30 @@
         var imgs = lote.map(function (li) { return li.querySelector('.tile__pic img'); }).filter(Boolean);
         if (imgs.length) gsap.fromTo(imgs, { scale: 1.16 }, { scale: 1, duration: 1.4, ease: 'power2.out', stagger: 0.07, clearProps: 'transform' });
       }
-  });
-
-  });
-  fila.push(function () {
-    /* região: a foto da cidade afasta devagar; a faixa abre; as cidades entram da esquerda */
-    var cidade = document.querySelector('.region__img');
-    if (cidade) gsap.fromTo(cidade, { scale: 1.2 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.region__view', start: 'top bottom', end: 'bottom 30%', scrub: true } });
-    gsap.fromTo('.region__bar', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1, ease: VIAJA, scrollTrigger: umaVez('.region__view', 'top 70%') });
-    gsap.fromTo('.region__title [data-line]', { y: 0, yPercent: 105 }, { yPercent: 0, duration: 0.95, ease: SAI, delay: 0.35, scrollTrigger: umaVez('.region__view', 'top 70%') });
-    subir($('.region__bar [data-rise]'), '.region__view', 'top 70%', 0.5);
-    gsap.fromTo('.rows__item', { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.9, ease: VIAJA, stagger: 0.07, scrollTrigger: umaVez('.rows', 'top 85%') });
+    });
   });
   fila.push(function () {
-    /* fechamento: a pergunta sobe linha por linha; a mensagem; a palavra da faixa */
+    /* região: o palco segura a tela e a rolagem passa de cidade em cidade */
+    linhas(document.querySelector('.region__title'));
+    subir($('.region__head [data-rise]'), '.region__head', 'top 80%', 0.2);
+    if (!mapa) return;
+    var trilho = mapa.secao.querySelector('[data-region-track]');
+    mapa.secao.setAttribute('data-ready', '');
+    /* cada cidade ganha um trecho curto de rolagem (13% da tela) */
+    var altura = function () { trilho.style.height = Math.round(window.innerHeight * (1.3 + mapa.total * 0.13)) + 'px'; };
+    altura();
+    ST.addEventListener('refreshInit', altura);
+    ST.create({
+      trigger: trilho, start: 'top top', end: 'bottom bottom',
+      onUpdate: function (s) { mapa.ir(Math.floor(s.progress * mapa.total * 0.9999), true); }
+    });
+    gsap.fromTo('.region__map', { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.1, ease: SAI, scrollTrigger: umaVez(trilho, 'top 70%') });
+    gsap.fromTo('.region__cities li', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: SAI, stagger: 0.015, scrollTrigger: umaVez('.region__all', 'top 85%') });
+  });
+  fila.push(function () {
+    /* fechamento: a pergunta sobe linha por linha; a conversa chega */
     linhas(document.querySelector('.cta__title'));
-    subir($('.cta__top [data-rise]'), '.cta__top', 'top 55%', 0.25);
-    linhas(document.querySelector('.cta__band'), 'top 85%');
+    subir($('.cta [data-rise]'), '.cta', 'top 60%', 0.2);
   });
 
   /* monta uma seção por tarefa, para nenhuma tarefa travar a página;

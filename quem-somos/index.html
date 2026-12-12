@@ -133,14 +133,47 @@
       "foundingLocation": { "@type": "Place", "name": "Goioerê, PR" },
       "address": { "@type": "PostalAddress", "addressLocality": "Goioerê", "addressRegion": "PR", "addressCountry": "BR" },
       "founder": [
-        { "@type": "Person", "name": "Amaro Luiz Freire", "jobTitle": "Fundador e desenvolvedor" }
+        { "@type": "Person", "name": "Luiz Amaro", "jobTitle": "Fundador e desenvolvedor" }
+      ],
+      "employee": [
+        { "@type": "Person", "name": "Roger Freiria", "jobTitle": "Marketing e estratégia" },
+        { "@type": "Person", "name": "Henrique Safra", "jobTitle": "Atendimento e projetos" }
       ],
       "areaServed": [
         { "@type": "City", "name": "Goioerê" },
-        { "@type": "City", "name": "Campo Mourão" },
+        { "@type": "City", "name": "Rancho Alegre d’Oeste" },
         { "@type": "City", "name": "Moreira Sales" },
         { "@type": "City", "name": "Quarto Centenário" },
-        { "@type": "City", "name": "Rancho Alegre d’Oeste" }
+        { "@type": "City", "name": "Mariluz" },
+        { "@type": "City", "name": "Janiópolis" },
+        { "@type": "City", "name": "Formosa do Oeste" },
+        { "@type": "City", "name": "Boa Esperança" },
+        { "@type": "City", "name": "Juranda" },
+        { "@type": "City", "name": "Alto Piquiri" },
+        { "@type": "City", "name": "Ubiratã" },
+        { "@type": "City", "name": "Tuneiras do Oeste" },
+        { "@type": "City", "name": "Perobal" },
+        { "@type": "City", "name": "Iracema do Oeste" },
+        { "@type": "City", "name": "Nova Aurora" },
+        { "@type": "City", "name": "Farol" },
+        { "@type": "City", "name": "Jesuítas" },
+        { "@type": "City", "name": "Cruzeiro do Oeste" },
+        { "@type": "City", "name": "Brasilândia do Sul" },
+        { "@type": "City", "name": "Mamborê" },
+        { "@type": "City", "name": "Anahy" },
+        { "@type": "City", "name": "Araruna" },
+        { "@type": "City", "name": "Campina da Lagoa" },
+        { "@type": "City", "name": "Iguatu" },
+        { "@type": "City", "name": "Cafezal do Sul" },
+        { "@type": "City", "name": "Tapejara" },
+        { "@type": "City", "name": "Assis Chateaubriand" },
+        { "@type": "City", "name": "Cianorte" },
+        { "@type": "City", "name": "Cafelândia" },
+        { "@type": "City", "name": "Umuarama" },
+        { "@type": "City", "name": "Corbélia" },
+        { "@type": "City", "name": "Maria Helena" },
+        { "@type": "City", "name": "Campo Mourão" },
+        { "@type": "City", "name": "Iporã" }
       ],
       "knowsAbout": ["Sites institucionais", "SEO local", "Sistemas web", "Dashboards", "Automação com n8n", "Atendimento automático no WhatsApp", "Marketing digital", "Identidade visual"],
       "sameAs": [
@@ -152,6 +185,7 @@
   ]
 }
   </script>
+  <link rel="stylesheet" href="/css/cursor-notebook.css">
 </head>
 
 <body>
@@ -211,25 +245,76 @@
 
   <main>
 
-    <!-- ============ ABERTURA: o AF se monta em pontos e reage à mão ============
-         O logo é desenhado em /quem-somos/quem-somos.js (canvas, a mesma
-         constelação azul da página inicial). Sem JavaScript, aparece o logo
-         desenhado (o <svg> abaixo), no mesmo lugar. -->
-    <section class="hero" id="topo" aria-labelledby="hero-title">
-      <canvas class="hero__canvas" data-af aria-hidden="true"></canvas>
-      <svg class="hero__mark" data-af-box viewBox="152 170 711 616" aria-hidden="true" focusable="false">
-        <path fill="#F5F7FA" d="M 638.54 756.25 C639.17,757.89 637.23,758.00 606.24,758.00 L 573.26 758.00 L 543.26 704.25 C526.76,674.69 496.05,619.67 475.00,582.00 C453.96,544.33 424.61,491.77 409.78,465.21 C391.98,433.31 383.04,416.35 383.46,415.25 C385.37,410.25 507.44,198.05 508.01,198.71 C509.07,199.92 630.80,413.32 631.56,415.28 C632.17,416.90 626.79,417.00 541.11,417.00 C491.00,417.00 450.00,417.26 450.00,417.57 C450.00,417.88 467.39,449.27 488.63,487.32 C509.88,525.37 542.34,583.50 560.76,616.50 C579.18,649.50 604.07,694.05 616.06,715.50 C628.06,736.95 638.18,755.29 638.54,756.25 ZM 831.00 757.58 C831.00,757.81 803.84,758.00 770.65,758.00 L 710.31 758.00 L 693.24 728.75 C683.86,712.66 658.59,669.44 637.09,632.70 C615.59,595.96 598.00,565.70 598.00,565.46 C598.00,565.22 613.37,564.91 632.16,564.76 L 666.33 564.50 L 673.17 544.00 C676.94,532.72 680.27,522.71 680.58,521.75 C681.10,520.10 678.09,520.00 626.82,519.98 C596.94,519.98 572.01,519.64 571.41,519.23 C570.81,518.83 564.90,509.27 558.27,498.00 L 546.22 477.50 L 606.86 477.24 C640.21,477.10 667.62,477.33 667.76,477.74 C667.91,478.16 683.70,505.27 702.85,538.00 C789.82,686.63 831.00,757.19 831.00,757.58 Z" />
-        <path fill="#155EE7" d="M 526.97 757.25 C526.97,757.66 449.79,758.00 355.44,758.00 C261.22,758.00 184.29,757.66 184.29,757.25 L 184.29 757.25 C195.01,737.77 355.41,458.01 355.85,458.03 C356.34,458.06 412.17,555.18 426.84,581.52 L 429.18 585.72 L 411.02 617.47 C401.03,634.93 392.61,649.84 392.32,650.60 C391.88,651.75 397.97,652.02 429.61,652.24 L 467.42 652.50 L 497.18 704.50 C513.55,733.10 526.95,756.84 526.97,757.25 Z" />
-      </svg>
+    <!-- ============ ABERTURA: três fotos que se alternam sozinhas ============
+         Cada foto conta uma parte da história: onde tudo começou, o equipamento
+         e o conhecimento, e por que a gente faz o que faz. A troca é a cada
+         data-intervalo segundos (no <section>); a barrinha de cada foto enche
+         nesse tempo. Tocar numa barrinha leva àquela foto; o botão pausa.
+         FOTOS: troque os arquivos em /quem-somos/img/hero/ mantendo o nome
+         (equipamento.jpg, porque.jpg), deitadas, 3:2 (por exemplo 2400 × 1600). -->
+    <section class="hero" id="topo" aria-labelledby="hero-title" aria-roledescription="carrossel" data-slides data-intervalo="6">
+      <h1 class="hero__kicker" id="hero-title">Quem somos · Amarus Freire, Goioerê&nbsp;(PR)</h1>
 
-      <h1 class="hero__title lines" id="hero-title">
-        <span class="line line--a"><span data-line>Agência digital</span></span>
-        <span class="line line--b"><span data-line>de Goioerê.</span></span>
-      </h1>
+      <div class="hero__slides">
+        <!-- ⟦provisório⟧ foto e texto de "onde tudo começou" -->
+        <article class="slide is-on" id="slide-1" aria-roledescription="foto" aria-label="1 de 3" data-slide>
+          <figure class="slide__pic">
+            <picture>
+              <source media="(max-width: 767px)" type="image/avif"
+                srcset="/quem-somos/img/goioere-centro-retrato-540.avif 540w, /quem-somos/img/goioere-centro-retrato-720.avif 720w, /quem-somos/img/goioere-centro-retrato-900.avif 900w" sizes="100vw">
+              <source media="(max-width: 767px)" type="image/webp"
+                srcset="/quem-somos/img/goioere-centro-retrato-540.webp 540w, /quem-somos/img/goioere-centro-retrato-720.webp 720w, /quem-somos/img/goioere-centro-retrato-900.webp 900w" sizes="100vw">
+              <source type="image/avif"
+                srcset="/quem-somos/img/goioere-centro-1200.avif 1200w, /quem-somos/img/goioere-centro-1800.avif 1800w, /quem-somos/img/goioere-centro-2400.avif 2400w" sizes="100vw">
+              <img src="/quem-somos/img/goioere-centro-1800.webp"
+                srcset="/quem-somos/img/goioere-centro-1200.webp 1200w, /quem-somos/img/goioere-centro-1800.webp 1800w, /quem-somos/img/goioere-centro-2400.webp 2400w"
+                sizes="100vw" width="2400" height="1600" fetchpriority="high" decoding="async"
+                alt="Centro de Goioerê visto do alto: a praça arborizada, o prédio branco, os telhados da cidade e as lavouras no horizonte">
+            </picture>
+          </figure>
+          <div class="slide__text">
+            <p class="slide__n">01</p>
+            <h2 class="slide__title"><span class="line"><span data-line>Onde tudo</span></span> <span class="line"><span data-line>começou.</span></span></h2>
+            <p class="slide__lede" data-rise>Em Goioerê, em 2023, com um computador e uma ideia: empresa do interior merece tecnologia de cidade grande.</p>
+          </div>
+        </article>
+
+        <!-- ⟦provisório⟧ foto e texto de "equipamento e conhecimento" -->
+        <article class="slide" id="slide-2" aria-roledescription="foto" aria-label="2 de 3" data-slide>
+          <figure class="slide__pic">
+            <img src="/quem-somos/img/hero/equipamento.jpg" width="2400" height="1600" loading="lazy" decoding="async"
+              alt="O equipamento da Amarus Freire: computadores, telas e a bancada de trabalho">
+          </figure>
+          <div class="slide__text">
+            <p class="slide__n">02</p>
+            <h2 class="slide__title"><span class="line"><span data-line>Equipamento e</span></span> <span class="line"><span data-line>conhecimento.</span></span></h2>
+            <p class="slide__lede" data-rise>As mesmas ferramentas das grandes agências, e anos estudando código, design e automação para usar cada uma delas bem.</p>
+          </div>
+        </article>
+
+        <!-- ⟦provisório⟧ foto e texto de "por que fazemos" -->
+        <article class="slide" id="slide-3" aria-roledescription="foto" aria-label="3 de 3" data-slide>
+          <figure class="slide__pic">
+            <img src="/quem-somos/img/hero/porque.jpg" width="2400" height="1600" loading="lazy" decoding="async"
+              alt="A equipe da Amarus Freire trabalhando no projeto de um cliente">
+          </figure>
+          <div class="slide__text">
+            <p class="slide__n">03</p>
+            <h2 class="slide__title"><span class="line"><span data-line>Por que</span></span> <span class="line"><span data-line>a gente faz.</span></span></h2>
+            <p class="slide__lede" data-rise>Porque a gente é daqui. Cada empresa da região que vende mais é a cidade inteira crescendo junto.</p>
+          </div>
+        </article>
+      </div>
 
       <div class="hero__base">
-        <!-- ⟦provisório⟧ frase de abertura -->
-        <p class="hero__lede">Tecnologia de cidade grande, com o atendimento de quem mora aqui.</p>
+        <div class="hero__steps" role="group" aria-label="Escolher a foto">
+          <button class="step is-on" type="button" aria-controls="slide-1" aria-current="true" data-go="0"><span class="step__bar"><span class="step__fill"></span></span><span class="step__label">Onde tudo começou</span></button>
+          <button class="step" type="button" aria-controls="slide-2" data-go="1"><span class="step__bar"><span class="step__fill"></span></span><span class="step__label">Equipamento e conhecimento</span></button>
+          <button class="step" type="button" aria-controls="slide-3" data-go="2"><span class="step__bar"><span class="step__fill"></span></span><span class="step__label">Por que a gente faz</span></button>
+        </div>
+        <button class="hero__pause" type="button" aria-pressed="false" data-pause aria-label="Pausar a troca das fotos">
+          <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="hero__pause-i" d="M6 4h3v12H6zM11 4h3v12h-3z" /><path class="hero__play-i" d="M6 3.5 16 10 6 16.5z" /></svg>
+        </button>
         <a class="btn hero__cta" data-rise
           href="https://wa.me/5544920011084?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20Quem%20somos%20da%20Amarus%20Freire%20e%20quero%20conversar%20sobre%20um%20projeto%20para%20a%20minha%20empresa."
           target="_blank" rel="noopener" data-wa data-msg-link data-origem="abertura">Chamar no WhatsApp</a>
@@ -238,10 +323,10 @@
 
     <!-- ============ EQUIPE: o nome em letra de cartaz, a foto grande ao lado ============
          FOTOS DA EQUIPE: troque os arquivos em /quem-somos/img/equipe/
-         mantendo o mesmo nome (amaro.jpg, pessoa-2.jpg, mascote.jpg),
+         mantendo o mesmo nome (luiz.jpg, roger.jpg, henrique.jpg),
          em pé, na proporção 4:5 (por exemplo 1200 × 1500 pixels).
          NOMES: o nome grande é o <h3>; o nome usado na mensagem do WhatsApp
-         fica em data-nome ("Oi, Amaro!") e data-para ("Mandar para o Amaro"). -->
+         fica em data-nome ("Oi, Luiz!") e data-para ("Mandar para o Luiz"). -->
     <section class="team" id="equipe" aria-labelledby="team-title" tabindex="-1">
       <div class="team__intro f-blue">
         <h2 class="team__title lines" id="team-title">
@@ -253,58 +338,63 @@
       </div>
 
       <ul class="people">
-        <!-- ⟦provisório⟧ nome, função e frase -->
-        <li class="person person--right f-paper" data-person="amaro" data-nome="Amaro" data-para="o Amaro">
+        <!-- ⟦provisório⟧ função e frase do Luiz -->
+        <li class="person person--right f-paper" id="luiz" tabindex="-1" data-person="luiz" data-nome="Luiz" data-para="o Luiz">
           <figure class="person__photo" data-shutter>
-            <img src="/quem-somos/img/equipe/amaro.jpg" width="1200" height="1500" loading="lazy" decoding="async"
-              alt="Foto de Amaro Luiz Freire">
+            <img src="/quem-somos/img/equipe/luiz.jpg" width="1200" height="1500" loading="lazy" decoding="async"
+              alt="Foto de Luiz Amaro">
           </figure>
           <div class="person__text">
-            <h3 class="person__name"><span data-name>Amaro</span></h3>
-            <p class="person__role" data-rise>Amaro Luiz Freire, fundador e desenvolvedor</p>
+            <h3 class="person__name"><span data-name>Luiz Amaro</span></h3>
+            <p class="person__role" data-rise>Fundador e desenvolvedor</p>
             <blockquote class="person__quote" data-rise>
               <p>“Transformo processos manuais em sistemas que trabalham sozinhos.”</p>
             </blockquote>
             <div class="person__bar f-night" data-rise>
               <p class="person__does">Cuida de sites, sistemas, automação, WhatsApp, formulários e catálogo.</p>
-              <a class="person__link" data-person-link data-wa data-origem="equipe-amaro" target="_blank" rel="noopener"
-                href="https://wa.me/5544920011084?text=Oi%2C%20Amaro!%20Vi%20a%20p%C3%A1gina%20da%20Amarus%20Freire%20e%20quero%20conversar%20sobre%20um%20projeto%20para%20a%20minha%20empresa.">Falar com o Amaro</a>
+              <a class="person__link" data-person-link data-wa data-origem="equipe-luiz" target="_blank" rel="noopener"
+                href="https://wa.me/5544920011084?text=Oi%2C%20Luiz!%20Vi%20a%20p%C3%A1gina%20da%20Amarus%20Freire%20e%20quero%20conversar%20sobre%20um%20projeto%20para%20a%20minha%20empresa.">Falar com o Luiz</a>
             </div>
           </div>
         </li>
 
-        <!-- ⟦provisório⟧ nome, função e frase da pessoa 2 -->
-        <li class="person person--left f-sky" data-person="pessoa2" data-nome="Nome da pessoa 2" data-para="Nome da pessoa 2">
+        <!-- ⟦provisório⟧ função e frase do Roger -->
+        <li class="person person--left f-sky" id="roger" tabindex="-1" data-person="roger" data-nome="Roger" data-para="o Roger">
           <figure class="person__photo" data-shutter>
-            <img src="/quem-somos/img/equipe/pessoa-2.jpg" width="1200" height="1500" loading="lazy" decoding="async"
-              alt="Foto de Nome da pessoa 2">
+            <img src="/quem-somos/img/equipe/roger.jpg" width="1200" height="1500" loading="lazy" decoding="async"
+              alt="Foto de Roger Freiria">
           </figure>
           <div class="person__text">
-            <h3 class="person__name"><span data-name>Nome da pessoa&nbsp;2</span></h3>
+            <h3 class="person__name"><span data-name>Roger Freiria</span></h3>
             <p class="person__role" data-rise>Marketing e estratégia</p>
             <blockquote class="person__quote" data-rise>
               <p>“Faço a empresa certa ser encontrada pelo cliente certo.”</p>
             </blockquote>
             <div class="person__bar f-night" data-rise>
               <p class="person__does">Cuida de Instagram, TikTok e identidade visual.</p>
-              <a class="person__link" data-person-link data-wa data-origem="equipe-pessoa2" target="_blank" rel="noopener"
-                href="https://wa.me/5544920011084?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20Quem%20somos%20da%20Amarus%20Freire%20e%20quero%20conversar%20sobre%20um%20projeto%20para%20a%20minha%20empresa.">Falar com Nome da pessoa 2</a>
+              <a class="person__link" data-person-link data-wa data-origem="equipe-roger" target="_blank" rel="noopener"
+                href="https://wa.me/5544920011084?text=Oi%2C%20Roger!%20Vi%20a%20p%C3%A1gina%20da%20Amarus%20Freire%20e%20quero%20conversar%20sobre%20um%20projeto%20para%20a%20minha%20empresa.">Falar com o Roger</a>
             </div>
           </div>
         </li>
 
-        <!-- ⟦provisório, opcional⟧ o mascote. Para tirar, apague este <li> inteiro. -->
-        <li class="person person--small f-surface" data-person="mascote">
+        <!-- ⟦provisório⟧ função, frase e o que o Henrique faz -->
+        <li class="person person--right f-surface" id="henrique" tabindex="-1" data-person="henrique" data-nome="Henrique" data-para="o Henrique">
           <figure class="person__photo" data-shutter>
-            <img src="/quem-somos/img/equipe/mascote.jpg" width="1200" height="1500" loading="lazy" decoding="async"
-              alt="Foto do mascote da Amarus Freire">
+            <img src="/quem-somos/img/equipe/henrique.jpg" width="1200" height="1500" loading="lazy" decoding="async"
+              alt="Foto de Henrique Safra">
           </figure>
           <div class="person__text">
-            <h3 class="person__name"><span data-name>Mascote</span></h3>
-            <p class="person__role" data-rise>Diretor de Boas Energias</p>
+            <h3 class="person__name"><span data-name>Henrique Safra</span></h3>
+            <p class="person__role" data-rise>Atendimento e projetos</p>
             <blockquote class="person__quote" data-rise>
-              <p>“Supervisiona o café e o bom humor.”</p>
+              <p>“Cuido para o seu projeto sair do papel no prazo combinado.”</p>
             </blockquote>
+            <div class="person__bar f-blue" data-rise>
+              <p class="person__does">Cuida do primeiro contato, do orçamento e do acompanhamento de cada projeto.</p>
+              <a class="person__link" data-person-link data-wa data-origem="equipe-henrique" target="_blank" rel="noopener"
+                href="https://wa.me/5544920011084?text=Oi%2C%20Henrique!%20Vi%20a%20p%C3%A1gina%20da%20Amarus%20Freire%20e%20quero%20conversar%20sobre%20um%20projeto%20para%20a%20minha%20empresa.">Falar com o Henrique</a>
+            </div>
           </div>
         </li>
       </ul>
@@ -359,7 +449,7 @@
           <p class="tile__cap">O site traz o cliente, o WhatsApp responde, o sistema organiza.</p>
         </li>
 
-        <li class="tile tile--svc" data-servico="site institucional com SEO local" data-quem="amaro">
+        <li class="tile tile--svc" data-servico="site institucional com SEO local" data-quem="luiz">
           <figure class="tile__pic">
             <picture>
               <source type="image/avif" srcset="/quem-somos/img/servicos/sites-400.avif 400w, /quem-somos/img/servicos/sites-720.avif 720w" sizes="(max-width: 767px) 50vw, 25vw">
@@ -369,12 +459,12 @@
           </figure>
           <button class="tile__btn" type="button" aria-pressed="false" data-add>
             <span class="tile__name">Sites institucionais + SEO local</span>
-            <span class="tile__who">com o Amaro</span>
+            <span class="tile__who">com o Luiz</span>
             <span class="tile__mark" aria-hidden="true"></span>
           </button>
         </li>
 
-        <li class="tile tile--svc" data-servico="sistema web com dashboard" data-quem="amaro">
+        <li class="tile tile--svc" data-servico="sistema web com dashboard" data-quem="luiz">
           <figure class="tile__pic">
             <picture>
               <source type="image/avif" srcset="/quem-somos/img/servicos/sistemas-400.avif 400w, /quem-somos/img/servicos/sistemas-720.avif 720w" sizes="(max-width: 767px) 50vw, 25vw">
@@ -384,12 +474,12 @@
           </figure>
           <button class="tile__btn" type="button" aria-pressed="false" data-add>
             <span class="tile__name">Sistemas web + Dashboards</span>
-            <span class="tile__who">com o Amaro</span>
+            <span class="tile__who">com o Luiz</span>
             <span class="tile__mark" aria-hidden="true"></span>
           </button>
         </li>
 
-        <li class="tile tile--svc" data-servico="automação com n8n" data-quem="amaro">
+        <li class="tile tile--svc" data-servico="automação com n8n" data-quem="luiz">
           <figure class="tile__pic">
             <picture>
               <source type="image/avif" srcset="/quem-somos/img/servicos/automacao-400.avif 400w, /quem-somos/img/servicos/automacao-720.avif 720w" sizes="(max-width: 767px) 50vw, 25vw">
@@ -399,12 +489,12 @@
           </figure>
           <button class="tile__btn" type="button" aria-pressed="false" data-add>
             <span class="tile__name">Automação + n8n</span>
-            <span class="tile__who">com o Amaro</span>
+            <span class="tile__who">com o Luiz</span>
             <span class="tile__mark" aria-hidden="true"></span>
           </button>
         </li>
 
-        <li class="tile tile--svc" data-servico="WhatsApp com atendimento automático" data-quem="amaro">
+        <li class="tile tile--svc" data-servico="WhatsApp com atendimento automático" data-quem="luiz">
           <figure class="tile__pic">
             <picture>
               <source type="image/avif" srcset="/quem-somos/img/servicos/whatsapp-400.avif 400w, /quem-somos/img/servicos/whatsapp-480.avif 480w" sizes="(max-width: 767px) 50vw, 25vw">
@@ -414,7 +504,7 @@
           </figure>
           <button class="tile__btn" type="button" aria-pressed="false" data-add>
             <span class="tile__name">WhatsApp + Atendimento automático</span>
-            <span class="tile__who">com o Amaro</span>
+            <span class="tile__who">com o Luiz</span>
             <span class="tile__mark" aria-hidden="true"></span>
           </button>
         </li>
@@ -424,7 +514,7 @@
           <p class="tile__cap">O atendimento automático responde de madrugada, no sábado e no feriado.</p>
         </li>
 
-        <li class="tile tile--svc" data-servico="Instagram com conteúdo" data-quem="pessoa2">
+        <li class="tile tile--svc" data-servico="Instagram com conteúdo" data-quem="roger">
           <figure class="tile__pic">
             <picture>
               <source type="image/avif" srcset="/quem-somos/img/servicos/instagram-400.avif 400w, /quem-somos/img/servicos/instagram-720.avif 720w" sizes="(max-width: 767px) 50vw, 25vw">
@@ -434,12 +524,12 @@
           </figure>
           <button class="tile__btn" type="button" aria-pressed="false" data-add>
             <span class="tile__name">Instagram + Conteúdo</span>
-            <span class="tile__who" data-who>com Nome da pessoa 2</span>
+            <span class="tile__who" data-who>com o Roger</span>
             <span class="tile__mark" aria-hidden="true"></span>
           </button>
         </li>
 
-        <li class="tile tile--svc" data-servico="TikTok com vídeos curtos" data-quem="pessoa2">
+        <li class="tile tile--svc" data-servico="TikTok com vídeos curtos" data-quem="roger">
           <figure class="tile__pic">
             <picture>
               <source type="image/avif" srcset="/quem-somos/img/servicos/tiktok-400.avif 400w, /quem-somos/img/servicos/tiktok-720.avif 720w" sizes="(max-width: 767px) 50vw, 25vw">
@@ -449,12 +539,12 @@
           </figure>
           <button class="tile__btn" type="button" aria-pressed="false" data-add>
             <span class="tile__name">TikTok + Vídeos curtos</span>
-            <span class="tile__who" data-who>com Nome da pessoa 2</span>
+            <span class="tile__who" data-who>com o Roger</span>
             <span class="tile__mark" aria-hidden="true"></span>
           </button>
         </li>
 
-        <li class="tile tile--svc" data-servico="formulário para captar clientes" data-quem="amaro">
+        <li class="tile tile--svc" data-servico="formulário para captar clientes" data-quem="luiz">
           <figure class="tile__pic">
             <picture>
               <source type="image/avif" srcset="/quem-somos/img/servicos/formularios-400.avif 400w, /quem-somos/img/servicos/formularios-720.avif 720w" sizes="(max-width: 767px) 50vw, 25vw">
@@ -464,12 +554,12 @@
           </figure>
           <button class="tile__btn" type="button" aria-pressed="false" data-add>
             <span class="tile__name">Formulários + Captação de clientes</span>
-            <span class="tile__who">com o Amaro</span>
+            <span class="tile__who">com o Luiz</span>
             <span class="tile__mark" aria-hidden="true"></span>
           </button>
         </li>
 
-        <li class="tile tile--svc" data-servico="identidade visual" data-quem="pessoa2">
+        <li class="tile tile--svc" data-servico="identidade visual" data-quem="roger">
           <figure class="tile__pic">
             <picture>
               <source type="image/avif" srcset="/quem-somos/img/servicos/identidade-400.avif 400w, /quem-somos/img/servicos/identidade-720.avif 720w" sizes="(max-width: 767px) 50vw, 25vw">
@@ -479,7 +569,7 @@
           </figure>
           <button class="tile__btn" type="button" aria-pressed="false" data-add>
             <span class="tile__name">Identidade visual + Design</span>
-            <span class="tile__who" data-who>com Nome da pessoa 2</span>
+            <span class="tile__who" data-who>com o Roger</span>
             <span class="tile__mark" aria-hidden="true"></span>
           </button>
         </li>
@@ -491,7 +581,7 @@
           </a>
         </li>
 
-        <li class="tile tile--svc" data-servico="catálogo online para vender" data-quem="amaro">
+        <li class="tile tile--svc" data-servico="catálogo online para vender" data-quem="luiz">
           <figure class="tile__pic">
             <picture>
               <source type="image/avif" srcset="/quem-somos/img/servicos/catalogo-400.avif 400w, /quem-somos/img/servicos/catalogo-720.avif 720w" sizes="(max-width: 767px) 50vw, 25vw">
@@ -501,7 +591,7 @@
           </figure>
           <button class="tile__btn" type="button" aria-pressed="false" data-add>
             <span class="tile__name">Catálogo online + Vendas</span>
-            <span class="tile__who">com o Amaro</span>
+            <span class="tile__who">com o Luiz</span>
             <span class="tile__mark" aria-hidden="true"></span>
           </button>
         </li>
@@ -513,86 +603,198 @@
       </p>
     </section>
 
-    <!-- ============ GOIOERÊ E REGIÃO: a cidade grande na tela, as cidades em linhas ============ -->
-    <section class="region f-night" id="regiao" aria-labelledby="region-title" tabindex="-1">
-      <div class="region__view">
-        <figure class="region__photo">
-          <picture>
-            <source media="(max-width: 767px)" type="image/avif"
-              srcset="/quem-somos/img/goioere-centro-retrato-540.avif 540w, /quem-somos/img/goioere-centro-retrato-720.avif 720w, /quem-somos/img/goioere-centro-retrato-900.avif 900w"
-              sizes="100vw">
-            <source media="(max-width: 767px)" type="image/webp"
-              srcset="/quem-somos/img/goioere-centro-retrato-540.webp 540w, /quem-somos/img/goioere-centro-retrato-720.webp 720w, /quem-somos/img/goioere-centro-retrato-900.webp 900w"
-              sizes="100vw">
-            <source type="image/avif"
-              srcset="/quem-somos/img/goioere-centro-1200.avif 1200w, /quem-somos/img/goioere-centro-1800.avif 1800w, /quem-somos/img/goioere-centro-2400.avif 2400w"
-              sizes="100vw">
-            <img class="region__img" src="/quem-somos/img/goioere-centro-1800.webp"
-              srcset="/quem-somos/img/goioere-centro-1200.webp 1200w, /quem-somos/img/goioere-centro-1800.webp 1800w, /quem-somos/img/goioere-centro-2400.webp 2400w"
-              sizes="100vw" width="2400" height="1600" loading="lazy" decoding="async"
-              alt="Centro de Goioerê visto do alto: a praça arborizada, o prédio branco, os telhados da cidade e as lavouras no horizonte">
-          </picture>
-        </figure>
-        <div class="region__bar f-blue">
-          <h2 class="region__title lines" id="region-title">
-            <span class="line"><span data-line>Goioerê, PR.</span></span>
-          </h2>
-          <!-- ⟦provisório⟧ ano de fundação -->
-          <p class="region__lede" data-rise>Onde a gente mora e trabalha desde 2023. E as cidades em volta, todas no DDD&nbsp;44: toque na sua e ela entra na mensagem.</p>
+    <!-- ============ GOIOERÊ E REGIÃO: o mapa no meio, uma cidade por vez ============
+         Ao rolar, o mapa acende as cidades atendidas da mais perto para a mais
+         longe, e o nome da cidade da vez aparece grande. O mapa é a malha
+         municipal do IBGE; as cidades atendidas (centro do município a até
+         70 km do centro de Goioerê, em linha reta) têm data-map-city. Tocar numa
+         cidade, no mapa ou na lista, põe o nome dela na mensagem do WhatsApp. -->
+    <section class="region f-night" id="regiao" aria-labelledby="region-title" tabindex="-1" data-region>
+      <div class="region__head">
+        <h2 class="region__title lines" id="region-title">
+          <span class="line"><span data-line>Goioerê</span></span>
+          <span class="line"><span data-line>e mais 33.</span></span>
+        </h2>
+        <!-- ⟦provisório⟧ ano de fundação -->
+        <p class="region__lede" data-rise>Onde a gente mora e trabalha desde 2023, e todas as cidades num raio de 70&nbsp;km. Toque na sua e ela entra na mensagem.</p>
+      </div>
+
+      <div class="region__track" data-region-track>
+        <div class="region__stage">
+          <div class="region__now" aria-hidden="true">
+            <p class="region__count"><span data-region-n>01</span> / 34</p>
+            <p class="region__name line"><span data-region-name>Goioerê</span></p>
+            <p class="region__note" data-region-note>a nossa casa</p>
+          </div>
+
+          <figure class="region__map">
+            <svg viewBox="0 0 1000 1000" role="img" aria-labelledby="map-title" data-map>
+              <title id="map-title">Mapa de Goioerê e das 33 cidades num raio de 70 km, no oeste do Paraná</title>
+              <g class="region__shapes">
+                <path d="M661.2 907.1L665.8 908.8L664 897.4L670.2 899.6L673.8 896.2L676.7 896.9L677.9 904.3L684.6 908.2L694.1 909.2L693.7 911.9L687.3 914.9L688.9 918.3L697.1 917.4L701.4 918.9L706.2 918L707.3 923.7L700.6 927.1L699.7 933.6L693.4 936.1L696 939.4L704.8 939.9L709.4 938.4L714.5 930.6L719.2 925.9L722.9 929.3L727.7 920.3L737.6 919.3L738 909L742.8 904.5L752.5 902.8L754 898.7L759.7 893.3L768.3 890.9L772.1 886.7L768.2 878.9L768 873.9L772.1 865.3L769.4 857.4L770.1 846L762.9 846.1L756.2 840.9L751.3 842.9L748.1 841.9L742.2 844.2L745.8 850.2L742.9 854.4L736.1 853L734.5 847.9L729.2 849L729 844L722.2 844.2L725.8 849.5L722.6 851.4L719.4 848.7L708.7 845.2L703.7 848.3L694.7 844.1L693.2 838.8L689.2 839.9L687.7 849.2L683.2 849L682.4 845L686.3 838.8L690 836L684 833.1L681.6 833.3L675.2 829.6L670.5 833.4L664.4 826.8L660.9 830L658.8 821.8L655.5 822.5L652.1 832.9L649 835.2L644.8 832.3L644.4 827.1L634.8 817.6L634.9 829.1L632.3 831.2L623 826.9L621.5 820.3L617.4 819.7L612.5 823.7L618 827.8L608.1 830.6L604.3 826.6L600.9 826.3L601.5 839.5L599.1 844.6L602.6 849.2L597.7 857.5L597.3 861.8L599.8 864.1L603.3 859.2L606.6 859.2L611.2 867.2L616.7 872.4L622.7 867.9L628.4 869.2L631.8 867.9L634.5 861.9L644 863.5L646 866.4L639.1 874.5L629.8 881.1L634.9 883.8L634.5 888L637.9 890.4L646.6 889.9L648.6 884.7L652.5 889.9L658.4 891.4L660.1 897.7L657.5 898.6L652 895.5L647.5 895.9L649.9 901L660.4 904.5L661.2 907.1Z"><title>Altamira do Paraná</title></path>
+                <path d="M137.2 371.7L132.5 359.9L132.7 352.4L134.4 348.6L134.1 339.1L131 337.6L122.7 325.1L119.3 317.2L113.9 310.5L115.8 305.6L110.2 299.8L114.8 296.9L118.8 297.4L121.3 294.5L103.3 290.3L94 289.4L85.7 291L70.5 284.2L53 282L46.7 279.3L42 280.5L34 290.4L26 291L19.8 286L16.4 287.3L8.3 294.1L-45 287.5L-46.3 298.9L-44.7 302.3L-47.4 310.1L-45.2 321.9L-42.8 331.1L-43.4 337.2L-50 356.1L-52.6 367.6L-54.6 372.3L-62.9 383.5L-69.4 389.8L-75 393.4L-82.3 395.6L-90.1 399.5L-52.9 414.6L-40.6 419.3L-30.3 421.3L-19 412L-9.9 409L-4.8 401.6L0 391.8L5.5 389.7L13.3 389.6L17 401.5L24.4 400.2L32.1 390.9L36.9 383.6L39.9 376.3L47.5 371.2L60.1 366.4L62.6 366.4L73.3 370.5L119.9 371.6L137.2 371.7Z"><title>Altônia</title></path>
+                <path d="M253.3 429.3L266.5 441L277.9 449.5L297 465L273.4 526.4L280.2 528.2L285.5 529.3L296.8 538L303.1 540.1L315.5 541.2L328.3 543.5L332.8 546.4L336.2 545.9L342.3 537.6L348.3 535.5L350.2 532.4L348.9 525.9L354.4 524.4L354.9 518.2L358.1 515L353.9 510.1L358.6 507.6L362.8 499.3L361.1 493.7L357.3 491L357.3 483.3L355.3 475.1L359 463.7L355.6 457.3L358 453.2L358.5 448.6L355.7 439.2L347.8 429.4L346.1 422.7L348.8 417.5L349 405.3L341.7 392.4L341 387.7L322.8 370L309.4 359.3L285.7 388.5L253.3 429.3Z" data-map-city="Alto Piquiri"><title>Alto Piquiri</title></path>
+                <path d="M471 730L467.5 732.6L465.4 738.3L453.9 739.6L449.8 742.6L451.5 748L444.8 753.2L441 754.1L434.2 765.6L435 767.6L421.7 779.1L413.4 785.1L414 792L425.8 797L434.5 804.1L438.5 803.3L450.4 812.7L453 808.1L453.2 802.2L461.8 800.9L461.8 795L464.1 791.5L468.5 793.4L469.7 781.9L479 777.2L475.6 771.5L483.3 766.2L478.2 762.3L471.3 765.2L471.9 760.1L478.3 757.9L482.6 758.8L482.4 754.1L478.1 754.5L477.1 743.3L477.5 733.1L471 730Z" data-map-city="Anahy"><title>Anahy</title></path>
+                <path d="M811.8 374.1L816 371.2L821.8 364.6L826.7 365.1L835.1 361.1L821.2 348.1L788 318.8L790.7 314.7L800.7 306.4L793.8 302.3L789.6 294.9L789.3 287.2L783.6 276.8L781.8 270.5L779.5 268.3L779.8 263.4L774.4 256.5L768 253.7L764.4 257.7L764.3 263.1L760.2 268.1L762.8 271.9L759.7 278.2L760 282L754.6 290.4L759 307.8L757.3 317.3L751.9 329.9L748 333L746.6 339.1L743.4 342.4L738.4 356.9L730.5 371.9L728.5 373.1L683.1 358.3L688.5 371.9L681.5 377.7L677.9 386.5L670.6 390.8L665.7 396.9L663.7 403.9L658.7 410.5L658.5 414.1L670.8 417.1L671.6 420.6L677.6 421.6L685.8 420.7L688.6 427.2L692.5 426.9L697.4 431.3L703.8 432.7L706.6 428.9L709.6 432.1L716 428.2L721.1 433.7L727.6 435.7L731 441.1L738.3 440.6L743 444.4L749.7 445.7L759.7 453.2L761.7 459.3L769.1 460.8L775.3 452.7L779.3 449.9L780.8 434.4L784 429.4L783.4 425.1L776.6 416.6L774 410.5L776.5 403.8L787.4 390.8L796.2 386.9L798.9 381.5L804.4 380L809.3 373.8L811.8 374.1Z" data-map-city="Araruna"><title>Araruna</title></path>
+                <path d="M273.4 526.4L269.3 533.3L247.8 543.1L238.7 541.3L234 549.8L225.9 551.2L224.9 543.9L214.9 540L203.2 543.5L200.4 541.4L191.5 541L188.4 538.8L184.2 527.7L177.9 524.2L175.3 521.1L170 516.9L161.7 517.3L159.9 519.8L160.7 529L159 538.4L160.1 542.6L166.9 543L172.6 550L171.5 554.6L173.7 563L170.8 565L164.4 563.3L161.6 564.7L157.8 571.7L155.4 585.1L155.5 590.1L158.7 594.5L162.1 604.9L161.8 608L164.8 614.2L175.8 614.2L174.8 624.8L171.3 631.7L168.2 643.9L163.2 651L162.1 655.1L155.7 657.3L153.5 666.3L149.6 670.9L149.6 733.2L212.6 799.5L210.3 792.1L211.3 784.2L210 776.8L213.2 768.9L221.5 765.8L230 759.3L229.4 752.4L223.9 748L225.2 740.6L230.5 739.9L229.2 734.9L233.1 731.1L228.3 724.8L230.7 721.9L229.5 716.5L232.1 711.8L238 708.6L257 716.2L268.3 721.6L296 732.6L294.3 729.6L300.3 723.9L294.9 720.4L295.4 717L292.9 712.5L294.4 703.4L293.4 698.3L290 696.7L291.1 688.6L283.8 684.3L281.1 677.1L286.7 666.8L292.3 666.6L288.1 651.1L286.1 648.9L292.9 643.9L290.7 636.4L285.5 635L283.6 630.3L279.1 628.3L279.9 620.3L285.8 621.1L289.6 618.9L284.6 611.4L290.3 606.5L288.4 602L284 600.5L284.9 593.1L282.2 585.3L277.8 581.8L282.2 573.8L278.9 569L283.9 565.2L285.4 560.8L279.9 557.9L281.6 553L281.1 548.4L285.2 538.8L280.2 528.2L273.4 526.4Z" data-map-city="Assis Chateaubriand"><title>Assis Chateaubriand</title></path>
+                <path d="M685.3 573.2L709.3 570.7L713.1 562.6L715.7 551.3L721.9 547.6L724.3 540.1L721.6 534.3L714 527.4L713 520.9L707.1 518.9L702 510.8L701.9 503.7L699.4 497.8L694.4 494.3L692.1 489.6L687.9 486L685.1 480.9L676.8 489.5L677.8 491.3L672.9 498.8L671.7 503.7L666.4 504.1L658.7 507.4L658.1 509.1L630.3 508.3L628.6 512.8L622.5 518.1L620.5 524.2L619.4 533.9L617.1 541.8L611.2 546.7L613.6 549.3L622.5 554.1L626.2 554.8L625.8 566.8L619.6 569.6L611.7 577.5L598.9 584L596.6 583.3L596.6 623.3L602.1 617.1L606.8 617.4L614.7 611.5L621.1 611.9L622.2 608.9L627.8 605L630.4 605.7L633.3 601L646.1 588.4L648.9 587.2L652.7 581.4L655.1 575.2L661.4 572.5L685.3 573.2Z" data-map-city="Boa Esperança"><title>Boa Esperança</title></path>
+                <path d="M483.7 932.7L487.9 929.5L482.9 926.7L485.8 920L491.2 913L488.4 906L497.6 906.1L496.9 903.2L500.8 897.6L497.2 896L496.7 886.8L502.9 888.4L501 880.3L504.6 878.3L508.6 882.6L513.8 879L507 874.2L508.6 867.2L508.1 861.2L519.4 858.8L520.2 855.9L515.8 852.8L531.6 845.9L535.5 836.7L533.5 834.3L536.4 830.2L536.5 825.3L542.5 828.1L542.3 823.7L538.2 823.4L537.5 817.6L534.7 813.2L538.2 810.9L541.9 811.9L543.7 806.8L546.8 808.3L555.3 799.9L553.3 796.5L544.7 798.7L536 799L534.7 796L538.7 788.1L533.2 786.7L529.6 790.5L524.8 788.1L514.5 786.4L511.1 781L517.5 772.2L515.3 768.5L508.6 769.1L504.1 776.8L502.5 784.4L508.6 790.8L503.9 794.1L508.6 806.4L506.9 808.1L499.7 807.3L497.7 818.7L499 823.1L493.6 823.6L494.4 830.6L488.1 836.9L482 834.3L475.7 834.2L465.7 836.8L456.1 832.2L450.9 829.8L445.8 831.6L452.2 837.3L444.1 845.3L435.7 843.8L436.9 847.7L430.2 854.8L427.8 852L422.9 852L423.7 857.5L420.4 861.2L424.4 863.9L423.7 869.6L430.7 871.6L431.4 874.2L424.8 877.2L427.2 884L430.7 885.2L433.7 899.4L430.7 902.1L436.4 906.6L431.6 911.1L430.8 915.6L427 924.7L428.5 929.9L428.2 936.8L430 943.2L440.3 946.4L444.6 939.7L443.2 931.7L456.9 931.7L474 928.2L479.2 928L483.7 932.7Z"><title>Braganey</title></path>
+                <path d="M273.4 526.4L297 465L277.9 449.5L266.5 441L253.3 429.3L233.9 452.9L221.2 469.3L204.2 489.4L175.3 521.1L177.9 524.2L184.2 527.7L188.4 538.8L191.5 541L200.4 541.4L203.2 543.5L214.9 540L224.9 543.9L225.9 551.2L234 549.8L238.7 541.3L247.8 543.1L269.3 533.3L273.4 526.4Z" data-map-city="Brasilândia do Sul"><title>Brasilândia do Sul</title></path>
+                <path d="M399 761.9L396 760.3L386.4 760.5L386.7 757L381.7 753.9L383.9 750.5L373.1 739.4L370.3 742.2L364.8 743.2L361.1 746.6L357.5 745.3L351.3 739.3L347.7 731.6L342.2 734.9L343.8 741.2L342 745.9L338.2 749L333.9 759.2L330 762.2L330 768L327.3 773.8L323.4 778L302.2 771.8L303 783.5L306.5 785.3L303.8 789.4L300.5 787.1L297 788.3L295.4 794.7L291.7 795.3L290.7 799.4L294.2 802.9L294.5 809.1L290.7 810.1L289.5 814.5L291.7 817.9L291.1 822.5L286.9 827.4L286.1 830.9L285 834.9L287.9 837.3L287.1 846.1L288.4 850.3L286.5 863.2L294.8 862.2L297.5 865.5L301.7 865.4L303.7 862L312.7 866L318.3 862.2L336.2 859.8L345.1 857.8L342.6 848.9L337.1 844.3L336.8 837.2L340.9 827L346.7 825.8L348.5 819.4L354.3 811.3L359.1 808.9L364.8 800.8L371.6 799.4L369.1 795.8L371.3 788.6L376.6 790.2L378.7 787.1L382.8 787.9L388.1 782.1L395.4 780.4L394.9 776.1L400.4 769.8L399 761.9Z" data-map-city="Cafelândia"><title>Cafelândia</title></path>
+                <path d="M285.7 388.5L263.1 349.6L246.7 322.1L252.5 317.5L262.7 313.5L263.6 306.9L248.9 299.9L244.3 295.6L233.4 299.6L221.7 301.4L215.2 306L207.7 305.8L203 308.6L200.8 312.1L192.9 318.8L186.9 326.2L179.9 330.7L172 340.6L168.1 348.6L173.6 351.8L178.8 359.5L181.5 360.5L187.2 368.2L189.7 377.9L207.5 375.3L212 383.2L210.8 388.6L219 392.3L221.1 398.2L219.2 403.4L214.8 409.4L214.6 412.6L207.2 416.4L219.7 428.3L225.5 429L225.1 434.6L228.3 440L233.7 443L233.9 452.9L253.3 429.3L285.7 388.5Z" data-map-city="Cafezal do Sul"><title>Cafezal do Sul</title></path>
+                <path d="M684 833.1L683 828.8L684.5 823.8L693.5 823.5L691.4 818.9L696.6 813.7L692.6 812.3L689.5 805.2L691.9 799.8L689.6 795.7L694.2 788.6L701.9 792.3L702 786.6L695.2 785.2L698.2 779.1L705.9 780.1L707.1 773.2L704.7 770L713.1 766L719.5 758L726.8 752.6L729.4 748.6L733.3 749.8L734.8 742.9L741 733.5L740.2 720.6L733.8 705.6L723.9 696.1L719.5 693.8L713.5 693.6L708.9 689L700.3 691L694.3 684.7L682.1 683.6L676.2 676.3L666.8 674.1L664.9 678.2L656 678.7L655.4 684.1L650.6 686.6L650 689.1L639.8 693.6L637.9 683.9L629.3 692L629.5 687.4L623.7 685.7L625.5 693.1L622.4 696.8L617.5 692.5L616.3 687.2L609.6 685.8L601.3 689.3L594.7 696.2L587.1 700.6L590.7 705.3L582.7 710.6L579.8 707.4L573.9 712.6L578 716.7L578.9 722.3L573.2 720.7L569.6 726.3L577.6 731.1L575.3 733.1L568.3 733.6L567.5 739.6L564.5 742.1L567.5 747.2L561.6 747.2L557.4 749.8L560.5 755L558.4 758.5L553.1 756.9L556.8 766L551.7 767.5L552.5 772.6L546.8 771.4L540.1 778.8L543.8 783.1L538.7 788.1L534.7 796L536 799L544.7 798.7L553.3 796.5L555.3 799.9L546.8 808.3L547.9 817.5L551.7 820.4L554.9 819.3L555.7 813.3L560.3 810.2L565.1 813.2L573.3 815.2L578.1 818.2L577.2 821.8L570.2 823.4L568.4 839.4L570 841.5L576.3 842.4L592.3 835.3L601.5 839.5L600.9 826.3L604.3 826.6L608.1 830.6L618 827.8L612.5 823.7L617.4 819.7L621.5 820.3L623 826.9L632.3 831.2L634.9 829.1L634.8 817.6L644.4 827.1L644.8 832.3L649 835.2L652.1 832.9L655.5 822.5L658.8 821.8L660.9 830L664.4 826.8L670.5 833.4L675.2 829.6L681.6 833.3L684 833.1Z" data-map-city="Campina da Lagoa"><title>Campina da Lagoa</title></path>
+                <path d="M486.1 1035.5L539.1 1038.9L546.6 1033.2L554.3 1031.8L551.4 1024.8L552 1020.3L549 1011.3L552.6 1001.9L552 994.8L546.2 989.1L546.2 980.9L542.8 974.4L543.4 971.6L538.2 968.6L536.8 963.8L539.4 956.5L534.2 948.5L534.1 941.8L539.8 939.6L538.8 935.3L543.9 929.7L540.1 922.2L544.5 918.7L545.8 906.7L540.9 906.7L538.7 900.3L544 899.7L545.8 896.7L540.6 892L536.8 893.5L533 892.1L538.9 885.2L549.3 879.6L547.1 874.7L552.6 867.6L549.2 866.8L551.5 860.6L558.2 861.8L557.9 857.8L566 855.1L564.4 847.4L569.5 844.4L570 841.5L568.4 839.4L570.2 823.4L577.2 821.8L578.1 818.2L573.3 815.2L565.1 813.2L560.3 810.2L555.7 813.3L554.9 819.3L551.7 820.4L547.9 817.5L546.8 808.3L543.7 806.8L541.9 811.9L538.2 810.9L534.7 813.2L537.5 817.6L538.2 823.4L542.3 823.7L542.5 828.1L536.5 825.3L536.4 830.2L533.5 834.3L535.5 836.7L531.6 845.9L515.8 852.8L520.2 855.9L519.4 858.8L508.1 861.2L508.6 867.2L507 874.2L513.8 879L508.6 882.6L504.6 878.3L501 880.3L502.9 888.4L496.7 886.8L497.2 896L500.8 897.6L496.9 903.2L497.6 906.1L488.4 906L491.2 913L485.8 920L482.9 926.7L487.9 929.5L483.7 932.7L480.5 933.7L477.2 942.6L472.2 942.2L469.7 945.8L472.3 949.2L472.6 956.4L477.9 964.3L480.3 973.3L483.4 972.1L487.6 981.3L482.3 981.4L481.8 984.9L487.6 987.8L484.9 990.4L484.8 998L481.3 1002.8L482.3 1006.4L479.7 1010.8L481.7 1023.5L477.7 1031.2L474.2 1034.8L486.1 1035.5Z"><title>Campo Bonito</title></path>
+                <path d="M956.5 430.9L933.7 418.5L928.1 409.5L929.2 405.6L926.9 400.3L932.4 400.9L932.9 398L923.6 397.3L860 394.2L851.8 396.9L850 399.4L843.4 401.7L838.1 401.3L832.1 404.4L823.9 401.8L813.7 389.2L814.3 380.7L811.8 374.1L809.3 373.8L804.4 380L798.9 381.5L796.2 386.9L787.4 390.8L776.5 403.8L774 410.5L776.6 416.6L783.4 425.1L784 429.4L780.8 434.4L779.3 449.9L775.3 452.7L769.1 460.8L772.4 463.6L779.5 473.3L784.3 483.8L785 495.8L788.5 500.8L784.6 513.9L784.3 520.1L779.7 529.9L782.4 530.3L788.3 523.1L793.8 505.8L797.5 511.4L792 523.8L791.8 528.4L797.7 534.5L805.9 536.1L821.9 572.8L834.3 564.7L840.8 549.5L839.9 538.7L847.7 537.4L849.3 527L854.3 523.2L853.8 520.8L857.9 515.8L855.7 511.4L857.3 502.6L866.4 503.5L867.6 498.9L873.2 492.9L880 495.8L883.1 489.3L931.7 508.6L938.6 511.9L935.7 503.5L933.5 498.9L937.3 494.4L944.4 489.9L946.4 483.5L954.4 478.3L951.1 476.3L948 470.6L948.5 465.7L946.4 462.5L946.5 455.7L949.4 450.4L948.4 447.7L951.1 438.8L956.5 430.9Z" data-map-city="Campo Mourão"><title>Campo Mourão</title></path>
+                <path d="M768 253.7L767 248.4L775.8 237.8L782.3 225.6L785.7 221.6L783.2 216.5L786.3 213.6L784.8 207.6L785.6 203.4L793.1 192.9L793.8 182.9L797.2 176.7L803.9 174.8L802.4 167.6L804.6 164.9L806.9 156.6L811.8 152.7L814.7 148L816.7 139.2L814.8 133.1L797.4 122.2L792.7 130.6L784.5 138.5L779.2 141L778.6 143.6L767.6 160.1L746.2 162.4L745.2 165.5L735 159L718 155L716.7 148.7L710.2 139.1L701.5 132.3L696.4 136L694.3 141.6L688.2 149.2L685.3 153.6L684.5 162.6L679.1 164.1L666.1 194.3L664.8 204.3L665.6 213.2L664 220.1L664.3 226L667.1 233.6L666.9 245.1L669 254.6L667.8 256.4L669.4 265.2L667.9 269.8L669 278L668.3 281.7L673.2 299.2L668.7 304.7L663.7 314.4L667.2 321.1L683.1 358.3L728.5 373.1L730.5 371.9L738.4 356.9L743.4 342.4L746.6 339.1L748 333L751.9 329.9L757.3 317.3L759 307.8L754.6 290.4L760 282L759.7 278.2L762.8 271.9L760.2 268.1L764.3 263.1L764.4 257.7L768 253.7Z" data-map-city="Cianorte"><title>Cianorte</title></path>
+                <path d="M535.5 134.2L547.8 133.9L560.2 129.6L561.9 123.6L560.5 118.9L561 100.5L567.3 97.9L574.4 90.2L577.3 85.4L585.5 83.1L586 77L584.3 67.8L609.1 68.8L608.6 64.1L605.1 53.7L601.6 45.9L600.4 35.5L595.7 28.2L591.2 15.4L571.6 11.3L564.7 -7.1L562.2 -18.1L561.8 -27L560.3 -33.1L564.3 -39.8L568.7 -48.2L563.6 -57.1L559.3 -59.1L556.8 -50.9L551 -46.6L539.7 -44.4L536.1 -41.5L528.5 -42.3L525.3 -33.2L523.2 -32.7L514.1 -10.4L516.3 -4.5L513.2 4.2L513.1 15.6L511.3 20.8L512.8 27.3L510.8 37.2L508.4 43.3L511.6 46.2L509.9 49.9L513 56.2L513.4 60.4L510.4 65.5L511.5 74.1L510.1 76.8L513.1 80.9L510.7 85.4L514.2 88.4L515.1 96.8L515.9 99.9L522.1 104.4L527.2 111.1L527.7 117.7L531.8 123.4L531.6 129.2L535.5 134.2Z"><title>Cidade Gaúcha</title></path>
+                <path d="M345.1 857.8L344.9 869.7L338.2 867.7L336.4 871.9L331.6 869.8L325.6 875L314.6 875.4L312.8 884.3L377.7 882.1L379 885.2L383.4 885.7L383.5 924.2L390.4 923.3L394.9 925.5L399.3 933.2L406 936.8L410.6 936.4L418.1 952.4L421 952.4L430 943.2L428.2 936.8L428.5 929.9L427 924.7L430.8 915.6L431.6 911.1L436.4 906.6L430.7 902.1L433.7 899.4L430.7 885.2L427.2 884L424.8 877.2L431.4 874.2L430.7 871.6L423.7 869.6L424.4 863.9L420.4 861.2L423.7 857.5L422.9 852L427.8 852L430.2 854.8L436.9 847.7L435.7 843.8L444.1 845.3L452.2 837.3L445.8 831.6L450.9 829.8L456.1 832.2L461.6 829.1L461 826.1L452.4 821.5L449.4 816.1L450.4 812.7L438.5 803.3L434.5 804.1L425.8 797L414 792L413.4 785.1L421.7 779.1L435 767.6L434.2 765.6L441 754.1L444.8 753.2L451.5 748L449.8 742.6L453.9 739.6L465.4 738.3L467.5 732.6L471 730L462.8 726.5L458.7 721.2L455.5 711.4L446.9 710.3L441.5 708L438.6 702.3L432.9 701.6L433.4 703.9L427.3 708L427.2 710.2L419 710.2L421.4 719.8L415.6 717.3L412.7 724.1L408 728.7L402.1 741.3L406.8 747.9L408.5 756.7L401.9 757.8L399 761.9L400.4 769.8L394.9 776.1L395.4 780.4L388.1 782.1L382.8 787.9L378.7 787.1L376.6 790.2L371.3 788.6L369.1 795.8L371.6 799.4L364.8 800.8L359.1 808.9L354.3 811.3L348.5 819.4L346.7 825.8L340.9 827L336.8 837.2L337.1 844.3L342.6 848.9L345.1 857.8Z" data-map-city="Corbélia"><title>Corbélia</title></path>
+                <path d="M935.7 503.5L940.1 499.1L944.7 498.4L949.9 501.8L963.7 505.8L974.5 505.4L975.9 514.2L983.4 516L984.8 518.3L994.2 518.6L996.7 514.9L992.4 510.6L989.7 501.2L990.1 497.8L994.3 492.7L994.4 486.7L999.7 487.1L1004 483.5L1009.6 483.2L1011.8 485.4L1016.8 480.3L1022.3 477.4L1029 475.8L1029.4 471.7L1002.9 429.2L996.6 432.6L992.1 438.9L994.4 444.8L982.4 444.7L980.4 446.6L973.5 442.5L969 442.8L963.1 437.7L957.4 430.4L951.1 438.8L948.4 447.7L949.4 450.4L946.5 455.7L946.4 462.5L948.5 465.7L948 470.6L951.1 476.3L954.4 478.3L946.4 483.5L944.4 489.9L937.3 494.4L933.5 498.9L935.7 503.5Z"><title>Corumbataí do Sul</title></path>
+                <path d="M418 354L424.9 351.7L431.8 356.4L441 349.2L447.7 353.3L451.5 351L463 356.7L470.9 358.8L476.9 358.3L483.1 363.2L489.3 362.4L496.8 364.7L500.3 363.9L509 368.9L514.6 370.5L516.8 368.8L526 373L526.9 379.2L532.4 379.8L535.2 386.2L540.3 383.7L542.1 379.3L546.7 379.8L530 347.8L521 331.8L513.6 321.2L515.8 313.9L522.6 308L527.2 307.2L530.9 302.5L533.7 291.9L542 281.2L548.9 275.9L552.9 271.4L544.6 260.4L549.6 251.2L543 231.5L536.2 232.6L528 230.8L523.1 225.3L516.9 213.3L517.2 201.2L519.2 182.1L518.7 175.1L516.5 173.3L514.1 165.6L507.2 155.8L505.7 145.9L502.4 137.8L503.6 131.8L503.4 120.9L506.6 106.5L503.2 108.6L494.9 110L487.8 108.1L477.4 111.6L464.4 112.4L463 126.6L462.1 144.6L452.7 242.7L443.6 237.6L439.7 239.5L434.7 233L429.5 241.1L438.6 256L439.6 267.1L436.4 273.8L429.1 271.4L424.1 277.6L423.4 281.9L417.4 289L416.2 296.3L410 303.9L411.4 310L409.4 314.6L415.7 321.8L418.3 338.7L418 354Z" data-map-city="Cruzeiro do Oeste"><title>Cruzeiro do Oeste</title></path>
+                <path d="M705.6 1036.1L707.8 1032.9L707.8 1025.3L706.2 1020.8L711.7 1018.7L710.9 1015.1L717.7 1014.2L718.8 1009.6L726.1 1006.1L730.9 1001.2L732.1 990.8L736.4 986.4L732.9 981.4L735 978.5L730.1 974.9L728.2 968.1L733.1 964.2L732.5 961.7L743.2 958.7L747 954.9L740.7 950.5L740.7 944.9L733.1 942.5L730.4 936.1L726.6 948.6L727.2 957.2L719.2 954.2L715.5 954.9L717.9 963.1L718 968.5L715 968.8L710.9 958.6L706.8 952.4L718.9 947.9L714.1 941.4L709.4 938.4L704.8 939.9L696 939.4L693.4 936.1L699.7 933.6L700.6 927.1L707.3 923.7L706.2 918L701.4 918.9L697.1 917.4L688.9 918.3L687.3 914.9L693.7 911.9L694.1 909.2L684.6 908.2L677.9 904.3L676.7 896.9L673.8 896.2L670.2 899.6L664 897.4L665.8 908.8L661.2 907.1L660.3 913.5L652.3 923.2L647.7 919.9L644.3 922.4L644.9 929.2L638.2 927.9L641.4 936.6L636.3 937.5L638 944.1L633.1 945.9L639.5 951.7L636.6 956L639.5 959.1L636.5 966.3L633.1 967.4L636.3 973.6L635.9 981.9L638.3 985.7L643.2 984.3L652.7 987.9L654.3 991.5L650.4 999.4L656.3 1006.5L652 1011.2L656.4 1013.6L659.9 1017.9L657.1 1020.6L659.9 1025.7L665.4 1030L674.8 1044.2L673.9 1050.3L670.2 1054.3L675.8 1056.1L686.6 1048.5L687.7 1045.3L692.7 1044.7L698.1 1041.5L701.8 1036.5L705.6 1036.1Z"><title>Diamante do Sul</title></path>
+                <path d="M413.3 83.8L412.3 75.1L408.3 72.7L407.7 68.4L409.9 57.9L405.6 54.9L403.9 48.4L407.6 40.8L411.6 35.9L406.7 28.1L410.2 22.3L409.5 17L406.2 14.1L414.4 7.6L412.8 1.6L417 -1.2L417.2 -6.9L424.3 -13.2L422.1 -18.9L421.7 -24.9L418.1 -29.4L422.9 -37.7L420.9 -39.1L417.5 -36.2L411.5 -38.2L407.9 -41.4L399.1 -43.1L393.7 -45.4L385.3 -52.8L381.4 -53.8L376.4 -61.1L369.8 -64L359.7 -63.3L354.1 -54.3L358.9 -47.3L358.4 -41.2L351.5 -38.8L343.8 -43.8L328.7 -40.2L326.2 -33.4L328.6 -30.3L335 -28L334.1 -21.6L331.5 -15.7L332.8 -1.2L330.2 8.5L333.7 17.9L333.8 22.3L336.1 26.6L341.5 30.9L344.6 36.6L348.6 39.2L351.7 46.7L353 53.2L348.9 59.6L338.8 71.9L335.9 80.9L336.4 94.9L341.6 96.1L341.7 101.6L350.1 101.9L364.6 112.6L375.7 104.8L382.7 107.8L395.1 97.9L398.2 93.7L403.8 92.5L413.3 83.8Z"><title>Douradina</title></path>
+                <path d="M916 335.9L916.8 329.8L919.5 325.5L914.3 320.1L922.4 316.7L928.8 311.3L931.5 311.9L930.7 302.1L935.1 304.8L942.9 303.7L947.3 299.8L951.5 301.6L952.3 296.6L946.1 294L954.2 288.1L957 283.8L954.1 278.6L959.1 276L963.4 270.8L962.6 260.6L966.5 261.5L972.8 256.3L976.5 258.1L980.9 254.4L981.9 244.3L986.9 239.9L993.8 236.9L997 229.6L993.8 227.5L993.3 222.1L996.2 217.5L994.6 210.6L990 217.9L982.3 221.1L972.9 215.5L971.8 203.2L972.6 198.4L969.6 196.1L962.3 196.8L955.1 194.3L952.3 194.8L947.3 200.4L938.5 198.1L931.8 189.6L927.9 188.6L916.4 193.2L916.1 196.6L911 204.6L905 209.8L906.8 212.5L886.1 230.6L860.3 253.9L821.1 288.3L848.1 314.2L856.1 310.6L863.2 309.4L866.7 311.1L870.1 309.3L916 335.9Z"><title>Engenheiro Beltrão</title></path>
+                <path d="M62.4 205.6L66.3 224.2L70.8 233.3L75 239.1L74.9 243.4L81.6 253.3L99.2 255.6L105 258.4L107.6 263.8L117.9 276L129.9 273.8L136.1 265.7L139.8 253.7L142.4 248.7L137.6 243.2L134.5 235.4L139.1 235.2L145.1 232L145.2 227.5L140.8 223.7L136.2 216.9L133.4 216.1L131.3 209.7L118.7 208.9L109.8 205.9L106.7 207.7L103 206L98.8 207.3L90.6 205.3L84 205.5L75 203.6L62.4 205.6Z"><title>Esperança Nova</title></path>
+                <path d="M713 520.9L716.8 516.3L722.4 514.8L724.5 516.5L731.5 510.7L738 503.5L747.1 499.3L759 507.7L758.9 517.1L760.7 524.2L768.3 524.1L770.7 529.7L779.7 529.9L784.3 520.1L784.6 513.9L788.5 500.8L785 495.8L784.3 483.8L779.5 473.3L772.4 463.6L769.1 460.8L761.7 459.3L759.7 453.2L749.7 445.7L743 444.4L738.3 440.6L731 441.1L727.6 435.7L721.1 433.7L716 428.2L709.6 432.1L706.6 428.9L703.8 432.7L697.4 431.3L692.5 426.9L688.6 427.2L685.8 420.7L677.6 421.6L671.6 420.6L670.8 417.1L658.5 414.1L657.4 416.9L650.8 417L658.1 433.4L658.8 436.8L664.3 439.9L661.2 447.5L664.8 454.5L671.2 457.2L673.6 462.4L677.5 463.4L676.7 467.9L680.8 470.1L685.4 475.1L685.1 480.9L687.9 486L692.1 489.6L694.4 494.3L699.4 497.8L701.9 503.7L702 510.8L707.1 518.9L713 520.9Z" data-map-city="Farol"><title>Farol</title></path>
+                <path d="M345.2 611.7L347.4 612.2L351.9 619.6L352.2 624.8L354.9 632.3L359 636.1L357.4 639L359.8 648.3L376.8 646.9L376 644.9L398.1 642.3L393.5 639.5L389.3 630.1L394.6 627.7L390.3 620.3L390.1 616.4L385.8 612.8L387.4 607.2L384.5 602.6L382.4 595.7L380.9 588.9L382.6 584.2L380.3 581.1L374.5 577.5L374.9 573.9L379 567.9L381 558.6L380.5 547L385.4 537.2L391.6 534.8L387.8 526.4L389.1 522.5L397.4 507.8L401.3 498.4L400.6 496.5L389.4 500.3L384.5 495.5L377.9 495.6L377.4 499.6L382.4 501.7L378.9 506.5L373.6 504.4L370.7 505.5L369.7 512.4L366.6 515L358.1 515L354.9 518.2L354.4 524.4L348.9 525.9L350.2 532.4L348.3 535.5L342.3 537.6L336.2 545.9L332.8 546.4L328.3 543.5L315.5 541.2L303.1 540.1L296.8 538L285.5 529.3L280.2 528.2L285.2 538.8L281.1 548.4L281.6 553L279.9 557.9L285.4 560.8L283.9 565.2L288 570.5L300.9 576L308.6 572.2L311.5 573.4L318 572.4L323.4 570L329.9 569L332.5 577.8L339.2 590.6L340.4 598.7L344.6 603.8L345.2 611.7Z" data-map-city="Formosa do Oeste"><title>Formosa do Oeste</title></path>
+                <path d="M123 492.7L115.6 461.5L108.4 428.4L113 418.4L113 410.3L110 406.4L95.1 404.2L87.3 404.6L85.7 407.7L81.3 408.1L72.4 412.9L69.7 412.2L64.6 414.9L60.6 413.5L51.2 412.9L44.6 416.2L38.1 415L25.3 419L18.7 419.3L16 413.8L10.6 427.1L9.3 432.4L4.7 438L3.3 448.6L4.5 452L3.4 462.6L5.2 473.5L11.9 475.9L21.1 469.9L30.9 471L39.8 477.2L46.5 480.2L46.1 485.1L38.8 491.9L48.3 501.8L51.2 503.6L59.3 502.6L62.9 504.1L68.3 509.8L73.6 510.9L77.7 509.3L80.7 505.7L81 497.3L86.1 497.4L96.9 507.2L99.9 507.9L105.8 497.8L117.4 495.3L123 492.7Z"><title>Francisco Alves</title></path>
+                <path d="M391.6 534.8L391.8 540.1L403.6 541.9L410.2 545L412.9 548L420.9 543.8L422.9 545L429.7 538.8L438.5 540.3L448.8 540.1L450.4 535.4L455.5 533.7L468.8 533.2L480 531.8L488.9 533.5L491.7 538L495.8 537.8L508 558.5L513.6 561.1L522 559.1L522.9 563.2L526.2 557.4L534.6 554.2L536 551.7L544.5 549.2L550.7 550.1L555.6 547.1L561.4 541.3L566.2 530.6L578.1 516.8L579.1 510.3L582.8 509.6L580.8 498.3L577.3 493.7L581.2 491.6L589.1 483.1L596.7 478.4L600.2 480.3L603.9 474.5L604.2 468.3L588.6 463L583.5 465.3L582 460.8L507.7 435.7L503.5 438.5L501.6 443.7L497.4 448.8L489.1 453.9L484.3 454.2L479.7 452.2L470.4 452.4L462.7 459L458 459.7L454.6 488.7L450.3 490.1L442.6 487.1L440.4 484.6L431.9 487.3L432.1 484.5L425.1 480.2L420 479.2L417.7 483.2L414.1 484.1L412.9 489.2L405.6 490.3L405 498.5L400.6 496.5L401.3 498.4L397.4 507.8L389.1 522.5L387.8 526.4L391.6 534.8Z" data-map-city="Goioerê"><title>Goioerê</title></path>
+                <path d="M601.6 45.9L628.5 54.7L631.4 49.9L648.4 35.5L656.7 40.7L661.7 24.2L670 20.2L673.7 1.1L669.8 0L666.5 -5.2L659 -4.1L652.4 -7.7L650.2 -13.5L647.3 -13.5L645.2 -18.1L640.4 -22.8L634 -24.6L626.2 -19.6L620.1 -20.1L615.4 -18L609 -18L603.7 -20.3L600 -23.9L594.7 -25.5L585.4 -20.3L578.7 -22L570.8 -21.3L561.8 -27L562.2 -18.1L564.7 -7.1L571.6 11.3L591.2 15.4L595.7 28.2L600.4 35.5L601.6 45.9Z"><title>Guaporema</title></path>
+                <path d="M705.6 1036.1L701.8 1036.5L698.1 1041.5L692.7 1044.7L687.7 1045.3L686.6 1048.5L675.8 1056.1L670.2 1054.3L673.9 1050.3L674.8 1044.2L665.4 1030L659.9 1025.7L657.1 1020.6L659.9 1017.9L656.4 1013.6L652 1011.2L656.3 1006.5L650.4 999.4L654.3 991.5L652.7 987.9L643.2 984.3L638.3 985.7L635.9 981.9L636.3 973.6L633.1 967.4L636.5 966.3L639.5 959.1L636.6 956L639.5 951.7L633.1 945.9L638 944.1L636.3 937.5L641.4 936.6L638.2 927.9L644.9 929.2L644.3 922.4L647.7 919.9L652.3 923.2L660.3 913.5L661.2 907.1L660.4 904.5L649.9 901L647.5 895.9L652 895.5L657.5 898.6L660.1 897.7L658.4 891.4L652.5 889.9L648.6 884.7L646.6 889.9L637.9 890.4L634.5 888L634.9 883.8L629.8 881.1L639.1 874.5L646 866.4L644 863.5L634.5 861.9L631.8 867.9L628.4 869.2L622.7 867.9L616.7 872.4L611.2 867.2L606.6 859.2L603.3 859.2L599.8 864.1L597.3 861.8L597.7 857.5L602.6 849.2L599.1 844.6L601.5 839.5L592.3 835.3L576.3 842.4L570 841.5L569.5 844.4L564.4 847.4L566 855.1L557.9 857.8L558.2 861.8L551.5 860.6L549.2 866.8L552.6 867.6L547.1 874.7L549.3 879.6L538.9 885.2L533 892.1L536.8 893.5L540.6 892L545.8 896.7L544 899.7L538.7 900.3L540.9 906.7L545.8 906.7L544.5 918.7L540.1 922.2L543.9 929.7L538.8 935.3L539.8 939.6L534.1 941.8L534.2 948.5L539.4 956.5L536.8 963.8L538.2 968.6L543.4 971.6L542.8 974.4L546.2 980.9L546.2 989.1L552 994.8L552.6 1001.9L549 1011.3L552 1020.3L551.4 1024.8L554.3 1031.8L546.6 1033.2L539.1 1038.9L546.7 1042.3L550 1047.3L553.8 1061.1L552.8 1066.9L554 1071.7L544.3 1081L543.8 1089.4L540.5 1098.8L543.5 1100.3L541.9 1102.7L534.2 1102.1L534.7 1106.6L530.3 1107.3L530.2 1111L539.4 1113.3L534.4 1116.4L530.8 1113.4L527.2 1115.3L528.9 1120.3L522.1 1119.6L522.4 1126.7L516.9 1130.8L520.3 1135.9L520.6 1141.9L515.7 1139.8L515.7 1146.9L505.3 1157.7L500.2 1159.4L504.4 1163.2L500.6 1167.5L509.8 1168L510.4 1169.8L521.5 1169.4L524.7 1172.8L529.4 1166.1L525.9 1161.8L531.7 1161.2L527.8 1156.6L535.2 1153.7L542.2 1155.4L555 1151.1L553.9 1146.5L559.2 1145.5L563.8 1152L565.3 1146.8L571.8 1141.1L575.3 1133.6L580.9 1141.3L587.1 1142L586.8 1147L592.8 1144.8L597.2 1137.5L599.9 1139.8L612.1 1137.7L614.2 1134.5L610.3 1129L617.3 1129.1L617 1125.4L631 1126.6L636.1 1128.4L636.7 1123.6L644.5 1123.7L646.3 1121.1L646.1 1114.7L651.3 1115.3L662 1110.8L667.1 1110.2L668 1105.1L674.6 1102.4L682.1 1102.8L685.5 1105.2L691.6 1101.8L695.6 1101.6L699.3 1096.2L702.6 1095.5L706.7 1098.6L710.1 1095.5L708 1088.1L703.8 1085.8L700.7 1079.5L690.7 1074.5L692.3 1070.9L702.5 1063L701.9 1053.9L708.4 1041L705.6 1036.1Z"><title>Guaraniaçu</title></path>
+                <path d="M456.1 832.2L465.7 836.8L475.7 834.2L482 834.3L488.1 836.9L494.4 830.6L493.6 823.6L499 823.1L497.7 818.7L499.7 807.3L506.9 808.1L508.6 806.4L503.9 794.1L508.6 790.8L502.5 784.4L504.1 776.8L495.3 777.3L491.2 772.4L498.6 770.7L503.7 763.6L505.4 758.4L504.4 753.6L498.1 752.6L492.4 754.7L485.9 751.7L482.4 754.1L482.6 758.8L478.3 757.9L471.9 760.1L471.3 765.2L478.2 762.3L483.3 766.2L475.6 771.5L479 777.2L469.7 781.9L468.5 793.4L464.1 791.5L461.8 795L461.8 800.9L453.2 802.2L453 808.1L450.4 812.7L449.4 816.1L452.4 821.5L461 826.1L461.6 829.1L456.1 832.2Z" data-map-city="Iguatu"><title>Iguatu</title></path>
+                <path d="M701.5 132.3L701.6 125.9L704.1 124.2L710.6 113.8L719.8 105.3L724.4 105.6L728 99.5L738.6 97.1L741.4 90.5L740.3 87.5L735.9 85.5L738.5 81.8L733.4 74.1L734.2 71.5L730.1 64.3L730.3 61.2L720.2 68.3L712.1 76L709.7 75.7L710.5 68.7L703.5 68.2L702.4 63.4L702.3 51.5L668.7 124.4L660.8 142.5L673 143.8L679.5 147.1L688.2 149.2L694.3 141.6L696.4 136L701.5 132.3Z"><title>Indianópolis</title></path>
+                <path d="M123 492.7L126.6 489.1L134 486.8L138.7 491.8L139.1 496.4L132.6 505.9L133.3 509.1L145.7 504.5L152.9 503.9L160.2 511.2L161.7 517.3L170 516.9L175.3 521.1L204.2 489.4L221.2 469.3L233.9 452.9L233.7 443L228.3 440L225.1 434.6L225.5 429L219.7 428.3L207.2 416.4L214.6 412.6L214.8 409.4L219.2 403.4L221.1 398.2L219 392.3L210.8 388.6L212 383.2L207.5 375.3L189.7 377.9L187.2 368.2L181.5 360.5L178.8 359.5L173.6 351.8L168.1 348.6L162.8 349L161.9 353.3L149.8 365.2L137.2 371.7L119.9 371.6L73.3 370.5L62.6 366.4L60.1 366.4L47.5 371.2L39.9 376.3L36.9 383.6L32.1 390.9L24.4 400.2L17 401.5L18.3 408.2L16 413.8L18.7 419.3L25.3 419L38.1 415L44.6 416.2L51.2 412.9L60.6 413.5L64.6 414.9L69.7 412.2L72.4 412.9L81.3 408.1L85.7 407.7L87.3 404.6L95.1 404.2L110 406.4L113 410.3L113 418.4L108.4 428.4L115.6 461.5L123 492.7Z" data-map-city="Iporã"><title>Iporã</title></path>
+                <path d="M345.2 611.7L335.7 624.9L330.7 627.6L329 633.1L321.8 637.2L322.5 647.8L318 654.5L323 655.5L324 663.3L326.4 667.8L326.2 672.3L322.9 678L326.7 686.2L329.5 688.1L338.7 689.9L341.8 688.6L354.4 681.7L360.9 670.9L357.3 668.2L357.9 662.1L363.2 658.4L364.7 650.4L359.8 648.3L357.4 639L359 636.1L354.9 632.3L352.2 624.8L351.9 619.6L347.4 612.2L345.2 611.7Z" data-map-city="Iracema do Oeste"><title>Iracema do Oeste</title></path>
+                <path d="M909.2 664.1L913 670L922.6 675.2L931.2 675.1L932.8 680.6L930.6 686.5L936.4 690L944.4 697.9L951.4 691.9L959.2 693.2L964.4 687.9L963.3 683.1L968.7 679.1L971.5 679.3L978.3 673.2L980.5 675.9L985.9 671.1L990.1 673.1L993.4 668.6L999.9 670.1L1002.8 667.2L1007.8 668.3L1016.8 667.9L1018.9 659.6L1031.1 650L1029.2 648.3L1032.9 642.6L1038 640L1044.3 638.7L1043.2 635L1045.6 631.5L1044.2 622.4L1049 620.6L1051.9 612.9L1047.5 610.4L1053.8 606.5L1056.4 612L1062.6 613.3L1057.7 605.1L1052.8 602.5L1052.5 599.5L1059.8 597.8L1055.4 592.7L1060.1 590.5L1062 585.9L1057.1 576.9L1060.9 572L1064.2 576.1L1066.8 572.9L1060.8 566.9L1057.3 565.8L1062.8 557.8L1067.8 556.8L1073.3 548.2L1071.6 543.4L1080.4 543.1L1078.1 539.6L1072.2 533.2L1082.6 534.4L1082.7 530.4L1072.6 525.8L1074.2 522.1L1071.7 519.6L1068.7 527.9L1059.8 517.5L1055.8 524.2L1052.5 525.5L1052.8 532.3L1047.8 528.4L1042.8 528.5L1042.6 534.8L1037.4 530.5L1033.5 525.3L1032.2 532L1027.5 534.6L1026.2 530.6L1020.5 527L1015.7 526.7L1012 529.2L1002.4 531.1L990.3 535.2L990.7 538.1L986.5 542.3L986 547.1L977.5 549.1L972.7 554.1L961.4 553.3L950.8 559.4L949.3 564.3L951 567.8L945.6 568.9L941.6 567.4L939.6 574.1L933.4 580.2L928.3 582.1L947 597.2L957.2 601.6L973.8 605.5L970.4 610L967.2 608L957.3 619.6L952.1 620.8L954.7 624.8L954.5 635.3L941.9 630.9L940.9 637.2L935.2 637.6L933.2 645.9L929.6 645.1L919.9 654.1L916.5 653.9L914.7 657.9L909.2 664.1Z"><title>Iretama</title></path>
+                <path d="M335.9 80.9L338.8 71.9L348.9 59.6L353 53.2L351.7 46.7L348.6 39.2L344.6 36.6L341.5 30.9L336.1 26.6L333.8 22.3L333.7 17.9L330.2 8.5L332.8 -1.2L331.5 -15.7L334.1 -21.6L335 -28L328.6 -30.3L326.2 -33.4L327.9 -39.6L315.6 -33.7L305.1 -38.1L302.9 -41.9L305.4 -48.8L309.4 -48.7L317 -51L320.6 -54.8L323.2 -61.7L308.7 -68.2L299.3 -64.9L287.3 -55.7L280.9 -46.5L275.6 -47.2L263.4 -55.5L257 -58.1L255.1 -64.7L251 -68.5L242.9 -70.1L237.6 -58.9L233 -53.9L250.4 -49.5L248.5 -38L250.6 -33.5L251.4 -24.5L253.5 -21.4L257.8 -10.5L265.3 -2L273.5 9.2L278.4 11.4L283.1 20.3L283.3 24L287.2 30.5L288.5 36.9L292.6 42.7L292.1 47.5L293.9 53.3L286.2 71.7L287.1 78.5L285.8 91.9L287.3 94.5L288.9 98.9L288 104.6L290.1 113L293.6 119.9L308.9 120.4L311.4 148.1L323.9 142.6L328.8 142.8L333.5 139.7L333.5 132.6L335.1 113.7L331.1 106L331 100.3L325 84.9L334.5 82.6L335.9 80.9Z"><title>Ivaté</title></path>
+                <path d="M685.1 480.9L685.4 475.1L680.8 470.1L676.7 467.9L677.5 463.4L673.6 462.4L671.2 457.2L664.8 454.5L661.2 447.5L664.3 439.9L658.8 436.8L658.1 433.4L650.8 417L649.9 413.9L644.7 412.3L642.7 406.8L635.8 413.1L634.9 405.6L629 407.6L627.4 403.4L621 401.6L614.4 397.1L612.1 401.5L607.1 403.6L605.2 397.2L601.1 398.6L594.9 395.7L590.3 411.7L593.2 420.5L587.9 424.8L592.1 432.7L592.6 443.2L597.5 451.8L599.1 459.8L605.2 466.5L604.2 468.3L603.9 474.5L600.2 480.3L596.8 481.1L597.2 545.3L596.6 583.3L598.9 584L611.7 577.5L619.6 569.6L625.8 566.8L626.2 554.8L622.5 554.1L613.6 549.3L611.2 546.7L617.1 541.8L619.4 533.9L620.5 524.2L622.5 518.1L628.6 512.8L630.3 508.3L658.1 509.1L658.7 507.4L666.4 504.1L671.7 503.7L672.9 498.8L677.8 491.3L676.8 489.5L685.1 480.9Z" data-map-city="Janiópolis"><title>Janiópolis</title></path>
+                <path d="M738.6 97.1L755.1 115.5L765 111.1L781.7 113.5L792.7 103.5L810.5 84.2L807 84L805 68.2L806.4 63.2L805.2 56.7L798.4 46.3L790.2 45.2L783.2 39.2L778.6 33.2L770.7 33.3L771.3 37L765.5 43.2L760.7 42.8L756.8 45.6L749.9 45.1L742.8 51.2L740.4 49.1L734.4 51.6L729.1 55.9L730.3 61.2L730.1 64.3L734.2 71.5L733.4 74.1L738.5 81.8L735.9 85.5L740.3 87.5L741.4 90.5L738.6 97.1Z"><title>Japurá</title></path>
+                <path d="M292.9 712.5L342 714.9L344.3 711L346.6 700.1L345.3 693.2L341.8 688.6L338.7 689.9L329.5 688.1L326.7 686.2L322.9 678L326.2 672.3L326.4 667.8L324 663.3L323 655.5L318 654.5L322.5 647.8L321.8 637.2L329 633.1L330.7 627.6L335.7 624.9L345.2 611.7L344.6 603.8L340.4 598.7L339.2 590.6L332.5 577.8L329.9 569L323.4 570L318 572.4L311.5 573.4L308.6 572.2L300.9 576L288 570.5L283.9 565.2L278.9 569L282.2 573.8L277.8 581.8L282.2 585.3L284.9 593.1L284 600.5L288.4 602L290.3 606.5L284.6 611.4L289.6 618.9L285.8 621.1L279.9 620.3L279.1 628.3L283.6 630.3L285.5 635L290.7 636.4L292.9 643.9L286.1 648.9L288.1 651.1L292.3 666.6L286.7 666.8L281.1 677.1L283.8 684.3L291.1 688.6L290 696.7L293.4 698.3L294.4 703.4L292.9 712.5Z" data-map-city="Jesuítas"><title>Jesuítas</title></path>
+                <path d="M540.8 601L540.7 639.1L550.2 642.9L566.6 643.6L588.2 645.2L594.7 696.2L601.3 689.3L609.6 685.8L616.3 687.2L617.5 692.5L622.4 696.8L625.5 693.1L623.7 685.7L629.5 687.4L629.3 692L637.9 683.9L639.8 693.6L650 689.1L650.6 686.6L645.4 682.3L644.1 678.5L647 676.4L649.7 670.1L649.2 666.4L656.2 664.9L660.6 657.7L660.5 649.8L668.4 644L666.4 624.6L668.7 620.6L675 616.3L679.3 608L680.1 599L677.4 594.8L678.5 588.2L681.7 585.7L685.3 573.2L661.4 572.5L655.1 575.2L652.7 581.4L648.9 587.2L646.1 588.4L633.3 601L630.4 605.7L627.8 605L622.2 608.9L621.1 611.9L614.7 611.5L606.8 617.4L602.1 617.1L596.6 623.3L596.6 583.3L593.5 580.6L586.4 580.7L582.7 583L579.9 588.1L574.5 590.2L570 586.2L564.4 590.6L561.6 588.8L556.2 590.5L546.8 600.5L540.8 601Z" data-map-city="Juranda"><title>Juranda</title></path>
+                <path d="M882.7 141L875.7 140L864.4 143.8L859.6 138.8L855.8 137.6L849.7 138.9L843.4 131.2L837.1 131.2L832.5 137.6L816.7 139.2L814.7 148L811.8 152.7L806.9 156.6L804.6 164.9L802.4 167.6L803.9 174.8L797.2 176.7L793.8 182.9L793.1 192.9L785.6 203.4L784.8 207.6L786.3 213.6L783.2 216.5L785.7 221.6L782.3 225.6L775.8 237.8L767 248.4L768 253.7L774.4 256.5L779.8 263.4L779.5 268.3L781.8 270.5L826.4 213.3L882.7 141Z"><title>Jussara</title></path>
+                <path d="M838.4 990.1L845.9 990.6L850.3 977.5L847.4 973.6L850.4 963.2L854.4 956.7L854.4 943.7L851.9 938.9L853.7 933.7L853.8 927L858.3 922.1L854.1 915.5L852 905L852.4 900.6L849.9 897.9L850.7 891.8L846.8 890.9L844.9 881.9L846.8 868.2L842.7 866.9L838.5 869.4L834.1 861.4L840 862.1L833.5 854L827.8 853.1L829.1 846.3L828.1 840.7L816 835.9L816.5 832.4L797.2 828.6L793.8 830L786.7 837.7L774.2 842.4L767.5 838.5L770.1 846L769.4 857.4L772.1 865.3L768 873.9L768.2 878.9L772.1 886.7L768.3 890.9L759.7 893.3L754 898.7L752.5 902.8L742.8 904.5L738 909L737.6 919.3L727.7 920.3L722.9 929.3L719.2 925.9L714.5 930.6L709.4 938.4L714.1 941.4L718.9 947.9L706.8 952.4L710.9 958.6L715 968.8L718 968.5L717.9 963.1L715.5 954.9L719.2 954.2L727.2 957.2L726.6 948.6L730.4 936.1L733.1 942.5L740.7 944.9L740.7 950.5L747 954.9L743.2 958.7L746 960.5L755.7 959.7L757.6 964.8L762.7 970.8L767.4 973.3L767 976.5L758.1 974.5L758.8 981.7L752.2 979.8L747.8 982.7L754.6 987.3L761.1 985L766.4 989.5L762.5 999.6L767.4 1001L770.7 1004.2L782.3 1008.5L784.8 1002.9L780.1 996.9L784.5 993.8L799 994.9L797.5 991.3L792.4 987.5L800.2 978.7L802.6 984.3L801.1 992.1L803.1 995.4L807.6 997.4L808.8 993.7L814.8 995.3L816.4 1004L819.5 1004.6L824.9 996.3L826 990.8L838.4 990.1Z"><title>Laranjal</title></path>
+                <path d="M938.6 511.9L931.7 508.6L883.1 489.3L880 495.8L873.2 492.9L867.6 498.9L866.4 503.5L857.3 502.6L855.7 511.4L857.9 515.8L853.8 520.8L854.3 523.2L849.3 527L847.7 537.4L839.9 538.7L840.8 549.5L834.3 564.7L821.9 572.8L830.8 592.2L821.8 606.4L816.7 608.8L816.7 615.8L800.5 647.3L783.1 666.3L781.6 675.1L787.2 703L792.8 699.6L795 704.1L800.5 703.1L804 706.8L817.5 706.9L820 710.3L827.8 710.2L832.2 707.7L838.1 710.9L839.3 708.2L848.1 710L853.7 707.4L854.7 703.8L859.1 702.3L864.6 696.7L866.9 697.1L872.5 692.3L882.6 687.2L890.1 691L892.7 683.9L896.1 680.6L900.6 672.5L909.2 664.1L914.7 657.9L916.5 653.9L919.9 654.1L929.6 645.1L933.2 645.9L935.2 637.6L940.9 637.2L941.9 630.9L954.5 635.3L954.7 624.8L952.1 620.8L957.3 619.6L967.2 608L970.4 610L973.8 605.5L957.2 601.6L947 597.2L928.3 582.1L933.4 580.2L939.6 574.1L941.6 567.4L945.6 568.9L951 567.8L949.3 564.3L950.8 559.4L961.4 553.3L972.7 554.1L977.5 549.1L986 547.1L986.5 542.3L990.7 538.1L990.3 535.2L1002.4 531.1L1012 529.2L1007.7 527L1001.2 529.2L996.4 525.6L992.9 527.2L987.3 526L984.4 528.1L979.6 524.1L980.1 520.3L977.3 516.8L962.2 515.1L950.9 514.8L938.6 511.9Z"><title>Luiziana</title></path>
+                <path d="M787.2 703L781.6 675.1L783.1 666.3L800.5 647.3L816.7 615.8L816.7 608.8L821.8 606.4L830.8 592.2L821.9 572.8L805.9 536.1L797.7 534.5L791.8 528.4L792 523.8L797.5 511.4L793.8 505.8L788.3 523.1L782.4 530.3L779.7 529.9L770.7 529.7L768.3 524.1L760.7 524.2L758.9 517.1L759 507.7L747.1 499.3L738 503.5L731.5 510.7L724.5 516.5L722.4 514.8L716.8 516.3L713 520.9L714 527.4L721.6 534.3L724.3 540.1L721.9 547.6L715.7 551.3L713.1 562.6L709.3 570.7L685.3 573.2L681.7 585.7L678.5 588.2L677.4 594.8L680.1 599L679.3 608L675 616.3L668.7 620.6L666.4 624.6L668.4 644L660.5 649.8L660.6 657.7L656.2 664.9L649.2 666.4L649.7 670.1L647 676.4L644.1 678.5L645.4 682.3L650.6 686.6L655.4 684.1L656 678.7L664.9 678.2L666.8 674.1L676.2 676.3L682.1 683.6L694.3 684.7L700.3 691L708.9 689L714.7 687.9L718.5 684.4L715.9 677.8L722.7 677.5L720.4 682.6L726.2 683.9L731 690.5L739.4 691.6L745.2 697.6L750.7 697.2L760.5 689L763 697.4L769.3 695.6L775.7 705.7L785.2 701.8L787.2 703Z" data-map-city="Mamborê"><title>Mamborê</title></path>
+                <path d="M434.7 233L439.7 239.5L443.6 237.6L452.7 242.7L462.1 144.6L463 126.6L464.4 112.4L466.1 93.9L461.1 94.8L449.7 100.4L442.3 98L435.4 93.1L421.9 89.5L416.7 89.9L413.3 83.8L403.8 92.5L398.2 93.7L395.1 97.9L382.7 107.8L375.7 104.8L364.6 112.6L350.1 101.9L341.7 101.6L346.6 111.9L341.9 116.7L352.5 131.7L357 136.9L359.2 151.3L358.7 155.7L363.4 169.6L356 178.2L351.3 185.2L346.1 189.8L349.8 199L373.3 209.3L382.1 212.7L389.9 214.3L414.3 224.8L417.3 223L422.2 228.2L427.3 231.6L434.7 233Z" data-map-city="Maria Helena"><title>Maria Helena</title></path>
+                <path d="M470.9 358.8L463 356.7L451.5 351L447.7 353.3L441 349.2L431.8 356.4L424.9 351.7L418 354L413.2 356.3L413.8 366L409.8 370.7L408 380L402 376.8L395.6 377.9L394.1 388.5L396.4 393.4L393.9 398.6L386.6 399.7L381.4 405L382.6 408.8L375.4 416.2L372.6 421.2L372.2 433L374.5 437.8L369.3 437.8L367 443.2L363.7 446.2L360.3 452.4L358 453.2L355.6 457.3L359 463.7L355.3 475.1L357.3 483.3L357.3 491L361.1 493.7L362.8 499.3L358.6 507.6L353.9 510.1L358.1 515L366.6 515L369.7 512.4L370.7 505.5L373.6 504.4L378.9 506.5L382.4 501.7L377.4 499.6L377.9 495.6L384.5 495.5L389.4 500.3L400.6 496.5L405 498.5L405.6 490.3L412.9 489.2L414.1 484.1L417.7 483.2L420 479.2L425.1 480.2L432.1 484.5L431.9 487.3L440.4 484.6L442.6 487.1L450.3 490.1L454.6 488.7L458 459.7L465.2 398.9L470.9 358.8Z" data-map-city="Mariluz"><title>Mariluz</title></path>
+                <path d="M61.7 670.9L67 663.9L71.3 665L74.3 662.7L80.8 663.7L82.3 666.8L89.6 671.4L98.3 679.8L101.8 690.3L101.8 694.2L106 698.9L113.7 700.9L117.5 704.9L117.2 710.8L121 718.9L135.9 724.7L141 734.4L149.6 733.2L149.6 670.9L149.8 614.1L131.1 614.4L48.1 614.4L48.7 620.2L52.4 623.3L52.8 632.3L51.1 642.3L46.4 649.9L56.7 650.1L48.6 664.6L53.1 665L54.7 672L61.7 670.9Z"><title>Maripá</title></path>
+                <path d="M458 459.7L462.7 459L470.4 452.4L479.7 452.2L484.3 454.2L489.1 453.9L497.4 448.8L501.6 443.7L503.5 438.5L507.7 435.7L582 460.8L583.5 465.3L588.6 463L604.2 468.3L605.2 466.5L599.1 459.8L597.5 451.8L592.6 443.2L592.1 432.7L587.9 424.8L593.2 420.5L590.3 411.7L594.9 395.7L593.7 393.4L588.1 392.8L584.7 395.1L573.8 393.2L568.2 393.2L563.7 386.1L560.2 384.1L554.2 383.9L546.7 379.8L542.1 379.3L540.3 383.7L535.2 386.2L532.4 379.8L526.9 379.2L526 373L516.8 368.8L514.6 370.5L509 368.9L500.3 363.9L496.8 364.7L489.3 362.4L483.1 363.2L476.9 358.3L470.9 358.8L465.2 398.9L458 459.7Z" data-map-city="Moreira Sales"><title>Moreira Sales</title></path>
+                <path d="M399 761.9L401.9 757.8L408.5 756.7L406.8 747.9L402.1 741.3L408 728.7L412.7 724.1L415.6 717.3L421.4 719.8L419 710.2L427.2 710.2L427.3 708L433.4 703.9L432.9 701.6L431.2 698.1L439 690.1L441.2 684.2L442.5 666.9L442.2 660.2L438.7 651.8L447.2 641.8L443.4 628.7L442.5 618.6L439.3 610.9L430.6 610L425.7 608L423.3 599.8L416.5 598.1L409.9 605.8L406.1 603.8L396.9 590.7L390.6 596.3L382.4 595.7L384.5 602.6L387.4 607.2L385.8 612.8L390.1 616.4L390.3 620.3L394.6 627.7L389.3 630.1L393.5 639.5L398.1 642.3L376 644.9L376.8 646.9L359.8 648.3L364.7 650.4L363.2 658.4L357.9 662.1L357.3 668.2L360.9 670.9L354.4 681.7L341.8 688.6L345.3 693.2L346.6 700.1L344.3 711L342 714.9L292.9 712.5L295.4 717L294.9 720.4L300.3 723.9L294.3 729.6L296 732.6L300.4 735.9L299.9 741.1L302.2 746.3L298.5 747.2L300.1 755.1L295.9 755.2L296.6 762.2L301.3 765.7L302.2 771.8L323.4 778L327.3 773.8L330 768L330 762.2L333.9 759.2L338.2 749L342 745.9L343.8 741.2L342.2 734.9L347.7 731.6L351.3 739.3L357.5 745.3L361.1 746.6L364.8 743.2L370.3 742.2L373.1 739.4L383.9 750.5L381.7 753.9L386.7 757L386.4 760.5L396 760.3L399 761.9Z" data-map-city="Nova Aurora"><title>Nova Aurora</title></path>
+                <path d="M684 833.1L690 836L686.3 838.8L682.4 845L683.2 849L687.7 849.2L689.2 839.9L693.2 838.8L694.7 844.1L703.7 848.3L708.7 845.2L719.4 848.7L722.6 851.4L725.8 849.5L722.2 844.2L729 844L729.2 849L734.5 847.9L736.1 853L742.9 854.4L745.8 850.2L742.2 844.2L748.1 841.9L751.3 842.9L756.2 840.9L762.9 846.1L770.1 846L767.5 838.5L774.2 842.4L786.7 837.7L793.8 830L797.2 828.6L816.5 832.4L824.9 826.6L830.7 826.2L825.5 817.4L824.3 813.1L828.1 807.7L831.5 808L831.3 812.9L833.9 808.5L831.6 804.8L834.3 802.5L834.2 797.3L829.5 796.9L834 791.1L832.3 782.5L832.1 772L804.1 733.3L791.5 730L782.5 717.7L787.2 707.7L787.2 703L785.2 701.8L775.7 705.7L769.3 695.6L763 697.4L760.5 689L750.7 697.2L745.2 697.6L739.4 691.6L731 690.5L726.2 683.9L720.4 682.6L722.7 677.5L715.9 677.8L718.5 684.4L714.7 687.9L708.9 689L713.5 693.6L719.5 693.8L723.9 696.1L733.8 705.6L740.2 720.6L741 733.5L734.8 742.9L733.3 749.8L729.4 748.6L726.8 752.6L719.5 758L713.1 766L704.7 770L707.1 773.2L705.9 780.1L698.2 779.1L695.2 785.2L702 786.6L701.9 792.3L694.2 788.6L689.6 795.7L691.9 799.8L689.5 805.2L692.6 812.3L696.6 813.7L691.4 818.9L693.5 823.5L684.5 823.8L683 828.8L684 833.1Z"><title>Nova Cantu</title></path>
+                <path d="M466.1 93.9L464.4 112.4L477.4 111.6L487.8 108.1L494.9 110L503.2 108.6L506.6 106.5L509.6 99.7L515.1 96.8L514.2 88.4L510.7 85.4L513.1 80.9L510.1 76.8L511.5 74.1L510.4 65.5L513.4 60.4L513 56.2L509.9 49.9L511.6 46.2L508.4 43.3L510.8 37.2L512.8 27.3L478.8 21.9L472.7 20.3L466.1 93.9Z"><title>Nova Olímpia</title></path>
+                <path d="M20.6 693.6L24.1 692.3L31.9 697.9L43.6 697.2L52.1 700.6L56 705.6L68.2 702.5L76.2 696.4L73.6 690.8L74.2 685L72.9 679.1L69.9 674.5L61.7 670.9L54.7 672L53.1 665L48.6 664.6L56.7 650.1L46.4 649.9L51.1 642.3L52.8 632.3L52.4 623.3L48.7 620.2L48.1 614.4L16.8 614.3L16.5 625.9L-64.8 625.9L-61.1 626.2L-59.3 630.8L-54.8 634L-55.2 640.9L-52.8 642.8L-50.8 640.1L-44.9 646.2L-38.5 648.7L-30.6 643.3L-25.5 641.6L-21 644.2L-17.3 641.3L-14.2 647L-11.9 644.9L-8.1 648.9L-2.2 662.5L-3.3 667.3L1.2 667.6L-0.2 674.4L6.9 678L5.7 681L8.3 679.6L17.2 687.5L20.6 693.6Z"><title>Nova Santa Rosa</title></path>
+                <path d="M48.1 614.4L131.1 614.4L149.8 614.1L149.6 670.9L153.5 666.3L155.7 657.3L162.1 655.1L163.2 651L168.2 643.9L171.3 631.7L174.8 624.8L175.8 614.2L164.8 614.2L161.8 608L162.1 604.9L158.7 594.5L155.5 590.1L155.4 585.1L157.8 571.7L161.6 564.7L164.4 563.3L170.8 565L173.7 563L171.5 554.6L172.6 550L166.9 543L160.1 542.6L159 538.4L160.7 529L159.9 519.8L161.7 517.3L160.2 511.2L152.9 503.9L145.7 504.5L133.3 509.1L132.6 505.9L139.1 496.4L138.7 491.8L134 486.8L126.6 489.1L123 492.7L117.4 495.3L105.8 497.8L99.9 507.9L96.9 507.2L86.1 497.4L81 497.3L80.7 505.7L77.7 509.3L73.6 510.9L68.3 509.8L62.9 504.1L59.3 502.6L51.2 503.6L48.3 501.8L38.8 491.9L46.1 485.1L46.5 480.2L39.8 477.2L30.9 471L21.1 469.9L19.9 525.8L16.8 614.3L48.1 614.4Z"><title>Palotina</title></path>
+                <path d="M811.8 374.1L814.3 380.7L813.7 389.2L823.9 401.8L832.1 404.4L838.1 401.3L843.4 401.7L850 399.4L851.8 396.9L860 394.2L923.6 397.3L932.9 398L932.4 400.9L926.9 400.3L929.2 405.6L928.1 409.5L933.7 418.5L956.5 430.9L956.2 422.3L960.9 412.4L960 408.3L965.6 404.9L963.3 402.3L970.3 398.4L968.7 396.4L973.7 390.1L982.2 385.5L986 378.8L994 377.2L993.6 374.8L978.9 366.3L977.5 369.1L964.5 362.4L924.3 340.7L916 335.9L870.1 309.3L866.7 311.1L863.2 309.4L856.1 310.6L848.1 314.2L821.1 288.3L800.7 306.4L790.7 314.7L788 318.8L821.2 348.1L835.1 361.1L826.7 365.1L821.8 364.6L816 371.2L811.8 374.1Z"><title>Peabiru</title></path>
+                <path d="M285.7 388.5L309.4 359.3L322.8 370L341 387.7L341.7 392.4L349 405.3L348.8 417.5L346.1 422.7L347.8 429.4L355.7 439.2L358.5 448.6L358 453.2L360.3 452.4L363.7 446.2L367 443.2L369.3 437.8L374.5 437.8L372.2 433L372.6 421.2L375.4 416.2L382.6 408.8L381.4 405L386.6 399.7L393.9 398.6L396.4 393.4L394.1 388.5L395.6 377.9L402 376.8L404.7 372.6L402.4 362.2L397.1 353.9L393.2 351.7L387.5 344.5L383.2 330.6L380 325.4L373.2 320.7L371.8 316.5L367.4 314L360.7 303.5L361.1 300.8L334.3 307.1L331 306.4L317.3 298.8L309 297.8L304.1 298.8L304.9 303.6L293.5 311.1L289.5 316.6L283 317.6L273.6 311.9L270.9 309.1L263.6 306.9L262.7 313.5L252.5 317.5L246.7 322.1L263.1 349.6L285.7 388.5Z" data-map-city="Perobal"><title>Perobal</title></path>
+                <path d="M200.8 312.1L193.2 299.4L191.2 284.9L183 273.8L174 264.6L171.1 255.2L166.2 253.6L161.3 247.2L154.6 247.8L151.4 243.9L151.9 239.2L146.6 235.5L145.1 232L139.1 235.2L134.5 235.4L137.6 243.2L142.4 248.7L139.8 253.7L136.1 265.7L129.9 273.8L117.9 276L119.9 278.8L126.7 281.6L124.9 288.8L121.8 290.4L121.3 294.5L118.8 297.4L114.8 296.9L110.2 299.8L115.8 305.6L113.9 310.5L119.3 317.2L122.7 325.1L131 337.6L134.1 339.1L134.4 348.6L132.7 352.4L132.5 359.9L137.2 371.7L149.8 365.2L161.9 353.3L162.8 349L168.1 348.6L172 340.6L179.9 330.7L186.9 326.2L192.9 318.8L200.8 312.1Z"><title>Pérola</title></path>
+                <path d="M443.4 628.7L448.3 627.2L458.7 630.9L464.2 635L469.5 629.7L475.3 628.3L479.1 630.7L484.6 626.2L486.2 631.2L488.1 580.9L495.8 577.5L503.4 571.4L505.8 571.4L521.2 561.7L522.9 563.2L522 559.1L513.6 561.1L508 558.5L495.8 537.8L491.7 538L488.9 533.5L480 531.8L468.8 533.2L455.5 533.7L450.4 535.4L448.8 540.1L438.5 540.3L429.7 538.8L422.9 545L420.9 543.8L412.9 548L410.2 545L403.6 541.9L391.8 540.1L391.6 534.8L385.4 537.2L380.5 547L381 558.6L379 567.9L374.9 573.9L374.5 577.5L380.3 581.1L382.6 584.2L380.9 588.9L382.4 595.7L390.6 596.3L396.9 590.7L406.1 603.8L409.9 605.8L416.5 598.1L423.3 599.8L425.7 608L430.6 610L439.3 610.9L442.5 618.6L443.4 628.7Z" data-map-city="Quarto Centenário"><title>Quarto Centenário</title></path>
+                <path d="M600.2 480.3L596.7 478.4L589.1 483.1L581.2 491.6L577.3 493.7L580.8 498.3L582.8 509.6L579.1 510.3L578.1 516.8L566.2 530.6L561.4 541.3L555.6 547.1L550.7 550.1L544.5 549.2L536 551.7L534.6 554.2L526.2 557.4L522.9 563.2L521.2 561.7L505.8 571.4L503.4 571.4L495.8 577.5L488.1 580.9L486.5 630.2L487.3 633.2L495.1 634.6L497.3 630.5L503 628.2L503.3 623.3L507.9 619.1L532.9 607.6L534.9 603.5L540.8 601L546.8 600.5L556.2 590.5L561.6 588.8L564.4 590.6L570 586.2L574.5 590.2L579.9 588.1L582.7 583L586.4 580.7L593.5 580.6L596.6 583.3L597.2 545.3L596.8 481.1L600.2 480.3Z" data-map-city="Rancho Alegre d’Oeste"><title>Rancho Alegre d’Oeste</title></path>
+                <path d="M847.7 815.2L850 813.1L860.7 809.7L860.1 802.9L868.6 801.1L883.7 794.4L886.1 790L886.1 784.9L890.8 785.6L899.4 780.3L905.4 780.8L906.1 776.1L910.2 775.7L911.6 772.5L931.1 765.6L935.2 761.1L946.4 757.9L951.7 758.5L955.3 760.9L962.1 761.3L965.1 766.7L972.3 763L985.1 762.3L991.3 757.6L992.6 753.5L999.7 747.3L1006 745.8L1013.6 741L1011.6 737.7L1013.8 733.6L1030.8 728.3L1031.9 722.8L1034.6 719.6L1032.3 709.3L1028.5 706.4L1036.8 701.1L1040.3 692.7L1040.5 688L1044.2 682.5L1047.2 673.4L1039.5 666.4L1044.4 660.2L1036.1 657.3L1042.2 652.8L1039.9 648.6L1038 640L1032.9 642.6L1029.2 648.3L1031.1 650L1018.9 659.6L1016.8 667.9L1007.8 668.3L1002.8 667.2L999.9 670.1L993.4 668.6L990.1 673.1L985.9 671.1L980.5 675.9L978.3 673.2L971.5 679.3L968.7 679.1L963.3 683.1L964.4 687.9L959.2 693.2L951.4 691.9L944.4 697.9L936.4 690L930.6 686.5L932.8 680.6L931.2 675.1L922.6 675.2L913 670L909.2 664.1L900.6 672.5L896.1 680.6L892.7 683.9L890.1 691L882.6 687.2L872.5 692.3L866.9 697.1L864.6 696.7L859.1 702.3L854.7 703.8L853.7 707.4L848.1 710L839.3 708.2L838.1 710.9L832.2 707.7L827.8 710.2L820 710.3L817.5 706.9L804 706.8L800.5 703.1L795 704.1L792.8 699.6L787.2 703L787.2 707.7L782.5 717.7L791.5 730L804.1 733.3L832.1 772L832.3 782.5L834 791.1L829.5 796.9L834.2 797.3L834.3 802.5L831.6 804.8L833.9 808.5L831.3 812.9L841.1 822.7L841.7 818.6L847.7 815.2Z"><title>Roncador</title></path>
+                <path d="M660.8 142.5L668.7 124.4L702.1 51L718.8 13.1L713.4 13.1L698.7 6.5L691.3 1.2L673.7 1.1L670 20.2L661.7 24.2L656.7 40.7L648.4 35.5L631.4 49.9L628.5 54.7L601.6 45.9L605.1 53.7L608.6 64.1L609.1 68.8L584.3 67.8L586 77L585.5 83.1L577.3 85.4L574.4 90.2L567.3 97.9L561 100.5L560.5 118.9L561.9 123.6L560.2 129.6L547.8 133.9L535.5 134.2L538 142.2L542.6 149.5L550.4 150.9L560.7 155.5L570.3 161L578.6 173.6L588.7 171.3L594.9 172.7L601.3 178.3L605.3 179.8L612.2 179.7L620.1 177.8L660.8 142.5Z"><title>Rondon</title></path>
+                <path d="M702.3 51.5L702.4 63.4L703.5 68.2L710.5 68.7L709.7 75.7L712.1 76L720.2 68.3L730.3 61.2L729.1 55.9L734.4 51.6L740.4 49.1L742.8 51.2L749.9 45.1L756.8 45.6L760.7 42.8L765.5 43.2L771.3 37L770.7 33.3L761.4 23.7L752.9 13.2L746.9 7.5L738.6 4.6L733.6 6.1L718.8 13.1L702.3 51.5Z"><title>São Manoel do Paraná</title></path>
+                <path d="M701.5 132.3L710.2 139.1L716.7 148.7L718 155L735 159L745.2 165.5L746.2 162.4L767.6 160.1L778.6 143.6L779.2 141L784.5 138.5L792.7 130.6L797.4 122.2L814.8 133.1L816.7 139.2L832.5 137.6L837.1 131.2L843.4 131.2L840.3 124.8L849.1 118.9L849.8 117.2L844 110.4L836.5 109.8L836.3 96.8L833 93L816.5 83.4L810.5 84.2L792.7 103.5L781.7 113.5L765 111.1L755.1 115.5L738.6 97.1L728 99.5L724.4 105.6L719.8 105.3L710.6 113.8L704.1 124.2L701.6 125.9L701.5 132.3Z"><title>São Tomé</title></path>
+                <path d="M660.8 142.5L620.1 177.8L612.2 179.7L605.3 179.8L601.3 178.3L594.9 172.7L588.7 171.3L578.6 173.6L570.3 161L560.7 155.5L550.4 150.9L542.6 149.5L538 142.2L535.5 134.2L531.6 129.2L531.8 123.4L527.7 117.7L527.2 111.1L522.1 104.4L515.9 99.9L515.1 96.8L509.6 99.7L506.6 106.5L503.4 120.9L503.6 131.8L502.4 137.8L505.7 145.9L507.2 155.8L514.1 165.6L516.5 173.3L518.7 175.1L519.2 182.1L517.2 201.2L516.9 213.3L523.1 225.3L528 230.8L536.2 232.6L543 231.5L549.6 251.2L544.6 260.4L552.9 271.4L548.9 275.9L554.8 275.9L572.4 285.1L591.5 288.8L591.1 281.3L604 274.1L608.2 274.3L614.1 272.1L621.1 266.7L625.5 260.6L628.5 258.8L632.6 252.7L633.2 243.7L642.3 232.2L646.2 230L648.8 225.5L656 222.4L661.8 222.1L664 220.1L665.6 213.2L664.8 204.3L666.1 194.3L679.1 164.1L684.5 162.6L685.3 153.6L688.2 149.2L679.5 147.1L673 143.8L660.8 142.5Z" data-map-city="Tapejara"><title>Tapejara</title></path>
+                <path d="M466.1 93.9L472.7 20.3L478.8 21.9L512.8 27.3L511.3 20.8L513.1 15.6L513.2 4.2L516.3 -4.5L514.1 -10.4L523.2 -32.7L525.3 -33.2L528.5 -42.3L521.8 -44.6L514.1 -49.8L509.9 -55.2L511.4 -59.4L515.9 -60.7L518.1 -64.1L513.5 -65.9L498.3 -66.4L496.3 -64.2L503.6 -53.4L504.6 -47.6L502.5 -45.2L492.6 -43.1L478.4 -38L463.2 -37.5L459 -39.7L459.2 -51.2L456.6 -53.5L445.3 -55.6L441.4 -53.9L432.6 -53L423.7 -56.1L417.9 -56.6L421.7 -63.3L420 -66.2L412.4 -63.3L408.6 -57.8L410.2 -49L421.3 -44.5L420.9 -39.1L422.9 -37.7L418.1 -29.4L421.7 -24.9L422.1 -18.9L424.3 -13.2L417.2 -6.9L417 -1.2L412.8 1.6L414.4 7.6L406.2 14.1L409.5 17L410.2 22.3L406.7 28.1L411.6 35.9L407.6 40.8L403.9 48.4L405.6 54.9L409.9 57.9L407.7 68.4L408.3 72.7L412.3 75.1L413.3 83.8L416.7 89.9L421.9 89.5L435.4 93.1L442.3 98L449.7 100.4L461.1 94.8L466.1 93.9Z"><title>Tapira</title></path>
+                <path d="M882.7 141L826.4 213.3L781.8 270.5L783.6 276.8L789.3 287.2L789.6 294.9L793.8 302.3L800.7 306.4L821.1 288.3L860.3 253.9L886.1 230.6L906.8 212.5L905 209.8L911 204.6L916.1 196.6L916.4 193.2L914.1 191.7L913.4 183.1L908.5 180L903.8 181.1L900.5 179.2L899.5 172L901.4 163L900.4 158.8L894.9 152.8L884.4 141.8L882.7 141Z"><title>Terra Boa</title></path>
+                <path d="M149.6 733.2L141 734.4L135.9 724.7L121 718.9L117.2 710.8L117.5 704.9L113.7 700.9L106 698.9L101.8 694.2L101.8 690.3L98.3 679.8L89.6 671.4L82.3 666.8L80.8 663.7L74.3 662.7L71.3 665L67 663.9L61.7 670.9L69.9 674.5L72.9 679.1L74.2 685L73.6 690.8L76.2 696.4L68.2 702.5L56 705.6L52.1 700.6L43.6 697.2L31.9 697.9L24.1 692.3L20.6 693.6L25.7 700.4L25.1 702.6L17 705.2L20.8 710.6L27.8 710.6L27 718.3L33.6 719.1L35.3 727.9L40.3 727.6L42.7 733.4L40.2 736.3L38 743.2L32.7 750.6L27.4 753.4L20 764.7L21.2 773.1L19.8 776.7L13.7 777.7L10.5 782.1L5.7 784.9L3.8 782.8L-3.6 781.5L-9.2 782L-17.7 779.9L-22.7 790.8L-16.7 796.5L-17.9 805.1L-15.6 809.6L-18.4 819.8L-16.4 829.2L-7.8 831L-9.4 823.5L-2.5 820.4L0.9 823.1L5.6 818.9L11.4 825L18.4 822.1L22.8 818.7L23.2 813.4L32.6 818.7L39.2 815.7L53.5 822.9L51.3 826.6L53.8 830.2L57 824.7L67.2 828.4L76.3 830.4L85.5 835.3L100.6 845.8L107.1 861L109.3 872.4L113.6 876.8L111.7 879.6L93 895.3L85.6 896L81.4 900.6L78.9 907.7L81.9 913.2L81.9 917.9L88.7 926L93.1 924.9L94.7 929.8L101.5 929L102.5 926.2L116.2 925.4L118.8 929L122.5 929.4L127.6 934.4L134.2 933.5L135.6 941.4L144.7 944.1L151.7 941.6L162 945.1L165.9 944.4L170 945.8L176.5 945.2L184.7 941.6L191.2 941L191.7 910.7L197.3 904.5L188.8 900.6L181.7 902.7L173.1 894.3L169.2 887L168.4 880.5L161.7 881.7L163.2 875.4L162.4 871.1L157.4 866.9L145.2 860.2L148.7 856.8L159.4 855.8L166 851.8L174.2 859.6L177.5 859.6L179.9 855.3L193.8 855.9L196.7 859.8L200.2 860.6L206 865.1L207.5 863.4L216.9 865.5L224.1 865.3L230.1 871.9L233.6 881.9L240.1 885.8L236.5 867.7L231.8 850L238.1 847.9L243.9 840.6L243.8 832.6L243.7 831.1L212.6 799.5L149.6 733.2Z"><title>Toledo</title></path>
+                <path d="M546.7 379.8L554.2 383.9L560.2 384.1L563.7 386.1L568.2 393.2L573.8 393.2L584.7 395.1L588.1 392.8L593.7 393.4L594.9 395.7L601.1 398.6L605.2 397.2L607.1 403.6L612.1 401.5L614.4 397.1L621 401.6L627.4 403.4L629 407.6L634.9 405.6L635.8 413.1L642.7 406.8L644.7 412.3L649.9 413.9L650.8 417L657.4 416.9L658.5 414.1L658.7 410.5L663.7 403.9L665.7 396.9L670.6 390.8L677.9 386.5L681.5 377.7L688.5 371.9L683.1 358.3L667.2 321.1L663.7 314.4L668.7 304.7L673.2 299.2L668.3 281.7L669 278L667.9 269.8L669.4 265.2L667.8 256.4L669 254.6L666.9 245.1L667.1 233.6L664.3 226L664 220.1L661.8 222.1L656 222.4L648.8 225.5L646.2 230L642.3 232.2L633.2 243.7L632.6 252.7L628.5 258.8L625.5 260.6L621.1 266.7L614.1 272.1L608.2 274.3L604 274.1L591.1 281.3L591.5 288.8L572.4 285.1L554.8 275.9L548.9 275.9L542 281.2L533.7 291.9L530.9 302.5L527.2 307.2L522.6 308L515.8 313.9L513.6 321.2L521 331.8L530 347.8L546.7 379.8Z" data-map-city="Tuneiras do Oeste"><title>Tuneiras do Oeste</title></path>
+                <path d="M296 732.6L268.3 721.6L257 716.2L238 708.6L232.1 711.8L229.5 716.5L230.7 721.9L228.3 724.8L233.1 731.1L229.2 734.9L230.5 739.9L225.2 740.6L223.9 748L229.4 752.4L230 759.3L221.5 765.8L213.2 768.9L210 776.8L211.3 784.2L210.3 792.1L212.6 799.5L243.7 831.1L243.8 832.6L248.5 830.6L286.1 830.9L286.9 827.4L291.1 822.5L291.7 817.9L289.5 814.5L290.7 810.1L294.5 809.1L294.2 802.9L290.7 799.4L291.7 795.3L295.4 794.7L297 788.3L300.5 787.1L303.8 789.4L306.5 785.3L303 783.5L302.2 771.8L301.3 765.7L296.6 762.2L295.9 755.2L300.1 755.1L298.5 747.2L302.2 746.3L299.9 741.1L300.4 735.9L296 732.6Z"><title>Tupãssi</title></path>
+                <path d="M594.7 696.2L588.2 645.2L566.6 643.6L550.2 642.9L540.7 639.1L540.8 601L534.9 603.5L532.9 607.6L507.9 619.1L503.3 623.3L503 628.2L497.3 630.5L495.1 634.6L487.3 633.2L486.2 631.2L484.6 626.2L479.1 630.7L475.3 628.3L469.5 629.7L464.2 635L458.7 630.9L448.3 627.2L443.4 628.7L447.2 641.8L438.7 651.8L442.2 660.2L442.5 666.9L441.2 684.2L439 690.1L431.2 698.1L432.9 701.6L438.6 702.3L441.5 708L446.9 710.3L455.5 711.4L458.7 721.2L462.8 726.5L471 730L477.5 733.1L477.1 743.3L478.1 754.5L482.4 754.1L485.9 751.7L492.4 754.7L498.1 752.6L504.4 753.6L505.4 758.4L503.7 763.6L498.6 770.7L491.2 772.4L495.3 777.3L504.1 776.8L508.6 769.1L515.3 768.5L517.5 772.2L511.1 781L514.5 786.4L524.8 788.1L529.6 790.5L533.2 786.7L538.7 788.1L543.8 783.1L540.1 778.8L546.8 771.4L552.5 772.6L551.7 767.5L556.8 766L553.1 756.9L558.4 758.5L560.5 755L557.4 749.8L561.6 747.2L567.5 747.2L564.5 742.1L567.5 739.6L568.3 733.6L575.3 733.1L577.6 731.1L569.6 726.3L573.2 720.7L578.9 722.3L578 716.7L573.9 712.6L579.8 707.4L582.7 710.6L590.7 705.3L587.1 700.6L594.7 696.2Z" data-map-city="Ubiratã"><title>Ubiratã</title></path>
+                <path d="M263.6 306.9L270.9 309.1L273.6 311.9L283 317.6L289.5 316.6L293.5 311.1L304.9 303.6L304.1 298.8L309 297.8L317.3 298.8L331 306.4L334.3 307.1L361.1 300.8L360.7 303.5L367.4 314L371.8 316.5L373.2 320.7L380 325.4L383.2 330.6L387.5 344.5L393.2 351.7L397.1 353.9L402.4 362.2L404.7 372.6L402 376.8L408 380L409.8 370.7L413.8 366L413.2 356.3L418 354L418.3 338.7L415.7 321.8L409.4 314.6L411.4 310L410 303.9L416.2 296.3L417.4 289L423.4 281.9L424.1 277.6L429.1 271.4L436.4 273.8L439.6 267.1L438.6 256L429.5 241.1L434.7 233L427.3 231.6L422.2 228.2L417.3 223L414.3 224.8L389.9 214.3L382.1 212.7L373.3 209.3L349.8 199L346.1 189.8L351.3 185.2L356 178.2L363.4 169.6L358.7 155.7L359.2 151.3L357 136.9L352.5 131.7L341.9 116.7L346.6 111.9L341.7 101.6L341.6 96.1L336.4 94.9L335.9 80.9L334.5 82.6L325 84.9L331 100.3L331.1 106L335.1 113.7L333.5 132.6L333.5 139.7L328.8 142.8L323.9 142.6L311.4 148.1L308.9 120.4L293.6 119.9L290.1 113L288 104.6L288.9 98.9L287.3 94.5L281.5 99.5L264.4 101.2L261.6 103L257.1 121.4L246.5 131.3L236.8 125L229.3 124.6L221 120.9L217 113.4L205 103.7L198.5 100.6L193.1 96.6L184 87.8L176.7 84.8L176.8 90.2L181.9 94.7L181.7 101L178.4 122.6L177.4 144.1L178.2 154.9L176.9 159.8L181.3 164.1L181.2 175.3L183.5 179.4L180.4 199.7L192.5 198.2L201 201.1L204.9 203.7L214.4 204.8L220.2 211.6L227.8 212.8L238 211.3L242.7 215.9L268.8 211.4L274.9 223.4L275.2 229.3L284 234.8L287.6 247.2L285.9 253.7L277.1 260.5L271.3 266.3L265.2 267.3L259.4 277.3L250.5 285.6L249.4 290.1L246.2 291L244.3 295.6L248.9 299.9L263.6 306.9Z" data-map-city="Umuarama"><title>Umuarama</title></path>
+                <path d="M244.3 295.6L246.2 291L249.4 290.1L250.5 285.6L259.4 277.3L265.2 267.3L271.3 266.3L277.1 260.5L285.9 253.7L287.6 247.2L284 234.8L275.2 229.3L274.9 223.4L268.8 211.4L242.7 215.9L238 211.3L227.8 212.8L220.2 211.6L214.4 204.8L204.9 203.7L201 201.1L192.5 198.2L180.4 199.7L169.2 206.9L162.7 209.1L148.2 211.6L145.7 209.8L139.8 211.3L131.3 209.7L133.4 216.1L136.2 216.9L140.8 223.7L145.2 227.5L145.1 232L146.6 235.5L151.9 239.2L151.4 243.9L154.6 247.8L161.3 247.2L166.2 253.6L171.1 255.2L174 264.6L183 273.8L191.2 284.9L193.2 299.4L200.8 312.1L203 308.6L207.7 305.8L215.2 306L221.7 301.4L233.4 299.6L244.3 295.6Z"><title>Xambrê</title></path>
+              </g>
+              <circle class="region__ring" cx="500" cy="500" r="364.6" />
+              <circle class="region__home" cx="500" cy="500" r="9" />
+            </svg>
+          </figure>
+
+          <ul class="region__legend" aria-hidden="true">
+            <li><span class="region__key region__key--now"></span>a cidade da vez</li>
+            <li><span class="region__key region__key--on"></span>a gente atende</li>
+            <li><span class="region__key region__key--ring"></span>70 km de Goioerê</li>
+          </ul>
         </div>
       </div>
-      <!-- ⟦provisório⟧ cidades atendidas -->
-      <ul class="rows" data-cities>
-        <li class="rows__item">
-          <button class="row" type="button" aria-pressed="false" data-city="Goioerê">
-            <span class="row__name">Goioerê</span>
-            <span class="row__note" data-city-note>a nossa</span>
-          </button>
-          <picture class="row__pic">
-            <source type="image/avif" srcset="/quem-somos/img/goioere-jardim-lindoia.avif">
-            <img src="/quem-somos/img/goioere-jardim-lindoia.webp" width="640" height="640" loading="lazy" decoding="async"
-              alt="Avenida arborizada e o Jardim Lindóia, em Goioerê, vistos do alto de um prédio">
-          </picture>
-        </li>
-        <li class="rows__item"><button class="row" type="button" aria-pressed="false" data-city="Campo Mourão"><span class="row__name">Campo Mourão</span><span class="row__note" data-city-note></span></button></li>
-        <li class="rows__item"><button class="row" type="button" aria-pressed="false" data-city="Moreira Sales"><span class="row__name">Moreira Sales</span><span class="row__note" data-city-note></span></button></li>
-        <li class="rows__item"><button class="row" type="button" aria-pressed="false" data-city="Quarto Centenário"><span class="row__name">Quarto Centenário</span><span class="row__note" data-city-note></span></button></li>
-        <li class="rows__item"><button class="row" type="button" aria-pressed="false" data-city="Rancho Alegre d’Oeste"><span class="row__name">Rancho Alegre d’Oeste</span><span class="row__note" data-city-note></span></button></li>
-        <li class="rows__item rows__item--phone">
-          <a class="row" href="https://wa.me/5544920011084?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20Quem%20somos%20da%20Amarus%20Freire%20e%20quero%20conversar%20sobre%20um%20projeto%20para%20a%20minha%20empresa."
-            target="_blank" rel="noopener" data-wa data-msg-link data-origem="regiao-telefone">
-            <span class="row__name">(44) 92001-1084</span>
-            <span class="row__note">WhatsApp</span>
-          </a>
-        </li>
-      </ul>
+
+      <div class="region__all">
+        <p class="region__all-title">As 34 cidades, da mais perto para a mais longe. Toque na sua:</p>
+        <ul class="region__cities" data-cities aria-label="Cidades que a gente atende">
+          <li><button class="city" type="button" aria-pressed="false" data-city="Goioerê" data-step="0" data-km="0"><span class="city__name">Goioerê</span><span class="city__note" data-city-note>a nossa casa</span></button></li>
+          <li><button class="city" type="button" aria-pressed="false" data-city="Rancho Alegre d’Oeste" data-step="1" data-km="16"><span class="city__name">Rancho Alegre d’Oeste</span><span class="city__note" data-city-note>16 km</span></button></li>
+          <li><button class="city" type="button" aria-pressed="false" data-city="Moreira Sales" data-step="2" data-km="17"><span class="city__name">Moreira Sales</span><span class="city__note" data-city-note>17 km</span></button></li>
+          <li><button class="city" type="button" aria-pressed="false" data-city="Quarto Centenário" data-step="3" data-km="18"><span class="city__name">Quarto Centenário</span><span class="city__note" data-city-note>18 km</span></button></li>
+          <li><button class="city" type="button" aria-pressed="false" data-city="Mariluz" data-step="4" data-km="21"><span class="city__name">Mariluz</span><span class="city__note" data-city-note>21 km</span></button></li>
+          <li><button class="city" type="button" aria-pressed="false" data-city="Janiópolis" data-step="5" data-km="25"><span class="city__name">Janiópolis</span><span class="city__note" data-city-note>25 km</span></button></li>
+          <li><button class="city" type="button" aria-pressed="false" data-city="Formosa do Oeste" data-step="6" data-km="31"><span class="city__name">Formosa do Oeste</span><span class="city__note" data-city-note>31 km</span></button></li>
+          <li><button class="city" type="button" aria-pressed="false" data-city="Boa Esperança" data-step="7" data-km="32"><span class="city__name">Boa Esperança</span><span class="city__note" data-city-note>32 km</span></button></li>
+          <li><button class="city" type="button" aria-pressed="false" data-city="Juranda" data-step="8" data-km="33"><span class="city__name">Juranda</span><span class="city__note" data-city-note>33 km</span></button></li>
+          <li><button class="city" type="button" aria-pressed="false" data-city="Alto Piquiri" data-step="9" data-km="36"><span class="city__name">Alto Piquiri</span><span class="city__note" data-city-note>36 km</span></button></li>
+          <li><button class="city" type="button" aria-pressed="false" data-city="Ubiratã" data-step="10" data-km="37"><span class="city__name">Ubiratã</span><span class="city__note" data-city-note>37 km</span></button></li>
+          <li><button class="city" type="button" aria-pressed="false" data-city="Tuneiras do Oeste" data-step="11" data-km="39"><span class="city__name">Tuneiras do Oeste</span><span class="city__note" data-city-note>39 km</span></button></li>
+          <li><button class="city" type="button" aria-pressed="false" data-city="Perobal" data-step="12" data-km="42"><span class="city__name">Perobal</span><span class="city__note" data-city-note>42 km</span></button></li>
+          <li><button class="city" type="button" aria-pressed="false" data-city="Iracema do Oeste" data-step="13" data-km="42"><span class="city__name">Iracema do Oeste</span><span class="city__note" data-city-note>42 km</span></button></li>
+          <li><button class="city" type="button" aria-pressed="false" data-city="Nova Aurora" data-step="14" data-km="43"><span class="city__name">Nova Aurora</span><span class="city__note" data-city-note>43 km</span></button></li>
+          <li><button class="city" type="button" aria-pressed="false" data-city="Farol" data-step="15" data-km="43"><span class="city__name">Farol</span><span class="city__note" data-city-note>43 km</span></button></li>
+          <li><button class="city" type="button" aria-pressed="false" data-city="Jesuítas" data-step="16" data-km="45"><span class="city__name">Jesuítas</span><span class="city__note" data-city-note>45 km</span></button></li>
+          <li><button class="city" type="button" aria-pressed="false" data-city="Cruzeiro do Oeste" data-step="17" data-km="46"><span class="city__name">Cruzeiro do Oeste</span><span class="city__note" data-city-note>46 km</span></button></li>
+          <li><button class="city" type="button" aria-pressed="false" data-city="Brasilândia do Sul" data-step="18" data-km="50"><span class="city__name">Brasilândia do Sul</span><span class="city__note" data-city-note>50 km</span></button></li>
+          <li><button class="city" type="button" aria-pressed="false" data-city="Mamborê" data-step="19" data-km="51"><span class="city__name">Mamborê</span><span class="city__note" data-city-note>51 km</span></button></li>
+          <li><button class="city" type="button" aria-pressed="false" data-city="Anahy" data-step="20" data-km="53"><span class="city__name">Anahy</span><span class="city__note" data-city-note>53 km</span></button></li>
+          <li><button class="city" type="button" aria-pressed="false" data-city="Araruna" data-step="21" data-km="54"><span class="city__name">Araruna</span><span class="city__note" data-city-note>54 km</span></button></li>
+          <li><button class="city" type="button" aria-pressed="false" data-city="Campina da Lagoa" data-step="22" data-km="56"><span class="city__name">Campina da Lagoa</span><span class="city__note" data-city-note>56 km</span></button></li>
+          <li><button class="city" type="button" aria-pressed="false" data-city="Iguatu" data-step="23" data-km="57"><span class="city__name">Iguatu</span><span class="city__note" data-city-note>57 km</span></button></li>
+          <li><button class="city" type="button" aria-pressed="false" data-city="Cafezal do Sul" data-step="24" data-km="58"><span class="city__name">Cafezal do Sul</span><span class="city__note" data-city-note>58 km</span></button></li>
+          <li><button class="city" type="button" aria-pressed="false" data-city="Tapejara" data-step="25" data-km="59"><span class="city__name">Tapejara</span><span class="city__note" data-city-note>59 km</span></button></li>
+          <li><button class="city" type="button" aria-pressed="false" data-city="Assis Chateaubriand" data-step="26" data-km="61"><span class="city__name">Assis Chateaubriand</span><span class="city__note" data-city-note>61 km</span></button></li>
+          <li><button class="city" type="button" aria-pressed="false" data-city="Cianorte" data-step="27" data-km="66"><span class="city__name">Cianorte</span><span class="city__note" data-city-note>66 km</span></button></li>
+          <li><button class="city" type="button" aria-pressed="false" data-city="Cafelândia" data-step="28" data-km="66"><span class="city__name">Cafelândia</span><span class="city__note" data-city-note>66 km</span></button></li>
+          <li><button class="city" type="button" aria-pressed="false" data-city="Umuarama" data-step="29" data-km="66"><span class="city__name">Umuarama</span><span class="city__note" data-city-note>66 km</span></button></li>
+          <li><button class="city" type="button" aria-pressed="false" data-city="Corbélia" data-step="30" data-km="66"><span class="city__name">Corbélia</span><span class="city__note" data-city-note>66 km</span></button></li>
+          <li><button class="city" type="button" aria-pressed="false" data-city="Maria Helena" data-step="31" data-km="68"><span class="city__name">Maria Helena</span><span class="city__note" data-city-note>68 km</span></button></li>
+          <li><button class="city" type="button" aria-pressed="false" data-city="Campo Mourão" data-step="32" data-km="69"><span class="city__name">Campo Mourão</span><span class="city__note" data-city-note>69 km</span></button></li>
+          <li><button class="city" type="button" aria-pressed="false" data-city="Iporã" data-step="33" data-km="69"><span class="city__name">Iporã</span><span class="city__note" data-city-note>69 km</span></button></li>
+        </ul>
+      </div>
     </section>
 
-    <!-- ============ FECHAMENTO: a mensagem pronta e a faixa que manda ============ -->
-    <section class="cta" id="contato" aria-labelledby="cta-title" tabindex="-1">
-      <div class="cta__top f-paper">
+    <!-- ============ FECHAMENTO: a conversa de WhatsApp, já escrita ============
+         O balão azul é a mensagem que se montou com o que o visitante tocou
+         (serviços e cidade). O botão abre o WhatsApp com ela. -->
+    <section class="cta f-night" id="contato" aria-labelledby="cta-title" tabindex="-1">
+      <div class="cta__copy">
         <!-- ⟦provisório⟧ chamada final -->
         <h2 class="cta__title lines" id="cta-title">
           <span class="line"><span data-line>Vamos fazer</span></span>
           <span class="line"><span data-line>do jeito certo?</span></span>
         </h2>
-        <div class="cta__msg" data-rise>
-          <p class="cta__to" data-msg-to>Mensagem pronta:</p>
-          <p class="cta__text"><q data-msg-text>Olá! Vi a página Quem somos da Amarus Freire e quero conversar sobre um projeto para a minha empresa.</q></p>
-          <button class="cta__reset" type="button" data-reset hidden>Limpar escolhas</button>
-        </div>
+        <p class="cta__lede" data-rise>A mensagem ao lado se monta com o que você tocou na página: os serviços, a sua cidade e quem faz. É só mandar.</p>
+        <button class="cta__reset" type="button" data-reset hidden>Limpar escolhas</button>
       </div>
 
-      <a class="cta__band f-blue"
-        href="https://wa.me/5544920011084?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20Quem%20somos%20da%20Amarus%20Freire%20e%20quero%20conversar%20sobre%20um%20projeto%20para%20a%20minha%20empresa."
-        target="_blank" rel="noopener" data-wa data-msg-link data-msg-button data-origem="fechamento">
-        <span class="cta__next" data-msg-next>Abre o WhatsApp com essa mensagem pronta.</span>
-        <svg class="cta__arrow" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-          <path d="M12 36 36 12M16 12h20v20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square" />
-        </svg>
-        <!-- a palavra enorme: "Mandar" e, depois que o visitante escolhe um serviço, o nome de quem vai receber -->
-        <span class="cta__word line"><span data-line data-msg-word>Mandar</span></span>
-      </a>
+      <div class="chat" data-rise>
+        <div class="chat__head">
+          <img class="chat__avatar" src="/imagens/logoBranca.webp" width="125" height="111" alt="" decoding="async" loading="lazy">
+          <p class="chat__who">
+            <span class="chat__name" data-msg-to>Amarus Freire</span>
+            <span class="chat__status">Goioerê, PR · (44) 92001-1084</span>
+          </p>
+        </div>
+        <div class="chat__body">
+          <p class="chat__day">Hoje</p>
+          <p class="chat__bubble chat__bubble--in">Oi! Aqui é da Amarus Freire. Conta pra gente o que a sua empresa precisa.</p>
+          <p class="chat__bubble chat__bubble--out" data-msg-bubble>
+            <q class="chat__text" data-msg-text>Olá! Vi a página Quem somos da Amarus Freire e quero conversar sobre um projeto para a minha empresa.</q>
+            <span class="chat__time" aria-hidden="true"><span data-chat-time></span>
+              <svg viewBox="0 0 18 12" focusable="false"><path d="M1 6.5 4.5 10 11 2.5M7.5 10 14 2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </p>
+        </div>
+        <a class="chat__send"
+          href="https://wa.me/5544920011084?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20Quem%20somos%20da%20Amarus%20Freire%20e%20quero%20conversar%20sobre%20um%20projeto%20para%20a%20minha%20empresa."
+          target="_blank" rel="noopener" data-wa data-msg-link data-msg-button data-origem="fechamento">
+          <span data-msg-next>Enviar no WhatsApp</span>
+          <svg class="chat__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 20.5 21.5 12 3 3.5l2.6 8.5L3 20.5Zm2.6-8.5h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        </a>
+      </div>
     </section>
 
   </main>
@@ -682,9 +884,10 @@
 
       <p class="site-footer__copyright">&copy; <span id="copyright-year">2026</span> Amarus Freire. Todos os direitos
         reservados.</p>
-      <p class="site-footer__copyright site-footer__credits">Fotos de Goioerê, em domínio público, via Wikimedia Commons:
-        <a href="https://commons.wikimedia.org/wiki/File:Centro_Goio.jpg" target="_blank" rel="noopener">centro, por IdrabmoL</a>;
-        <a href="https://commons.wikimedia.org/wiki/File:Foto_a%C3%A9rea_Goioer%C3%AA.jpg" target="_blank" rel="noopener">Jardim Lindóia, por José Paulo</a>.</p>
+      <p class="site-footer__copyright site-footer__credits">Foto do centro de Goioerê, em domínio público, via Wikimedia Commons:
+        <a href="https://commons.wikimedia.org/wiki/File:Centro_Goio.jpg" target="_blank" rel="noopener">por IdrabmoL</a>.
+        Mapa da região: malha municipal do
+        <a href="https://www.ibge.gov.br/geociencias/organizacao-do-territorio/malhas-territoriais.html" target="_blank" rel="noopener">IBGE</a>.</p>
 
     </div>
   </footer>
@@ -696,6 +899,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
   <script src="/quem-somos/quem-somos.js" defer></script>
+  <script src="/js/cursor-notebook.js" defer></script>
 </body>
 
 </html>
