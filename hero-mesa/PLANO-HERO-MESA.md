@@ -1,7 +1,7 @@
 # Entrada "Portal no A" + Hero "Mesa com holograma"
 
 Plano completo, do começo até o site publicado.
-Status: **Referências aprovadas (2026-12-10).** Os vídeos **não** serão gerados no Kling ou no Veo (são pagos). **Toda a cena e os vídeos serão feitos no Blender**, de graça, usando as duas imagens como referência. **Próximo passo: Etapa 2 (preparar o Blender).**
+Status: **Referências aprovadas (2026-12-10).** Os vídeos **não** serão gerados no Kling ou no Veo (são pagos). **Toda a cena e os vídeos serão feitos no Blender**, de graça, usando as duas imagens como referência. **Mesa e parede montadas (etapas 3 e 4) e luz e acabamento aplicados (etapa 5), tudo em 2026-12-10, em `blender/mesa.blend`. Prévias da etapa 5: `blender/teste-etapa5-cima.png` e `teste-etapa5-frente.png`. Imagens de teste (etapa 6) feitas em 2026-12-11. Câmeras e animação das 3 tomadas + verticais (etapa 7) feitas em 2026-12-11: como renderizar está em `blender/TOMADAS.md`, e os quadros-chave em `blender/etapa7-*.png`. Próximo passo: Etapa 8 (render dos vídeos; antes, decidir amostras e resolução, porque em 1080p com 160 amostras cada quadro leva ~30 min).**
 
 > Substitui o `PROMPT-VIDEO.md` antigo desta pasta. Ele fica guardado só como histórico.
 
@@ -103,7 +103,7 @@ Uma cena 3D tende a ficar um pouco "limpa demais" comparada a uma foto. Para che
 | 9 s | Foco em **Software** (ponta de cima): nome + frase curta | código |
 | 11,5 s | Foco em **Marketing** (ponta esquerda) | código |
 | 14 s | Foco em **Automação** (ponta direita) | código |
-| 16,5 s | Aparecem o **título** e o botão **"Pedir orçamento" (WhatsApp)**. O holograma continua girando | código |
+| 16,5 s | Aparecem o **título** ("Sua empresa merece tecnologia de grande empresa.") e o botão **"Pedir orçamento" (WhatsApp)**. O holograma continua girando | código |
 
 Os 3 vídeos saem da mesma cena do Blender: o último quadro de um é o primeiro do outro, então tudo emenda sem pulo.
 
@@ -140,6 +140,7 @@ Os 3 vídeos saem da mesma cena do Blender: o último quadro de um é o primeiro
 - **Computador:** 1920×1080, 30 quadros por segundo.
 - **Celular:** as mesmas 3 tomadas com uma câmera vertical (1080×1920), reenquadradas.
 - **Sem som.**
+- **Como ficou (etapa 7):** uma linha do tempo só na cena `Mesa`: Vídeo 1 nos quadros 1–180, Vídeo 2 em 180–284 e Vídeo 3 em 284–463. Cada tomada (e cada vertical) tem a sua câmera e é renderizada com `blender -b mesa.blend --python tomada.py -a -- V1_Cima`. Os detalhes estão em `blender/TOMADAS.md`. As 3 setas se "desenham" em luz junto com a logo. O carro passa na janela por volta do segundo 3 do Vídeo 3.
 
 ---
 
@@ -149,17 +150,17 @@ Os 3 vídeos saem da mesma cena do Blender: o último quadro de um é o primeiro
 |---|---|---|---|---|---|
 | 1 | Imagens de referência (GPT Image) | Você | — | — | ✅ Feito |
 | 2 | Preparar o Blender: abrir o Blender 5.2 e ligar a conexão MCP (eu te guio clique a clique) | Você + eu | Sonnet 5.5 | Baixo | ⏳ **Próximo** |
-| 3 | Montar a mesa: madeira, papel com a logo e as setas, luminária, xícara, caderno, post-its, notebook, celular, lapiseira | Eu | **Opus 5.5** | **Alto** | ⏳ |
-| 4 | Montar a parede: reboco, prateleira, quadros com os seus 4 sites, neon AF, janela com a cidade à noite | Eu | **Opus 5.5** | **Alto** | ⏳ |
-| 5 | Luz e acabamento realista (luminária quente, brilho azul, imperfeições, granulado) | Eu | **Opus 5.5** | **Muito alto (xhigh)** | ⏳ |
-| 6 | Imagens paradas de teste (cima e frente) para você comparar com as referências | Eu → **você aprova** | Opus 5.5 | Médio | ⏳ |
-| 7 | Câmeras e animação das 3 tomadas (+ câmera vertical do celular) | Eu | **Opus 5.5** | **Alto** | ⏳ |
-| 8 | Renderizar os vídeos (pode levar horas; roda sozinho) | Eu inicio, o computador trabalha | Sonnet 5.5 | Baixo | ⏳ |
-| 9 | Preparar os vídeos para o site (compressão, emenda do loop, imagem de capa) | Eu | Sonnet 5.5 | Médio | ⏳ |
+| 3 | Montar a mesa: madeira, papel com a logo e as setas, luminária, xícara, caderno, post-its, notebook, celular, lapiseira | Eu | **Opus 5.5** | **Alto** | ✅ Feito (2026-12-10) |
+| 4 | Montar a parede: reboco, prateleira, quadros com os seus 4 sites, neon AF, janela com a cidade à noite | Eu | **Opus 5.5** | **Alto** | ✅ Feito (2026-12-10) |
+| 5 | Luz e acabamento realista (luminária quente, brilho azul, imperfeições, granulado) | Eu | **Opus 5.5** | **Muito alto (xhigh)** | ✅ Feito (2026-12-10) |
+| 6 | Imagens paradas de teste (cima e frente) para você comparar com as referências | Eu → **você aprova** | Opus 5.5 | Médio | ✅ Feito (2026-12-11, aprovado) |
+| 7 | Câmeras e animação das 3 tomadas (+ câmera vertical do celular) | Eu | **Opus 5.5** | **Alto** | ✅ Feito (2026-12-11). Ver `blender/TOMADAS.md` |
+| 8 | Renderizar os vídeos (pode levar horas; roda sozinho) | Eu inicio, o computador trabalha | Sonnet 5.5 | Baixo | 🔄 Em andamento (2026-12-11): horizontais em 1280×720 e 32 amostras, ~15 h. Ver `blender/TOMADAS.md` |
+| 9 | Preparar os vídeos para o site (compressão, emenda do loop, imagem de capa) | Eu | Sonnet 5.5 | Médio | ✅ Feito (2026-12-12): horizontais em `video/` (MP4 + WebM + capas), teste em `video/teste.html`. Verticais ficam para a 2ª rodada |
 | 10 | Construir a entrada (logo, `|`, nome, portal no A) | Eu | **Opus 5.5** | **Alto** | ⏳ |
-| 11 | Construir a sequência do hero (os 3 vídeos emendados) | Eu | **Opus 5.5** | **Alto** | ⏳ |
+| 11 | Construir a sequência do hero (os 3 vídeos emendados) | Eu | **Opus 5.5** | **Alto** | ✅ Feito (2026-12-12): `js/hero-videos.js` + `css/hero-videos.css`, teste em `/hero-mesa/teste-hero/` (entrada + vídeos + holograma). Celular ainda com os horizontais (ponto de troca: `vertical` no JS) |
 | 12 | Construir o holograma 3D com os 3 focos | Eu | **Opus 5.5** | **Muito alto (xhigh)** | ⏳ |
-| 13 | Título, frases dos temas, botão do WhatsApp, links | Eu | Sonnet 5.5 | Médio | ⏳ |
+| 13 | Título, frases dos temas, botão do WhatsApp, links. **Título (h1) aos 16,5 s: "Sua empresa merece tecnologia de grande empresa."** (subtítulo sugerido: "Sites, marketing e automação feitos sob medida."), logo acima do botão "Pedir orçamento" | Eu | Sonnet 5.5 | Médio | ✅ Feito (2026-12-12) na página de teste `/hero-mesa/teste-hero/`: título, subtítulo e botão no topo do estado final |
 | 14 | Versão de celular | Eu | Opus 5.5 | Alto | ⏳ |
 | 15 | Velocidade e Google (peso, Lighthouse) | Eu | Sonnet 5.5 | Alto | ⏳ |
 | 16 | Revisão final com prints, em computador e celular | Eu → **você aprova** | Opus 5.5 | Médio | ⏳ |
