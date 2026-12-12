@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#03060B">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Vitrine de detalhes | Amarus Freire</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="detalhes.css">
+</head>
+
+<body>
+
+  <header class="top">
+    <a class="top__brand" href="../">
+      <img src="../imagens/logoBranca.webp" alt="" width="125" height="111">
+      Vitrine de detalhes
+    </a>
+    <nav class="top__index" aria-label="Seções">
+      <a href="#hover">01 Hover</a>
+      <a href="#botoes">02 Botões</a>
+      <a href="#cursor">03 Cursor</a>
+      <a href="#navbar">04 Navbar</a>
+      <a href="#rolagem">05 Rolagem</a>
+    </nav>
+  </header>
+
+  <section class="intro">
+    <p class="eyebrow">Teste interno · não publicado</p>
+    <h1>10 opções de cada detalhe.</h1>
+    <p>Passe o mouse, clique e role em cada exemplo. Quando gostar de um, clique em <b>Escolher</b>: a escolha
+      fica salva na barra lá embaixo. No fim, clique em <b>Copiar escolhas</b> e cole no chat para eu aplicar no
+      site. Cursor e barra de rolagem também têm o botão <b>Testar</b>, que liga a opção na página inteira.</p>
+  </section>
+
+  <!-- =========================================================
+       01 — HOVER
+       ========================================================= -->
+  <section class="block" id="hover">
+    <header class="block__head">
+      <span class="block__num">01</span>
+      <h2>Animações de hover</h2>
+      <p>Como links, cards e listas reagem quando o mouse passa por cima. Dá para combinar: um estilo para links de
+        texto e outro para cards de projeto, por exemplo.</p>
+    </header>
+
+    <div class="grid">
+
+      <article class="opt">
+        <header class="opt__head"><span class="opt__code">H01</span><h3>Sublinhado que desliza</h3></header>
+        <div class="opt__demo">
+          <div class="demo-links h01">
+            <a href="#hover">Projetos</a><a href="#hover">Quem somos</a><a href="#hover">Contato</a>
+          </div>
+        </div>
+        <div class="opt__foot">
+          <p class="opt__desc">Linha entra pela esquerda e sai pela direita, nunca "volta" do mesmo lado. Para links de texto e menu.</p>
+          <div class="opt__actions"><button class="pick" data-group="hover" data-id="H01" data-name="Sublinhado que desliza">Escolher</button></div>
+        </div>
+      </article>
+
+      <article class="opt">
+        <header class="opt__head"><span class="opt__code">H02</span><h3>Texto que rola</h3></header>
+        <div class="opt__demo">
+          <div class="demo-links">
+            <a class="roll" href="#hover"><span data-text="Projetos">Projetos</span></a>
+            <a class="roll" href="#hover"><span data-text="Quem somos">Quem somos</span></a>
+            <a class="roll" href="#hover"><span data-text="Contato">Contato</span></a>
+          </div>
+        </div>
+        <div class="opt__foot">
+          <p class="opt__desc">A palavra sobe e uma cópia azul entra por baixo. Bem "agência", ótimo na navbar.</p>
+          <div class="opt__actions"><button class="pick" data-group="hover" data-id="H02" data-name="Texto que rola">Escolher</button></div>
+        </div>
+      </article>
+
+      <article class="opt">
+        <header class="opt__head"><span class="opt__code">H03</span><h3>Tilt 3D com reflexo</h3></header>
+        <div class="opt__demo">
+          <div class="tilt" data-tilt><img src="../imagens/primeiraPc.webp" alt="" loading="lazy"></div>
+        </div>
+        <div class="opt__foot">
+          <p class="opt__desc">O card inclina na direção do mouse e um brilho acompanha. Para capas de projeto.</p>
+          <div class="opt__actions"><button class="pick" data-group="hover" data-id="H03" data-name="Tilt 3D com reflexo">Escolher</button></div>
+        </div>
+      </article>
+
+      <article class="opt">
+        <header class="opt__head"><span class="opt__code">H04</span><h3>Holofote na borda</h3></header>
+        <div class="opt__demo">
+          <div class="spot" data-spot>
+            <span class="mini-card__tag">Sistemas web</span>
+            <p class="mini-card__title">Painel de gestão</p>
+            <p class="mini-card__text">Uma luz azul segue o mouse pela borda e pelo fundo do card.</p>
+          </div>
+        </div>
+        <div class="opt__foot">
+          <p class="opt__desc">Luz azul acompanha o cursor só no contorno. Discreto e caro. Para cards de serviço.</p>
+          <div class="opt__actions"><button class="pick" data-group="hover" data-id="H04" data-name="Holofote na borda">Escolher</button></div>
+        </div>
+      </article>
+
+      <article class="opt">
+        <header class="opt__head"><span class="opt__code">H05</span><h3>Zoom + véu + legenda</h3></header>
+        <div class="opt__demo">
+          <a class="reveal" href="#hover">
+            <img src="../imagens/dashboard.webp" alt="" loading="lazy">
+            <span class="reveal__cap">
+              <span><small>Projeto · 2026</small><strong>Dashboard</strong></span>
+              <span class="reveal__arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg></span>
+            </span>
+          </a>
+        </div>
+        <div class="opt__foot">
+          <p class="opt__desc">Imagem aproxima devagar, o véu escurece, a legenda sobe e a seta aparece com mola.</p>
+          <div class="opt__actions"><button class="pick" data-group="hover" data-id="H05" data-name="Zoom + véu + legenda">Escolher</button></div>
+        </div>
+      </article>
+
+      <article class="opt">
+        <header class="opt__head"><span class="opt__code">H06</span><h3>Borda que se desenha</h3></header>
+        <div class="opt__demo">
+          <div class="draw">
+            <span class="mini-card__tag">Automação</span>
+            <p class="mini-card__title">Fluxos n8n</p>
+            <p class="mini-card__text">A borda é traçada em volta do card, lado por lado.</p>
+          </div>
+        </div>
+        <div class="opt__foot">
+          <p class="opt__desc">Linha percorre o contorno em 4 tempos. Combina com o lado técnico da marca.</p>
+          <div class="opt__actions"><button class="pick" data-group="hover" data-id="H06" data-name="Borda que se desenha">Escolher</button></div>
+        </div>
+      </article>
+
+      <article class="opt">
+        <header class="opt__head"><span class="opt__code">H07</span><h3>Elevação com brilho</h3></header>
+        <div class="opt__demo">
+          <div class="lift">
+            <span class="mini-card__tag">Marketing</span>
+            <p class="mini-card__title">Tráfego pago</p>
+            <p class="mini-card__text">Sobe 6px, a borda fica azul e uma sombra colorida aparece.</p>
+          </div>
+        </div>
+        <div class="opt__foot">
+          <p class="opt__desc">O mais seguro: sutil, funciona em qualquer card. Refinamento do que o site já faz.</p>
+          <div class="opt__actions"><button class="pick" data-group="hover" data-id="H07" data-name="Elevação com brilho">Escolher</button></div>
+        </div>
+      </article>
+
+      <article class="opt">
+        <header class="opt__head"><span class="opt__code">H08</span><h3>Linha que se preenche</h3></header>
+        <div class="opt__demo">
+          <ul class="fill-list">
+            <li><a href="#hover">Sistemas web <small>01 →</small></a></li>
+            <li><a href="#hover">Marketing digital <small>02 →</small></a></li>
+            <li><a href="#hover">Automações <small>03 →</small></a></li>
+          </ul>
+        </div>
+        <div class="opt__foot">
+          <p class="opt__desc">O azul sobe de baixo para cima na linha inteira. Para listas de serviços e menu aberto.</p>
+          <div class="opt__actions"><button class="pick" data-group="hover" data-id="H08" data-name="Linha que se preenche">Escolher</button></div>
+        </div>
+      </article>
+
+      <article class="opt">
+        <header class="opt__head"><span class="opt__code">H09</span><h3>Letras em onda</h3></header>
+        <div class="opt__demo">
+          <a class="wave" href="#hover" data-wave>Vamos conversar</a>
+        </div>
+        <div class="opt__foot">
+          <p class="opt__desc">Cada letra rola com um pequeno atraso, formando uma onda. Para títulos clicáveis e CTA grande.</p>
+          <div class="opt__actions"><button class="pick" data-group="hover" data-id="H09" data-name="Letras em onda">Escolher</button></div>
+        </div>
+      </article>
+
+      <article class="opt">
+        <header class="opt__head"><span class="opt__code">H10</span><h3>Vizinhos apagam</h3></header>
+        <div class="opt__demo">
+          <ul class="dim-list">
+            <li><a href="#hover">Goioerê Imóveis <sup>01</sup></a></li>
+            <li><a href="#hover">Clínica Vitta <sup>02</sup></a></li>
+            <li><a href="#hover">Agro Center <sup>03</sup></a></li>
+          </ul>
+        </div>
+        <div class="opt__foot">
+          <p class="opt__desc">O item em foco avança e os outros ficam opacos e desfocados. Para lista de projetos.</p>
+          <div class="opt__actions"><button class="pick" data-group="hover" data-id="H10" data-name="Vizinhos apagam">Escolher</button></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       02 — BOTÕES
+       ========================================================= -->
+  <section class="block" id="botoes">
+    <header class="block__head">
+      <span class="block__num">02</span>
+      <h2>Design de botões</h2>
+      <p>Formato, cor e o que acontece ao passar o mouse e ao clicar (segure o clique para ver o "aperto"). O ideal é
+        escolher um principal (azul/branco) e um secundário (contorno).</p>
+    </header>
+
+    <div class="grid">
+
+      <article class="opt">
+        <header class="opt__head"><span class="opt__code">B01</span><h3>Pílula com seta que troca</h3></header>
+        <div class="opt__demo">
+          <a class="btn b01" href="#botoes">Começar projeto
+            <span class="b01__icon">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg>
+            </span>
+          </a>
+        </div>
+        <div class="opt__foot">
+          <p class="opt__desc">A seta sai pela diagonal e outra entra no lugar. Evolução direta do botão azul atual.</p>
+          <div class="opt__actions"><button class="pick" data-group="botao" data-id="B01" data-name="Pílula com seta que troca">Escolher</button></div>
+        </div>
+      </article>
+
+      <article class="opt">
+        <header class="opt__head"><span class="opt__code">B02</span><h3>Contorno que se preenche</h3></header>
+        <div class="opt__demo">
+          <a class="btn b02" href="#botoes">Ver projetos</a>
+        </div>
+        <div class="opt__foot">
+          <p class="opt__desc">O branco entra da esquerda e sai pela direita. Ótimo botão secundário.</p>
+          <div class="opt__actions"><button class="pick" data-group="botao" data-id="B02" data-name="Contorno que se preenche">Escolher</button></div>
+        </div>
+      </article>
+
+      <article class="opt">
+        <header class="opt__head"><span class="opt__code">B03</span><h3>Magnético</h3></header>
+        <div class="opt__demo">
+          <a class="btn b03" href="#botoes" data-magnet><span>Fale com a<br>gente</span></a>
+        </div>
+        <div class="opt__foot">
+          <p class="opt__desc">O botão é puxado na direção do mouse e volta com mola. Para o CTA final, em formato redondo.</p>
+          <div class="opt__actions"><button class="pick" data-group="botao" data-id="B03" data-name="Magnético">Escolher</button></div>
+        </div>
+      </article>
+
+      <article class="opt">
+        <header class="opt__head"><span class="opt__code">B04</span><h3>Texto rolante</h3></header>
+        <div class="opt__demo">
+          <a class="btn b04" href="#botoes"><span class="roll"><span data-text="Agendar conversa">Agendar conversa</span></span></a>
+        </div>
+        <div class="opt__foot">
+          <p class="opt__desc">Mesma ideia do H02 dentro do botão: o texto sobe e volta azul. Limpo e elegante.</p>
+          <div class="opt__actions"><button class="pick" data-group="botao" data-id="B04" data-name="Texto rolante">Escolher</button></div>
+        </div>
+      </article>
+
+      <article class="opt">
+        <header class="opt__head"><span class="opt__code">B05</span><h3>Sombra deslocada</h3></header>
+        <div class="opt__demo">
+          <a class="btn b05" href="#botoes">Pedir orçamento</a>
+        </div>
+        <div class="opt__foot">
+          <p class="opt__desc">Sombra azul sólida, sem desfoque. Ao clicar o botão "afunda" no lugar da sombra.</p>
+          <div class="opt__actions"><button class="pick" data-group="botao" data-id="B05" data-name="Sombra deslocada">Escolher</button></div>
+        </div>
+      </article>
+
+      <article class="opt">
+        <header class="opt__head"><span class="opt__code">B06</span><h3>Borda em gradiente girando</h3></header>
+        <div class="opt__demo">
+          <a class="btn b06" href="#botoes">Ver o que fazemos</a>
+        </div>
+        <div class="opt__foot">
+          <p class="opt__desc">Um feixe azul/ciano gira em volta da borda; acelera no hover. Tem cara de tecnologia.</p>
+          <div class="opt__actions"><button class="pick" data-group="botao" data-id="B06" data-name="Borda em gradiente girando">Escolher</button></div>
+        </div>
+      </article>
+
+      <article class="opt">
+        <header class="opt__head"><span class="opt__code">B07</span><h3>Vidro com reflexo</h3></header>
+        <div class="opt__demo" style="background: url(../imagens/hero_banner_blue.webp) center/cover;">
+          <a class="btn b07" href="#botoes">Conhecer a equipe</a>
+        </div>
+        <div class="opt__foot">
+          <p class="opt__desc">Fundo fosco translúcido; um reflexo atravessa o botão. Fica bem sobre imagens e no hero.</p>
+          <div class="opt__actions"><button class="pick" data-group="botao" data-id="B07" data-name="Vidro com reflexo">Escolher</button></div>
+        </div>
+      </article>
+
+      <article class="opt">
+        <header class="opt__head"><span class="opt__code">B08</span><h3>Técnico com colchetes</h3></header>
+        <div class="opt__demo">
+          <a class="btn b08" href="#botoes"><i>[</i><span>Começar projeto</span><i>]</i></a>
+        </div>
+        <div class="opt__foot">
+          <p class="opt__desc">Fonte mono; os colchetes abrem e um cursor pisca. Para links de apoio e rodapé.</p>
+          <div class="opt__actions"><button class="pick" data-group="botao" data-id="B08" data-name="Técnico com colchetes">Escolher</button></div>
+        </div>
+      </article>
+
+      <article class="opt">
+        <header class="opt__head"><span class="opt__code">B09</span><h3>Círculo do ponto de entrada</h3></header>
+        <div class="opt__demo">
+          <a class="btn b09" href="#botoes" data-ripple>Quero um site</a>
+        </div>
+        <div class="opt__foot">
+          <p class="opt__desc">O azul nasce exatamente de onde o mouse entrou e encolhe por onde ele saiu.</p>
+          <div class="opt__actions"><button class="pick" data-group="botao" data-id="B09" data-name="Círculo do ponto de entrada">Escolher</button></div>
+        </div>
+      </article>
+
+      <article class="opt">
+        <header class="opt__head"><span class="opt__code">B10</span><h3>Rótulo + caixa de ícone</h3></header>
+        <div class="opt__demo">
+          <a class="btn b10" href="#botoes">
+            <span class="b10__label">Chamar no WhatsApp</span>
+            <span class="b10__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span>
+          </a>
+        </div>
+        <div class="opt__foot">
+          <p class="opt__desc">Texto e ícone em blocos separados; o ícone vira círculo azul e a seta endireita.</p>
+          <div class="opt__actions"><button class="pick" data-group="botao" data-id="B10" data-name="Rótulo + caixa de ícone">Escolher</button></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       03 — CURSOR
+       ========================================================= -->
+  <section class="block" id="cursor">
+    <header class="block__head">
+      <span class="block__num">03</span>
+      <h2>Cursor do mouse</h2>
+      <p>Clique em <b>Testar</b> para ligar o cursor na página inteira e passe por botões, links e imagens. Clique de
+        novo para desligar. No celular o cursor nunca aparece: o site volta ao toque normal.</p>
+    </header>
+    <p class="cursor-off-note">Você está num aparelho de toque: abra esta página no computador para testar os cursores.</p>
+
+    <div class="grid">
+
+      <article class="opt">
+        <header class="opt__head"><span class="opt__code">C01</span><h3>Ponto + anel com atraso</h3></header>
+        <div class="opt__demo"><div class="cursor-pad"><a href="#cursor">Link</a><button type="button">Botão</button><span class="cursor-pad__img" data-cursor-label="Ver"><img src="../imagens/segundaPc.webp" alt="" loading="lazy"></span></div></div>
+        <div class="opt__foot">
+          <p class="opt__desc">Ponto preciso + anel que segue com atraso e cresce sobre o que é clicável. O clássico bem feito.</p>
+          <div class="opt__actions"><button class="tryit" data-cursor-mode="c01">Testar</button><button class="pick" data-group="cursor" data-id="C01" data-name="Ponto + anel com atraso">Escolher</button></div>
+        </div>
+      </article>
+
+      <article class="opt">
+        <header class="opt__head"><span class="opt__code">C02</span><h3>Ponto que vira rótulo</h3></header>
+        <div class="opt__demo"><div class="cursor-pad"><a href="#cursor" data-cursor-label="Abrir">Link</a><button type="button" data-cursor-label="Clicar">Botão</button><span class="cursor-pad__img" data-cursor-label="Ver projeto"><img src="../imagens/segundaPc.webp" alt="" loading="lazy"></span></div></div>
+        <div class="opt__foot">
+          <p class="opt__desc">Sobre algo clicável, o ponto vira uma pílula azul com a ação: "Ver projeto", "Abrir".</p>
+          <div class="opt__actions"><button class="tryit" data-cursor-mode="c02">Testar</button><button class="pick" data-group="cursor" data-id="C02" data-name="Ponto que vira rótulo">Escolher</button></div>
+        </div>
+      </article>
+
+      <article class="opt">
+        <header class="opt__head"><span class="opt__code">C03</span><h3>Círculo que inverte as cores</h3></header>
+        <div class="opt__demo"><div class="cursor-pad"><a href="#cursor">Link</a><button type="button">Botão</button><span class="cursor-pad__img" data-cursor-label="Ver"><img src="../imagens/segundaPc.webp" alt="" loading="lazy"></span></div></div>
+        <div class="opt__foot">
+          <p class="opt__desc">Círculo branco em modo "diferença": inverte o que está embaixo e cresce nos links.</p>
+          <div class="opt__actions"><button class="tryit" data-cursor-mode="c03">Testar</button><button class="pick" data-group="cursor" data-id="C03" data-name="Círculo que inverte">Escolher</button></div>
+        </div>
+      </article>
+
+      <article class="opt">
+        <header class="opt__head"><span class="opt__code">C04</span><h3>Mira técnica</h3></header>
+        <div class="opt__demo"><div class="cursor-pad"><a href="#cursor">Link</a><button type="button">Botão</button><span class="cursor-pad__img" data-cursor-label="Ver"><img src="../imagens/segundaPc.webp" alt="" loading="lazy"></span></div></div>
+        <div class="opt__foot">
+          <p class="opt__desc">Linhas finas cruzando a tela + coordenadas em fonte mono. Cara de software/blueprint.</p>
+          <div class="opt__actions"><button class="tryit" data-cursor-mode="c04">Testar</button><button class="pick" data-group="cursor" data-id="C04" data-name="Mira técnica">Escolher</button></div>
+        </div>
+      </article>
+
+      <article class="opt">
+        <header class="opt__head"><span class="opt__code">C05</span><h3>Colchetes que abraçam</h3></header>
+        <div class="opt__demo"><div class="cursor-pad"><a href="#cursor">Link</a><button type="button">Botão</button><span class="cursor-pad__img" data-cursor-label="Ver"><img src="../imagens/segundaPc.webp" alt="" loading="lazy"></span></div></div>
+        <div class="opt__foot">
+          <p class="opt__desc">4 cantos em volta do cursor; sobre um botão, os cantos se abrem e enquadram o elemento.</p>
+          <div class="opt__actions"><button class="tryit" data-cursor-mode="c05">Testar</button><button class="pick" data-group="cursor" data-id="C05" data-name="Colchetes que abraçam">Escolher</button></div>
+        </div>
+      </article>
+
+      <article class="opt">
+        <header class="opt__head"><span class="opt__code">C06</span><h3>Rastro de pontos</h3></header>
+        <div class="opt__demo"><div class="cursor-pad"><a href="#cursor">Link</a><button type="button">Botão</button><span class="cursor-pad__img" data-cursor-label="Ver"><img src="../imagens/segundaPc.webp" alt="" loading="lazy"></span></div></div>
+        <div class="opt__foot">
+          <p class="opt__desc">Uma cauda de pontos azuis que diminuem atrás do cursor. Mais lúdico, chama atenção.</p>
+          <div class="opt__actions"><button class="tryit" data-cursor-mode="c06">Testar</button><button class="pick" data-group="cursor" data-id="C06" data-name="Rastro de pontos">Escolher</button></div>
+        </div>
+      </article>
+
+      <article class="opt">
+        <header class="opt__head"><span class="opt__code">C07</span><h3>Seta própria da marca</h3></header>
+        <div class="opt__demo"><div class="cursor-pad"><a href="#cursor">Link</a><button type="button">Botão</button><span class="cursor-pad__img" data-cursor-label="Ver"><img src="../imagens/segundaPc.webp" alt="" loading="lazy"></span></div></div>
+        <div class="opt__foot">
+          <p class="opt__desc">Seta azul com contorno branco e alvo nos links. Zero JavaScript, zero atraso: a mais leve.</p>
+          <div class="opt__actions"><button class="tryit" data-cursor-mode="c07">Testar</button><button class="pick" data-group="cursor" data-id="C07" data-name="Seta própria da marca">Escolher</button></div>
+        </div>
+      </article>
+
+      <article class="opt">
+        <header class="opt__head"><span class="opt__code">C08</span><h3>Anel que veste o botão</h3></header>
+        <div class="opt__demo"><div class="cursor-pad"><a href="#cursor">Link</a><button type="button">Botão</button><span class="cursor-pad__img" data-cursor-label="Ver"><img src="../imagens/segundaPc.webp" alt="" loading="lazy"></span></div></div>
+        <div class="opt__foot">
+          <p class="opt__desc">Sobre um botão, o anel muda de forma e assume o tamanho e o arredondamento dele.</p>
+          <div class="opt__actions"><button class="tryit" data-cursor-mode="c08">Testar</button><button class="pick" data-group="cursor" data-id="C08" data-name="Anel que veste o botão">Escolher</button></div>
+        </div>
+      </article>
+
+      <article class="opt">
+        <header class="opt__head"><span class="opt__code">C09</span><h3>Aura azul</h3></header>
+        <div class="opt__demo"><div class="cursor-pad"><a href="#cursor">Link</a><button type="button">Botão</button><span class="cursor-pad__img" data-cursor-label="Ver"><img src="../imagens/segundaPc.webp" alt="" loading="lazy"></span></div></div>
+        <div class="opt__foot">
+          <p class="opt__desc">Mantém a seta normal e acende um brilho azul suave em volta, como uma lanterna no escuro.</p>
+          <div class="opt__actions"><button class="tryit" data-cursor-mode="c09">Testar</button><button class="pick" data-group="cursor" data-id="C09" data-name="Aura azul">Escolher</button></div>
+        </div>
+      </article>
+
+      <article class="opt">
+        <header class="opt__head"><span class="opt__code">C10</span><h3>Losango que gira</h3></header>
+        <div class="opt__demo"><div class="cursor-pad"><a href="#cursor">Link</a><button type="button">Botão</button><span class="cursor-pad__img" data-cursor-label="Ver"><img src="../imagens/segundaPc.webp" alt="" loading="lazy"></span></div></div>
+        <div class="opt__foot">
+          <p class="opt__desc">Um pequeno losango; nos links vira contorno grande e a cada clique gira 90°.</p>
+          <div class="opt__actions"><button class="tryit" data-cursor-mode="c10">Testar</button><button class="pick" data-group="cursor" data-id="C10" data-name="Losango que gira">Escolher</button></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       04 — NAVBAR
+       ========================================================= -->
+  <section class="block" id="navbar">
+    <header class="block__head">
+      <span class="block__num">04</span>
+      <h2>Navbar</h2>
+      <p>Cada janela tem rolagem própria: role dentro dela para ver o comportamento (esconder, encolher, marcar a seção
+        atual...) e passe o mouse nos links.</p>
+    </header>
+
+    <div class="grid grid--wide">
+
+      <article class="opt">
+        <header class="opt__head"><span class="opt__code">N01</span><h3>Pílula com destaque deslizante</h3></header>
+        <div class="opt__demo opt__demo--flush">
+          <div class="frame"><div class="frame__bar"><i></i><i></i><i></i><span>amarusfreire.com.br</span></div>
+            <div class="frame__view">
+              <nav class="nv n01">
+                <a class="nv__logo" href="#navbar"><img src="../imagens/nomeLogo.webp" alt="Amarus Freire"></a>
+                <div class="nv__links" data-glide><span class="n01__glide"></span><a href="#navbar" class="is-on">Início</a><a href="#navbar">Projetos</a><a href="#navbar">Quem somos</a></div>
+              </nav>
+              <div class="frame__scroll"></div>
+            </div></div>
+        </div>
+        <div class="opt__foot">
+          <p class="opt__desc">A pílula atual, com um fundo que desliza até o link sob o mouse e volta para a página ativa.</p>
+          <div class="opt__actions"><button class="pick" data-group="navbar" data-id="N01" data-name="Pílula com destaque deslizante">Escolher</button></div>
+        </div>
+      </article>
+
+      <article class="opt">
+        <header class="opt__head"><span class="opt__code">N02</span><h3>Some ao descer, volta ao subir</h3></header>
+        <div class="opt__demo opt__demo--flush">
+          <div class="frame"><div class="frame__bar"><i></i><i></i><i></i><span>amarusfreire.com.br</span></div>
+            <div class="frame__view">
+              <nav class="nv n02">
+                <a class="nv__logo" href="#navbar"><img src="../imagens/nomeLogo.webp" alt="Amarus Freire"></a>
+                <div class="nv__links"><a href="#navbar">Projetos</a><a href="#navbar">Quem somos</a><a class="nv__cta" href="#navbar">Contato</a></div>
+              </nav>
+              <div class="frame__scroll"></div>
+            </div></div>
+        </div>
+        <div class="opt__foot">
+          <p class="opt__desc">Ao ler (rolar para baixo) a barra sai da frente; basta subir um pouco que ela volta.</p>
+          <div class="opt__actions"><button class="pick" data-group="navbar" data-id="N02" data-name="Some ao descer, volta ao subir">Escolher</button></div>
+        </div>
+      </article>
+
+      <article class="opt">
+        <header class="opt__head"><span class="opt__code">N03</span><h3>Barra larga que vira pílula</h3></header>
+        <div class="opt__demo opt__demo--flush">
+          <div class="frame"><div class="frame__bar"><i></i><i></i><i></i><span>amarusfreire.com.br</span></div>
+            <div class="frame__view">
+              <nav class="nv n03">
+                <a class="nv__logo" href="#navbar"><img src="../imagens/nomeLogo.webp" alt="Amarus Freire"></a>
+                <div class="nv__links"><a href="#navbar">Projetos</a><a href="#navbar">Quem somos</a><a class="nv__cta" href="#navbar">Contato</a></div>
+              </nav>
+              <div class="frame__scroll"></div>
+            </div></div>
+        </div>
+        <div class="opt__foot">
+          <p class="opt__desc">No topo é transparente e larga; ao rolar encolhe até a pílula escura da marca.</p>
+          <div class="opt__actions"><button class="pick" data-group="navbar" data-id="N03" data-name="Barra larga que vira pílula">Escolher</button></div>
+        </div>
+      </article>
+
+      <article class="opt">
+        <header class="opt__head"><span class="opt__code">N04</span><h3>Progresso de leitura</h3></header>
+        <div class="opt__demo opt__demo--flush">
+          <div class="frame"><div class="frame__bar"><i></i><i></i><i></i><span>amarusfreire.com.br</span></div>
+            <div class="frame__view">
+              <nav class="nv n04">
+                <a class="nv__logo" href="#navbar"><img src="../imagens/nomeLogo.webp" alt="Amarus Freire"></a>
+                <div class="nv__links"><a href="#navbar">Projetos</a><a href="#navbar">Quem somos</a><a class="nv__cta" href="#navbar">Contato</a></div>
+              </nav>
+              <div class="frame__scroll"></div>
+            </div></div>
+        </div>
+        <div class="opt__foot">
+          <p class="opt__desc">Uma linha azul com brilho na base da barra mostra quanto da página já foi lida.</p>
+          <div class="opt__actions"><button class="pick" data-group="navbar" data-id="N04" data-name="Progresso de leitura">Escolher</button></div>
+        </div>
+      </article>
+
+      <article class="opt">
+        <header class="opt__head"><span class="opt__code">N05</span><h3>Dock flutuante</h3></header>
+        <div class="opt__demo opt__demo--flush">
+          <div class="frame"><div class="frame__bar"><i></i><i></i><i></i><span>amarusfreire.com.br</span></div>
+            <div class="frame__view">
+              <nav class="nv n05">
+                <a href="#navbar" data-label="Início"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l7-6 7 6v8H3z"/></svg></a>
+                <a href="#navbar" data-label="Projetos"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="6" height="6"/><rect x="11" y="3" width="6" height="6"/><rect x="3" y="11" width="6" height="6"/><rect x="11" y="11" width="6" height="6"/></svg></a>
+                <a href="#navbar" data-label="Quem somos"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="7" r="3.5"/><path d="M3.5 17c1-3.5 3.6-5 6.5-5s5.5 1.5 6.5 5"/></svg></a>
+                <span class="n05__sep"></span>
+                <a href="#navbar" data-label="WhatsApp"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16l1-3.2A6.5 6.5 0 1 1 7.5 15z"/></svg></a>
+              </nav>
+              <div class="frame__scroll"></div>
+            </div></div>
+        </div>
+        <div class="opt__foot">
+          <p class="opt__desc">Ícones embaixo, centralizados; o ícone sob o mouse cresce e os vizinhos acompanham.</p>
+          <div class="opt__actions"><button class="pick" data-group="navbar" data-id="N05" data-name="Dock flutuante">Escolher</button></div>
+        </div>
+      </article>
+
+      <article class="opt">
+        <header class="opt__head"><span class="opt__code">N06</span><h3>Menu em tela cheia</h3></header>
+        <div class="opt__demo opt__demo--flush">
+          <div class="frame"><div class="frame__bar"><i></i><i></i><i></i><span>amarusfreire.com.br</span></div>
+            <div class="frame__view">
+              <nav class="nv n06">
+                <a class="nv__logo" href="#navbar"><img src="../imagens/nomeLogo.webp" alt="Amarus Freire"></a>
+                <button class="n06__btn" type="button" data-fullmenu aria-expanded="false"><span class="roll"><span data-text="Fechar">Menu</span></span><b></b></button>
+              </nav>
+              <div class="n06__overlay">
+                <a href="#navbar" style="--i:0"><span>Início</span><sup>01</sup></a>
+                <a href="#navbar" style="--i:1"><span>Projetos</span><sup>02</sup></a>
+                <a href="#navbar" style="--i:2"><span>Quem somos</span><sup>03</sup></a>
+                <a href="#navbar" style="--i:3"><span>Contato</span><sup>04</sup></a>
+              </div>
+              <div class="frame__scroll"></div>
+            </div></div>
+        </div>
+        <div class="opt__foot">
+          <p class="opt__desc">Só logo + "Menu". Ao abrir, uma cortina azul desce e os links sobem em cascata.</p>
+          <div class="opt__actions"><button class="pick" data-group="navbar" data-id="N06" data-name="Menu em tela cheia">Escolher</button></div>
+        </div>
+      </article>
+
+      <article class="opt">
+        <header class="opt__head"><span class="opt__code">N07</span><h3>Transparente → sólida</h3></header>
+        <div class="opt__demo opt__demo--flush">
+          <div class="frame"><div class="frame__bar"><i></i><i></i><i></i><span>amarusfreire.com.br</span></div>
+            <div class="frame__view">
+              <nav class="nv n07">
+                <a class="nv__logo" href="#navbar"><img src="../imagens/nomeLogo.webp" alt="Amarus Freire"></a>
+                <div class="nv__links"><a href="#navbar"><span class="roll"><span data-text="Projetos">Projetos</span></span></a><a href="#navbar"><span class="roll"><span data-text="Quem somos">Quem somos</span></span></a></div>
+                <a class="nv__cta" href="#navbar">Começar projeto</a>
+              </nav>
+              <div class="frame__scroll"></div>
+            </div></div>
+        </div>
+        <div class="opt__foot">
+          <p class="opt__desc">Três colunas. Sobre o hero fica invisível; ao rolar ganha fundo e o CTA acende em azul.</p>
+          <div class="opt__actions"><button class="pick" data-group="navbar" data-id="N07" data-name="Transparente → sólida">Escolher</button></div>
+        </div>
+      </article>
+
+      <article class="opt">
+        <header class="opt__head"><span class="opt__code">N08</span><h3>Marca a seção atual</h3></header>
+        <div class="opt__demo opt__demo--flush">
+          <div class="frame"><div class="frame__bar"><i></i><i></i><i></i><span>amarusfreire.com.br</span></div>
+            <div class="frame__view">
+              <nav class="nv n08" data-spy>
+                <a href="#navbar" class="is-on">Início</a><a href="#navbar">Projetos</a><a href="#navbar">Equipe</a><a href="#navbar">Contato</a>
+              </nav>
+              <div class="frame__scroll"></div>
+            </div></div>
+        </div>
+        <div class="opt__foot">
+          <p class="opt__desc">Enquanto você rola, um ponto azul aceso pula para a seção em que você está.</p>
+          <div class="opt__actions"><button class="pick" data-group="navbar" data-id="N08" data-name="Marca a seção atual">Escolher</button></div>
+        </div>
+      </article>
+
+      <article class="opt">
+        <header class="opt__head"><span class="opt__code">N09</span><h3>Barra terminal</h3></header>
+        <div class="opt__demo opt__demo--flush">
+          <div class="frame"><div class="frame__bar"><i></i><i></i><i></i><span>amarusfreire.com.br</span></div>
+            <div class="frame__view">
+              <nav class="nv n09">
+                <span class="n09__path"><b>amarus@goioere</b>:<em>~/<span data-term>inicio</span></em><i></i></span>
+                <span class="n09__meta"><a href="#navbar">projetos</a><a href="#navbar">equipe</a><span class="n09__live" data-clock>--:--</span></span>
+              </nav>
+              <div class="frame__scroll"></div>
+            </div></div>
+        </div>
+        <div class="opt__foot">
+          <p class="opt__desc">Fonte mono, o "caminho" muda com a seção, relógio de Goioerê e um ponto verde "online".</p>
+          <div class="opt__actions"><button class="pick" data-group="navbar" data-id="N09" data-name="Barra terminal">Escolher</button></div>
+        </div>
+      </article>
+
+      <article class="opt">
+        <header class="opt__head"><span class="opt__code">N10</span><h3>Trilho lateral</h3></header>
+        <div class="opt__demo opt__demo--flush">
+          <div class="frame"><div class="frame__bar"><i></i><i></i><i></i><span>amarusfreire.com.br</span></div>
+            <div class="frame__view">
+              <nav class="nv n10" data-spy>
+                <a class="n10__mark" href="#navbar"><img src="../imagens/logoBranca.webp" alt="Amarus Freire"></a>
+                <div class="n10__track"><a href="#navbar" data-label="Início" class="is-on">01</a><a href="#navbar" data-label="Projetos">02</a><a href="#navbar" data-label="Quem somos">03</a><a href="#navbar" data-label="Contato">04</a></div>
+                <a class="n10__cta" href="#navbar" aria-label="Contato"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg></a>
+              </nav>
+              <div class="frame__scroll"></div>
+            </div></div>
+        </div>
+        <div class="opt__foot">
+          <p class="opt__desc">Navegação vertical na esquerda com índices numerados e uma linha que enche com a leitura.</p>
+          <div class="opt__actions"><button class="pick" data-group="navbar" data-id="N10" data-name="Trilho lateral">Escolher</button></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       05 — BARRA DE ROLAGEM
+       ========================================================= -->
+  <section class="block" id="rolagem">
+    <header class="block__head">
+      <span class="block__num">05</span>
+      <h2>Barra de rolagem</h2>
+      <p>Role dentro de cada caixa. <b>Testar</b> aplica a barra na página inteira (olhe a lateral direita da
+        janela). No celular a barra do sistema continua a mesma, só muda no computador.</p>
+    </header>
+
+    <div class="grid">
+      <article class="opt" data-sb="s01">
+        <header class="opt__head"><span class="opt__code">S01</span><h3>Fina azul</h3></header>
+        <div class="opt__demo"><div class="sb-wrap"><div class="sb-box s01"></div></div></div>
+        <div class="opt__foot"><p class="opt__desc">6px, azul da marca sobre trilho escuro. Simples e coerente.</p>
+          <div class="opt__actions"><button class="tryit" data-sb-mode="s01">Testar</button><button class="pick" data-group="rolagem" data-id="S01" data-name="Fina azul">Escolher</button></div></div>
+      </article>
+
+      <article class="opt" data-sb="s02">
+        <header class="opt__head"><span class="opt__code">S02</span><h3>Fina que engrossa</h3></header>
+        <div class="opt__demo"><div class="sb-wrap"><div class="sb-box s02"></div></div></div>
+        <div class="opt__foot"><p class="opt__desc">Quase invisível; engrossa e fica azul quando o mouse chega nela.</p>
+          <div class="opt__actions"><button class="tryit" data-sb-mode="s02">Testar</button><button class="pick" data-group="rolagem" data-id="S02" data-name="Fina que engrossa">Escolher</button></div></div>
+      </article>
+
+      <article class="opt" data-sb="s03">
+        <header class="opt__head"><span class="opt__code">S03</span><h3>Pílula flutuante</h3></header>
+        <div class="opt__demo"><div class="sb-wrap"><div class="sb-box s03"></div></div></div>
+        <div class="opt__foot"><p class="opt__desc">Pílula com contorno fino, solta da borda da janela, sem trilho aparente.</p>
+          <div class="opt__actions"><button class="tryit" data-sb-mode="s03">Testar</button><button class="pick" data-group="rolagem" data-id="S03" data-name="Pílula flutuante">Escolher</button></div></div>
+      </article>
+
+      <article class="opt" data-sb="s04">
+        <header class="opt__head"><span class="opt__code">S04</span><h3>Gradiente azul → ciano</h3></header>
+        <div class="opt__demo"><div class="sb-wrap"><div class="sb-box s04"></div></div></div>
+        <div class="opt__foot"><p class="opt__desc">Mesmo degradê do holograma/hero. Mais vibrante.</p>
+          <div class="opt__actions"><button class="tryit" data-sb-mode="s04">Testar</button><button class="pick" data-group="rolagem" data-id="S04" data-name="Gradiente azul → ciano">Escolher</button></div></div>
+      </article>
+
+      <article class="opt" data-sb="s05">
+        <header class="opt__head"><span class="opt__code">S05</span><h3>Escondida + linha no topo</h3></header>
+        <div class="opt__demo"><div class="sb-wrap"><div class="sb-box sb-hide" data-xb="progress"></div></div></div>
+        <div class="opt__foot"><p class="opt__desc">Sem barra lateral; uma linha brilhante no topo mostra o progresso.</p>
+          <div class="opt__actions"><button class="tryit" data-sb-mode="s05">Testar</button><button class="pick" data-group="rolagem" data-id="S05" data-name="Escondida + linha no topo">Escolher</button></div></div>
+      </article>
+
+      <article class="opt" data-sb="s06">
+        <header class="opt__head"><span class="opt__code">S06</span><h3>Régua com marcações</h3></header>
+        <div class="opt__demo"><div class="sb-wrap"><div class="sb-box s06"></div></div></div>
+        <div class="opt__foot"><p class="opt__desc">Trilho com tracinhos de régua e polegar branco quadrado (raio 3px, igual à navbar).</p>
+          <div class="opt__actions"><button class="tryit" data-sb-mode="s06">Testar</button><button class="pick" data-group="rolagem" data-id="S06" data-name="Régua com marcações">Escolher</button></div></div>
+      </article>
+
+      <article class="opt" data-sb="s07">
+        <header class="opt__head"><span class="opt__code">S07</span><h3>Contorno vazado</h3></header>
+        <div class="opt__demo"><div class="sb-wrap"><div class="sb-box s07"></div></div></div>
+        <div class="opt__foot"><p class="opt__desc">Só o contorno azul; preenche levemente no hover. Leve e diferente.</p>
+          <div class="opt__actions"><button class="tryit" data-sb-mode="s07">Testar</button><button class="pick" data-group="rolagem" data-id="S07" data-name="Contorno vazado">Escolher</button></div></div>
+      </article>
+
+      <article class="opt" data-sb="s08">
+        <header class="opt__head"><span class="opt__code">S08</span><h3>Aparece só ao rolar</h3></header>
+        <div class="opt__demo"><div class="sb-wrap"><div class="sb-box sb-hide" data-xb="rail"></div></div></div>
+        <div class="opt__foot"><p class="opt__desc">Estilo Mac: surge ao rolar e some sozinha. Dá para arrastar; engrossa no hover.</p>
+          <div class="opt__actions"><button class="tryit" data-sb-mode="s08">Testar</button><button class="pick" data-group="rolagem" data-id="S08" data-name="Aparece só ao rolar">Escolher</button></div></div>
+      </article>
+
+      <article class="opt" data-sb="s09">
+        <header class="opt__head"><span class="opt__code">S09</span><h3>Indicador com %</h3></header>
+        <div class="opt__demo"><div class="sb-wrap"><div class="sb-box sb-hide" data-xb="meter" style="padding-right:56px"></div></div></div>
+        <div class="opt__foot"><p class="opt__desc">Linha fina com marcador e a porcentagem lida em fonte mono ao lado.</p>
+          <div class="opt__actions"><button class="tryit" data-sb-mode="s09">Testar</button><button class="pick" data-group="rolagem" data-id="S09" data-name="Indicador com %">Escolher</button></div></div>
+      </article>
+
+      <article class="opt" data-sb="s10">
+        <header class="opt__head"><span class="opt__code">S10</span><h3>Branca minimalista</h3></header>
+        <div class="opt__demo"><div class="sb-wrap"><div class="sb-box s10"></div></div></div>
+        <div class="opt__foot"><p class="opt__desc">Branca translúcida, reta, sem trilho. Fica bem em qualquer seção.</p>
+          <div class="opt__actions"><button class="tryit" data-sb-mode="s10">Testar</button><button class="pick" data-group="rolagem" data-id="S10" data-name="Branca minimalista">Escolher</button></div></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- barra de escolhas -->
+  <aside class="picks" aria-label="Suas escolhas">
+    <div class="picks__list" data-picks></div>
+    <button class="picks__copy" type="button" data-copy>Copiar escolhas</button>
+  </aside>
+
+  <!-- camada do cursor -->
+  <div class="cur" aria-hidden="true">
+    <div class="cur__aura"></div>
+    <div class="cur__lx"></div>
+    <div class="cur__ly"></div>
+    <div class="cur__coord"></div>
+    <div class="cur__ring"><div class="cur__ring-in"></div></div>
+    <div class="cur__mag"></div>
+    <div class="cur__box"><i></i><i></i><i></i><i></i></div>
+    <div class="cur__label"><div class="cur__pill"><span></span></div></div>
+    <div class="cur__gem"><div class="cur__gem-in"></div></div>
+    <div class="cur__dot"></div>
+  </div>
+
+  <script src="detalhes.js"></script>
+</body>
+
+</html>
