@@ -6,6 +6,12 @@
       "runtimeExecutable": "npx",
       "runtimeArgs": ["--yes", "serve", ".", "-l", "4173"],
       "port": 4173
+    },
+    {
+      "name": "af-node",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [".claude/servidor-estatico.mjs", "4175"],
+      "port": 4175
     }
   ]
 }

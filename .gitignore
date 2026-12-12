@@ -2,3 +2,6 @@
 .taste-skill/
 # configuração local do verificador de design (só se refere à pasta acima)
 .impeccable/
+# quadros renderizados do Blender (~450 MB; gerados de novo por render-etapa8.ps1) e backups
+hero-mesa/blender/render/
+*.blend[0-9]
