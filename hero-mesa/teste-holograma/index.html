@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Teste: holograma da logo AF | Amarus Freire</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/quem-somos/fontes/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/quem-somos/fontes/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="img/frente-1920.webp" imagesrcset="img/frente-1280.webp 1280w, img/frente-1920.webp 1920w" imagesizes="(max-aspect-ratio: 16/9) 178vh, 100vw" fetchpriority="high">
+  <!-- O Three.js começa a baixar já, em paralelo; o holograma só entra aos 8,3 s. -->
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" crossorigin>
+  <link rel="stylesheet" href="/css/holograma.css">
+  <link rel="stylesheet" href="teste.css">
+</head>
+<body>
+
+  <!-- PÁGINA DE TESTE da etapa 12 (não está ligada ao site).
+       O fundo é a imagem parada da etapa 6, no lugar do Vídeo 3 (de frente, em loop).
+       A página finge que o hero começou em 7,3 s: em 8,3 s a logo sobe do papel.
+       Depois, a ROLAGEM conduz os focos: o palco fica preso enquanto a trilha passa. -->
+
+  <main>
+    <section class="holo-trilha" aria-label="Abertura">
+     <div class="holo-palco palco">
+      <img class="palco__fundo" id="fundo"
+        src="img/frente-1920.webp"
+        srcset="img/frente-1280.webp 1280w, img/frente-1920.webp 1920w"
+        sizes="(max-aspect-ratio: 16/9) 178vh, 100vw"
+        alt="" width="1920" height="1080" fetchpriority="high">
+
+      <div class="holo" id="holograma">
+        <nav class="holo__temas" aria-label="O que fazemos">
+          <a class="holo-tema" data-tema="software" href="#software">
+            <span class="holo-tema__num">01</span>
+            <span class="holo-tema__nome">Software</span>
+            <span class="holo-tema__frase">Sites e sistemas sob medida para o seu negócio.</span>
+          </a>
+          <a class="holo-tema" data-tema="marketing" href="#marketing">
+            <span class="holo-tema__num">02</span>
+            <span class="holo-tema__nome">Marketing</span>
+            <span class="holo-tema__frase">Presença e conteúdo que trazem cliente de verdade.</span>
+          </a>
+          <a class="holo-tema" data-tema="automacao" href="#automacao">
+            <span class="holo-tema__num">03</span>
+            <span class="holo-tema__nome">Automação</span>
+            <span class="holo-tema__frase">WhatsApp e processos rodando sozinhos, 24 horas.</span>
+          </a>
+        </nav>
+        <p class="holo__dica" aria-hidden="true">Role para explorar</p>
+      </div>
+
+      <!-- Espaço da etapa 13 (título, subtítulo e botão). Fica vazio aqui. -->
+      <div class="palco__etapa13" id="etapa13" aria-hidden="true"></div>
+     </div>
+    </section>
+
+    <!-- Stand-ins das seções da home. Na home, cada bloco de "Nós resolvemos isso."
+         ganha o mesmo id (software, marketing, automacao). -->
+    <section class="secao-teste" id="software">
+      <p class="secao-teste__num">01</p>
+      <h2>Software</h2>
+      <p>Aqui entra o bloco Software da home.</p>
+    </section>
+    <section class="secao-teste" id="marketing">
+      <p class="secao-teste__num">02</p>
+      <h2>Marketing</h2>
+      <p>Aqui entra o bloco Marketing da home.</p>
+    </section>
+    <section class="secao-teste" id="automacao">
+      <p class="secao-teste__num">03</p>
+      <h2>Automação</h2>
+      <p>Aqui entra o bloco Automação da home.</p>
+    </section>
+  </main>
+
+  <aside class="painel" aria-label="Painel de teste">
+    <p class="painel__tempo">Rolagem: <strong id="painel-tempo">0%</strong> <span id="painel-fase"></span></p>
+    <div class="painel__botoes">
+      <button type="button" data-fase="">Início</button>
+      <button type="button" data-fase="software">Software</button>
+      <button type="button" data-fase="marketing">Marketing</button>
+      <button type="button" data-fase="automacao">Automação</button>
+      <button type="button" data-fase="livre">Livre</button>
+    </div>
+    <p class="painel__evento" id="painel-evento">Aguardando…</p>
+  </aside>
+
+  <script src="/js/holograma.js"></script>
+  <script src="teste.js"></script>
+</body>
+</html>

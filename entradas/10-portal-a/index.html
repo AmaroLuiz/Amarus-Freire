@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-BR" class="is-entering">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#03060B">
+  <title>Entrada 10 · Portal no A | Amarus Freire</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <!-- a mesa só aparece aos 3 s, mas já começa a baixar agora -->
+  <link rel="preload" as="image" href="/entradas/10-portal-a/mesa-cima-1920.webp"
+    imagesrcset="/entradas/10-portal-a/mesa-cima-1280.webp 1280w, /entradas/10-portal-a/mesa-cima-1920.webp 1920w"
+    imagesizes="100vw" fetchpriority="high">
+  <link rel="stylesheet" href="/entradas/base.css">
+  <style>
+    /* ================= ENTRADA 10 · PORTAL NO A =================
+       A entrada nova do site (etapa 10 do PLANO-HERO-MESA.md).
+       A logo AF aparece no centro, desliza para a esquerda, o traço |
+       cresce e "Amarus Freire" entra letra por letra. Depois o vão de
+       dentro do A de "Amarus" se abre como uma janela para a mesa vista
+       de cima, e a câmera mergulha no A até a mesa ocupar a tela.
+       Tudo em SVG desenhado aqui mesmo: sem fonte, sem biblioteca. */
+    body { background: var(--night); color: var(--paper); }
+
+    /* ---------- o hero por baixo (a mesa) ---------- */
+    .pa-hero { position: relative; height: 100svh; min-height: 480px; overflow: hidden; }
+    /* ETAPA 11: esta é a mídia do hero. Por enquanto, a imagem parada
+       da mesa (etapa 6). Para trocar pelo vídeo, ver o comentário no
+       <div class="pa-mesa"> mais abaixo. A entrada anima este mesmo
+       elemento, então a troca não mexe no portal-a.js. */
+    .pa-mesa { position: fixed; inset: 0; overflow: hidden; transform-origin: 50% 50%; background: #120c08; }
+    .pa-mesa__midia { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 52%; }
+    .pa-hero__sombra { position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(180deg, rgba(3,6,11,.55) 0%, rgba(3,6,11,0) 22%, rgba(3,6,11,0) 70%, rgba(3,6,11,.5) 100%); }
+    .pa-hero__nav { position: absolute; z-index: 2; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between;
+      padding: var(--m); font: 500 15px/1 var(--display); letter-spacing: .01em; }
+    .pa-hero__marca { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; }
+    .pa-hero__marca img:first-child { width: 30px; height: auto; }
+    .pa-hero__marca img:last-child { width: 150px; height: auto; }
+    .pa-hero__links { display: flex; gap: clamp(16px, 2.6vw, 40px); }
+    .pa-hero__links a { color: inherit; text-decoration: none; opacity: .86; }
+    .pa-hero__nota { position: absolute; z-index: 2; left: var(--m); bottom: var(--m); margin: 0; max-width: 34ch;
+      font: 400 13px/1.5 var(--text); color: rgba(245,247,250,.7); }
+    @media (max-width: 720px) {
+      .pa-hero__links { display: none; }
+      .pa-hero__nota { bottom: calc(var(--m) + 56px); }
+      .demo { left: var(--m); justify-content: flex-end; gap: 6px; }
+      .demo a, .demo button { white-space: nowrap; padding: 10px 12px; font-size: 12px; }
+    }
+
+    /* ---------- a entrada ---------- */
+    #portal-a { position: fixed; inset: 0; z-index: 9998; }
+    .pa__palco { position: absolute; inset: 0; width: 100%; height: 100%; display: block; color: var(--paper); overflow: visible; }
+    .pa__noite { fill: var(--night); }
+    .pa__moldura { fill: none; stroke: var(--blue); stroke-width: 1.5; stroke-linejoin: miter; opacity: 0; }
+    .pa__logo, .pa__letra { opacity: 0; }
+    .pa__traco { fill: rgba(245,247,250,.5); }
+    .pa__pular {
+      position: absolute; right: max(var(--m), env(safe-area-inset-right)); bottom: max(var(--m), env(safe-area-inset-bottom));
+      appearance: none; border: 1px solid rgba(245,247,250,.22); background: rgba(3,6,11,.4); color: rgba(245,247,250,.78);
+      padding: 11px 18px; border-radius: 999px; cursor: pointer;
+      font: 500 12px/1 var(--display); letter-spacing: .14em; text-transform: uppercase;
+      opacity: 0; animation: pa-aparece .5s .5s var(--ease-out) forwards;
+      transition: color .2s var(--ease-out), border-color .2s var(--ease-out), background .2s var(--ease-out);
+    }
+    .pa__pular:hover { color: var(--paper); border-color: rgba(245,247,250,.6); }
+    .pa__pular:focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
+    @keyframes pa-aparece { to { opacity: 1; } }
+    #portal-a.is-saindo .pa__pular { opacity: 0 !important; animation: none; pointer-events: none; }
+    @media (prefers-reduced-motion: reduce) { .pa__pular { animation-delay: 0s; } }
+  </style>
+  <!-- sem JavaScript: só a mesa -->
+  <noscript><style>#portal-a { display: none; } html.is-entering [data-in] { opacity: 1; }</style></noscript>
+</head>
+<body>
+  <main class="pa-hero">
+    <!-- MÍDIA DO HERO. Na etapa 11, trocar o <img> por:
+         <video class="pa-mesa__midia" src="/hero-mesa/video/1-cima.mp4"
+                poster="/entradas/10-portal-a/mesa-cima-1920.webp"
+                muted loop playsinline autoplay preload="auto"></video>
+         A classe pa-mesa__midia é o que a entrada procura: com <video>,
+         ela espera o primeiro quadro (em vez da imagem) antes do portal. -->
+    <div class="pa-mesa">
+      <img class="pa-mesa__midia" alt="" width="1920" height="1080" fetchpriority="high"
+        src="/entradas/10-portal-a/mesa-cima-1920.webp"
+        srcset="/entradas/10-portal-a/mesa-cima-1280.webp 1280w, /entradas/10-portal-a/mesa-cima-1920.webp 1920w"
+        sizes="100vw">
+    </div>
+    <div class="pa-hero__sombra" aria-hidden="true"></div>
+    <header class="pa-hero__nav" data-in>
+      <a class="pa-hero__marca" href="/" aria-label="Amarus Freire, início">
+        <img src="/imagens/logoBranca.webp" alt="" width="125" height="111">
+        <img src="/imagens/nomeLogo.webp" alt="" width="443" height="33">
+      </a>
+      <nav class="pa-hero__links"><a href="/projetos/">Projetos</a><a href="/quem-somos/">Quem somos</a></nav>
+    </header>
+    <p class="pa-hero__nota" data-in>Prévia da etapa 10 · imagem parada da mesa. O vídeo e o holograma entram na etapa 11.</p>
+  </main>
+  <div class="demo">
+    <a href="/entradas/">Todas as entradas</a>
+    <a href="/entradas/10-portal-a/?versao=curta">Versão curta</a>
+    <button type="button" onclick="location.href='/entradas/10-portal-a/?versao=completa'">Ver de novo</button>
+  </div>
+
+  <div id="portal-a">
+    <svg class="pa__palco" aria-hidden="true" focusable="false">
+      <defs>
+        <!-- faixa da altura das maiúsculas: corta as hastes no topo e na base -->
+        <clipPath id="pa-faixa"><rect x="-4" y="0.5" width="452" height="31.8"/></clipPath>
+      </defs>
+      <!-- a noite, com o vão do A recortado (o JS desenha) -->
+      <path class="pa__noite" fill-rule="evenodd" d="M0,0H99999V99999H0Z"/>
+      <!-- unidades do conjunto "Logo | Amarus Freire": 582,77 x 76 -->
+      <g class="pa__cena">
+        <g class="pa__logo">
+          <g transform="translate(-25.011 -26.871) scale(0.135714)">
+            <path fill="#F5F7FA" d="M 638.54 756.25 C639.17,757.89 637.23,758.00 606.24,758.00 L 573.26 758.00 L 543.26 704.25 C526.76,674.69 496.05,619.67 475.00,582.00 C453.96,544.33 424.61,491.77 409.78,465.21 C391.98,433.31 383.04,416.35 383.46,415.25 C385.37,410.25 507.44,198.05 508.01,198.71 C509.07,199.92 630.80,413.32 631.56,415.28 C632.17,416.90 626.79,417.00 541.11,417.00 C491.00,417.00 450.00,417.26 450.00,417.57 C450.00,417.88 467.39,449.27 488.63,487.32 C509.88,525.37 542.34,583.50 560.76,616.50 C579.18,649.50 604.07,694.05 616.06,715.50 C628.06,736.95 638.18,755.29 638.54,756.25 ZM 831.00 757.58 C831.00,757.81 803.84,758.00 770.65,758.00 L 710.31 758.00 L 693.24 728.75 C683.86,712.66 658.59,669.44 637.09,632.70 C615.59,595.96 598.00,565.70 598.00,565.46 C598.00,565.22 613.37,564.91 632.16,564.76 L 666.33 564.50 L 673.17 544.00 C676.94,532.72 680.27,522.71 680.58,521.75 C681.10,520.10 678.09,520.00 626.82,519.98 C596.94,519.98 572.01,519.64 571.41,519.23 C570.81,518.83 564.90,509.27 558.27,498.00 L 546.22 477.50 L 606.86 477.24 C640.21,477.10 667.62,477.33 667.76,477.74 C667.91,478.16 683.70,505.27 702.85,538.00 C789.82,686.63 831.00,757.19 831.00,757.58 Z"/>
+            <path fill="#2A4FFB" d="M 526.97 757.25 C526.97,757.66 449.79,758.00 355.44,758.00 C261.22,758.00 184.29,757.66 184.29,757.25 L 184.29 757.25 C195.01,737.77 355.41,458.01 355.85,458.03 C356.34,458.06 412.17,555.18 426.84,581.52 L 429.18 585.72 L 411.02 617.47 C401.03,634.93 392.61,649.84 392.32,650.60 C391.88,651.75 397.97,652.02 429.61,652.24 L 467.42 652.50 L 497.18 704.50 C513.55,733.10 526.95,756.84 526.97,757.25 Z"/>
+          </g>
+        </g>
+        <rect class="pa__traco" x="113.02" y="2" width="1.5" height="72"/>
+        <!-- "AMARUS FREIRE", redesenhado em vetor a partir de /imagens/nomeLogo.webp
+             (unidades da imagem original: 443 x 33). O primeiro A é o portal. -->
+        <g transform="translate(139.77 21.6)">
+          <g clip-path="url(#pa-faixa)" fill="none" stroke="currentColor">
+            <g class="pa__letra"><path stroke-width="5.66" stroke-miterlimit="10" d="M0.52,36 L15.9,5.49 L31.28,36"/></g>
+            <g class="pa__letra"><path fill="currentColor" stroke="none" d="M41.65,32.3 L41.65,0.4 L42.82,0.4 L58.97,15.78 L75.12,0.4 L76.3,0.4 L76.3,32.3 L70.6,32.3 L70.6,12.71 L58.97,23.78 L47.35,12.71 L47.35,32.3 Z"/></g>
+            <g class="pa__letra"><path stroke-width="5.66" stroke-miterlimit="10" d="M88.52,36 L103.9,5.49 L119.28,36"/></g>
+            <g class="pa__letra" stroke-width="5.8"><path d="M133.4,-1 V36"/><path d="M133.4,3.45 H146.6 C151.6,3.45 153.85,5.6 153.85,10.75 C153.85,15.9 151.6,18.05 146.6,18.05 H143.6"/><path stroke-width="5.3" d="M145.8,18.5 L154.4,33"/></g>
+            <g class="pa__letra"><path stroke-width="6" d="M169.5,-1 V18.4 A11,11 0 0 0 191.5,18.4 V-1"/></g>
+            <g class="pa__letra"><path stroke-width="5.8" d="M227.8,3.6 H214.5 C210.2,3.6 207.4,5.9 207.4,9.3 C207.4,12.6 209.8,14.2 213.5,14.9 L220.5,16.9 C224.6,18 226.6,19.9 226.6,23 C226.6,26.8 224,29.4 219.5,29.4 H206.2"/></g>
+            <g class="pa__letra" stroke-width="5.5"><path d="M259.7,-1 V36"/><path d="M257,3.25 H279"/><path stroke-width="5.2" d="M257,16.7 H278.8"/></g>
+            <g class="pa__letra" stroke-width="5.8"><path d="M294.4,-1 V36"/><path d="M294.4,3.45 H307.6 C312.6,3.45 314.85,5.6 314.85,10.75 C314.85,15.9 312.6,18.05 307.6,18.05 H304.6"/><path stroke-width="5.3" d="M306.8,18.5 L315.4,33"/></g>
+            <g class="pa__letra" stroke-width="5.5"><path d="M330,3.25 H352.8"/><path stroke-width="5.2" d="M330,16.7 H352.8"/><path d="M330,29.55 H353"/></g>
+            <g class="pa__letra"><path stroke-width="6" d="M368,-1 V36"/></g>
+            <g class="pa__letra" stroke-width="5.8"><path d="M385.4,-1 V36"/><path d="M385.4,3.45 H398.6 C403.6,3.45 405.85,5.6 405.85,10.75 C405.85,15.9 403.6,18.05 398.6,18.05 H395.6"/><path stroke-width="5.3" d="M397.8,18.5 L406.4,33"/></g>
+            <g class="pa__letra" stroke-width="5.5"><path d="M420,3.25 H442.8"/><path stroke-width="5.2" d="M420,16.7 H442.8"/><path d="M420,29.55 H443"/></g>
+          </g>
+        </g>
+      </g>
+      <!-- o contorno azul da janela, por cima do A -->
+      <path class="pa__moldura" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <button class="pa__pular" type="button" aria-label="Pular a introdução">Pular</button>
+  </div>
+
+  <script src="/entradas/entrada.js"></script>
+  <script>
+    /* trava de segurança: se o script da entrada não rodar, mostra a mesa */
+    setTimeout(function () {
+      var p = document.getElementById('portal-a');
+      if (p && !p.dataset.vivo) { p.remove(); Entrada.revelarAbertura(); }
+    }, 6000);
+  </script>
+  <script src="/entradas/10-portal-a/portal-a.js"></script>
+</body>
+</html>

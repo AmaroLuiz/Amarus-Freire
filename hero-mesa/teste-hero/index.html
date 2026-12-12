@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="is-preloading">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#03060B">
+  <title>Teste: hero da mesa (entrada + vídeos + holograma) | Amarus Freire</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+  <!-- PÁGINA DE TESTE da etapa 11 (não está ligada ao site).
+       Junta a entrada da home (/js/portal-a.js), a mesa parada com a
+       frase, os vídeos emendados (/js/hero-videos.js) e o holograma
+       (/js/holograma.js). O vídeo só começa na 1ª rolagem.
+       Parâmetros: ?versao=curta · ?sementrada · ?calmo (simula "reduzir
+       movimento") · ?semvideo (simula vídeos que não carregam) ·
+       ?formato=mp4|webm · ?limpo (sem o painel) · ?caixas (contorna o
+       bloco do título e do botão). -->
+
+  <script>
+    /* ?calmo: finge "reduzir movimento" para a entrada, os vídeos e o
+       holograma (eles leem o matchMedia). Só nesta página de teste. */
+    (function () {
+      if (!/[?&]calmo\b/.test(location.search)) return;
+      var original = window.matchMedia.bind(window);
+      window.matchMedia = function (q) {
+        if (!/prefers-reduced-motion:\s*reduce/.test(q)) return original(q);
+        return { matches: true, media: q, onchange: null, addEventListener: function () {}, removeEventListener: function () {},
+          addListener: function () {}, removeListener: function () {}, dispatchEvent: function () { return false; } };
+      };
+      document.documentElement.classList.add("teste-calmo");
+    })();
+    /* sempre abre no topo */
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  </script>
+
+  <link rel="preload" href="/quem-somos/fontes/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/quem-somos/fontes/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- a capa do V1 (= 1º quadro) é o que o portal abre -->
+  <link rel="preload" as="image" href="/hero-mesa/video/1-cima.webp" fetchpriority="high">
+  <!-- o Three.js do holograma começa a baixar já, em paralelo -->
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" crossorigin>
+  <link rel="stylesheet" href="/css/holograma.css">
+  <link rel="stylesheet" href="/css/hero-videos.css">
+  <link rel="stylesheet" href="teste.css">
+
+  <!-- a entrada: o mesmo CSS que está no <head> do index.html -->
+  <style>
+:root{--pa-night:#03060B;--pa-paper:#F5F7FA;--pa-blue:#155EE7;--pa-sky:#6E9CF5;--pa-m:clamp(16px,1.8vw,28px);--pa-ease:cubic-bezier(0.22,1,0.36,1)}
+    /* ---------- a entrada ---------- */
+    #portal-a { position: fixed; inset: 0; z-index: 9998; }
+    .pa__palco { position: absolute; inset: 0; width: 100%; height: 100%; display: block; color: var(--pa-paper); overflow: visible; }
+    .pa__noite { fill: var(--pa-night); }
+    .pa__moldura { fill: none; stroke: var(--pa-blue); stroke-width: 1.5; stroke-linejoin: miter; opacity: 0; }
+    .pa__logo, .pa__letra { opacity: 0; }
+    .pa__traco { fill: rgba(245,247,250,.5); }
+    .pa__pular {
+      position: absolute; right: max(var(--pa-m), env(safe-area-inset-right)); bottom: max(var(--pa-m), env(safe-area-inset-bottom));
+      appearance: none; border: 1px solid rgba(245,247,250,.22); background: rgba(3,6,11,.4); color: rgba(245,247,250,.78);
+      padding: 11px 18px; border-radius: 999px; cursor: pointer;
+      font: 500 12px/1 "Space Grotesk", Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase;
+      opacity: 0; animation: pa-aparece .5s .5s var(--pa-ease) forwards;
+      transition: color .2s var(--pa-ease), border-color .2s var(--pa-ease), background .2s var(--pa-ease);
+    }
+    .pa__pular:hover { color: var(--pa-paper); border-color: rgba(245,247,250,.6); }
+    .pa__pular:focus-visible { outline: 2px solid var(--pa-sky); outline-offset: 3px; }
+    @keyframes pa-aparece { to { opacity: 1; } }
+    #portal-a.is-saindo .pa__pular { opacity: 0 !important; animation: none; pointer-events: none; }
+    @media (prefers-reduced-motion: reduce) { .pa__pular { animation-delay: 0s; } }
+    html.is-preloading, html.is-preloading body { overflow: hidden; height: 100%; }
+  </style>
+  <noscript><style>#portal-a { display: none !important; } html.is-preloading, html.is-preloading body { overflow: visible; height: auto; }</style></noscript>
+</head>
+<body>
+
+  <!-- ENTRADA: Portal no A (a mesma marcação do index.html) -->
+  <div id="portal-a">
+    <svg class="pa__palco" aria-hidden="true" focusable="false">
+      <defs>
+        <!-- faixa da altura das maiúsculas: corta as hastes no topo e na base -->
+        <clipPath id="pa-faixa"><rect x="-4" y="0.5" width="452" height="31.8"/></clipPath>
+      </defs>
+      <!-- a noite, com o vão do A recortado (o JS desenha) -->
+      <path class="pa__noite" fill-rule="evenodd" d="M0,0H99999V99999H0Z"/>
+      <!-- unidades do conjunto "Logo | Amarus Freire": 582,77 x 76 -->
+      <g class="pa__cena">
+        <g class="pa__logo">
+          <g transform="translate(-25.011 -26.871) scale(0.135714)">
+            <path fill="#F5F7FA" d="M 638.54 756.25 C639.17,757.89 637.23,758.00 606.24,758.00 L 573.26 758.00 L 543.26 704.25 C526.76,674.69 496.05,619.67 475.00,582.00 C453.96,544.33 424.61,491.77 409.78,465.21 C391.98,433.31 383.04,416.35 383.46,415.25 C385.37,410.25 507.44,198.05 508.01,198.71 C509.07,199.92 630.80,413.32 631.56,415.28 C632.17,416.90 626.79,417.00 541.11,417.00 C491.00,417.00 450.00,417.26 450.00,417.57 C450.00,417.88 467.39,449.27 488.63,487.32 C509.88,525.37 542.34,583.50 560.76,616.50 C579.18,649.50 604.07,694.05 616.06,715.50 C628.06,736.95 638.18,755.29 638.54,756.25 ZM 831.00 757.58 C831.00,757.81 803.84,758.00 770.65,758.00 L 710.31 758.00 L 693.24 728.75 C683.86,712.66 658.59,669.44 637.09,632.70 C615.59,595.96 598.00,565.70 598.00,565.46 C598.00,565.22 613.37,564.91 632.16,564.76 L 666.33 564.50 L 673.17 544.00 C676.94,532.72 680.27,522.71 680.58,521.75 C681.10,520.10 678.09,520.00 626.82,519.98 C596.94,519.98 572.01,519.64 571.41,519.23 C570.81,518.83 564.90,509.27 558.27,498.00 L 546.22 477.50 L 606.86 477.24 C640.21,477.10 667.62,477.33 667.76,477.74 C667.91,478.16 683.70,505.27 702.85,538.00 C789.82,686.63 831.00,757.19 831.00,757.58 Z"/>
+            <path fill="#2A4FFB" d="M 526.97 757.25 C526.97,757.66 449.79,758.00 355.44,758.00 C261.22,758.00 184.29,757.66 184.29,757.25 L 184.29 757.25 C195.01,737.77 355.41,458.01 355.85,458.03 C356.34,458.06 412.17,555.18 426.84,581.52 L 429.18 585.72 L 411.02 617.47 C401.03,634.93 392.61,649.84 392.32,650.60 C391.88,651.75 397.97,652.02 429.61,652.24 L 467.42 652.50 L 497.18 704.50 C513.55,733.10 526.95,756.84 526.97,757.25 Z"/>
+          </g>
+        </g>
+        <rect class="pa__traco" x="113.02" y="2" width="1.5" height="72"/>
+        <!-- "AMARUS FREIRE", redesenhado em vetor a partir de /imagens/nomeLogo.webp
+             (unidades da imagem original: 443 x 33). O primeiro A é o portal. -->
+        <g transform="translate(139.77 21.6)">
+          <g clip-path="url(#pa-faixa)" fill="none" stroke="currentColor">
+            <g class="pa__letra"><path stroke-width="5.66" stroke-miterlimit="10" d="M0.52,36 L15.9,5.49 L31.28,36"/></g>
+            <g class="pa__letra"><path fill="currentColor" stroke="none" d="M41.65,32.3 L41.65,0.4 L42.82,0.4 L58.97,15.78 L75.12,0.4 L76.3,0.4 L76.3,32.3 L70.6,32.3 L70.6,12.71 L58.97,23.78 L47.35,12.71 L47.35,32.3 Z"/></g>
+            <g class="pa__letra"><path stroke-width="5.66" stroke-miterlimit="10" d="M88.52,36 L103.9,5.49 L119.28,36"/></g>
+            <g class="pa__letra" stroke-width="5.8"><path d="M133.4,-1 V36"/><path d="M133.4,3.45 H146.6 C151.6,3.45 153.85,5.6 153.85,10.75 C153.85,15.9 151.6,18.05 146.6,18.05 H143.6"/><path stroke-width="5.3" d="M145.8,18.5 L154.4,33"/></g>
+            <g class="pa__letra"><path stroke-width="6" d="M169.5,-1 V18.4 A11,11 0 0 0 191.5,18.4 V-1"/></g>
+            <g class="pa__letra"><path stroke-width="5.8" d="M227.8,3.6 H214.5 C210.2,3.6 207.4,5.9 207.4,9.3 C207.4,12.6 209.8,14.2 213.5,14.9 L220.5,16.9 C224.6,18 226.6,19.9 226.6,23 C226.6,26.8 224,29.4 219.5,29.4 H206.2"/></g>
+            <g class="pa__letra" stroke-width="5.5"><path d="M259.7,-1 V36"/><path d="M257,3.25 H279"/><path stroke-width="5.2" d="M257,16.7 H278.8"/></g>
+            <g class="pa__letra" stroke-width="5.8"><path d="M294.4,-1 V36"/><path d="M294.4,3.45 H307.6 C312.6,3.45 314.85,5.6 314.85,10.75 C314.85,15.9 312.6,18.05 307.6,18.05 H304.6"/><path stroke-width="5.3" d="M306.8,18.5 L315.4,33"/></g>
+            <g class="pa__letra" stroke-width="5.5"><path d="M330,3.25 H352.8"/><path stroke-width="5.2" d="M330,16.7 H352.8"/><path d="M330,29.55 H353"/></g>
+            <g class="pa__letra"><path stroke-width="6" d="M368,-1 V36"/></g>
+            <g class="pa__letra" stroke-width="5.8"><path d="M385.4,-1 V36"/><path d="M385.4,3.45 H398.6 C403.6,3.45 405.85,5.6 405.85,10.75 C405.85,15.9 403.6,18.05 398.6,18.05 H395.6"/><path stroke-width="5.3" d="M397.8,18.5 L406.4,33"/></g>
+            <g class="pa__letra" stroke-width="5.5"><path d="M420,3.25 H442.8"/><path stroke-width="5.2" d="M420,16.7 H442.8"/><path d="M420,29.55 H443"/></g>
+          </g>
+        </g>
+      </g>
+      <!-- o contorno azul da janela, por cima do A -->
+      <path class="pa__moldura" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <button class="pa__pular" type="button" aria-label="Pular a introdução">Pular</button>
+  </div>
+  <script>
+    /* ?sementrada: vai direto ao hero */
+    if (/[?&]sementrada\b/.test(location.search)) {
+      document.getElementById("portal-a").remove();
+      document.documentElement.classList.remove("is-preloading");
+    }
+    /* trava de segurança: se o script da entrada não rodar, mostra a página */
+    setTimeout(function () {
+      var p = document.getElementById("portal-a");
+      if (p && !p.dataset.vivo) { p.remove(); document.documentElement.classList.remove("is-preloading"); window.dispatchEvent(new Event("preloader:done")); }
+    }, 6000);
+  </script>
+  <script src="/js/portal-a.js"></script>
+
+  <main>
+    <!-- HERO DA MESA. O <section> é a trilha da rolagem do holograma
+         (alta, 420svh) e o .hs__palco fica preso na tela. A entrada
+         mergulha neste #hero. As fontes dos vídeos são postas pelo
+         /js/hero-videos.js (WebM, MP4 de reserva). -->
+    <section class="hs holo-trilha" id="hero" aria-label="Abertura">
+      <div class="hs__palco holo-palco">
+        <!-- estado final, parado: reduzir movimento, falha ou sem JS -->
+        <img class="hs-midia hs-parado" data-hs="parado" alt="" width="1920" height="1080" loading="lazy" decoding="async"
+          src="/hero-mesa/video/3-frente-fim.webp">
+        <!-- a mesa de cima, PARADA (= 1º quadro, q1), até a 1ª rolagem -->
+        <img class="hs-midia hs-cima" data-hs="cima" alt="" width="1920" height="1080" fetchpriority="high" decoding="async"
+          src="/hero-mesa/video/1-cima.webp">
+        <video class="hs-midia" data-hs="v2" muted playsinline disablepictureinpicture preload="none" aria-hidden="true"></video>
+        <video class="hs-midia" data-hs="v3" muted playsinline disablepictureinpicture preload="none" loop aria-hidden="true"></video>
+
+        <!-- a frase de abertura: aparece com a mesa parada e sai na 1ª rolagem -->
+        <div class="hs__sombra" aria-hidden="true"></div>
+        <div class="hs__abertura">
+          <p class="hs__frase">Toda <span class="hs__destaque">grande ideia</span> começa numa mesa.</p>
+          <p class="hs__rolar" aria-hidden="true">Role para ver</p>
+        </div>
+
+        <div class="holo" id="holograma">
+          <nav class="holo__temas" aria-label="O que fazemos">
+            <a class="holo-tema" data-tema="software" href="#software">
+              <span class="holo-tema__num">01</span>
+              <span class="holo-tema__nome">Software</span>
+              <span class="holo-tema__frase">Sites e sistemas sob medida para o seu negócio.</span>
+            </a>
+            <a class="holo-tema" data-tema="marketing" href="#marketing">
+              <span class="holo-tema__num">02</span>
+              <span class="holo-tema__nome">Marketing</span>
+              <span class="holo-tema__frase">Presença e conteúdo que trazem cliente de verdade.</span>
+            </a>
+            <a class="holo-tema" data-tema="automacao" href="#automacao">
+              <span class="holo-tema__num">03</span>
+              <span class="holo-tema__nome">Automação</span>
+              <span class="holo-tema__frase">WhatsApp e processos rodando sozinhos, 24 horas.</span>
+            </a>
+          </nav>
+          <p class="holo__dica" aria-hidden="true">Role para explorar</p>
+        </div>
+
+        <!-- O ESTADO FINAL: entra quando os 3 focos terminam (holograma:livre;
+             o /js/hero-videos.js põe .hs--fim no hero). No topo, sobre a
+             parede, para não cobrir o holograma nem o papel. -->
+        <div class="hs__final" id="hero-final">
+          <h1 class="hs__titulo">Sua empresa merece tecnologia de grande empresa.</h1>
+          <p class="hs__sub">Sites, marketing e automação feitos sob medida.</p>
+          <a class="hs__botao" href="https://wa.me/5544920011084?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento."
+            target="_blank" rel="noopener" aria-label="Pedir orçamento pelo WhatsApp (abre em nova aba)">Pedir orçamento</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stand-ins das seções da home (os links do holograma levam até aqui) -->
+    <section class="secao-teste" id="software"><p class="secao-teste__num">01</p><h2>Software</h2><p>Aqui entra o bloco Software da home.</p></section>
+    <section class="secao-teste" id="marketing"><p class="secao-teste__num">02</p><h2>Marketing</h2><p>Aqui entra o bloco Marketing da home.</p></section>
+    <section class="secao-teste" id="automacao"><p class="secao-teste__num">03</p><h2>Automação</h2><p>Aqui entra o bloco Automação da home.</p></section>
+  </main>
+
+  <aside class="painel" aria-label="Painel de teste">
+    <p class="painel__linha"><strong id="painel-estado">…</strong> <span id="painel-video"></span></p>
+    <p class="painel__linha" id="painel-holo"></p>
+    <div class="painel__botoes">
+      <a href="?versao=completa">Completa</a>
+      <a href="?versao=curta">Curta</a>
+      <a href="?sementrada">Sem entrada</a>
+      <a href="?calmo">Calmo</a>
+      <a href="?semvideo">Sem vídeo</a>
+      <a href="?formato=mp4">Só MP4</a>
+    </div>
+    <ol class="painel__registro" id="painel-registro"></ol>
+  </aside>
+
+  <script src="/js/holograma.js"></script>
+  <script src="/js/hero-videos.js"></script>
+  <script src="teste.js"></script>
+</body>
+</html>

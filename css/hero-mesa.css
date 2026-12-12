@@ -1,0 +1,191 @@
+/* =============================================================
+   HERO DA MESA (home) — vai junto de /css/holograma.css,
+   /js/holograma.js e /js/hero-mesa.js.
+
+   A seção é alta: o palco fica preso na tela (sticky) e a rolagem
+   conduz tudo.
+     0 → --mh-inclina       a câmera levanta de cima até a altura dos
+                            olhos (a parede aparece). A frase sai.
+     --mh-inclina → fim     a régua do holograma (.mesa-hero__trilha-holo):
+                            a logo sobe e passa pelos 3 focos. No fim, o botão.
+   O JS escreve --mh-t (0 a 1, a inclinação) no .mesa-hero.
+   ============================================================= */
+
+.mesa-hero {
+  --mh-inclina: 150svh;   /* quanto se rola para a câmera levantar */
+  --mh-holo: 420svh;      /* a trilha do holograma (ver holograma.css) */
+  --mh-t: 0;
+  position: relative;
+  height: calc(var(--mh-inclina) + var(--mh-holo));
+  background: #03060B;
+  color: #F5F7FA;
+}
+.mesa-hero__trilha-holo {
+  position: absolute;
+  left: 0;
+  top: var(--mh-inclina);
+  width: 1px;
+  height: var(--mh-holo);
+  pointer-events: none;
+  visibility: hidden;
+}
+.mesa-hero__palco {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  min-height: 480px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.mesa-hero__midia {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* o desenho do papel fica um tiquinho à direita do centro */
+.mesa-hero__cima { object-position: 51% 55%; transform-origin: 51% 60%; }
+.mesa-hero__frente { object-position: 50.3% 50%; opacity: 0; }
+.mesa-hero__quadros { display: none; }
+.mesa-hero--quadros .mesa-hero__quadros { display: block; }
+.mesa-hero--quadros .mesa-hero__cima { opacity: 0; }
+
+/* escurece topo (barra do menu) e base, onde fica a frase */
+.mesa-hero__sombra {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(3, 6, 11, .82) 0%, rgba(3, 6, 11, .6) 22%, rgba(3, 6, 11, .18) 36%, rgba(3, 6, 11, 0) 46%),
+    linear-gradient(180deg, rgba(3, 6, 11, .55) 0%, rgba(3, 6, 11, 0) 22%, rgba(3, 6, 11, 0) 72%, rgba(3, 6, 11, .45) 100%);
+}
+
+/* ---------- a frase, sobre a foto ----------
+   À esquerda, no meio da altura: sobre a xícara e a madeira escura,
+   ao lado do desenho da logo (que fica no centro do papel). */
+.mesa-hero__texto {
+  position: absolute;
+  z-index: 2;
+  left: max(clamp(20px, 4.4vw, 72px), env(safe-area-inset-left));
+  top: 50%;
+  margin-top: -1.6em;
+  width: 9.6em;
+  font-size: clamp(32px, 3.45vw, 60px);
+  opacity: calc(1 - var(--mh-t) * 4);
+  transform: translateY(calc(var(--mh-t) * -60px));
+  text-shadow: 0 2px 24px rgba(3, 6, 11, .7);
+}
+.mesa-hero__titulo {
+  margin: 0;
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  font-size: 1em;
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+.mesa-hero--js .mesa-hero__texto { animation: mhEntra 1s cubic-bezier(.16, 1, .3, 1) both; animation-play-state: paused; }
+.mesa-hero--js.mesa-hero--aberto .mesa-hero__texto { animation-play-state: running; }
+@keyframes mhEntra { from { opacity: 0; translate: 0 18px; } }
+
+/* "role" embaixo, à direita */
+.mesa-hero__rolar {
+  position: absolute;
+  z-index: 2;
+  right: max(clamp(20px, 4.4vw, 72px), env(safe-area-inset-right));
+  bottom: max(clamp(28px, 9svh, 96px), env(safe-area-inset-bottom));
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font: 500 11px/1 'Inter', system-ui, sans-serif;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: rgba(245, 247, 250, .75);
+  opacity: calc(1 - var(--mh-t) * 10);
+  pointer-events: none;
+}
+.mesa-hero__rolar::after {
+  content: "";
+  width: 1px;
+  height: 36px;
+  background: linear-gradient(rgba(143, 180, 255, .95), rgba(143, 180, 255, 0));
+  transform-origin: top;
+  animation: holoDica 1.9s cubic-bezier(.65, 0, .35, 1) infinite;
+}
+
+/* ---------- o holograma só existe com a câmera na parede ---------- */
+.mesa-hero--js .holo { opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s .35s; }
+.mesa-hero--js.mesa-hero--parede .holo { opacity: 1; visibility: visible; transition: opacity .5s ease, visibility 0s; }
+
+/* ---------- o botão (fim da trilha do holograma) ---------- */
+.mesa-hero__acao {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: max(clamp(28px, 7svh, 72px), env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+}
+.mesa-hero__botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 28px;
+  border-radius: 999px;
+  background: #155EE7;
+  color: #F5F7FA;
+  font: 600 15px/1 'Inter', system-ui, sans-serif;
+  letter-spacing: .01em;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 10px 34px rgba(21, 94, 231, .45);
+  transition: background .25s, transform .25s cubic-bezier(.16, 1, .3, 1), box-shadow .25s;
+}
+.mesa-hero__botao::after { content: "\2192"; font-weight: 400; transition: transform .25s cubic-bezier(.16, 1, .3, 1); }
+.mesa-hero__botao:hover { background: #2A6CF0; transform: translateY(-2px); box-shadow: 0 14px 40px rgba(21, 94, 231, .55); }
+.mesa-hero__botao:hover::after { transform: translateX(3px); }
+.mesa-hero__botao:focus-visible { outline: 2px solid #8FB4FF; outline-offset: 4px; }
+
+.mesa-hero--js .mesa-hero__acao {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 14px);
+  transition: opacity .45s ease, transform .45s ease, visibility 0s .45s;
+}
+.mesa-hero--livre .mesa-hero__acao {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%);
+  transition: opacity .9s cubic-bezier(.16, 1, .3, 1) .35s, transform .9s cubic-bezier(.16, 1, .3, 1) .35s, visibility 0s;
+}
+
+/* sem JS: só a foto, a frase e o botão */
+.mesa-hero:not(.mesa-hero--js) { height: auto; }
+.mesa-hero:not(.mesa-hero--js) .mesa-hero__palco { position: relative; }
+.mesa-hero:not(.mesa-hero--js) .mesa-hero__acao { left: auto; right: max(clamp(20px, 4.4vw, 72px), env(safe-area-inset-right)); transform: none; }
+.mesa-hero:not(.mesa-hero--js) .mesa-hero__rolar,
+.mesa-hero:not(.mesa-hero--js) .holo { display: none; }
+
+/* celular em pé: a frase embaixo, em toda a largura */
+@media (max-width: 719px) {
+  .mesa-hero { --mh-inclina: 120svh; }
+  .mesa-hero__texto { top: auto; margin-top: 0; width: calc(100% - 40px); font-size: clamp(32px, 9.4vw, 44px); bottom: max(96px, env(safe-area-inset-bottom)); }
+  .mesa-hero__rolar { right: 50%; transform: translateX(50%); bottom: 28px; }
+  .mesa-hero__sombra {
+    background: linear-gradient(180deg, rgba(3, 6, 11, .55) 0%, rgba(3, 6, 11, 0) 22%, rgba(3, 6, 11, 0) 45%, rgba(3, 6, 11, .82) 100%);
+  }
+  .mesa-hero__botao { padding: 14px 24px; font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mesa-hero--js .mesa-hero__texto { animation: none; }
+  .mesa-hero__texto { transform: none; }
+  .mesa-hero__rolar::after { animation: none; }
+}

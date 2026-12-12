@@ -1,0 +1,367 @@
+/* =============================================================
+   HOLOGRAMA 3D DA LOGO AF (hero da mesa, etapa 12)
+   Vai junto de /js/holograma.js. O .holo cobre o hero inteiro,
+   por cima do vídeo, e não bloqueia cliques fora dos textos.
+   A rolagem conduz os focos: o hero fica preso (sticky) dentro
+   de uma trilha alta. Ver .holo-trilha e .holo-palco no fim.
+   ============================================================= */
+
+.holo {
+  --holo-azul: #155EE7;
+  --holo-claro: #8FB4FF;
+  --holo-branco: #F5F7FA;
+  --holo-noite: #03060B;
+  --holo-ease: cubic-bezier(.16, 1, .3, 1);
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  color: var(--holo-branco);
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.holo__tela,
+.holo__plano {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  pointer-events: none;
+}
+
+/* logo plana: só quando não há WebGL ou o 3D não chegou a tempo */
+.holo__plano {
+  opacity: 0;
+  overflow: visible;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 0 10px rgba(21, 94, 231, .75)) drop-shadow(0 0 28px rgba(21, 94, 231, .35));
+}
+.holo__plano path {
+  fill: rgba(21, 94, 231, .34);
+  stroke: var(--holo-claro);
+  stroke-width: 2.5;
+  pointer-events: visiblePainted;
+  cursor: pointer;
+  transition: opacity .4s;
+}
+
+/* linhas finas que ligam a ponta ao texto */
+.holo__linhas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.holo__linha {
+  fill: none;
+  stroke: rgba(143, 180, 255, .7);
+  stroke-width: 1;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset .35s ease-in;
+}
+.holo__linha.is-ativo {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset .7s var(--holo-ease) .05s;
+}
+.holo__ponto {
+  fill: #DCE7FF;
+  opacity: 0;
+  transition: opacity .3s;
+}
+.holo__ponto.is-ativo { opacity: 1; }
+
+/* anel que pulsa na ponta em foco */
+.holo__pulso {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  opacity: 0;
+  pointer-events: none;
+}
+.holo__pulso::before,
+.holo__pulso::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(143, 180, 255, .8);
+}
+.holo__pulso::after { animation-delay: .9s; }
+.holo__pulso.is-ativo { opacity: 1; transition: opacity .4s; }
+.holo__pulso.is-ativo::before,
+.holo__pulso.is-ativo::after { animation: holoPulso 1.8s ease-out infinite; }
+.holo__pulso.is-ativo::after { animation-delay: .9s; }
+@keyframes holoPulso {
+  from { transform: scale(.35); opacity: .9; }
+  to { transform: scale(1.6); opacity: 0; }
+}
+
+/* área de clique sobre a logo (o JS decide qual peça está sob o cursor) */
+.holo__alvo {
+  position: absolute;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+.holo:not(.holo--iniciado) .holo__alvo,
+.holo--plano .holo__alvo { pointer-events: none; }
+.holo__alvo.is-sobre { cursor: pointer; }
+
+/* ---------- os 3 temas (HTML de verdade, links) ---------- */
+.holo__temas {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.holo-tema {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  width: max-content;
+  max-width: min(290px, calc(100vw - 40px));
+  padding: 6px 4px;
+  color: inherit;
+  text-decoration: none;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  text-shadow: 0 0 18px rgba(3, 6, 11, .95), 0 1px 3px rgba(3, 6, 11, .9);
+  transition: opacity .35s ease-in;
+}
+.holo-tema.is-ativo {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity .55s var(--holo-ease) .15s;
+}
+/* fundo escuro bem difuso atrás do texto, para ler sobre qualquer quadro do vídeo */
+.holo-tema::before {
+  content: "";
+  position: absolute;
+  inset: -18px -26px;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(3, 6, 11, .62), rgba(3, 6, 11, 0));
+  pointer-events: none;
+}
+
+.holo-tema__num,
+.holo-tema__nome,
+.holo-tema__frase {
+  display: block;
+  transform: translate3d(0, 8px, 0);
+  transition: transform .5s ease-in;
+}
+.holo-tema.is-ativo .holo-tema__num,
+.holo-tema.is-ativo .holo-tema__nome,
+.holo-tema.is-ativo .holo-tema__frase {
+  transform: none;
+  transition: transform .8s var(--holo-ease) .15s;
+}
+.holo-tema.is-ativo .holo-tema__nome { transition-delay: .22s; }
+.holo-tema.is-ativo .holo-tema__frase { transition-delay: .3s; }
+
+.holo-tema__num {
+  margin-bottom: 4px;
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--holo-claro);
+}
+.holo-tema__nome {
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  font-size: clamp(22px, 1.9vw, 30px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -.01em;
+}
+.holo-tema__nome::after {
+  content: "\2192";
+  display: inline-block;
+  margin-left: .35em;
+  font-weight: 400;
+  color: var(--holo-claro);
+  transition: transform .3s var(--holo-ease);
+}
+.holo-tema:hover .holo-tema__nome::after,
+.holo-tema:focus-visible .holo-tema__nome::after { transform: translateX(4px); }
+.holo-tema__frase {
+  margin-top: 6px;
+  max-width: 25ch;
+  font-size: 15px;
+  line-height: 1.45;
+  color: rgba(245, 247, 250, .8);
+}
+.holo-tema:focus-visible {
+  outline: 1px solid var(--holo-claro);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+/* alinhamento conforme o lado da ponta */
+.holo-tema--cima { text-align: center; }
+.holo-tema--cima .holo-tema__frase { margin-inline: auto; }
+.holo-tema--esquerda,
+.holo-tema--alinha-direita { text-align: right; }
+.holo-tema--esquerda .holo-tema__frase,
+.holo-tema--alinha-direita .holo-tema__frase { margin-left: auto; }
+
+/* ---------- dica de rolagem (antes do 1º foco) ---------- */
+.holo__dica {
+  position: absolute;
+  left: var(--holo-x, 50%);
+  top: var(--holo-base, 75%);  /* logo abaixo da logo, na parede escura */
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  transform: translateX(-50%);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(245, 247, 250, .75);
+  text-shadow: 0 0 14px rgba(3, 6, 11, .95), 0 1px 3px rgba(3, 6, 11, .9);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .5s ease;
+}
+.holo__dica::after {
+  content: "";
+  width: 1px;
+  height: 32px;
+  background: linear-gradient(rgba(143, 180, 255, .95), rgba(143, 180, 255, 0));
+  transform-origin: top;
+  animation: holoDica 1.9s cubic-bezier(.65, 0, .35, 1) infinite;
+}
+.holo--dica .holo__dica { opacity: 1; transition-duration: .9s; }
+@keyframes holoDica {
+  0% { transform: scaleY(0); opacity: 1; }
+  55% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(1); opacity: 0; }
+}
+
+/* ---------- fim da trilha: os focos acabaram ----------
+   Os 3 nomes ficam pequenos, numa linha sob a logo, e o resto do
+   hero fica livre para o título e o botão (etapa 13). */
+.holo--livre .holo__temas {
+  inset: auto;
+  left: var(--holo-x, 50%);
+  top: var(--holo-base, 70%);
+  display: flex;
+  gap: 8px;
+  transform: translateX(-50%);
+  animation: holoLista .9s var(--holo-ease) .5s both;
+}
+.holo--livre .holo-tema {
+  position: relative;
+  transform: none !important;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(143, 180, 255, .28);
+  background: rgba(3, 6, 11, .38);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: .9;
+  pointer-events: auto;
+  text-align: center;
+  transition: border-color .3s, background .3s, opacity .3s;
+}
+.holo--livre .holo-tema::before,
+.holo--livre .holo-tema__num,
+.holo--livre .holo-tema__frase { display: none; }
+.holo--livre .holo-tema__nome {
+  transform: none;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .01em;
+}
+.holo--livre .holo-tema__nome::after { display: none; }
+.holo--livre .holo-tema:hover,
+.holo--livre .holo-tema.is-ativo {
+  opacity: 1;
+  border-color: rgba(143, 180, 255, .7);
+  background: rgba(21, 94, 231, .28);
+}
+/* área de toque maior que a pílula, sem mudar o desenho */
+.holo--livre .holo-tema::after { content: ""; position: absolute; inset: -9px -2px; }
+.holo--livre .holo__pulso { display: none; }
+.holo--livre.holo--sem-lista .holo__temas { opacity: 0; }
+.holo--livre.holo--sem-lista .holo-tema:focus-visible { opacity: 1; }
+@keyframes holoLista {
+  from { opacity: 0; transform: translate(-50%, 10px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* sem JS: os 3 temas aparecem numa linha, parados */
+.holo:not(.holo--montado) .holo__temas {
+  inset: auto;
+  left: 50%;
+  bottom: 16%;
+  display: flex;
+  gap: 28px;
+  transform: translateX(-50%);
+}
+.holo:not(.holo--montado) .holo-tema {
+  position: relative;
+  opacity: 1;
+  pointer-events: auto;
+}
+.holo:not(.holo--montado) .holo-tema__num,
+.holo:not(.holo--montado) .holo-tema__nome,
+.holo:not(.holo--montado) .holo-tema__frase { transform: none; }
+
+/* celular em pé: textos menores */
+@media (max-width: 719px) {
+  .holo-tema { max-width: min(250px, calc(100vw - 32px)); }
+  .holo-tema__nome { font-size: 22px; }
+  .holo-tema__frase { font-size: 14px; }
+  .holo--livre .holo__temas { gap: 6px; }
+  .holo--livre .holo-tema { padding: 6px 11px; }
+  .holo--livre .holo-tema__nome { font-size: 12px; }
+}
+
+/* a trilha da rolagem: o palco fica preso enquanto ela passa */
+.holo-trilha {
+  position: relative;
+  height: 420vh;
+  height: 420svh;
+}
+.holo-palco {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* reduzir movimento: sem giro (no JS), sem pulso e sem deslizar */
+.holo--calmo .holo__pulso,
+.holo--calmo .holo__pulso::before,
+.holo--calmo .holo__pulso::after { animation: none; display: none; }
+.holo--calmo .holo-tema__num,
+.holo--calmo .holo-tema__nome,
+.holo--calmo .holo-tema__frase { transform: none; transition: none; }
+.holo--calmo .holo__linha { transition: none; }
+.holo--calmo .holo__dica::after { animation: none; }
+.holo--calmo.holo--livre .holo__temas { animation: holoListaCalma .6s ease both; }
+@keyframes holoListaCalma {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .holo__pulso { display: none; }
+}

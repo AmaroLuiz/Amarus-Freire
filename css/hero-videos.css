@@ -1,0 +1,270 @@
+/* =============================================================
+   HERO DA MESA · A SEQUÊNCIA DOS VÍDEOS (etapa 11)
+   Vai junto de /js/hero-videos.js e /css/holograma.css.
+
+   Camadas no palco, de baixo para cima:
+     .hs-parado  3-frente-fim.webp: sem JS, "reduzir movimento" ou falha
+     .hs-cima    1-cima.webp: a mesa de cima, parada, até a 1ª rolagem
+     V2, V3      os vídeos; só o .is-ativa aparece
+   A troca é instantânea (sem transição) para a emenda não piscar.
+   Por cima: a frase de abertura (canto de baixo, à esquerda), o
+   holograma e o título com o botão (estado final).
+   ============================================================= */
+
+.hs {
+  /* CELULAR: onde fica o centro do corte quando a tela é mais estreita
+     que 16:9. É o desenho da logo no papel, igual nas 3 tomadas
+     (~51% de cima e ~50,3% de frente). Tem que ser o mesmo valor na
+     imagem e nos vídeos, senão a emenda pula. Com os vídeos verticais
+     (2ª rodada), vale o .hs--vertical, mais abaixo. */
+  --hs-foco: 50.5% 50%;
+  --hs-margem: clamp(20px, 4.4vw, 72px);
+  --hs-ease: cubic-bezier(.16, 1, .3, 1);
+  background: #03060B;
+  color: #F5F7FA;
+}
+.hs--vertical { --hs-foco: 50% 50%; }
+
+.hs-midia {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--hs-foco);
+}
+
+/* com JS: só a camada ativa aparece; a imagem final só no modo parado */
+.hs--js .hs-cima,
+.hs--js video.hs-midia { opacity: 0; }
+.hs--js .hs-cima.is-ativa,
+.hs--js video.hs-midia.is-ativa { opacity: 1; }
+.hs--js .hs-parado { display: none; }
+.hs--js.hs--parado .hs-parado { display: block; }
+/* se um vídeo falhar, o que estava na tela some devagar sobre a imagem final */
+.hs--parado .hs-cima,
+.hs--parado video.hs-midia { transition: opacity .6s ease; }
+
+/* sem JS: só a imagem final (e os temas do holograma, parados) */
+.hs:not(.hs--js) .hs-cima,
+.hs:not(.hs--js) video.hs-midia { display: none; }
+
+/* o holograma só existe com a câmera de frente (V3 ou imagem final).
+   visibility, e não opacity: o .holo não pode ganhar opacidade própria. */
+.hs--js .holo { visibility: hidden; }
+.hs--js.hs--holo .holo { visibility: visible; }
+
+/* ---------- a frase de abertura (mesa parada) ----------
+   Entra quando a entrada termina (.hs--aberto) e sai na 1ª rolagem
+   (.hs--rolou), antes de o holograma e os focos aparecerem. */
+.hs__sombra {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  /* escurece só o canto da frase, sobre a madeira e o caderno */
+  background:
+    radial-gradient(120% 75% at 0% 100%, rgba(3, 6, 11, .78) 0%, rgba(3, 6, 11, .42) 38%, rgba(3, 6, 11, 0) 66%),
+    linear-gradient(0deg, rgba(3, 6, 11, .5) 0%, rgba(3, 6, 11, 0) 30%);
+}
+.hs__abertura {
+  position: absolute;
+  z-index: 2;
+  left: max(var(--hs-margem), env(safe-area-inset-left));
+  bottom: max(clamp(24px, 6svh, 72px), env(safe-area-inset-bottom));
+  /* estreita: fica sobre a madeira e o caderno, à esquerda do papel,
+     sem cobrir o desenho nem a palavra MARKETING */
+  max-width: min(11.6em, calc(100% - 2 * var(--hs-margem)));
+  font-size: clamp(28px, 2.55vw, 46px);
+  pointer-events: none;
+}
+.hs__frase {
+  margin: 0;
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  font-size: 1em;
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -.028em;
+  color: #F5F7FA;
+  text-wrap: balance;
+  text-shadow: 0 2px 22px rgba(3, 6, 11, .75);
+}
+/* destaque discreto: um traço azul da marca sob "grandes empresas" */
+.hs__destaque {
+  background: linear-gradient(#155EE7, #155EE7) 0 92% / 100% .1em no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding-bottom: .04em;
+}
+/* dica de rolagem, ao lado da frase */
+.hs__rolar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: clamp(16px, 2.2vw, 26px) 0 0;
+  font: 500 11px/1 'Inter', system-ui, sans-serif;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: rgba(245, 247, 250, .72);
+}
+.hs__rolar::before {
+  content: "";
+  width: 1px;
+  height: 30px;
+  background: linear-gradient(rgba(143, 180, 255, .95), rgba(143, 180, 255, 0));
+  transform-origin: top;
+  animation: hsRolar 1.9s cubic-bezier(.65, 0, .35, 1) infinite;
+}
+@keyframes hsRolar {
+  0% { transform: scaleY(0); opacity: 1; }
+  55% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(1); opacity: 0; }
+}
+
+/* com a imagem final (reduzir movimento ou falha) o holograma já está
+   na tela e tem a própria dica ("Role para explorar"): fica só ela */
+.hs--parado .hs__rolar { display: none; }
+
+/* entra e sai devagar */
+.hs--js .hs__sombra,
+.hs--js .hs__abertura { opacity: 0; transition: opacity .7s ease, transform .7s var(--hs-ease); }
+.hs--js .hs__abertura { transform: translateY(16px); }
+.hs--js.hs--aberto .hs__sombra { opacity: 1; transition-duration: 1.1s; transition-delay: .15s; }
+.hs--js.hs--aberto .hs__abertura {
+  opacity: 1;
+  transform: none;
+  transition: opacity 1.1s ease .25s, transform 1.2s var(--hs-ease) .25s;
+}
+.hs--js.hs--rolou .hs__sombra,
+.hs--js.hs--rolou .hs__abertura {
+  opacity: 0;
+  transition: opacity .55s ease, transform .7s var(--hs-ease);
+}
+.hs--js.hs--rolou .hs__abertura { transform: translateY(-12px); }
+
+/* celular em pé: embaixo, na largura toda, longe das barras do sistema */
+@media (max-width: 719px) {
+  .hs__abertura {
+    right: max(var(--hs-margem), env(safe-area-inset-right));
+    bottom: calc(max(24px, env(safe-area-inset-bottom)) + 16px);
+    max-width: none;
+    font-size: clamp(27px, 7.6vw, 36px);
+  }
+  .hs__sombra {
+    background: linear-gradient(0deg, rgba(3, 6, 11, .86) 0%, rgba(3, 6, 11, .55) 24%, rgba(3, 6, 11, 0) 46%);
+  }
+  .hs__rolar { margin-top: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hs__rolar::before { animation: none; transform: none; }
+  .hs--js .hs__abertura,
+  .hs--js.hs--rolou .hs__abertura { transform: none; }
+}
+
+/* ---------- o estado final: título, subtítulo e botão (etapa 13) ----------
+   No topo, sobre a parede: o holograma fica no meio da tela e o papel
+   embaixo. O tamanho acompanha a ALTURA da tela também (svh), para o
+   bloco terminar acima da ponta da logo. Sem JS, aparece direto. */
+.hs__final {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: max(clamp(14px, 4svh, 52px), env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) 28px max(20px, env(safe-area-inset-left));
+  text-align: center;
+  text-shadow: 0 2px 18px rgba(3, 6, 11, .9), 0 0 3px rgba(3, 6, 11, .7);
+  pointer-events: none;
+}
+/* véu escuro só atrás do texto: some antes de chegar na logo */
+.hs__final::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(3, 6, 11, .88) 0%, rgba(3, 6, 11, .74) 55%, rgba(3, 6, 11, 0) 100%);
+}
+.hs__titulo {
+  max-width: 17em;
+  margin: 0;
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  font-size: clamp(25px, min(3.3vw, 5.4svh), 52px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -.025em;
+  color: #F5F7FA;
+  text-wrap: balance;
+}
+.hs__sub {
+  margin: clamp(8px, 1.4svh, 14px) 0 0;
+  font: 400 clamp(14px, min(1.3vw, 2.3svh), 18px)/1.45 'Inter', system-ui, sans-serif;
+  color: rgba(245, 247, 250, .86);
+  text-wrap: balance;
+}
+.hs__botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin-top: clamp(12px, 2.4svh, 24px);
+  padding: 0 30px;
+  border-radius: 999px;
+  background: #155EE7;
+  color: #F5F7FA;
+  font: 600 15px/1 'Inter', system-ui, sans-serif;
+  text-decoration: none;
+  text-shadow: none;
+  box-shadow: 0 8px 30px rgba(21, 94, 231, .35);
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+  transition: background .2s ease;
+}
+.hs__botao:hover { background: #2A6FF0; }
+.hs__botao:focus-visible { outline: 2px solid #F5F7FA; outline-offset: 3px; }
+
+/* com JS: escondido até o fim dos focos. Fica só transparente (e não
+   visibility: hidden) para o Tab alcançar o botão; com o foco, aparece. */
+.hs--js .hs__final { opacity: 0; transform: translateY(-8px); transition: opacity .3s ease, transform .5s var(--hs-ease); }
+.hs--js .hs__botao { pointer-events: none; }
+.hs--js.hs--fim .hs__final,
+.hs--js .hs__final:focus-within { opacity: 1; transform: none; }
+.hs--js.hs--fim .hs__final { transition: opacity .9s ease .2s, transform 1.1s var(--hs-ease) .2s; }
+.hs--js.hs--fim .hs__botao,
+.hs--js .hs__final:focus-within .hs__botao { pointer-events: auto; }
+
+/* imagem final (reduzir movimento ou falha): o título já aparece, então
+   a frase de abertura sai para não repetir o texto na mesma tela */
+.hs--js.hs--parado .hs__abertura,
+.hs--js.hs--parado .hs__sombra { display: none; }
+
+/* reduzir movimento: sem animação */
+.hs--js.hs--calmo .hs__final,
+.hs--js.hs--calmo.hs--fim .hs__final { transform: none; transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .hs--js .hs__final,
+  .hs--js.hs--fim .hs__final { transform: none; transition: none; }
+}
+
+/* tela deitada e baixa (celular virado): coluna à esquerda, ao lado da logo */
+@media (orientation: landscape) and (max-height: 520px) {
+  .hs__final {
+    right: auto;
+    bottom: 0;
+    width: 38%;
+    align-items: flex-start;
+    justify-content: center;
+    padding-block: 16px;
+    text-align: left;
+  }
+  .hs__final::before { background: linear-gradient(90deg, rgba(3, 6, 11, .9) 0%, rgba(3, 6, 11, .7) 70%, rgba(3, 6, 11, 0) 100%); }
+  .hs__titulo { font-size: clamp(21px, 3vw, 30px); }
+}
+
+/* altura mínima do palco (telas muito baixas) */
+.hs__palco { min-height: 480px; }
