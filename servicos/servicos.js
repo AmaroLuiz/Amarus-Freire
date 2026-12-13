@@ -133,8 +133,9 @@
         var x = e.clientX / innerWidth - 0.5; var y = e.clientY / innerHeight - 0.5;
         fone.style.setProperty('--ry', (-12 + x * 14).toFixed(2) + 'deg');
         fone.style.setProperty('--rx', (4 - y * 8).toFixed(2) + 'deg');
+        fone.style.setProperty('--gx', x.toFixed(3));
       });
-      palco.addEventListener('mouseleave', function () { fone.style.removeProperty('--ry'); fone.style.removeProperty('--rx'); });
+      palco.addEventListener('mouseleave', function () { fone.style.removeProperty('--ry'); fone.style.removeProperty('--rx'); fone.style.removeProperty('--gx'); });
     }
   }
 
@@ -461,6 +462,15 @@
       gsap.to('.cartaz .fone-palco', { '--py': '-90px', ease: 'none', scrollTrigger: sc });
       gsap.to('.cartaz__fundo', { xPercent: -8, ease: 'none', scrollTrigger: sc });
     }
+    /* colagem: cada peça rola numa velocidade própria */
+    $('[data-colagem] .peca').forEach(function (p) {
+      var v = +p.dataset.vel || 0;
+      gsap.fromTo(p, { yPercent: v }, {
+        yPercent: -v,
+        ease: 'none',
+        scrollTrigger: { trigger: p.parentElement, start: 'top bottom', end: 'bottom top', scrub: true }
+      });
+    });
     $('.final__titulo').forEach(function (t) {
       gsap.fromTo(t, { xPercent: -4 }, {
         xPercent: 0,
@@ -508,11 +518,101 @@
     });
   });
 
+  /* -----------------------------------------------------------------
+     9. FORJA (CTA final, só PC): o martelo arma, desce e bate no ouro;
+        no impacto saem faíscas e o WhatsApp abre; a bigorna fica imóvel.
+        Sem mouse ou com "menos movimento" pedido, o link abre direto.
+     ----------------------------------------------------------------- */
+  function forja() {
+    var pc = matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)');
+    $('[data-forja]').forEach(function (caixa) {
+      var link = caixa.querySelector('a');
+      var martelo = caixa.querySelector('.forja__martelo');
+      var clarao = caixa.querySelector('.forja__clarao');
+      if (!link || !martelo) return;
+      var batendo = false;
+
+      link.addEventListener('click', function (e) {
+        if (!pc.matches || parado) return;
+        e.preventDefault();
+        if (batendo) return;
+        batendo = true;
+        var url = link.href;
+
+        // arma (sobe), desce rápido, bate (0°), quica e volta a esperar erguido
+        var golpe = martelo.animate([
+          { transform: 'rotate(36deg)' },
+          { transform: 'rotate(46deg)', offset: 0.42, easing: 'cubic-bezier(0.55, 0, 1, 0.5)' },
+          { transform: 'rotate(0deg)', offset: 0.62, easing: 'cubic-bezier(0.2, 0.8, 0.3, 1)' },
+          { transform: 'rotate(9deg)', offset: 0.72, easing: 'ease-in-out' },
+          { transform: 'rotate(30deg)' }
+        ], { duration: 720 });
+        var impacto = 720 * 0.62;
+
+        setTimeout(function () {
+          faiscas(caixa);
+          if (clarao) clarao.animate([
+            { opacity: 1, transform: 'translate(-50%, -50%) scale(0.25)' },
+            { opacity: 0, transform: 'translate(-50%, -50%) scale(1.25)' }
+          ], { duration: 520, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+          // a bigorna não se mexe: é ferro maciço, só o martelo e as faíscas se movem
+        }, impacto);
+
+        // abre o WhatsApp logo depois da batida, ainda no tempo que o navegador dá ao clique
+        setTimeout(function () {
+          var w = window.open(url, '_blank', 'noopener');
+          if (!w) location.href = url;
+        }, impacto + 260);
+
+        golpe.onfinish = function () { batendo = false; };
+      });
+    });
+
+    // faíscas: tracinhos incandescentes que saem do ponto da batida em leque
+    // para cima e para os lados e caem com a gravidade
+    function faiscas(caixa) {
+      var r = caixa.getBoundingClientRect();
+      var ox = r.left + r.width * 0.3858, oy = r.top + r.height * 0.2815;
+      var camada = document.createElement('div');
+      camada.className = 'forja-faiscas';
+      document.body.appendChild(camada);
+      var maior = 0;
+      for (var i = 0; i < 46; i++) {
+        var f = document.createElement('i');
+        f.className = 'forja-faisca';
+        var comp = 6 + Math.random() * 16;
+        f.style.height = comp + 'px';
+        camada.appendChild(f);
+        // ângulo: leque para cima (de -170° a -10°), mais denso nos lados
+        var a = (-170 + Math.random() * 160) * Math.PI / 180;
+        var v = 160 + Math.random() * 380;
+        var vx = Math.cos(a) * v, vy = Math.sin(a) * v;
+        var g = 900 + Math.random() * 400;
+        var dur = 500 + Math.random() * 650;
+        var quadros = [];
+        for (var k = 0; k <= 8; k++) {
+          var t = (k / 8) * dur / 1000;
+          var x = ox + vx * t, y = oy + vy * t + 0.5 * g * t * t;
+          var dx = vx, dy = vy + g * t;
+          var giro = Math.atan2(dy, dx) * 180 / Math.PI - 90;
+          quadros.push({
+            transform: 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + giro.toFixed(1) + 'deg)',
+            opacity: k < 6 ? 1 : 1 - (k - 5) / 3
+          });
+        }
+        maior = Math.max(maior, dur);
+        f.animate(quadros, { duration: dur, easing: 'linear', fill: 'both' });
+      }
+      setTimeout(function () { camada.remove(); }, maior + 80);
+    }
+  }
+
   function iniciar() {
     entradas();
     placa();
     cartaz();
     vitrine();
+    forja();
     ofertas();
     conversa();
     visor();

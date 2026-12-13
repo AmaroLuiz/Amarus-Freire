@@ -17,6 +17,9 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import path from 'node:path';
+import { waConversa, AUTOMACAO } from './telas-automacao.mjs';
+import { MARKETING } from './telas-marketing.mjs';
+import { SOFTWARE } from './telas-software.mjs';
 
 const require = createRequire(import.meta.url);
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
@@ -746,6 +749,97 @@ function ctaFinal({ titulo, texto, msg, origem }) {
     </section>`;
 }
 
+/* CTA final novo das páginas de serviço (opção C de /teste-cta/): campo azul,
+   título enorme, uma linha e um botão só. Liga serviço por serviço enquanto
+   está em teste; os carros-chefe vão ganhar página própria. */
+const CTA_NOVO = new Set(['trafego-pago', 'automacao-whatsapp']);
+
+function ctaServico({ titulo, texto, msg, origem }) {
+  return `
+    <section class="final final--azul f-blue" id="orcamento" aria-labelledby="final-titulo">
+      <div class="wrap">
+        <h2 class="t-mega final__titulo" id="final-titulo" data-lines>${linhas(titulo)}</h2>
+        <p class="final__texto" data-rise>${esc(texto)}</p>
+        <div class="forja" data-forja data-rise>
+          <a class="final__btn" href="${wa(msg)}" target="_blank" rel="noopener" data-wa data-origem="${origem}">Pedir orçamento <span class="final__seta" aria-hidden="true">→</span></a>
+          <span class="forja__clarao" aria-hidden="true"></span>
+          <span class="forja__martelo" aria-hidden="true"></span>
+        </div>
+        <p class="final__nota" data-rise>Resposta em poucas horas, em horário comercial</p>
+      </div>
+    </section>`;
+}
+
+
+/* abertura em cartaz para a página de serviço (mesma linguagem do cartaz das
+   categorias): 60 azul · 30 gelo · 10 noite. A categoria vem em letra
+   desenhada, o serviço é a palavra grande e o celular mostra o produto. */
+const TELA_SERVICO = {
+  'trafego-pago': () => `
+              <div class="ig" aria-label="Exemplo de anúncio patrocinado no feed do Instagram">
+                <p class="ig__topo"><span class="ig__marca">Instagram</span><span class="ig__acoes"><svg class="ig-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.5 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg><svg class="ig-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3 10 13.6M21.5 3l-6.8 18-4.7-7.4L2.5 9.6 21.5 3z"/></svg></span></p>
+                <ul class="ig__stories" aria-hidden="true">
+                  <li class="ig__story ig__story--eu"><i></i><span>Seu story</span></li>
+                  <li class="ig__story"><i style="--h:18"></i><span>padaria.gyr</span></li>
+                  <li class="ig__story"><i style="--h:210"></i><span>autocenter</span></li>
+                  <li class="ig__story"><i style="--h:330"></i><span>studio.bela</span></li>
+                  <li class="ig__story"><i style="--h:140"></i><span>agro.max</span></li>
+                </ul>
+                <article class="ig__post">
+                  <p class="ig__autor"><i></i><span><b>suaempresa</b><small>Patrocinado</small></span><em aria-hidden="true">•••</em></p>
+                  <div class="ig__arte"><small>Goioerê e região</small><p>Orçamento em 1&nbsp;minuto pelo WhatsApp.</p></div>
+                  <p class="ig__cta"><span>Enviar mensagem</span><b aria-hidden="true">›</b></p>
+                  <p class="ig__barra" aria-hidden="true"><svg class="ig-i ig-i--curtido" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.5 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg><svg class="ig-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 16.4A9 9 0 1 0 17 20l3.9 1-0.3-4.6z"/></svg><svg class="ig-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3 10 13.6M21.5 3l-6.8 18-4.7-7.4L2.5 9.6 21.5 3z"/></svg><span class="ig__pontos"><i></i><i></i><i></i></span><svg class="ig-i ig-i--salvar" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21l-7-5.5L5 21V3.5h14V21z"/></svg></p>
+                  <p class="ig__curtidas"><b>1.248 curtidas</b></p>
+                  <p class="ig__legenda"><b>suaempresa</b> Atendimento hoje. Chama no WhatsApp e já sai com o preço.</p>
+                  <p class="ig__coment">Ver todos os 32 comentários</p>
+                </article>
+                <p class="ig__abas" aria-hidden="true"><svg class="ig-i ig-i--ativo" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6.5H9V21H3V10.5z"/></svg><svg class="ig-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.8 15.8 21 21"/></svg><svg class="ig-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg><svg class="ig-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8.5h18M8.5 3l3 5.5M14.5 3l3 5.5M10 12v5.5l4.8-2.75L10 12z"/></svg><i class="ig__perfil"></i></p>
+              </div>`
+};
+const CANTO_SERVICO = {
+  'trafego-pago': ['Meta Ads', 'Google Ads', 'Relatório mensal', 'Goioerê e região'],
+  'automacao-whatsapp': ['Responde 24 h', 'Menu automático', 'Passa para o atendente', 'Goioerê e região']
+};
+/* quando o nome do serviço já carrega a categoria, a letra desenhada leva o
+   começo do nome e a palavra grande fica com o produto */
+const TITULO_SERVICO = { 'automacao-whatsapp': ['Automação de', 'WhatsApp'] };
+/* a hora do celular conta a história (a promessa fala das 23h) */
+const HORA_SERVICO = { 'automacao-whatsapp': '23:04' };
+TELA_SERVICO['automacao-whatsapp'] = waConversa;
+const VOOS_SERVICO = [['#como-funciona', 'Como funciona'], ['#demonstracao', 'Demonstração'], ['#investimento', 'Quanto custa'], ['#perguntas', 'Perguntas']];
+
+function heroCartazServico(s, c) {
+  const t = precoTexto(s.preco);
+  const [script, grande] = TITULO_SERVICO[s.id] || [c.nome, s.nome];
+  return `    <section class="cartaz cartaz--servico${c.id === 'automacao' || SOFTWARE[s.id] ? ' cartaz--noite' : ''}" aria-labelledby="sv-titulo" data-cartaz>
+      <div class="cartaz__trama" aria-hidden="true"></div>
+      ${CANTO_SERVICO[s.id] ? `<p class="cartaz__canto cartaz__canto--dir" aria-hidden="true">${CANTO_SERVICO[s.id].map(esc).join('<br>')}</p>` : ''}
+      <h1 class="cartaz__titulo" id="sv-titulo">
+        <span class="cartaz__script">${letras(script)}</span>
+        <span class="cartaz__grande" style="--c:${[...grande].length}; view-transition-name: sv-${s.id}">${letras(grande)}</span>
+      </h1>
+        <div class="fone-palco">
+          <div class="fone">
+            <div class="fone__tela">
+              <p class="fone__status" aria-hidden="true"><span>${HORA_SERVICO[s.id] || '9:41'}</span><span class="fone__ilha"></span><span class="fone__icones"><i></i><i></i><i></i></span></p>${TELA_SERVICO[s.id] ? TELA_SERVICO[s.id]() : `<div class="fone__capa">${capa(s, { sizes: '300px' })}</div>`}
+            </div>
+          </div>
+        </div>
+      <ul class="cartaz__voos" aria-label="Nesta página">
+        ${VOOS_SERVICO.map(([href, rot], i) => `<li class="voo voo--${i + 1}" data-voo="${(i % 3) + 1}"><a href="${href}">${esc(rot)}</a></li>`).join('')}
+      </ul>
+      <div class="cartaz__lado">
+        <p class="cartaz__preco"><small>a partir de</small><b>${t.valor}${t.per ? `<span>${t.per}</span>` : ''}</b>${t.apoio.length ? `<small>${esc(t.apoio.join(' · '))}</small>` : ''}</p>
+        <p class="cartaz__promessa">${esc(s.promessa)}</p>
+      </div>
+      <div class="cartaz__acao">
+        <a class="cartaz__btn" href="${wa(msgServico(s))}" target="_blank" rel="noopener" data-wa data-origem="servico-abertura">Pedir orçamento no WhatsApp</a>
+        <a class="cartaz__seta" href="#demonstracao">Ver a demonstração ↓</a>
+      </div>
+    </section>`;
+}
+
 /* uma linha da lista de serviços (categoria e "combina com") */
 function linhaServico(s, i, { comVisor = true, numero = true } = {}) {
   const t = precoTexto(s.preco);
@@ -780,31 +874,46 @@ const CURTO = {
 };
 const curto = (s) => CURTO[s.id] || s.nome;
 
+/* ícones de traço no desenho do Instagram (sem a marca: só a linguagem) */
+const IG_ICONES = {
+  coracao: '<path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.5 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/>',
+  aviao: '<path d="M21.5 3 10 13.6M21.5 3l-6.8 18-4.7-7.4L2.5 9.6 21.5 3z"/>',
+  fechar: '<path d="M5 5l14 14M19 5 5 19"/>'
+};
+const igIcone = (nome, cls = '') => `<svg class="ig-i${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true">${IG_ICONES[nome]}</svg>`;
+
+/* o celular do cartaz: um Stories patrocinado por serviço, passando sozinho
+   (as barrinhas marcam o tempo; toque à esquerda volta, à direita avança) */
 function celularPlaca(lista, msg) {
   return `
         <div class="fone-palco">
           <div class="fone" data-fone>
             <div class="fone__tela">
               <p class="fone__status" aria-hidden="true"><span>9:41</span><span class="fone__ilha"></span><span class="fone__icones"><i></i><i></i><i></i></span></p>
-              <aside class="placa" aria-label="Preços iniciais dos serviços" data-placa>
-                <div class="placa__barras" aria-hidden="true">${lista.map(() => '<i></i>').join('')}</div>
-                <p class="placa__topo"><span class="placa__app"><img src="/favicon.svg" alt="" width="22" height="22">Preço na vitrine</span><span class="placa__conta" aria-hidden="true"><b data-placa-n>01</b>/${dois(lista.length)}</span></p>
+              <aside class="placa placa--story" aria-label="Preços iniciais dos serviços" data-placa>
                 <ol class="placa__lista">
                   ${lista.map((s) => {
                     const t = precoTexto(s.preco);
                     return `<li class="placa__item" data-wa-href="${esc(wa(msgServico(s)))}"><a href="${urlServico(s)}">
-                    <span class="placa__capa">${capa(s, { sizes: '(max-width: 767px) 70vw, 280px' })}</span>
-                    <span class="placa__cat">${esc(cat(s.categoria).nome)}</span>
-                    <span class="placa__nome">${esc(s.nome)}</span>
-                    <span class="placa__valor"><small>a partir de</small> ${t.valor}${t.per ? `<small>${t.per}</small>` : ''}</span>
+                    <span class="placa__capa">${capa(s, { sizes: '(max-width: 767px) 70vw, 300px' })}</span>
+                    <span class="placa__texto">
+                      <span class="placa__cat">${esc(cat(s.categoria).nome)}</span>
+                      <span class="placa__nome">${esc(s.nome)}</span>
+                      <span class="placa__valor"><small>a partir de</small> ${t.valor}${t.per ? `<small>${t.per}</small>` : ''}</span>
+                    </span>
                   </a></li>`;
                   }).join('\n                  ')}
                 </ol>
-                <p class="placa__ctrl">
+                <div class="placa__cabeca">
+                  <div class="placa__barras" aria-hidden="true">${lista.map(() => '<i></i>').join('')}</div>
+                  <p class="placa__topo"><span class="placa__app"><img src="/favicon.svg" alt="" width="22" height="22"><b>amarusfreire</b><small>Patrocinado</small></span><span class="placa__menu" aria-hidden="true">•••${igIcone('fechar')}</span></p>
+                </div>
+                <div class="placa__ctrl">
                   <button type="button" class="placa__toque placa__toque--ant" data-placa-ant aria-label="Serviço anterior"></button>
                   <button type="button" class="placa__toque placa__toque--prox" data-placa-prox aria-label="Próximo serviço"></button>
-                  <a class="placa__pedir" href="${wa(msg)}" target="_blank" rel="noopener" data-wa data-origem="celular" data-placa-wa>Pedir este no WhatsApp</a>
-                </p>
+                  <a class="placa__pedir" href="${wa(msg)}" target="_blank" rel="noopener" data-wa data-origem="celular" data-placa-wa><span aria-hidden="true">⌃</span>Pedir este no WhatsApp</a>
+                  <p class="placa__rodape" aria-hidden="true"><span>Enviar mensagem</span>${igIcone('coracao')}${igIcone('aviao')}</p>
+                </div>
               </aside>
             </div>
           </div>
@@ -1098,7 +1207,7 @@ function videoPlayer(arquivo, alt, formato, s) {
 /* frase de cada categoria: a parte cursiva e a palavra grande */
 const CARTAZ_CATEGORIA = {
   software: ['Sua empresa merece ir além do', 'possível'],
-  marketing: ['Sua marca merece ser', 'vista.'],
+  marketing: ['Sua marca merece ser', 'lembrada.'],
   automacao: ['Menos esforço, mais', 'resultado']
 };
 
@@ -1198,8 +1307,90 @@ function demoPendente(s) {
     </section>`;
 }
 
+/* três peças soltas, cada uma com tamanho, giro e velocidade próprios */
+const COLAGEM = {
+  'automacao-whatsapp': {
+    lede: 'O cliente pergunta, o assistente responde, agenda e lembra. Você só entra quando precisa.',
+    pecas: [
+      { classe: 'lista', legenda: ['01', 'Lista de conversas', 'cada cliente etiquetado sozinho'], vel: 6, html: `
+              <p class="pc-lista__topo"><b>WhatsApp Business</b><span><i></i><i></i></span></p>
+              <p class="pc-lista__filtros"><span class="is-on">Tudo</span><span>Não lidas</span><span>Novo cliente</span><span>Agendado</span></p>
+              <ul class="pc-lista__itens">
+                <li><i style="--h:18"></i><span><b>Marina Costa</b><small>✓✓ Sábado às 9h, confirmado</small></span><em>23:05<u class="et et--verde">Agendado</u></em></li>
+                <li><i style="--h:210"></i><span><b>Carlos Auto Peças</b><small>Quanto fica a entrega para Moreira?</small></span><em class="is-nova">23:01<u>2</u></em></li>
+                <li><i style="--h:330"></i><span><b>Juliana R.</b><small>Assistente: Aqui está a tabela de preços</small></span><em>22:47<u class="et et--azul">Novo cliente</u></em></li>
+                <li><i style="--h:140"></i><span><b>Fazenda Boa Vista</b><small>Falar com atendente</small></span><em class="is-nova">22:30<u>1</u></em></li>
+                <li><i style="--h:40"></i><span><b>Pedro Henrique</b><small>✓✓ Obrigado! Até amanhã</small></span><em>21:12</em></li>
+              </ul>` },
+      { classe: 'conversa', legenda: ['02', 'Atendimento automático', 'responde em segundos, 24 h'], vel: -10, html: `
+              ${waConversa()}` },
+      { classe: 'avisos', legenda: ['03', 'Lembrete na tela', 'confirma sem ninguém ligar'], vel: -3, html: `
+              <p class="pc-avisos__hora"><b>9:00</b><small>segunda-feira, 15 de dezembro</small></p>
+              <div class="pc-avisos__pilha">
+                <p class="pc-avisos__item"><i></i><span><b>Sua Empresa <small>agora</small></b>Lembrete: sua entrega é hoje, entre 9h e 10h. Responda 1 para confirmar.</span></p>
+                <p class="pc-avisos__item pc-avisos__item--atras"><i></i><span><b>Sua Empresa <small>sáb.</small></b>Pedido recebido! Número 2481.</span></p>
+              </div>` }
+    ]
+  },
+  'trafego-pago': {
+    lede: 'A mesma oferta, montada para cada lugar onde o seu cliente rola o dedo.',
+    pecas: [
+      { classe: 'feed', legenda: ['01', 'Feed do Instagram', 'raio de 30 km'], vel: 6, html: `
+              <p class="pc-feed__autor"><i></i><span><b>Sua Empresa</b><small>Patrocinado</small></span><em>···</em></p>
+              <div class="pc-feed__arte"><small>Goioerê e região</small><p>Orçamento em 1&nbsp;minuto pelo WhatsApp.</p></div>
+              <p class="pc-feed__cta"><span>wa.me/suaempresa</span><b>Enviar mensagem</b></p>
+              <p class="pc-feed__legenda"><b>Sua Empresa</b> Atendimento hoje. Chama e já sai com o preço.</p>` },
+      { classe: 'story', legenda: ['02', 'Stories', 'público de 25 a 54 anos'], vel: -10, html: `
+              <p class="pc-story__barra"><i></i><i></i><i></i></p>
+              <p class="pc-story__autor"><i></i><b>Sua Empresa</b><small>Patrocinado</small></p>
+              <p class="pc-story__selo">Só esta semana</p>
+              <p class="pc-story__frase">Agenda aberta para sábado.</p>
+              <p class="pc-story__cta"><span>↑</span>Enviar mensagem</p>` },
+      { classe: 'google', legenda: ['03', 'Pesquisa no Google', 'quem já está procurando'], vel: -3, html: `
+              <p class="pc-google__busca"><span>orçamento perto de mim</span><i></i></p>
+              <div class="pc-google__res">
+                <p class="pc-google__tag"><b>Patrocinado</b> suaempresa.com.br</p>
+                <p class="pc-google__tit">Orçamento em 1 minuto · Atendimento em Goioerê</p>
+                <p class="pc-google__txt">Peça pelo WhatsApp e receba o preço na hora. Aberto hoje até as 18h.</p>
+                <p class="pc-google__links"><span>Ligar</span><span>Como chegar</span><span>WhatsApp</span></p>
+              </div>` }
+    ]
+  }
+};
+
+/* os serviços de automação trazem hero e colagem prontos do módulo próprio */
+for (const [id, a] of Object.entries({ ...AUTOMACAO, ...MARKETING, ...SOFTWARE })) {
+  CTA_NOVO.add(id);
+  TITULO_SERVICO[id] = a.titulo;
+  HORA_SERVICO[id] = a.hora;
+  CANTO_SERVICO[id] = a.canto;
+  TELA_SERVICO[id] = a.tela;
+  COLAGEM[id] = a.colagem;
+}
+
+function demoColagem(s) {
+  const c = COLAGEM[s.id];
+  return `
+    <section class="demo demo--colagem f-night" id="demonstracao" aria-labelledby="demo-titulo">
+      <div class="wrap">
+        <div class="colagem__topo">
+          <h2 class="t-xl" id="demo-titulo" data-lines>${linhas(['Veja', 'funcionando.'])}</h2>
+          <p class="colagem__lede" data-rise>${esc(c.lede)}</p>
+        </div>
+        <div class="colagem" data-colagem data-rise>
+          ${c.pecas.map((p, i) => `<figure class="peca peca--${'abc'[i]}" data-vel="${p.vel}" style="--k:${i}">
+            <div class="peca__tela pc-${p.classe}" aria-hidden="true">${p.html || TELA_SERVICO[s.id]()}
+            </div>
+            <figcaption class="peca__legenda"><b>${p.legenda[0]}</b>${esc(p.legenda[1])}<small>${esc(p.legenda[2])}</small></figcaption>
+          </figure>`).join('\n          ')}
+        </div>
+      </div>
+    </section>`;
+}
+
 function demonstracao(s) {
   if (s.demo.tipo === 'cena-3d') return demoCena3d();
+  if (COLAGEM[s.id]) return demoColagem(s);
   return demoPendente(s);
 }
 
@@ -1241,7 +1432,8 @@ function paginaServico(s) {
   const selos = s.selos.map((x) => `<span class="selo selo--${x}">${x === 'prioridade' ? 'Mais pedido' : 'Novo'}</span>`).join('');
   const todo = (txt) => esc(txt).replace(/TODO: confirmar[^.]*\.?/g, (m) => `<span class="todo">${m}</span>`);
 
-  const corpo = `
+  const cartazNovo = CTA_NOVO.has(s.id);
+  const heroPadrao = `
     <section class="sv-hero f-night${e3d ? ' sv-hero--3d' : ''}" aria-labelledby="sv-titulo">
       ${e3d ? `<div class="sv-hero__fallback" aria-hidden="true">${capaDesenho(s)}</div>
       <canvas class="sv-hero__canvas" data-cena="hero" aria-hidden="true"></canvas>` : ''}
@@ -1262,7 +1454,8 @@ function paginaServico(s) {
         ${e3d ? '' : `<div class="sv-hero__midia" data-mask>${capa(s, { sizes: '(max-width: 767px) 92vw, 40vw' })}</div>`}
       </div>
     </section>
-
+`;
+  const corpo = (cartazNovo ? '\n' + heroCartazServico(s, c) + '\n' : heroPadrao) + `
     <section class="sv-quem f-paper" aria-labelledby="quem-titulo">
       <div class="wrap sv-quem__grade">
         <h2 class="t-lg sv-quem__titulo" id="quem-titulo" data-rise>Para quem é</h2>
@@ -1308,7 +1501,7 @@ ${demonstracao(s)}
       </div>
     </section>
 
-    <section class="sv-faq f-paper" aria-labelledby="faq-titulo">
+    <section class="sv-faq f-paper" id="perguntas" aria-labelledby="faq-titulo">
       <div class="wrap sv-faq__grade">
         <h2 class="t-xl sv-faq__titulo" id="faq-titulo" data-lines>${linhas(['Perguntas', 'rápidas.'])}</h2>
         <div class="faqs">
@@ -1319,9 +1512,11 @@ ${demonstracao(s)}
         </div>
       </div>
     </section>
-${ctaFinal({ titulo: ['Vamos fazer', 'o seu?'], texto: `A mensagem já vai pronta, citando ${s.nome}. Você conta o contexto e recebe a proposta por etapa.`, msg: msgServico(s), origem: 'servico-final' })}
+${CTA_NOVO.has(s.id)
+    ? ctaServico({ titulo: ['Vamos fazer', 'o seu?'], texto: 'A mensagem já vai pronta. Você conta o contexto e recebe a proposta.', msg: msgServico(s), origem: 'servico-final' })
+    : ctaFinal({ titulo: ['Vamos fazer', 'o seu?'], texto: `A mensagem já vai pronta, citando ${s.nome}. Você conta o contexto e recebe a proposta por etapa.`, msg: msgServico(s), origem: 'servico-final' })}
 
-    <nav class="vizinhos f-surface" aria-label="Outros serviços de ${esc(c.nome)}">
+    <nav class="vizinhos ${CTA_NOVO.has(s.id) ? 'vizinhos--aba f-night' : 'f-surface'}" aria-label="Outros serviços de ${esc(c.nome)}">
       <div class="wrap vizinhos__grade">
         <a class="vizinho vizinho--ant" href="${urlServico(ant)}" rel="prev"><small>Anterior</small><span>${esc(ant.nome)}</span></a>
         <a class="vizinho vizinho--cat" href="${urlCategoria(c)}"><small>Todos de</small><span>${esc(c.nome)}</span></a>
@@ -1330,7 +1525,7 @@ ${ctaFinal({ titulo: ['Vamos fazer', 'o seu?'], texto: `A mensagem já vai pront
     </nav>`;
 
   return pagina({
-    headOpts: { title: s.seo.title, description: s.seo.description, canonical: urlServico(s), jsonld, three: e3d },
+    headOpts: { title: s.seo.title, description: s.seo.description, canonical: urlServico(s), jsonld, three: e3d, css: cartazNovo ? ['indice.css'] : [] },
     corpo,
     classe: `pg pg--servico pg--${s.categoria} pg--${s.id}`,
     modulo: e3d ? 'cena-3d.js' : null

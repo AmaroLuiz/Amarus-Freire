@@ -59,7 +59,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
 
   <link rel="stylesheet" href="/css/preloader.css">
-  <link rel="stylesheet" href="/servicos/servicos.css?v=mxkpvv5l">
+  <link rel="stylesheet" href="/servicos/servicos.css?v=mxl53a8j">
+  <link rel="stylesheet" href="/servicos/indice.css?v=mxl53a8j">
 
   <link rel="stylesheet" href="/css/footer.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="/css/footer.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
@@ -391,26 +392,42 @@
 
   <main id="conteudo" tabindex="-1">
 
-    <section class="sv-hero f-night" aria-labelledby="sv-titulo">
-      
-      <div class="wrap sv-hero__grade">
-        
-        <div class="sv-hero__texto">
-          
-          <h1 class="t-mega sv-hero__titulo t-mega--longo" id="sv-titulo" style="view-transition-name: sv-automacao-whatsapp">Automação de WhatsApp</h1>
-          <p class="sv-hero__promessa" data-rise>Seu WhatsApp responde em segundos, às 23h de um domingo.</p>
-          <div class="sv-hero__preco" data-rise>
-            <p class="preco preco--claro"><span class="preco__de">a partir de</span> <span class="preco__valor">R$ 1.900</span></p><p class="preco__apoio">+ R$ 190/mês de servidor e manutenção, opcional</p>
+    <section class="cartaz cartaz--servico cartaz--noite" aria-labelledby="sv-titulo" data-cartaz>
+      <div class="cartaz__trama" aria-hidden="true"></div>
+      <p class="cartaz__canto cartaz__canto--dir" aria-hidden="true">Responde 24 h<br>Menu automático<br>Passa para o atendente<br>Goioerê e região</p>
+      <h1 class="cartaz__titulo" id="sv-titulo">
+        <span class="cartaz__script"><span class="pal"><span class="let" style="--n:0">A</span><span class="let" style="--n:1">u</span><span class="let" style="--n:2">t</span><span class="let" style="--n:3">o</span><span class="let" style="--n:4">m</span><span class="let" style="--n:5">a</span><span class="let" style="--n:6">ç</span><span class="let" style="--n:7">ã</span><span class="let" style="--n:8">o</span></span> <span class="pal"><span class="let" style="--n:9">d</span><span class="let" style="--n:10">e</span></span></span>
+        <span class="cartaz__grande" style="--c:8; view-transition-name: sv-automacao-whatsapp"><span class="pal"><span class="let" style="--n:0">W</span><span class="let" style="--n:1">h</span><span class="let" style="--n:2">a</span><span class="let" style="--n:3">t</span><span class="let" style="--n:4">s</span><span class="let" style="--n:5">A</span><span class="let" style="--n:6">p</span><span class="let" style="--n:7">p</span></span></span>
+      </h1>
+        <div class="fone-palco">
+          <div class="fone">
+            <div class="fone__tela">
+              <p class="fone__status" aria-hidden="true"><span>23:04</span><span class="fone__ilha"></span><span class="fone__icones"><i></i><i></i><i></i></span></p><div class="wa" aria-label="Exemplo de conversa com o assistente automático no WhatsApp">
+                <p class="wa__topo"><b class="wa__voltar" aria-hidden="true">‹</b><i class="wa__foto"></i><span><b>Sua Empresa</b><small>online</small></span><svg class="wa-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="M15.5 10.5 21.5 7v10l-6-3.5"/></svg><svg class="wa-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h3.5l1.8 4.6-2.3 1.5a11 11 0 0 0 6.4 6.4l1.5-2.3 4.6 1.8V19a1.5 1.5 0 0 1-1.6 1.5A17 17 0 0 1 3.5 5.1 1.5 1.5 0 0 1 5 3.5z"/></svg></p>
+                <div class="wa__corpo">
+                  <p class="wa__dia">Hoje</p>
+                  <p class="wa__aviso">Esta empresa usa um assistente automático. Toque para saber mais.</p>
+                  <p class="wa__msg wa__msg--eu">Oi, vocês entregam no sábado?<time>23:04 <i class="wa__lido">✓✓</i></time></p>
+                  <p class="wa__msg wa__msg--ela">Oi! Aqui é o assistente da Sua Empresa. Entregamos sim, sábado das 8h às 12h.<time>23:04</time></p>
+                  <div class="wa__msg wa__msg--ela wa__msg--botoes"><p>Quer agendar agora?<time>23:04</time></p><span>Agendar entrega</span><span>Ver preços</span><span>Falar com atendente</span></div>
+                  <p class="wa__msg wa__msg--eu">Agendar entrega<time>23:05 <i class="wa__lido">✓✓</i></time></p>
+                  <p class="wa__msg wa__msg--ela wa__msg--digitando" aria-label="digitando"><i></i><i></i><i></i></p>
+                </div>
+                <p class="wa__campo"><span><svg class="wa-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg>Mensagem<svg class="wa-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5 12.2 19.3a5 5 0 0 1-7.1-7.1l8-8a3.4 3.4 0 0 1 4.8 4.8l-8 8a1.7 1.7 0 0 1-2.4-2.4l7.3-7.3"/></svg><svg class="wa-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><b><svg class="wa-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></b></p>
+              </div>
+            </div>
           </div>
-          <p class="sv-hero__acoes" data-rise>
-            <a class="btn" href="https://wa.me/5544920011084?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20de%20Automa%C3%A7%C3%A3o%20de%20WhatsApp%20no%20site%20da%20Amarus%20Freire%20e%20quero%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener" data-wa data-origem="servico-abertura">Pedir orçamento</a>
-            <a class="link-seta link-seta--claro" href="#demonstracao">Ver a demonstração</a>
-          </p>
         </div>
-        <div class="sv-hero__midia" data-mask><div class="capa capa--fluxo capa--foto"><picture>
-      <source type="image/avif" srcset="/quem-somos/img/servicos/whatsapp-400.avif 400w, /quem-somos/img/servicos/whatsapp-480.avif 480w" sizes="(max-width: 767px) 92vw, 40vw">
-      <img src="/quem-somos/img/servicos/whatsapp-480.webp" srcset="/quem-somos/img/servicos/whatsapp-400.webp 400w, /quem-somos/img/servicos/whatsapp-480.webp 480w" sizes="(max-width: 767px) 92vw, 40vw" width="480" height="600" loading="lazy" decoding="async" alt="Conversa no WhatsApp com o assistente automático, que responde na hora sobre entregas no sábado">
-    </picture></div></div>
+      <ul class="cartaz__voos" aria-label="Nesta página">
+        <li class="voo voo--1" data-voo="1"><a href="#como-funciona">Como funciona</a></li><li class="voo voo--2" data-voo="2"><a href="#demonstracao">Demonstração</a></li><li class="voo voo--3" data-voo="3"><a href="#investimento">Quanto custa</a></li><li class="voo voo--4" data-voo="1"><a href="#perguntas">Perguntas</a></li>
+      </ul>
+      <div class="cartaz__lado">
+        <p class="cartaz__preco"><small>a partir de</small><b>R$ 1.900</b><small>+ R$ 190/mês de servidor e manutenção, opcional</small></p>
+        <p class="cartaz__promessa">Seu WhatsApp responde em segundos, às 23h de um domingo.</p>
+      </div>
+      <div class="cartaz__acao">
+        <a class="cartaz__btn" href="https://wa.me/5544920011084?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20de%20Automa%C3%A7%C3%A3o%20de%20WhatsApp%20no%20site%20da%20Amarus%20Freire%20e%20quero%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener" data-wa data-origem="servico-abertura">Pedir orçamento no WhatsApp</a>
+        <a class="cartaz__seta" href="#demonstracao">Ver a demonstração ↓</a>
       </div>
     </section>
 
@@ -467,13 +484,56 @@
       </div>
     </section>
 
-    <section class="demo f-night" id="demonstracao" aria-labelledby="demo-titulo">
+    <section class="demo demo--colagem f-night" id="demonstracao" aria-labelledby="demo-titulo">
       <div class="wrap">
-        <h2 class="t-xl" id="demo-titulo" data-lines><span class="line"><span>Veja funcionando.</span></span></h2>
-        <div class="demo__palco" data-mask><div class="capa capa--fluxo capa--foto"><picture>
-      <source type="image/avif" srcset="/quem-somos/img/servicos/whatsapp-400.avif 400w, /quem-somos/img/servicos/whatsapp-480.avif 480w" sizes="(max-width: 767px) 92vw, 70vw">
-      <img src="/quem-somos/img/servicos/whatsapp-480.webp" srcset="/quem-somos/img/servicos/whatsapp-400.webp 400w, /quem-somos/img/servicos/whatsapp-480.webp 480w" sizes="(max-width: 767px) 92vw, 70vw" width="480" height="600" loading="lazy" decoding="async" alt="Conversa no WhatsApp com o assistente automático, que responde na hora sobre entregas no sábado">
-    </picture></div></div>
+        <div class="colagem__topo">
+          <h2 class="t-xl" id="demo-titulo" data-lines><span class="line"><span>Veja</span></span><span class="line"><span>funcionando.</span></span></h2>
+          <p class="colagem__lede" data-rise>O cliente pergunta, o assistente responde, agenda e lembra. Você só entra quando precisa.</p>
+        </div>
+        <div class="colagem" data-colagem data-rise>
+          <figure class="peca peca--a" data-vel="6" style="--k:0">
+            <div class="peca__tela pc-lista" aria-hidden="true">
+              <p class="pc-lista__topo"><b>WhatsApp Business</b><span><i></i><i></i></span></p>
+              <p class="pc-lista__filtros"><span class="is-on">Tudo</span><span>Não lidas</span><span>Novo cliente</span><span>Agendado</span></p>
+              <ul class="pc-lista__itens">
+                <li><i style="--h:18"></i><span><b>Marina Costa</b><small>✓✓ Sábado às 9h, confirmado</small></span><em>23:05<u class="et et--verde">Agendado</u></em></li>
+                <li><i style="--h:210"></i><span><b>Carlos Auto Peças</b><small>Quanto fica a entrega para Moreira?</small></span><em class="is-nova">23:01<u>2</u></em></li>
+                <li><i style="--h:330"></i><span><b>Juliana R.</b><small>Assistente: Aqui está a tabela de preços</small></span><em>22:47<u class="et et--azul">Novo cliente</u></em></li>
+                <li><i style="--h:140"></i><span><b>Fazenda Boa Vista</b><small>Falar com atendente</small></span><em class="is-nova">22:30<u>1</u></em></li>
+                <li><i style="--h:40"></i><span><b>Pedro Henrique</b><small>✓✓ Obrigado! Até amanhã</small></span><em>21:12</em></li>
+              </ul>
+            </div>
+            <figcaption class="peca__legenda"><b>01</b>Lista de conversas<small>cada cliente etiquetado sozinho</small></figcaption>
+          </figure>
+          <figure class="peca peca--b" data-vel="-10" style="--k:1">
+            <div class="peca__tela pc-conversa" aria-hidden="true">
+              <div class="wa" aria-label="Exemplo de conversa com o assistente automático no WhatsApp">
+                <p class="wa__topo"><b class="wa__voltar" aria-hidden="true">‹</b><i class="wa__foto"></i><span><b>Sua Empresa</b><small>online</small></span><svg class="wa-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="M15.5 10.5 21.5 7v10l-6-3.5"/></svg><svg class="wa-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h3.5l1.8 4.6-2.3 1.5a11 11 0 0 0 6.4 6.4l1.5-2.3 4.6 1.8V19a1.5 1.5 0 0 1-1.6 1.5A17 17 0 0 1 3.5 5.1 1.5 1.5 0 0 1 5 3.5z"/></svg></p>
+                <div class="wa__corpo">
+                  <p class="wa__dia">Hoje</p>
+                  <p class="wa__aviso">Esta empresa usa um assistente automático. Toque para saber mais.</p>
+                  <p class="wa__msg wa__msg--eu">Oi, vocês entregam no sábado?<time>23:04 <i class="wa__lido">✓✓</i></time></p>
+                  <p class="wa__msg wa__msg--ela">Oi! Aqui é o assistente da Sua Empresa. Entregamos sim, sábado das 8h às 12h.<time>23:04</time></p>
+                  <div class="wa__msg wa__msg--ela wa__msg--botoes"><p>Quer agendar agora?<time>23:04</time></p><span>Agendar entrega</span><span>Ver preços</span><span>Falar com atendente</span></div>
+                  <p class="wa__msg wa__msg--eu">Agendar entrega<time>23:05 <i class="wa__lido">✓✓</i></time></p>
+                  <p class="wa__msg wa__msg--ela wa__msg--digitando" aria-label="digitando"><i></i><i></i><i></i></p>
+                </div>
+                <p class="wa__campo"><span><svg class="wa-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg>Mensagem<svg class="wa-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5 12.2 19.3a5 5 0 0 1-7.1-7.1l8-8a3.4 3.4 0 0 1 4.8 4.8l-8 8a1.7 1.7 0 0 1-2.4-2.4l7.3-7.3"/></svg><svg class="wa-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><b><svg class="wa-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></b></p>
+              </div>
+            </div>
+            <figcaption class="peca__legenda"><b>02</b>Atendimento automático<small>responde em segundos, 24 h</small></figcaption>
+          </figure>
+          <figure class="peca peca--c" data-vel="-3" style="--k:2">
+            <div class="peca__tela pc-avisos" aria-hidden="true">
+              <p class="pc-avisos__hora"><b>9:00</b><small>segunda-feira, 15 de dezembro</small></p>
+              <div class="pc-avisos__pilha">
+                <p class="pc-avisos__item"><i></i><span><b>Sua Empresa <small>agora</small></b>Lembrete: sua entrega é hoje, entre 9h e 10h. Responda 1 para confirmar.</span></p>
+                <p class="pc-avisos__item pc-avisos__item--atras"><i></i><span><b>Sua Empresa <small>sáb.</small></b>Pedido recebido! Número 2481.</span></p>
+              </div>
+            </div>
+            <figcaption class="peca__legenda"><b>03</b>Lembrete na tela<small>confirma sem ninguém ligar</small></figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -530,7 +590,7 @@
       </div>
     </section>
 
-    <section class="sv-faq f-paper" aria-labelledby="faq-titulo">
+    <section class="sv-faq f-paper" id="perguntas" aria-labelledby="faq-titulo">
       <div class="wrap sv-faq__grade">
         <h2 class="t-xl sv-faq__titulo" id="faq-titulo" data-lines><span class="line"><span>Perguntas</span></span><span class="line"><span>rápidas.</span></span></h2>
         <div class="faqs">
@@ -550,22 +610,20 @@
       </div>
     </section>
 
-    <section class="final f-night" id="orcamento" aria-labelledby="final-titulo">
+    <section class="final final--azul f-blue" id="orcamento" aria-labelledby="final-titulo">
       <div class="wrap">
         <h2 class="t-mega final__titulo" id="final-titulo" data-lines><span class="line"><span>Vamos fazer</span></span><span class="line"><span>o seu?</span></span></h2>
-        <div class="final__baixo">
-          <p class="final__texto" data-rise>A mensagem já vai pronta, citando Automação de WhatsApp. Você conta o contexto e recebe a proposta por etapa.</p>
-          <a class="btn btn--grande" href="https://wa.me/5544920011084?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20de%20Automa%C3%A7%C3%A3o%20de%20WhatsApp%20no%20site%20da%20Amarus%20Freire%20e%20quero%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener" data-wa data-origem="servico-final" data-rise>Pedir orçamento no WhatsApp</a>
-          <dl class="ficha ficha--final" data-rise>
-            <div><dt>WhatsApp</dt><dd>(44) 92001-1084</dd></div>
-            <div><dt>Resposta</dt><dd>em poucas horas, em horário comercial</dd></div>
-            <div><dt>Onde</dt><dd>Goioerê, PR, e região</dd></div>
-          </dl>
+        <p class="final__texto" data-rise>A mensagem já vai pronta. Você conta o contexto e recebe a proposta.</p>
+        <div class="forja" data-forja data-rise>
+          <a class="final__btn" href="https://wa.me/5544920011084?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20de%20Automa%C3%A7%C3%A3o%20de%20WhatsApp%20no%20site%20da%20Amarus%20Freire%20e%20quero%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener" data-wa data-origem="servico-final">Pedir orçamento <span class="final__seta" aria-hidden="true">→</span></a>
+          <span class="forja__clarao" aria-hidden="true"></span>
+          <span class="forja__martelo" aria-hidden="true"></span>
         </div>
+        <p class="final__nota" data-rise>Resposta em poucas horas, em horário comercial</p>
       </div>
     </section>
 
-    <nav class="vizinhos f-surface" aria-label="Outros serviços de Automação">
+    <nav class="vizinhos vizinhos--aba f-night" aria-label="Outros serviços de Automação">
       <div class="wrap vizinhos__grade">
         <a class="vizinho vizinho--ant" href="/servicos/automacao/integracao-apis/" rel="prev"><small>Anterior</small><span>Integração com APIs</span></a>
         <a class="vizinho vizinho--cat" href="/servicos/automacao/"><small>Todos de</small><span>Automação</span></a>
@@ -633,7 +691,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-  <script src="/servicos/servicos.js?v=mxkpvv5l" defer></script>
+  <script src="/servicos/servicos.js?v=mxl53a8j" defer></script>
   <script src="/js/cursor-notebook.js" defer></script>
 </body>
 

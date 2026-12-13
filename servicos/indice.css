@@ -852,7 +852,7 @@ html:not(.js) .fone-legenda { display: none; }
 }
 /* a palavra grande se ajusta ao número de letras (AVANÇAR. tem 8) */
 .cartaz__grande { font-size: min(calc(200vw / var(--c, 8)), 44vh); }
-@media (max-width: 767px) { .cartaz__grande { font-size: calc(216vw / var(--c, 8)); } }
+@media (max-width: 767px) { .cartaz__grande { font-size: calc(206vw / var(--c, 8)); } }
 /* subida no scroll por variável, separada do translate da entrada */
 .cartaz .fone-palco { transform: translate3d(0, var(--py, 0px), 0); }
 .motion .cartaz .fone-palco { transition-property: opacity, translate; }
@@ -960,3 +960,267 @@ html:not(.js) .fone-legenda { display: none; }
   line-height: 1.1;
   letter-spacing: -0.02em;
 }
+
+/* ---------- acabamento do aparelho: aro de metal, botões, vidro ---------- */
+.cartaz .fone {
+  background: linear-gradient(150deg, #4A5568 0%, #1A2130 18%, #0A0E16 50%, #1C2433 82%, #3B4558 100%); /* taste-skill-ignore: o aro de metal escovado */
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.22),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35),
+    inset 0 0 0 4px #05080D,
+    0 2px 4px rgba(3, 6, 11, 0.5),
+    0 24px 40px -18px rgba(3, 6, 11, 0.7),
+    0 60px 110px -40px rgba(3, 6, 11, 0.8); /* taste-skill-ignore: o aparelho flutua sobre o pôster */
+}
+/* botões laterais: ação e volume à esquerda, liga/desliga à direita */
+.cartaz .fone::before, .cartaz .fone::after { content: ''; position: absolute; width: 3px; border-radius: 2px; background: linear-gradient(90deg, #5A6578, #222A38); } /* taste-skill-ignore: volume do botão */
+.cartaz .fone::before { left: -3px; top: 17%; height: 25%; background: linear-gradient(#4A5568 0 14%, transparent 14% 26%, #4A5568 26% 58%, transparent 58% 68%, #4A5568 68% 100%); } /* taste-skill-ignore: três botões numa peça */
+.cartaz .fone::after { right: -3px; top: 27%; height: 14%; }
+.cartaz .fone__tela { box-shadow: 0 0 0 1px #000; }
+/* reflexo do vidro, que corre com a inclinação do mouse */
+.cartaz .fone__tela::after {
+  content: ''; position: absolute; inset: 0; z-index: 5; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(112deg, rgba(255, 255, 255, 0) 34%, rgba(255, 255, 255, 0.09) 44%, rgba(255, 255, 255, 0.02) 52%, rgba(255, 255, 255, 0) 60%); /* taste-skill-ignore: reflexo do vidro */
+  background-size: 220% 100%;
+  background-position: calc(50% + var(--gx, 0) * 60%) 0;
+  transition: background-position 900ms var(--ease-out);
+}
+
+/* =================================================================
+   CARTAZ NA PÁGINA DE SERVIÇO (por enquanto, tráfego pago)
+   Mesma regra 60 / 30 / 10 do cartaz das categorias: azul no fundo,
+   gelo na tipografia, noite no celular, nas etiquetas e na ação.
+   A categoria vem em letra desenhada; o serviço é a palavra grande.
+   ================================================================= */
+.cartaz--servico .cartaz__grande { font-size: min(calc(205vw / var(--c, 8)), 40vh); }
+
+/* preço e promessa: do lado oposto da ação, fechando a base do cartaz */
+.cartaz__lado {
+  position: absolute; right: var(--m); bottom: clamp(20px, 4vh, 48px); z-index: 4;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 14px;
+  max-width: 28ch; text-align: right; color: var(--c30);
+}
+.cartaz__preco { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-family: var(--mono); }
+.cartaz__preco small { font-size: 12px; line-height: 1.4; opacity: 0.85; }
+.cartaz__preco small:first-child { text-transform: uppercase; letter-spacing: 0.06em; }
+.cartaz__preco b { font-weight: 500; font-size: clamp(30px, 2.6vw, 44px); line-height: 1.1; letter-spacing: -0.03em; color: #fff; font-variant-numeric: tabular-nums; }
+.cartaz__preco b span { font-size: 0.42em; letter-spacing: 0; color: var(--c30); margin-left: 4px; }
+.cartaz__promessa { font-size: clamp(17px, 1.35vw, 22px); line-height: 1.35; font-weight: 500; }
+.motion .cartaz .cartaz__lado { transition: opacity 700ms ease; }
+.motion .cartaz:not(.is-pronto) .cartaz__lado { opacity: 0; }
+.motion .cartaz.is-pronto .cartaz__lado { transition-delay: 2500ms; }
+
+/* a tela do celular: um anúncio patrocinado no feed */
+/* a tela do celular: o feed do Instagram em modo escuro, com um anúncio */
+.cartaz--servico .fone__tela { container-type: inline-size; background: #000; }
+.cartaz--servico .fone__status { color: #fff; }
+.ig { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: hidden; background: #000; color: #F5F5F5; font-family: -apple-system, 'SF Pro Text', var(--text); font-size: 4.2cqi; line-height: 1.3; }
+.ig-i { width: 7.6cqi; height: 7.6cqi; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.ig-i--curtido { fill: #FF3040; stroke: #FF3040; }
+.ig-i--ativo { fill: currentColor; }
+.ig__topo { display: flex; justify-content: space-between; align-items: center; padding: 1cqi 4.5cqi 2cqi; }
+.ig__marca { font-family: var(--script); font-size: 9.5cqi; line-height: 1; letter-spacing: 0.01em; }
+.ig__acoes { display: flex; gap: 5cqi; }
+.ig__stories { display: flex; gap: 3.2cqi; padding: 1cqi 3.5cqi 3cqi; overflow: hidden; border-bottom: 1px solid #262626; }
+.ig__story { display: flex; flex-direction: column; align-items: center; gap: 1.2cqi; flex: none; width: 15.5cqi; }
+.ig__story i {
+  position: relative; width: 15.5cqi; height: 15.5cqi; border-radius: 50%; padding: 0.8cqi;
+  background: conic-gradient(from 200deg, #FEDA75, #FA7E1E, #D62976, #962FBF, #4F5BD5, #FEDA75); /* taste-skill-ignore: anel de story do Instagram */
+}
+.ig__story i::after {
+  content: ''; position: absolute; inset: 0.8cqi; border-radius: 50%; border: 0.8cqi solid #000;
+  background: linear-gradient(140deg, hsl(var(--h, 220) 60% 62%), hsl(var(--h, 220) 55% 34%)); /* taste-skill-ignore: foto de perfil desenhada */
+}
+.ig__story--eu i { background: #363636; }
+.ig__story--eu i::after { background: linear-gradient(140deg, #6E9CF5, #155EE7); }
+.ig__story span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 2.9cqi; color: #E0E0E0; }
+.ig__post { display: flex; flex-direction: column; }
+.ig__autor { display: flex; align-items: center; gap: 2.6cqi; padding: 2.6cqi 3.5cqi; }
+.ig__autor i { width: 8.4cqi; height: 8.4cqi; border-radius: 50%; background: url(/favicon.svg) center / 62% no-repeat, #fff; }
+.ig__autor span { display: flex; flex-direction: column; flex: 1; line-height: 1.2; }
+.ig__autor b { font-size: 3.7cqi; font-weight: 600; }
+.ig__autor small { font-size: 3.2cqi; color: #E0E0E0; }
+.ig__autor em { font-style: normal; font-size: 3cqi; letter-spacing: -0.1em; }
+.ig__arte { aspect-ratio: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 6cqi 5.5cqi; background: var(--c60); color: #fff; }
+.ig__arte small { align-self: flex-start; padding: 1.6cqi 3cqi; border-radius: 999px; background: var(--c10); font-size: 3.4cqi; font-weight: 600; }
+.ig__arte p { font-family: var(--display); font-weight: 700; font-size: 10.5cqi; line-height: 0.95; letter-spacing: -0.035em; }
+.ig__cta { display: flex; justify-content: space-between; align-items: center; padding: 2.8cqi 3.5cqi; background: #0095F6; color: #fff; font-size: 3.7cqi; font-weight: 600; }
+.ig__cta b { font-size: 6cqi; line-height: 0.6; font-weight: 400; }
+.ig__barra { display: flex; align-items: center; gap: 3.8cqi; padding: 2.8cqi 3.5cqi 1.4cqi; }
+.ig__pontos { display: flex; gap: 1cqi; margin-inline: auto; translate: -6cqi 0; }
+.ig__pontos i { width: 1.4cqi; height: 1.4cqi; border-radius: 50%; background: #555; }
+.ig__pontos i:first-child { background: #0095F6; }
+.ig-i--salvar { margin-left: 0; }
+.ig__curtidas, .ig__legenda, .ig__coment { padding: 0 3.5cqi; }
+.ig__curtidas { font-size: 3.6cqi; }
+.ig__legenda { margin-top: 0.8cqi; font-size: 3.6cqi; color: #F5F5F5; }
+.ig__legenda b { font-weight: 600; margin-right: 1cqi; }
+.ig__coment { margin-top: 0.8cqi; font-size: 3.5cqi; color: #A8A8A8; }
+.ig__abas { display: flex; justify-content: space-around; align-items: center; margin-top: auto; padding: 3cqi 2cqi 6cqi; border-top: 1px solid #262626; background: #000; }
+.ig__perfil { width: 7cqi; height: 7cqi; border-radius: 50%; background: linear-gradient(140deg, #6E9CF5, #155EE7); }
+.fone__capa { flex: 1; container-type: inline-size; }
+
+@media (max-width: 767px) {
+  .cartaz__lado { position: static; align-self: stretch; align-items: flex-start; text-align: left; max-width: none; margin: 24px var(--m) 0; }
+  .cartaz__preco { align-items: flex-start; }
+}
+
+/* =================================================================
+   CELULAR DA VITRINE COMO STORIES PATROCINADO (índice e categorias)
+   A capa ocupa a tela; topo com barrinhas e perfil; base com o botão
+   de ação do anúncio e a caixa de mensagem, como no app.
+   ================================================================= */
+.cartaz .fone__tela { background: #000; container-type: inline-size; }
+.cartaz .fone__status { position: relative; z-index: 3; color: #fff; }
+.cartaz .placa--story { position: relative; flex: 1; min-height: 0; align-self: stretch; width: 100%; overflow: hidden; border-radius: 0 0 30px 30px; background: #000; color: #fff; font-family: -apple-system, 'SF Pro Text', var(--text); }
+
+/* a pilha de stories */
+.cartaz .placa--story .placa__lista { position: absolute; inset: 0; min-height: 0; border-radius: 4cqi; overflow: hidden; }
+.cartaz .placa--story .placa__item a {
+  position: relative; display: block; height: 100%; padding: 0; color: #fff;
+  background: radial-gradient(120% 70% at 50% 30%, #3B7BF5 0%, #155EE7 45%, #0A2F8F 100%); /* taste-skill-ignore: fundo de cor do story */
+}
+.cartaz .placa--story .placa__capa {
+  position: absolute; left: 15cqi; right: 15cqi; top: 21cqi; margin: 0;
+  border-radius: 3cqi; overflow: hidden; rotate: -2deg;
+  box-shadow: 0 1.4cqi 6cqi rgba(3, 6, 11, 0.45); /* taste-skill-ignore: a foto colada no story */
+}
+.cartaz .placa--story .placa__capa .capa { aspect-ratio: 4 / 5; }
+.placa__texto { position: absolute; left: 7cqi; right: 7cqi; top: 113cqi; display: flex; flex-direction: column; align-items: flex-start; gap: 1.6cqi; }
+.cartaz .placa--story .placa__cat { padding: 1.4cqi 3cqi; border-radius: 999px; background: #fff; color: #000; font-family: var(--text); font-size: 3.6cqi; font-weight: 600; }
+.cartaz .placa--story .placa__nome { font-family: var(--display); font-weight: 700; font-size: 8.6cqi; line-height: 0.98; letter-spacing: -0.03em; color: #fff; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35); }
+.cartaz .placa--story .placa__valor { margin: 0; font-family: var(--display); font-size: 7.4cqi; font-weight: 600; letter-spacing: -0.03em; color: #fff; }
+.cartaz .placa--story .placa__valor small { display: inline; margin: 0 1cqi 0 0; font-family: var(--text); font-size: 3.4cqi; font-weight: 500; letter-spacing: 0; color: rgba(255, 255, 255, 0.8); }
+.cartaz .placa--story .placa__valor small:last-child { margin: 0 0 0 0.6cqi; }
+
+/* um story entra pela direita e o anterior sai pela esquerda */
+.js .cartaz .placa--story .placa__item { transform: translateX(100%); }
+.js .cartaz .placa--story .placa__item.is-on { transform: none; }
+.js .cartaz .placa--story .placa__item.is-saindo { transform: translateX(-100%); }
+
+/* topo: barrinhas e perfil, por cima da imagem */
+.placa__cabeca { position: absolute; left: 0; right: 0; top: 0; z-index: 2; padding: 2cqi 3cqi 0; pointer-events: none; }
+.cartaz .placa--story .placa__barras { gap: 1cqi; padding: 0; }
+.cartaz .placa--story .placa__barras i { height: 0.8cqi; background: rgba(255, 255, 255, 0.35); }
+.cartaz .placa--story .placa__barras i::after { background: #fff; }
+.cartaz .placa--story .placa__topo { display: flex; justify-content: space-between; align-items: center; padding: 3cqi 1cqi 0; font-size: 3.8cqi; color: #fff; }
+.cartaz .placa--story .placa__app { gap: 2.4cqi; }
+.cartaz .placa--story .placa__app img { width: 8.6cqi; height: 8.6cqi; padding: 1.6cqi; border-radius: 50%; background: #fff; }
+.cartaz .placa--story .placa__app b { font-weight: 600; }
+.cartaz .placa--story .placa__app small { font-weight: 400; font-size: 3.4cqi; color: rgba(255, 255, 255, 0.85); }
+.placa__menu { display: inline-flex; align-items: center; gap: 4cqi; font-size: 3cqi; letter-spacing: -0.1em; }
+.placa__menu .ig-i { width: 6cqi; height: 6cqi; stroke-width: 2.2; }
+
+/* base: botão do anúncio e caixa de mensagem */
+.cartaz .placa--story .placa__ctrl { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 3.4cqi; padding: 0 4cqi 5cqi; border: 0; }
+.cartaz .placa--story .placa__toque { position: absolute; top: auto; bottom: 34cqi; height: 110cqi; width: 40%; }
+.cartaz .placa--story .placa__toque--ant { left: 0; }
+.cartaz .placa--story .placa__toque--prox { right: 0; left: auto; }
+.cartaz .placa--story .placa__ctrl .placa__pedir {
+  position: relative; z-index: 3; display: inline-flex; flex-direction: column; align-items: center; gap: 0.6cqi;
+  min-height: 0; margin: 0; padding: 2.4cqi 5cqi 2.6cqi; border-radius: 999px;
+  background: #fff; color: #000; font-size: 4cqi; font-weight: 600; white-space: nowrap;
+  transition: background-color var(--t-hover) ease, transform var(--t-press) var(--ease-out);
+}
+.cartaz .placa--story .placa__ctrl .placa__pedir span { font-size: 4.6cqi; line-height: 0.5; }
+.cartaz .placa--story .placa__ctrl .placa__pedir:hover { background: #E8EEFF; color: #000; }
+.cartaz .placa--story .placa__ctrl .placa__pedir:active { transform: scale(0.97); }
+.placa__rodape { display: flex; align-items: center; gap: 4cqi; align-self: stretch; }
+.placa__rodape span { flex: 1; padding: 2.6cqi 4.4cqi; border: 1px solid rgba(255, 255, 255, 0.55); border-radius: 999px; font-size: 3.6cqi; color: rgba(255, 255, 255, 0.9); }
+.placa__rodape .ig-i { width: 7cqi; height: 7cqi; }
+@media (max-width: 767px) {
+  .cartaz .placa--story .placa__ctrl .placa__pedir { font-size: 4cqi; padding: 2.4cqi 5cqi 2.6cqi; }
+}
+
+/* =================================================================
+   CARTAZ NOTURNO (serviços de automação: o lado preto da logo)
+   60 noite: o fundo inteiro, chapado, só com a trama.
+   30 azul da marca: a palavra grande e as etiquetas (e os tons gelo
+      derivados dele para texto de apoio: nada de cinza neutro).
+   10 branco: só a letra desenhada e o botão de orçamento. O branco
+      aparece também quando algo responde ao mouse ou ao teclado.
+   ================================================================= */
+.cartaz--noite {
+  --c60: #03060B;
+  --c30: #155EE7;
+  --c10: #F5F7FA;
+  --gelo: #D9E6FF;       /* texto de apoio forte, família do azul (15:1) */
+  --gelo-2: #8EA6D6;     /* texto miúdo, família do azul (7,6:1) */
+  background: var(--c60);
+}
+.cartaz--noite .cartaz__script { color: var(--c10); text-shadow: none; }
+.cartaz--noite .cartaz__grande { color: var(--c30); }
+
+/* etiquetas: azul cheio, bolinha da cor do fundo; no mouse invertem para branco */
+.cartaz--noite .voo a { background: var(--c30); color: #fff; box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.9); }
+.cartaz--noite .voo a::before { background: var(--c60); box-shadow: 0 0 0 2px var(--gelo); }
+.cartaz--noite .voo a:hover { background: var(--c10); color: var(--c60); }
+.cartaz--noite .voo a:hover::before { background: var(--c30); box-shadow: 0 0 0 2px var(--c30); }
+.cartaz--noite .voo a:focus-visible { outline: 2px solid var(--c10); outline-offset: 4px; }
+
+/* a ação: o único bloco branco da tela */
+.cartaz--noite .cartaz__btn { background: var(--c10); color: var(--c60); }
+.cartaz--noite .cartaz__btn:hover { background: var(--c30); color: #fff; }
+.cartaz--noite .cartaz__btn:focus-visible { outline: 2px solid var(--c10); outline-offset: 4px; }
+.cartaz--noite .cartaz__seta { color: var(--gelo); text-decoration-color: var(--c30); }
+.cartaz--noite .cartaz__seta:hover { color: var(--c10); text-decoration-color: var(--c10); }
+.cartaz--noite .cartaz__seta:focus-visible { outline: 2px solid var(--c10); outline-offset: 4px; }
+
+/* apoio em gelo, nunca em cinza */
+.cartaz--noite .cartaz__canto { color: var(--gelo-2); }
+.cartaz--noite .cartaz__lado { color: var(--gelo-2); }
+.cartaz--noite .cartaz__preco b { color: var(--gelo); }
+.cartaz--noite .cartaz__preco b span { color: var(--gelo-2); }
+.cartaz--noite .cartaz__promessa { color: var(--gelo); }
+
+/* o celular escuro precisa se soltar do fundo escuro: aro claro e
+   uma sombra azul com deslocamento, como luz vinda da palavra */
+.cartaz--noite .fone {
+  box-shadow:
+    inset 0 0 0 1.5px rgba(142, 166, 214, 0.55),
+    inset 0 1px 1px rgba(255, 255, 255, 0.4),
+    inset 0 0 0 4px #05080D,
+    0 -18px 60px -24px rgba(21, 94, 231, 0.7),
+    0 50px 90px -30px rgba(0, 0, 0, 0.95); /* taste-skill-ignore: o aro do aparelho pega o azul da palavra */
+}
+
+/* o branco dos 10% mora no produto: WhatsApp em modo claro, a tela
+   vira o ponto mais luminoso do cartaz (junto com o botão) */
+.cartaz--noite .fone__tela { background: #F6F6F6; }
+.cartaz--noite .fone__status { color: #111B21; }
+.cartaz--noite .fone__icones i { background: #111B21; }
+.cartaz--noite .wa {
+  --wa-fundo: #EFEAE2; --wa-barra: #F6F6F6; --wa-eu: #D9FDD3; --wa-ela: #FFFFFF;
+  --wa-texto: #111B21; --wa-fraco: #667781; --wa-verde: #25D366; --wa-azul: #027EB5;
+}
+.cartaz--noite .wa__topo { border-bottom: 1px solid #E2E2E2; }
+.cartaz--noite .wa__foto { background: url(/favicon.svg) center / 60% no-repeat, #03060B; }
+.cartaz--noite .wa__corpo { background-image: radial-gradient(rgba(17, 27, 33, 0.06) 1.2px, transparent 1.6px); } /* taste-skill-ignore: papel de parede do WhatsApp */
+.cartaz--noite .wa__dia { background: #FFFFFF; color: #54656F; box-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.13); }
+.cartaz--noite .wa__aviso { background: #FFEECD; color: #54656F; }
+.cartaz--noite .wa__msg { box-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.13); }
+.cartaz--noite .wa__msg--botoes { box-shadow: none; }
+.cartaz--noite .wa__msg--botoes p,
+.cartaz--noite .wa__msg--botoes span { box-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.13); }
+.cartaz--noite .wa__msg time { color: #667781; }
+.cartaz--noite .wa__lido { color: #53BDEB; }
+.cartaz--noite .wa__campo { background: #F6F6F6; }
+.cartaz--noite .wa__campo span { background: #FFFFFF; border: 1px solid #E2E2E2; }
+.cartaz--noite .wa__campo b { color: #fff; }
+
+/* a trama de meio-tom do cartaz azul: no preto o "overlay" apaga os
+   pontos, então aqui eles vão em mistura normal, no gelo do azul */
+.cartaz--noite .cartaz__trama {
+  mix-blend-mode: normal;
+  background-image: radial-gradient(rgba(142, 166, 214, 0.16) 0.8px, transparent 1.2px);
+  background-size: 5px 5px;
+}
+
+/* etiquetas brancas; no mouse viram azul */
+.cartaz--noite .voo a { background: var(--c10); color: var(--c60); }
+.cartaz--noite .voo a::before { background: var(--c30); box-shadow: 0 0 0 3px rgba(21, 94, 231, 0.3); }
+.cartaz--noite .voo a:hover { background: var(--c30); color: #fff; }
+.cartaz--noite .voo a:hover::before { background: var(--c10); box-shadow: 0 0 0 3px rgba(245, 247, 250, 0.3); }
+
+/* borda branca em todas as etiquetas do cartaz (destaca do azul atrás) */
+.voo a { border: 2px solid #fff; }
