@@ -573,6 +573,12 @@ mark { color: inherit; background: none; }
     .nav__links a { padding: 0 8px; }
 }
 
+/* com três atalhos (Serviços, Projetos, Quem somos), o celular estreito
+   mostra só os dois primeiros; "Quem somos" continua no menu */
+@media (max-width: 460px) {
+    .nav__links a:nth-child(3) { display: none; }
+}
+
 @media (max-width: 350px) {
     .nav__logo-stage { width: 64px; }
     .nav__links a { padding: 0 6px; font-size: 13px; }
