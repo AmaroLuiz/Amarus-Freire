@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#03060B">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Opções de CTA final | Amarus Freire</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preload" as="font" type="font/woff2" href="/quem-somos/fontes/space-grotesk-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/quem-somos/fontes/inter-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/servicos/servicos.css">
+  <style>
+    /* ---------- barra de escolha (só desta página de testes) ---------- */
+    .escolha {
+      position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%);
+      z-index: 50; display: flex; gap: 4px; padding: 6px;
+      background: rgba(13, 20, 32, 0.86); backdrop-filter: blur(12px);
+      border: 1px solid rgba(245, 247, 250, 0.12);
+      font-family: var(--mono); font-size: 13px;
+    }
+    .escolha a { padding: 10px 14px; color: var(--grey); transition: color var(--t-hover), background-color var(--t-hover); }
+    .escolha a:hover, .escolha a.ativo { color: var(--paper); background: var(--blue); }
+
+    .rotulo {
+      display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+      padding: 14px var(--m); background: var(--todo); color: var(--night);
+      font-family: var(--mono); font-size: 13px; line-height: 1.5;
+    }
+    .rotulo b { font-weight: 500; }
+    .intro { padding: 120px var(--m) 80px; }
+    .intro h1 { max-width: 16ch; }
+    .intro p { margin-top: 28px; max-width: 58ch; font-size: var(--fs-md); line-height: 1.4; color: var(--grey); }
+
+    /* seta usada em vários botões */
+    .seta { display: inline-block; transition: transform var(--t-ui) var(--ease-out); }
+    a:hover .seta { transform: translateX(6px); }
+    .nota { font-family: var(--mono); font-size: 13px; line-height: 1.5; color: var(--soft); }
+    .ponto { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #3DDC84; margin-right: 10px; vertical-align: 1px; }
+
+    .tit { font-family: var(--display); font-weight: 700; color: var(--ink); font-size: clamp(64px, 13vw, 250px); line-height: 0.86; letter-spacing: -0.06em; }
+
+    /* ================= A · Silêncio ================= */
+    .cA { padding-block: clamp(140px, 16vw, 280px) clamp(120px, 13vw, 220px); }
+    .cA__baixo { margin-top: clamp(56px, 7vw, 120px); display: flex; align-items: center; gap: clamp(24px, 3vw, 48px); flex-wrap: wrap; }
+    .cA .btn--grande { padding-inline: 44px; gap: 16px; }
+
+    /* ================= B · O título é o botão ================= */
+    .cB { padding-block: clamp(140px, 16vw, 280px) clamp(120px, 13vw, 220px); }
+    .cB__link { display: block; color: var(--ink); }
+    .cB__link .tit { transition: color 400ms var(--ease-out); }
+    .cB__l2 { display: flex; align-items: center; gap: 0.12em; }
+    .cB__bola {
+      flex: none; display: grid; place-items: center;
+      width: 0.78em; height: 0.78em; border-radius: 50%;
+      background: var(--blue); color: #fff; font-size: inherit;
+      transform: scale(0.86) rotate(-45deg);
+      transition: transform 600ms var(--ease-out), background-color 300ms;
+    }
+    .cB__bola svg { width: 38%; height: 38%; }
+    .cB__link:hover .cB__bola { transform: scale(1) rotate(0deg); }
+    .cB__link:hover .tit { color: var(--sky); }
+    .cB__rodape { margin-top: clamp(40px, 5vw, 80px); display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 20px; }
+
+    /* ================= C · Campo azul ================= */
+    .cC { padding-block: clamp(130px, 15vw, 260px) clamp(110px, 12vw, 200px); text-align: center; }
+    .cC .tit { color: var(--paper); }
+    .cC__texto { margin: clamp(36px, 4vw, 64px) auto 0; max-width: 30ch; font-size: var(--fs-md); line-height: 1.38; font-weight: 500; color: #DCE6FB; }
+    .cC__btn {
+      margin-top: clamp(40px, 4.5vw, 72px);
+      display: inline-flex; align-items: center; gap: 16px;
+      min-height: 80px; padding: 0 44px; border-radius: 999px;
+      background: var(--night); color: var(--paper);
+      font-weight: 600; font-size: 20px;
+      transition: background-color var(--t-hover), color var(--t-hover), transform var(--t-press) var(--ease-out);
+    }
+    .cC__btn:hover { background: var(--paper); color: var(--night); }
+    .cC__btn:active { transform: scale(0.97); }
+    .cC .nota { margin-top: 20px; color: #DCE6FB; }
+
+    /* ================= D · Título + botão redondo ================= */
+    .cD { padding-block: clamp(140px, 16vw, 280px) clamp(120px, 13vw, 220px); }
+    .cD__grade { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: clamp(32px, 4vw, 80px); }
+    .cD__bola {
+      position: relative; display: grid; place-items: center; text-align: center;
+      width: clamp(180px, 17vw, 300px); aspect-ratio: 1; border-radius: 50%;
+      background: var(--blue); color: #fff;
+      font-weight: 600; font-size: clamp(17px, 1.3vw, 21px); line-height: 1.25;
+      transition: background-color var(--t-hover), color var(--t-hover);
+      will-change: transform;
+    }
+    .cD__bola span { display: block; transition: transform 300ms var(--ease-out); }
+    .cD__bola:hover { background: var(--paper); color: var(--night); }
+    .cD__info { margin-top: clamp(48px, 6vw, 100px); display: flex; gap: clamp(24px, 4vw, 72px); flex-wrap: wrap; }
+
+    /* ================= E · Faixa corrida ================= */
+    .cE { padding-block: clamp(120px, 14vw, 240px); overflow: hidden; position: relative; }
+    .cE__faixa { display: flex; width: max-content; animation: corre 38s linear infinite; }
+    .cE__faixa .tit { white-space: nowrap; padding-right: 0.35em; }
+    .cE__faixa .tit i { font-style: normal; color: var(--blue); }
+    @keyframes corre { to { transform: translateX(-50%); } }
+    .cE:hover .cE__faixa { animation-play-state: paused; }
+    .cE__centro { margin-top: clamp(48px, 6vw, 100px); display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
+    .cE .btn--grande { gap: 16px; }
+
+    @media (max-width: 760px) {
+      .cD__grade { grid-template-columns: 1fr; }
+      .cD__bola { width: 160px; }
+      .escolha { left: 12px; right: 12px; transform: none; justify-content: space-between; }
+      .escolha a { padding: 10px 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cE__faixa { animation: none; }
+    }
+  </style>
+</head>
+
+<body class="f-night">
+
+  <header class="intro f-night">
+    <h1 class="t-xl">CTA final das páginas de serviço</h1>
+    <p>Cinco caminhos para a mesma seção, todos com o título grande e os links de anterior e próximo que você aprovou. Cada um tira a ficha de três dados e deixa uma ação só. Use a barra embaixo para pular entre eles.</p>
+  </header>
+
+  <!-- ===================== A ===================== -->
+  <div class="rotulo" id="a"><b>A · Silêncio</b><span>Título, uma linha e um botão. Uma prova curta ao lado do botão, nada mais.</span></div>
+  <section class="cA f-night">
+    <div class="wrap">
+      <h2 class="tit">Vamos fazer<br>o seu?</h2>
+      <div class="cA__baixo">
+        <a class="btn btn--grande" href="#" data-wa>Chamar no WhatsApp <span class="seta" aria-hidden="true">→</span></a>
+        <p class="nota"><span class="ponto" aria-hidden="true"></span>Resposta em poucas horas</p>
+      </div>
+    </div>
+  </section>
+  <nav class="vizinhos f-surface" aria-label="Outros serviços de Marketing">
+    <div class="wrap vizinhos__grade">
+      <a class="vizinho vizinho--ant" href="#"><small>Anterior</small><span>Estratégia digital</span></a>
+      <a class="vizinho vizinho--cat" href="#"><small>Todos de</small><span>Marketing</span></a>
+      <a class="vizinho vizinho--prox" href="#"><small>Próximo</small><span>Google Business Profile</span></a>
+    </div>
+  </nav>
+
+  <!-- ===================== B ===================== -->
+  <div class="rotulo" id="b"><b>B · O título é o botão</b><span>A frase inteira é clicável. No hover ela acende e a bola gira para a seta.</span></div>
+  <section class="cB f-night">
+    <div class="wrap">
+      <a class="cB__link" href="#" data-wa aria-label="Vamos fazer o seu? Chamar no WhatsApp">
+        <span class="tit" style="display:block">Vamos fazer</span>
+        <span class="tit cB__l2">o seu?
+          <span class="cB__bola" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></span>
+        </span>
+      </a>
+      <div class="cB__rodape">
+        <p class="nota">Toque na frase e a mensagem abre pronta no WhatsApp</p>
+        <p class="nota"><span class="ponto" aria-hidden="true"></span>Resposta em poucas horas</p>
+      </div>
+    </div>
+  </section>
+  <nav class="vizinhos f-surface" aria-label="Outros serviços de Marketing">
+    <div class="wrap vizinhos__grade">
+      <a class="vizinho vizinho--ant" href="#"><small>Anterior</small><span>Estratégia digital</span></a>
+      <a class="vizinho vizinho--cat" href="#"><small>Todos de</small><span>Marketing</span></a>
+      <a class="vizinho vizinho--prox" href="#"><small>Próximo</small><span>Google Business Profile</span></a>
+    </div>
+  </nav>
+
+  <!-- ===================== C ===================== -->
+  <div class="rotulo" id="c"><b>C · Campo azul</b><span>A seção vira azul: a mudança de cor avisa que é o fim e o pedido. Centralizado, botão pílula escuro.</span></div>
+  <section class="cC f-blue">
+    <div class="wrap">
+      <h2 class="tit">Vamos fazer<br>o seu?</h2>
+      <p class="cC__texto">A mensagem já vai pronta. Você conta o contexto e recebe a proposta.</p>
+      <a class="cC__btn" href="#" data-wa>Pedir orçamento <span class="seta" aria-hidden="true">→</span></a>
+      <p class="nota">Resposta em poucas horas, em horário comercial</p>
+    </div>
+  </section>
+  <nav class="vizinhos f-night" aria-label="Outros serviços de Marketing">
+    <div class="wrap vizinhos__grade">
+      <a class="vizinho vizinho--ant" href="#"><small>Anterior</small><span>Estratégia digital</span></a>
+      <a class="vizinho vizinho--cat" href="#"><small>Todos de</small><span>Marketing</span></a>
+      <a class="vizinho vizinho--prox" href="#"><small>Próximo</small><span>Google Business Profile</span></a>
+    </div>
+  </nav>
+
+  <!-- ===================== D ===================== -->
+  <div class="rotulo" id="d"><b>D · Botão redondo magnético</b><span>Um círculo azul na base do título, que puxa o cursor quando ele chega perto.</span></div>
+  <section class="cD f-night">
+    <div class="wrap">
+      <div class="cD__grade">
+        <h2 class="tit">Vamos fazer<br>o seu?</h2>
+        <a class="cD__bola" href="#" data-wa data-ima><span>Chamar no<br>WhatsApp →</span></a>
+      </div>
+      <div class="cD__info">
+        <p class="nota"><span class="ponto" aria-hidden="true"></span>Resposta em poucas horas</p>
+        <p class="nota">Goioerê, PR, e região</p>
+      </div>
+    </div>
+  </section>
+  <nav class="vizinhos f-surface" aria-label="Outros serviços de Marketing">
+    <div class="wrap vizinhos__grade">
+      <a class="vizinho vizinho--ant" href="#"><small>Anterior</small><span>Estratégia digital</span></a>
+      <a class="vizinho vizinho--cat" href="#"><small>Todos de</small><span>Marketing</span></a>
+      <a class="vizinho vizinho--prox" href="#"><small>Próximo</small><span>Google Business Profile</span></a>
+    </div>
+  </nav>
+
+  <!-- ===================== E ===================== -->
+  <div class="rotulo" id="e"><b>E · Faixa corrida</b><span>O título corre de ponta a ponta, o botão fica parado no centro. Pausa quando o cursor entra.</span></div>
+  <section class="cE f-night">
+    <div class="cE__faixa" aria-hidden="true">
+      <span class="tit">Vamos fazer o seu? <i>✦</i></span><span class="tit">Vamos fazer o seu? <i>✦</i></span>
+      <span class="tit">Vamos fazer o seu? <i>✦</i></span><span class="tit">Vamos fazer o seu? <i>✦</i></span>
+    </div>
+    <h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Vamos fazer o seu?</h2>
+    <div class="wrap cE__centro">
+      <a class="btn btn--grande" href="#" data-wa>Chamar no WhatsApp <span class="seta" aria-hidden="true">→</span></a>
+      <p class="nota"><span class="ponto" aria-hidden="true"></span>Resposta em poucas horas</p>
+    </div>
+  </section>
+  <nav class="vizinhos f-surface" aria-label="Outros serviços de Marketing">
+    <div class="wrap vizinhos__grade">
+      <a class="vizinho vizinho--ant" href="#"><small>Anterior</small><span>Estratégia digital</span></a>
+      <a class="vizinho vizinho--cat" href="#"><small>Todos de</small><span>Marketing</span></a>
+      <a class="vizinho vizinho--prox" href="#"><small>Próximo</small><span>Google Business Profile</span></a>
+    </div>
+  </nav>
+
+  <div style="height:160px"></div>
+
+  <nav class="escolha" aria-label="Opções">
+    <a href="#a">A</a><a href="#b">B</a><a href="#c">C</a><a href="#d">D</a><a href="#e">E</a>
+  </nav>
+
+  <script>
+    // links do WhatsApp com a mensagem pronta (igual à página real)
+    var wa = 'https://wa.me/5544920011084?text=' + encodeURIComponent('Olá! Vi a página de Tráfego pago no site da Amarus Freire e quero pedir um orçamento.');
+    document.querySelectorAll('[data-wa]').forEach(function (a) { a.href = wa; a.target = '_blank'; a.rel = 'noopener'; });
+
+    // barra de escolha acende a opção visível
+    var links = document.querySelectorAll('.escolha a');
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (l) { l.classList.toggle('ativo', l.getAttribute('href') === '#' + e.target.id); });
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    document.querySelectorAll('.rotulo').forEach(function (r) { io.observe(r); });
+
+    // D: botão magnético
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll('[data-ima]').forEach(function (b) {
+        var txt = b.querySelector('span');
+        b.parentElement.addEventListener('pointermove', function (ev) {
+          var r = b.getBoundingClientRect();
+          var dx = ev.clientX - (r.left + r.width / 2), dy = ev.clientY - (r.top + r.height / 2);
+          var d = Math.hypot(dx, dy), lim = r.width * 1.1;
+          var k = d < lim ? 0.28 : 0;
+          b.style.transform = 'translate(' + dx * k + 'px,' + dy * k + 'px)';
+          txt.style.transform = 'translate(' + dx * k * 0.4 + 'px,' + dy * k * 0.4 + 'px)';
+        });
+        b.parentElement.addEventListener('pointerleave', function () { b.style.transform = ''; txt.style.transform = ''; });
+        b.style.transition += ', transform 500ms cubic-bezier(0.22, 1, 0.36, 1)';
+      });
+    }
+  </script>
+</body>
+
+</html>
