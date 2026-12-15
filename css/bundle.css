@@ -3281,3 +3281,13 @@ html.is-preloading body {
 .results__metric {
     font-variant-numeric: tabular-nums;
 }
+
+.block-link {
+    display: inline-flex; gap: 8px; align-items: center; margin-top: 16px;
+    font-family: var(--font-body); font-size: 14px; font-weight: 500;
+    color: var(--white); text-decoration: none;
+    border-bottom: 1px solid rgba(245,247,250,.3); padding-bottom: 3px;
+    transition: border-color .2s, gap .2s;
+}
+.block-link:hover { border-color: #155EE7; gap: 12px; }
+.block-link:focus-visible { outline: 2px solid #6E9CF5; outline-offset: 4px; }

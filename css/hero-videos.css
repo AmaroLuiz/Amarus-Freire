@@ -177,7 +177,10 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: max(clamp(14px, 4svh, 52px), env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) 28px max(20px, env(safe-area-inset-left));
+  /* topo: abaixo da navbar fixa (respiro de cima + pílula de ~58px) e mais
+     um espaço, para o título nunca ficar por baixo dela */
+  --hs-nav-livre: calc(clamp(16px, 2.4vw, 28px) + 58px + clamp(14px, 3svh, 36px));
+  padding: max(var(--hs-nav-livre), env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) 28px max(20px, env(safe-area-inset-left));
   text-align: center;
   text-shadow: 0 2px 18px rgba(3, 6, 11, .9), 0 0 3px rgba(3, 6, 11, .7);
   pointer-events: none;
@@ -259,7 +262,7 @@
     width: 38%;
     align-items: flex-start;
     justify-content: center;
-    padding-block: 16px;
+    padding-block: var(--hs-nav-livre) 16px;
     text-align: left;
   }
   .hs__final::before { background: linear-gradient(90deg, rgba(3, 6, 11, .9) 0%, rgba(3, 6, 11, .7) 70%, rgba(3, 6, 11, 0) 100%); }

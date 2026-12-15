@@ -117,6 +117,18 @@
     </style>
   </noscript>
   <link rel="stylesheet" href="/css/cursor-notebook.css">
+  <link rel="stylesheet" href="/css/botoes.css">
+  <style>
+    .gcard{background:#fff;color:#202124;border-radius:12px;padding:20px 22px;max-width:520px;margin:0 auto;
+      font-family:Roboto,Arial,"Inter",sans-serif;box-shadow:0 1px 2px rgba(60,64,67,.3),0 2px 6px 2px rgba(60,64,67,.15)}
+    .gcard__top{display:flex;align-items:center;gap:12px}
+    .gcard__avatar{width:40px;height:40px;border-radius:50%;background:#1a73e8;color:#fff;display:grid;place-items:center;font-size:18px;font-weight:500;flex:none}
+    .gcard__who{display:flex;flex-direction:column;min-width:0}
+    .gcard__name{font-size:15px;font-weight:500;color:#202124}
+    .gcard__meta{font-size:13px;color:#70757a}
+    .gcard__rating{margin:12px 0 8px;color:#fbbc04;font-size:16px;letter-spacing:2px;line-height:1}
+    .gcard__text{margin:0;font-size:14px;line-height:1.55;color:#3c4043}
+  </style>
 </head>
 
 <body>
@@ -168,7 +180,7 @@
     setTimeout(function () {
       var p = document.getElementById("portal-a");
       if (p && !p.dataset.vivo) { p.remove(); document.documentElement.classList.remove("is-preloading"); window.dispatchEvent(new Event("preloader:done")); }
-    }, 6000);
+    }, 3000);
   </script>
   <script src="js/portal-a.js"></script>
 
@@ -200,8 +212,7 @@
           <li>
             <a href="/servicos/">Serviços</a>
           </li>
-          <li><a href="#results">Resultados</a></li>
-          <li><a href="#processo">Processo</a></li>
+          <li><a href="#depoimentos">Caso real</a></li>
           <li><a href="#contato">Contato</a></li>
         </ul>
 
@@ -210,8 +221,7 @@
         <div class="nav__menu-actions">
           <a class="nav__menu-action" href="https://wa.me/5544920011084" target="_blank" rel="noopener">Agendar
             conversa</a>
-          <a class="nav__menu-action nav__menu-action--solid" href="https://wa.me/5544920011084" target="_blank"
-            rel="noopener">Começar projeto</a>
+          <a class="nav__menu-action nav__menu-action--solid" href="/comecar-projeto/?origem=menu">Começar projeto</a>
         </div>
 
       </div>
@@ -487,6 +497,7 @@
               <h3>Software</h3>
               <p class="block-desc">Cada negócio funciona de um jeito. Por isso, seus sistemas e interfaces devem ser
                 pensados para a sua realidade, não adaptados de algo pronto.</p>
+              <a class="block-link" href="/servicos/software/">Ver serviços de software <span aria-hidden="true">→</span></a>
             </div>
           </div>
 
@@ -576,6 +587,7 @@
               <h3>Marketing</h3>
               <p class="block-desc">Do posicionamento à conversão, cada ação tem um propósito: fazer sua marca ganhar
                 relevância e trazer mais oportunidades para o negócio.</p>
+              <a class="block-link" href="/servicos/marketing/">Ver serviços de marketing <span aria-hidden="true">→</span></a>
             </div>
           </div>
 
@@ -763,6 +775,7 @@
               <h3>Automação</h3>
               <p class="block-desc">Sua equipe não precisa gastar tempo fazendo o que a tecnologia pode fazer por ela.
                 Automatizamos processos e conectamos ferramentas para deixar a operação mais simples.</p>
+              <a class="block-link" href="/servicos/automacao/">Ver serviços de automação <span aria-hidden="true">→</span></a>
             </div>
           </div>
 
@@ -904,579 +917,34 @@
 
       </div>
     </section>
-    <section class="offer" id="offer" aria-label="O que fazemos para você">
-      <div class="offer__inner">
-        <p class="offer__kicker">O que fazemos para você</p>
-      </div>
+    
 
-      <div class="offer__list">
-
-        <div class="offer__row" data-offer-row>
-          <div class="offer__row-inner">
-            <button class="offer__trigger" type="button" aria-expanded="false" aria-controls="offer-panel-0"
-              id="offer-trigger-0">
-              <span class="offer__trigger-num">01</span>
-              <span class="offer__trigger-text">Sistemas Web</span>
-              <span class="offer__trigger-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none">
-                  <path d="M6 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-                    stroke-linejoin="round" />
-                </svg>
-              </span>
-            </button>
-            <div class="offer__panel-wrap">
-              <div class="offer__panel" id="offer-panel-0" role="region" aria-labelledby="offer-trigger-0">
-                <div class="offer__track">
-                  <div class="offer__marquee" style="--marquee-duration:30s">
-                    <ul class="offer__items">
-                      <li class="offer__item" style="--i:0">
-                        <h3>Landing Pages</h3>
-                        <p>Páginas focadas em conversão, geração de leads e apresentação de ofertas.</p>
-                      </li>
-                      <li class="offer__item" style="--i:1">
-                        <h3>Sites Institucionais</h3>
-                        <p>Presença digital sólida que comunica autoridade e credibilidade da marca.</p>
-                      </li>
-                      <!-- <li class="offer__item" style="--i:2">
-                        <h3>E-commerce</h3>
-                        <p>Lojas virtuais completas, do catálogo ao checkout, prontas para vender.</p>
-                      </li> -->
-                      <li class="offer__item" style="--i:3">
-                        <h3>Sistemas Web Personalizados</h3>
-                        <p>Soluções sob medida para processos e regras de negócio específicas.</p>
-                      </li>
-                      <li class="offer__item" style="--i:4">
-                        <h3>Dashboards</h3>
-                        <p>Painéis visuais que transformam dados em decisões rápidas e claras.</p>
-                      </li>
-                      <li class="offer__item" style="--i:5">
-                        <h3>Plataformas Web</h3>
-                        <p>Aplicações robustas e escaláveis para operações digitais complexas.</p>
-                      </li>
-                    </ul>
-                    <ul class="offer__items" aria-hidden="true">
-                      <li class="offer__item">
-                        <h3>Landing Pages</h3>
-                        <p>Páginas focadas em conversão, geração de leads e apresentação de ofertas.</p>
-                      </li>
-                      <li class="offer__item">
-                        <h3>Sites Institucionais</h3>
-                        <p>Presença digital sólida que comunica autoridade e credibilidade da marca.</p>
-                      </li>
-                      <!-- <li class="offer__item">
-                        <h3>E-commerce</h3>
-                        <p>Lojas virtuais completas, do catálogo ao checkout, prontas para vender.</p>
-                      </li> -->
-                      <li class="offer__item">
-                        <h3>Sistemas Web Personalizados</h3>
-                        <p>Soluções sob medida para processos e regras de negócio específicas.</p>
-                      </li>
-                      <li class="offer__item">
-                        <h3>Dashboards</h3>
-                        <p>Painéis visuais que transformam dados em decisões rápidas e claras.</p>
-                      </li>
-                      <li class="offer__item">
-                        <h3>Plataformas Web</h3>
-                        <p>Aplicações robustas e escaláveis para operações digitais complexas.</p>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="offer__row" data-offer-row>
-          <div class="offer__row-inner">
-            <button class="offer__trigger" type="button" aria-expanded="false" aria-controls="offer-panel-1"
-              id="offer-trigger-1">
-              <span class="offer__trigger-num">02</span>
-              <span class="offer__trigger-text">Marketing</span>
-              <span class="offer__trigger-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none">
-                  <path d="M6 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-                    stroke-linejoin="round" />
-                </svg>
-              </span>
-            </button>
-            <div class="offer__panel-wrap">
-              <div class="offer__panel" id="offer-panel-1" role="region" aria-labelledby="offer-trigger-1">
-                <div class="offer__track">
-                  <div class="offer__marquee" style="--marquee-duration:34s">
-                    <ul class="offer__items">
-                      <li class="offer__item" style="--i:0">
-                        <h3>Gestão de Redes Sociais</h3>
-                        <p>Presença ativa e consistente, construindo relacionamento com sua audiência.</p>
-                      </li>
-                      <li class="offer__item" style="--i:1">
-                        <h3>Criação de Conteúdo</h3>
-                        <p>Materiais estratégicos que educam, engajam e convertem.</p>
-                      </li>
-                      <!-- <li class="offer__item" style="--i:2">
-                        <h3>Identidade Visual</h3>
-                        <p>Marca coesa e memorável em todos os pontos de contato.</p>
-                      </li> -->
-                      <li class="offer__item" style="--i:3">
-                        <h3>Estratégia Digital</h3>
-                        <p>Planejamento orientado por dado, do posicionamento à conversão.</p>
-                      </li>
-                      <li class="offer__item" style="--i:4">
-                        <h3>Tráfego Pago</h3>
-                        <p>Campanhas otimizadas para gerar resultado com o menor custo possível.</p>
-                      </li>
-                      <li class="offer__item" style="--i:5">
-                        <h3>Google Business Profile</h3>
-                        <p>Presença local otimizada para ser encontrado por quem já busca por você.</p>
-                      </li>
-                      <li class="offer__item" style="--i:6">
-                        <h3>Criativos para Anúncios</h3>
-                        <p>Peças visuais de alta performance para suas campanhas pagas.</p>
-                      </li>
-                    </ul>
-                    <ul class="offer__items" aria-hidden="true">
-                      <li class="offer__item">
-                        <h3>Gestão de Redes Sociais</h3>
-                        <p>Presença ativa e consistente, construindo relacionamento com sua audiência.</p>
-                      </li>
-                      <li class="offer__item">
-                        <h3>Criação de Conteúdo</h3>
-                        <p>Materiais estratégicos que educam, engajam e convertem.</p>
-                      </li>
-                      <!-- <li class="offer__item">
-                        <h3>Identidade Visual</h3>
-                        <p>Marca coesa e memorável em todos os pontos de contato.</p>
-                      </li> -->
-                      <li class="offer__item">
-                        <h3>Estratégia Digital</h3>
-                        <p>Planejamento orientado por dado, do posicionamento à conversão.</p>
-                      </li>
-                      <li class="offer__item">
-                        <h3>Tráfego Pago</h3>
-                        <p>Campanhas otimizadas para gerar resultado com o menor custo possível.</p>
-                      </li>
-                      <li class="offer__item">
-                        <h3>Google Business Profile</h3>
-                        <p>Presença local otimizada para ser encontrado por quem já busca por você.</p>
-                      </li>
-                      <li class="offer__item">
-                        <h3>Criativos para Anúncios</h3>
-                        <p>Peças visuais de alta performance para suas campanhas pagas.</p>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="offer__row" data-offer-row>
-          <div class="offer__row-inner">
-            <button class="offer__trigger" type="button" aria-expanded="false" aria-controls="offer-panel-2"
-              id="offer-trigger-2">
-              <span class="offer__trigger-num">03</span>
-              <span class="offer__trigger-text">Automações</span>
-              <span class="offer__trigger-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none">
-                  <path d="M6 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-                    stroke-linejoin="round" />
-                </svg>
-              </span>
-            </button>
-            <div class="offer__panel-wrap">
-              <div class="offer__panel" id="offer-panel-2" role="region" aria-labelledby="offer-trigger-2">
-                <div class="offer__track">
-                  <div class="offer__marquee" style="--marquee-duration:34s">
-                    <ul class="offer__items">
-                      <li class="offer__item" style="--i:0">
-                        <h3>Automação de WhatsApp</h3>
-                        <p>Atendimento e vendas funcionando 24 horas, sem esforço manual.</p>
-                      </li>
-                      <li class="offer__item" style="--i:1">
-                        <h3>Automação de Leads</h3>
-                        <p>Captação e qualificação automática, sem perder nenhuma oportunidade.</p>
-                      </li>
-                      <li class="offer__item" style="--i:2">
-                        <h3>Integrações entre Sistemas</h3>
-                        <p>Suas ferramentas conversando entre si, sem retrabalho.</p>
-                      </li>
-                      <li class="offer__item" style="--i:3">
-                        <h3>Fluxos com n8n</h3>
-                        <p>Processos conectados e automatizados sob medida para o seu negócio.</p>
-                      </li>
-                      <li class="offer__item" style="--i:4">
-                        <h3>Automação de Processos Internos</h3>
-                        <p>Menos tarefas manuais, mais tempo para o que importa.</p>
-                      </li>
-                      <li class="offer__item" style="--i:5">
-                        <h3>Notificações Automáticas</h3>
-                        <p>Alertas em tempo real, sempre no momento certo.</p>
-                      </li>
-                      <li class="offer__item" style="--i:6">
-                        <h3>Integração com APIs</h3>
-                        <p>Conexão direta entre sistemas, dados e serviços externos.</p>
-                      </li>
-                    </ul>
-                    <ul class="offer__items" aria-hidden="true">
-                      <li class="offer__item">
-                        <h3>Automação de WhatsApp</h3>
-                        <p>Atendimento e vendas funcionando 24 horas, sem esforço manual.</p>
-                      </li>
-                      <li class="offer__item">
-                        <h3>Automação de Leads</h3>
-                        <p>Captação e qualificação automática, sem perder nenhuma oportunidade.</p>
-                      </li>
-                      <li class="offer__item">
-                        <h3>Integrações entre Sistemas</h3>
-                        <p>Suas ferramentas conversando entre si, sem retrabalho.</p>
-                      </li>
-                      <li class="offer__item">
-                        <h3>Fluxos com n8n</h3>
-                        <p>Processos conectados e automatizados sob medida para o seu negócio.</p>
-                      </li>
-                      <li class="offer__item">
-                        <h3>Automação de Processos Internos</h3>
-                        <p>Menos tarefas manuais, mais tempo para o que importa.</p>
-                      </li>
-                      <li class="offer__item">
-                        <h3>Notificações Automáticas</h3>
-                        <p>Alertas em tempo real, sempre no momento certo.</p>
-                      </li>
-                      <li class="offer__item">
-                        <h3>Integração com APIs</h3>
-                        <p>Conexão direta entre sistemas, dados e serviços externos.</p>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <section class="results" id="results" aria-labelledby="results-heading">
-      <div class="results__inner">
-        <div class="results__head">
-          <h2 id="results-heading" class="results__title">O que os dados já provam</h2>
-          <p class="results__subtitle">Não inventamos número. Aplicamos o que estudos e o mercado já comprovam sobre
-            o que realmente move um negócio.
-          </p>
-        </div>
-
-        <div class="results__row">
-
-          <a class="results__card" href="#solutions" aria-label="Presença digital — 75% julgam a credibilidade de uma empresa pelo design do site" data-reveal style="--i:0">
-            <div class="results__compact">
-              <span class="results__cat">Presença Digital</span>
-              <svg class="results__spark" viewBox="0 0 120 48" fill="none" aria-hidden="true">
-                <polyline points="0,40 20,32 40,36 60,20 80,24 100,8 120,4" stroke="#155EE7" stroke-width="2.2"
-                  fill="none" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-              <div class="results__metric-block">
-                <span class="results__metric">75%</span>
-                <span class="results__metric-label">julgam a empresa pelo design do site</span>
-              </div>
-            </div>
-            <div class="results__expand">
-              <p class="results__desc">Antes de decidir comprar, o cliente decide se confia, e isso começa na
-                primeira impressão do seu site.</p>
-              <ul class="results__stats">
-                <li style="--i:0"><span>75%</span> julgam a credibilidade pelo design do site</li>
-                <li style="--i:1"><span>94%</span> da primeira impressão é sobre o design</li>
-                <li style="--i:2"><span>0,05s</span> para essa impressão se formar</li>
-              </ul>
-              <p class="results__source">Fonte: Stanford Web Credibility Research</p>
-            </div>
-          </a>
-
-          <a class="results__card" href="#solutions" aria-label="Automação de processos — 30% mais produtividade em equipes" data-reveal style="--i:1">
-            <div class="results__compact">
-              <span class="results__cat">Automação de Processos</span>
-              <svg class="results__spark" viewBox="0 0 120 48" fill="none" aria-hidden="true">
-                <polyline points="0,8 20,16 40,12 60,26 80,22 100,36 120,40" stroke="#155EE7" stroke-width="2.2"
-                  fill="none" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-              <div class="results__metric-block">
-                <span class="results__metric">30%</span>
-                <span class="results__metric-label">mais produtividade com automação</span>
-              </div>
-            </div>
-            <div class="results__expand">
-              <p class="results__desc">Tarefas repetitivas automatizadas devolvem tempo de sobra pro que realmente
-                importa: vender, atender e crescer.</p>
-              <ul class="results__stats">
-                <li style="--i:0"><span>30%</span> mais produtividade com automação de fluxo</li>
-                <li style="--i:1"><span>21%</span> mais satisfação do cliente</li>
-                <li style="--i:2"><span>19%</span> mais produtividade da equipe</li>
-              </ul>
-              <p class="results__source">Fonte: Forrester Research / Zebra Technologies + Oxford Economics</p>
-            </div>
-          </a>
-
-          <a class="results__card" href="#solutions" aria-label="Atendimento automatizado — 50% esperam disponibilidade 24 horas" data-reveal style="--i:2">
-            <div class="results__compact">
-              <span class="results__cat">Atendimento Automatizado</span>
-              <svg class="results__spark" viewBox="0 0 120 48" fill="none" aria-hidden="true">
-                <polyline points="0,32 20,34 40,20 60,24 80,10 100,16 120,6" stroke="#155EE7" stroke-width="2.2"
-                  fill="none" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-              <div class="results__metric-block">
-                <span class="results__metric">50%</span>
-                <span class="results__metric-label">esperam atendimento 24h</span>
-              </div>
-            </div>
-            <div class="results__expand">
-              <p class="results__desc">Quem demora a responder perde venda pra quem responde rápido, um atendimento
-                automatizado cobre isso fora do horário comercial.</p>
-              <ul class="results__stats">
-                <li style="--i:0"><span>50%</span> esperam disponibilidade 24/7</li>
-                <li style="--i:1"><span>32%</span> apontam isso como prioridade no atendimento</li>
-                <li style="--i:2">Dúvidas recorrentes resolvidas sem <span>sobrecarregar a equipe</span></li>
-              </ul>
-              <p class="results__source">Fonte: Oracle / CX Trends</p>
-            </div>
-          </a>
-
-          <a class="results__card" href="#solutions" aria-label="Tráfego pago — 3x é o ROAS considerado saudável no mercado" data-reveal style="--i:3">
-            <div class="results__compact">
-              <span class="results__cat">Tráfego Pago</span>
-              <svg class="results__spark" viewBox="0 0 120 48" fill="none" aria-hidden="true">
-                <polyline points="0,40 20,30 40,34 60,18 80,22 100,6 120,10" stroke="#155EE7" stroke-width="2.2"
-                  fill="none" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-              <div class="results__metric-block">
-                <span class="results__metric">3x</span>
-                <span class="results__metric-label">ROAS considerado saudável</span>
-              </div>
-            </div>
-            <div class="results__expand">
-              <p class="results__desc">Anúncio bem segmentado é o que separa investimento lucrativo de orçamento
-                desperdiçado.</p>
-              <ul class="results__stats">
-                <li style="--i:0"><span>3x</span> é o ROAS considerado saudável em e-commerce</li>
-                <li style="--i:1"><span>2:1</span> abaixo disso, o retorno raramente cobre o investimento</li>
-                <li style="--i:2">Segmentação de público sustenta o <span>retorno</span>, não o orçamento</li>
-              </ul>
-              <p class="results__source">Fonte: benchmarks de mercado (Google Ads / Meta Ads)</p>
-            </div>
-          </a>
-
-          <a class="results__card" href="#solutions" aria-label="Dados e dashboards — 13 milissegundos para o cérebro processar uma imagem" data-reveal style="--i:4">
-            <div class="results__compact">
-              <span class="results__cat">Dados &amp; Dashboards</span>
-              <svg class="results__spark" viewBox="0 0 120 48" fill="none" aria-hidden="true">
-                <polyline points="0,8 20,16 40,12 60,26 80,22 100,36 120,40" stroke="#155EE7" stroke-width="2.2"
-                  fill="none" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-              <div class="results__metric-block">
-                <span class="results__metric">13ms</span>
-                <span class="results__metric-label">para o cérebro processar uma imagem</span>
-              </div>
-            </div>
-            <div class="results__expand">
-              <p class="results__desc">Decisão boa começa com informação clara, um painel bem feito transforma
-                dado bruto em resposta rápida.</p>
-              <ul class="results__stats">
-                <li style="--i:0"><span>13ms</span> é o tempo que o cérebro leva pra processar uma imagem</li>
-                <li style="--i:1">Decisão sem dado gera <span>retrabalho</span> e prazo estourado</li>
-                <li style="--i:2">Dado acessível evita decisão no <span>achismo</span></li>
-              </ul>
-              <p class="results__source">Fonte: Potter et al., estudo de percepção visual</p>
-            </div>
-          </a>
-
-          <a class="results__card" href="#solutions" aria-label="Redes sociais — 40% mais alcance orgânico com conteúdo que gera conversa" data-reveal style="--i:5">
-            <div class="results__compact">
-              <span class="results__cat">Redes Sociais</span>
-              <svg class="results__spark" viewBox="0 0 120 48" fill="none" aria-hidden="true">
-                <polyline points="0,38 20,34 40,30 60,22 80,18 100,10 120,4" stroke="#155EE7" stroke-width="2.2"
-                  fill="none" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-              <div class="results__metric-block">
-                <span class="results__metric">40%</span>
-                <span class="results__metric-label">mais alcance com conteúdo relevante</span>
-              </div>
-            </div>
-            <div class="results__expand">
-              <p class="results__desc">Consistência e conteúdo relevante constroem autoridade, mas o orgânico sustenta
-                tudo o que vem depois.</p>
-              <ul class="results__stats">
-                <li style="--i:0"><span>40%</span> mais alcance orgânico com conteúdo que gera conversa</li>
-                <li style="--i:1"><span>87%</span> dos profissionais usam redes sociais pra construir marca</li>
-                <li style="--i:2">Regularidade sustenta <span>crescimento orgânico</span> consistente</li>
-              </ul>
-              <p class="results__source">Fonte: RD Station / VaynerX + Ipsos</p>
-            </div>
-          </a>
-
-        </div>
-      </div>
-    </section>
+    
 
 
-    <section class="process" id="processo" aria-labelledby="process-heading">
-      <div class="process__inner">
-        <div class="process__head">
-          <p class="process__kicker">Como trabalhamos</p>
-          <h2 id="process-heading" class="process__title">Um processo claro, do diagnóstico à evolução contínua.</h2>
-        </div>
-
-        <div class="process__track">
-
-          <div class="process__card-slot" style="--index:0">
-            <article class="process__card">
-              <span class="process__num">01</span>
-              <div class="process__main">
-                <h3 class="process__card-title">Diagnóstico</h3>
-                <p class="process__tag">[ Onde tudo começa a fazer sentido ]</p>
-                <ul class="process__list">
-                  <li>Levantamento de requisitos</li>
-                  <li>Análise de processos</li>
-                  <li>Mapeamento de gargalos</li>
-                  <li>Definição de prioridades</li>
-                </ul>
-              </div>
-              <p class="process__card-desc">Mergulhamos no seu negócio para entender processos, gargalos e oportunidades
-                antes de qualquer linha de código.</p>
-            </article>
-          </div>
-
-          <div class="process__card-slot" style="--index:1">
-            <article class="process__card">
-              <span class="process__num">02</span>
-              <div class="process__main">
-                <h3 class="process__card-title">Estratégia</h3>
-                <p class="process__tag">[ O plano antes da execução ]</p>
-                <ul class="process__list">
-                  <li>Arquitetura da solução</li>
-                  <li>Escolha de tecnologia</li>
-                  <li>Priorização de escopo</li>
-                  <li>Cronograma</li>
-                </ul>
-              </div>
-              <p class="process__card-desc">Definimos prioridades claras: o que resolver primeiro, com que tecnologia e
-                com qual impacto esperado.</p>
-            </article>
-          </div>
-
-          <div class="process__card-slot" style="--index:2">
-            <article class="process__card">
-              <span class="process__num">03</span>
-              <div class="process__main">
-                <h3 class="process__card-title">Desenvolvimento</h3>
-                <p class="process__tag">[ Onde a ideia ganha forma ]</p>
-                <ul class="process__list">
-                  <li>Sistemas web</li>
-                  <li>Automações</li>
-                  <li>Integrações</li>
-                  <li>Testes contínuos</li>
-                </ul>
-              </div>
-              <p class="process__card-desc">Desenvolvemos, testamos e ajustamos em ciclos curtos, sem caixa-preta, com
-                visibilidade do progresso.</p>
-            </article>
-          </div>
-
-          <div class="process__card-slot" style="--index:3">
-            <article class="process__card">
-              <span class="process__num">04</span>
-              <div class="process__main">
-                <div class="process__title-row">
-                  <h3 class="process__card-title">Otimização</h3>
-                </div>
-                <p class="process__tag">[ Melhoria contínua, com dado real ]</p>
-                <ul class="process__list">
-                  <li>Monitoramento</li>
-                  <li>Ajustes de performance</li>
-                  <li>Novas iterações</li>
-                  <li>Suporte contínuo</li>
-                </ul>
-              </div>
-              <p class="process__card-desc">Acompanhamos os resultados após o lançamento e otimizamos continuamente com
-                base em dado real.</p>
-            </article>
-          </div>
-
-        </div>
-      </div>
-    </section>
+    
 
     <section class="testimonials" id="depoimentos" aria-labelledby="testimonials-heading">
       <div class="testimonials__inner">
         <div class="testimonials__head">
-          <p class="testimonials__kicker">Depoimentos</p>
+          <p class="testimonials__kicker">Caso real</p>
           <h2 id="testimonials-heading" class="testimonials__title">Quem trabalhou com a gente, conta.</h2>
         </div>
-
-        <div class="testimonials__viewport" data-testimonials-viewport>
-          <div class="testimonials__track" data-testimonials-track>
-
-            <article class="testimonials__card">
-              <span class="testimonials__mark" aria-hidden="true">&ldquo;</span>
-              <p class="testimonials__text">A Amarus Freire entendeu exatamente o que eu precisava, trouxe padrão e profissionalismo para minhas redes sociais e passou a cuidar de todo o meu conteúdo.</p>
-              <div class="testimonials__author">
-                <span class="testimonials__avatar" aria-hidden="true">W</span>
-                <span class="testimonials__author-info">
-                  <span class="testimonials__name">Wagner</span>
-                  <span class="testimonials__role">Fundador, Lute Sistemas & Segurança</span>
+        <div class="testimonials__viewport">
+          <div class="testimonials__track">
+            <article class="gcard">
+              <header class="gcard__top">
+                <span class="gcard__avatar" aria-hidden="true">W</span>
+                <span class="gcard__who">
+                  <span class="gcard__name">Wagner</span>
+                  <span class="gcard__meta">Fundador · Lute Sistemas &amp; Segurança</span>
                 </span>
+              </header>
+              <div class="gcard__rating" role="img" aria-label="5 de 5 estrelas">
+                <span aria-hidden="true">★★★★★</span>
               </div>
+              <p class="gcard__text">A Amarus Freire entendeu exatamente o que eu precisava, trouxe padrão e profissionalismo para minhas redes sociais e passou a cuidar de todo o meu conteúdo.</p>
             </article>
-
-            <article class="testimonials__card">
-              <span class="testimonials__mark" aria-hidden="true">&ldquo;</span>
-              <p class="testimonials__text">Em poucas semanas tínhamos automações rodando que economizam horas de
-                trabalho manual todos os dias. Impressionante a velocidade de entrega.</p>
-              <div class="testimonials__author">
-                <span class="testimonials__avatar" aria-hidden="true">R</span>
-                <span class="testimonials__author-info">
-                  <span class="testimonials__name">Rafael Nogueira</span>
-                  <!-- <span class="testimonials__role">Sócio, Nogueira Contabilidade</span> -->
-                </span>
-              </div>
-            </article>
-
-            <article class="testimonials__card">
-              <span class="testimonials__mark" aria-hidden="true">&ldquo;</span>
-              <p class="testimonials__text">Pedi um vídeo para ganhar seguidores, me entregaram um roteiro planejado, equipamentos de audio, edição e estratégias para maior alcance.</p>
-              <div class="testimonials__author">
-                <span class="testimonials__avatar" aria-hidden="true">H</span>
-                <span class="testimonials__author-info">
-                  <span class="testimonials__name">Henrique</span>
-                  <!-- <span class="testimonials__role">Diretora de Marketing, Grupo Ferraz</span> -->
-                </span>
-              </div>
-            </article>
-
-            <article class="testimonials__card">
-              <span class="testimonials__mark" aria-hidden="true">&ldquo;</span>
-              <p class="testimonials__text">O novo site trouxe muito mais profissionalismo e credibilidade para nossa empresa. Simplesmente fantástico! E o melhor: mesmo após a entrega, eles continuaram acompanhando os números e os resultados junto com a gente.</p>
-              <div class="testimonials__author">
-                <span class="testimonials__avatar" aria-hidden="true">T</span>
-                <span class="testimonials__author-info">
-                  <span class="testimonials__name">Thiago Almeida</span>
-                  <!-- <span class="testimonials__role">CEO, Almeida Engenharia</span> -->
-                </span>
-              </div>
-            </article>
-
-            <!-- <article class="testimonials__card">
-              <span class="testimonials__mark" aria-hidden="true">&ldquo;</span>
-              <p class="testimonials__text">Sentimos que estávamos contratando um time interno, não uma agência
-                terceirizada. Isso faz toda a diferença no resultado final.</p>
-              <div class="testimonials__author">
-                <span class="testimonials__avatar" aria-hidden="true">J</span>
-                <span class="testimonials__author-info">
-                  <span class="testimonials__name">Juliana Prado</span>
-                  <span class="testimonials__role">Gerente Comercial, Prado Distribuidora</span>
-                </span>
-              </div>
-            </article> -->
-
           </div>
         </div>
       </div>
@@ -1506,24 +974,6 @@
                 <p>Depende do escopo, mas a maioria dos projetos fica pronto entre 4 e 10 semanas. Definimos um
                   cronograma claro já na fase de diagnóstico, então você sabe exatamente o que esperar desde o início.
                 </p>
-              </div>
-            </div>
-          </div>
-
-          <div class="faq__item" data-faq-item>
-            <button class="faq__question" type="button" aria-expanded="false" aria-controls="faq-answer-1"
-              id="faq-question-1">
-              <span>Como funciona o processo de trabalho de vocês?</span>
-              <span class="faq__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none">
-                  <path d="M5 12h14M12 5v14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-                </svg>
-              </span>
-            </button>
-            <div class="faq__answer-wrap">
-              <div class="faq__answer" id="faq-answer-1" role="region" aria-labelledby="faq-question-1">
-                <p>Seguimos quatro etapas: diagnóstico, estratégia, desenvolvimento e otimização contínua. Você
-                  acompanha cada uma delas, sem caixa-preta, sem surpresa no fim.</p>
               </div>
             </div>
           </div>
@@ -1645,8 +1095,14 @@
           isso.</h2>
         <p class="cta__subtitle" data-reveal style="--i:2">Fale com a gente agora e receba um diagnóstico gratuito do
           seu projeto, sem compromisso, sem enrolação.</p>
-        <a class="cta__button" href="https://wa.me/5544920011084" target="_blank" rel="noopener" data-reveal
-          style="--i:3">
+        <button class="bt-switch cta__modo" type="button" role="switch" aria-checked="false" data-modo-grande
+          data-reveal style="--i:3">
+          <span class="bt-switch__trilho" aria-hidden="true"><span class="bt-switch__bola"></span></span>
+          <span class="bt-switch__txt">Modo grande empresa <small data-modo-estado>desligado</small></span>
+        </button>
+        <a class="cta__button bt-whats" href="https://wa.me/5544920011084" target="_blank" rel="noopener" data-reveal
+          style="--i:3" data-modo-link>
+          <span class="bt-whats__balao" aria-hidden="true"><span class="bt-whats__dig"><i></i><i></i><i></i></span><span class="bt-whats__msg" data-modo-balao>Oi! Quero tirar meu projeto do papel.</span></span>
           <span>Falar no WhatsApp agora</span>
           <span class="cta__button-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none">
@@ -1655,7 +1111,7 @@
             </svg>
           </span>
         </a>
-        <p class="cta__note" data-reveal style="--i:4">Resposta em poucas horas · Sem compromisso</p>
+        <p class="cta__note" data-reveal style="--i:4">Conversa grátis no WhatsApp → proposta com preço e prazo → você acompanha tudo por um link</p>
       </div>
     </section>
 
@@ -1736,7 +1192,7 @@
       <div class="site-footer__bottom">
         <nav class="site-footer__nav" aria-label="Links do rodapé">
           <a href="/servicos/">Serviços</a>
-          <a href="#pain">Resultados</a>
+          <a href="/servicos/">Todos os serviços</a>
           <a href="/projetos/">Projetos</a>
           <a href="/quem-somos/">Quem somos</a>
         </nav>
@@ -1755,18 +1211,14 @@
   <script src="js/hero-videos.js" defer></script>
   <script src="js/hero-home.js" defer></script>
   <script src="js/pain.js" defer></script>
-  <script src="js/results.js" defer></script>
-  <script src="js/offer.js" defer></script>
   <script src="js/home.js" defer></script>
   <script src="js/footer.js" defer></script>
-
-  <script src="js/motion.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-  <script src="js/testimonials.js" defer></script>
   <script src="js/faq.js" defer></script>
   <script src="js/cta.js" defer></script>
   <script src="/js/cursor-notebook.js" defer></script>
+  <script src="/js/botoes.js" defer></script>
 </body>
 
 </html>
