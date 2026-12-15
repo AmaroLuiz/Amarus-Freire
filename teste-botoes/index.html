@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#03060B">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Escolha de botões | Amarus Freire</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preload" as="font" type="font/woff2" href="/quem-somos/fontes/space-grotesk-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/quem-somos/fontes/inter-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/servicos/servicos.css">
+  <link rel="stylesheet" href="botoes.css">
+</head>
+
+<body class="f-night">
+
+  <!-- ícones desenhados uma vez, usados em todos os botões -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-seta" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></symbol>
+    <symbol id="i-seta-diag" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></symbol>
+    <symbol id="i-enter" viewBox="0 0 24 24"><path d="M19 5v7H6m4-4-4 4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></symbol>
+    <symbol id="i-busca" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15 15 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></symbol>
+    <symbol id="i-whats" viewBox="0 0 24 24"><path d="M4.5 19.5 5.6 16A8 8 0 1 1 8.3 18.6Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <header class="topo wrap">
+    <h1 class="topo__tit">Qual botão é a cara da Amarus?</h1>
+    <p class="topo__txt">25 botões pensados para uma empresa que faz sites, sistemas, 3D, marketing e automação. Passe o mouse, clique, arraste. Marque os que você gostou com <b>Escolher</b>: a lista fica salva neste navegador e você copia no final.</p>
+    <div class="campo" role="radiogroup" aria-label="Fundo de teste">
+      <span class="campo__rot">Testar sobre</span>
+      <button type="button" role="radio" aria-checked="true" data-campo="f-night">Noite</button>
+      <button type="button" role="radio" aria-checked="false" data-campo="f-paper">Papel</button>
+      <button type="button" role="radio" aria-checked="false" data-campo="f-blue">Azul</button>
+    </div>
+  </header>
+
+  <main class="catalogo f-night" id="catalogo">
+
+    <!-- ========== GRUPO 1: DA CASA ========== -->
+    <h2 class="grupo wrap">Da casa <span>nascem da identidade que o site já tem</span></h2>
+    <div class="grade wrap">
+
+      <article class="item" data-n="01">
+        <div class="palco">
+          <a class="b-persiana" href="#">
+            <span class="b-persiana__lam" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="b-persiana__txt">Começar meu projeto <svg class="ic"><use href="#i-seta"/></svg></span>
+          </a>
+        </div>
+        <footer class="nota-b"><b>01 · Persiana</b><p>As lâminas fecham em azul, igual ao preloader do site. Liga a abertura da página ao clique.</p><button class="pick" type="button" aria-pressed="false">Escolher</button></footer>
+      </article>
+
+      <article class="item" data-n="02">
+        <div class="palco">
+          <a class="b-portal" href="#">
+            <span class="b-portal__luz" aria-hidden="true"></span>
+            <span class="b-portal__a" aria-hidden="true">A</span>
+            <span class="b-portal__txt">Entrar no portal</span>
+          </a>
+        </div>
+        <footer class="nota-b"><b>02 · Portal no A</b><p>O "A" da marca vira uma passagem: a luz azul sobe em forma de A e toma o botão.</p><button class="pick" type="button" aria-pressed="false">Escolher</button></footer>
+      </article>
+
+      <article class="item" data-n="03">
+        <div class="palco">
+          <a class="b-holo" href="#">
+            <span class="b-holo__txt">Ver projeto em holograma</span>
+            <span class="b-holo__feixe" aria-hidden="true"></span>
+          </a>
+        </div>
+        <footer class="nota-b"><b>03 · Holograma</b><p>Linhas de varredura e um feixe de projeção por baixo, como o holograma da mesa no hero.</p><button class="pick" type="button" aria-pressed="false">Escolher</button></footer>
+      </article>
+
+      <article class="item" data-n="04">
+        <div class="palco">
+          <a class="b-tecla" href="#">
+            <span class="b-tecla__cap">Começar projeto <kbd><svg class="ic"><use href="#i-enter"/></svg></kbd></span>
+          </a>
+        </div>
+        <footer class="nota-b"><b>04 · Tecla do notebook</b><p>Uma tecla física que afunda no clique. Conversa com a mesa e o cursor de notebook.</p><button class="pick" type="button" aria-pressed="false">Escolher</button></footer>
+      </article>
+
+      <article class="item" data-n="05">
+        <div class="palco">
+          <a class="b-traco" href="#">
+            <svg class="b-traco__svg" aria-hidden="true" preserveAspectRatio="none"><rect pathLength="100"/></svg>
+            Ver os serviços <svg class="ic"><use href="#i-seta"/></svg>
+          </a>
+        </div>
+        <footer class="nota-b"><b>05 · Traço que acende</b><p>Um contorno azul se desenha em volta do botão. É o "traço que acende" das páginas de serviço.</p><button class="pick" type="button" aria-pressed="false">Escolher</button></footer>
+      </article>
+
+      <article class="item" data-n="06">
+        <div class="palco">
+          <a class="b-selo" href="#" aria-label="Fale com a gente">
+            <svg class="b-selo__anel" viewBox="0 0 200 200" aria-hidden="true">
+              <defs><path id="circ" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"/></defs>
+              <text><textPath href="#circ">FALE COM A GENTE · AMARUS FREIRE · FALE COM A GENTE · </textPath></text>
+            </svg>
+            <span class="b-selo__miolo"><svg class="ic"><use href="#i-seta-diag"/></svg></span>
+          </a>
+        </div>
+        <footer class="nota-b"><b>06 · Selo giratório</b><p>Texto em círculo girando devagar, seta no miolo. Bom para canto de seção ou fim de página.</p><button class="pick" type="button" aria-pressed="false">Escolher</button></footer>
+      </article>
+    </div>
+
+    <!-- ========== GRUPO 2: SOFTWARE ========== -->
+    <h2 class="grupo wrap">Software e sites <span>falam a língua de quem desenvolve</span></h2>
+    <div class="grade wrap">
+
+      <article class="item" data-n="07">
+        <div class="palco">
+          <a class="b-term" href="#"><span class="b-term__pr">~/amarus $</span><span class="b-term__cmd">iniciar --projeto</span><span class="b-term__caret" aria-hidden="true"></span></a>
+        </div>
+        <footer class="nota-b"><b>07 · Terminal</b><p>Um comando de terminal. No hover o resto do comando é digitado letra a letra.</p><button class="pick" type="button" aria-pressed="false">Escolher</button></footer>
+      </article>
+
+      <article class="item" data-n="08">
+        <div class="palco">
+          <a class="b-build" href="#">
+            <span class="b-build__txt">Iniciar projeto <svg class="ic"><use href="#i-seta"/></svg></span>
+            <span class="b-build__status" aria-hidden="true"><span class="a">pronto para compilar</span><span class="b">build ok · 100%</span></span>
+            <span class="b-build__barra" aria-hidden="true"></span>
+          </a>
+        </div>
+        <footer class="nota-b"><b>08 · Compilar</b><p>Uma barra de build enche por baixo e o status vira "build ok". Mostra processo, sem exagero.</p><button class="pick" type="button" aria-pressed="false">Escolher</button></footer>
+      </article>
+
+      <article class="item" data-n="09">
+        <div class="palco">
+          <a class="b-wire" href="#">
+            <span class="b-wire__nota" aria-hidden="true">Button / primário · 56px</span>
+            <span class="b-wire__txt">Tirar do papel</span>
+          </a>
+        </div>
+        <footer class="nota-b"><b>09 · Wireframe → pronto</b><p>Começa como rascunho tracejado com anotação. No hover vira o botão final. Conta o que vocês fazem.</p><button class="pick" type="button" aria-pressed="false">Escolher</button></footer>
+      </article>
+
+      <article class="item" data-n="10">
+        <div class="palco">
+          <a class="b-sel" href="#">
+            Quero um site assim
+            <span class="b-sel__caixa" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="b-sel__med">Botão · 0 × 0</span></span>
+          </a>
+        </div>
+        <footer class="nota-b"><b>10 · Seleção do Figma</b><p>No hover aparece a caixa de seleção com alças e a medida real do botão, como numa ferramenta de design.</p><button class="pick" type="button" aria-pressed="false">Escolher</button></footer>
+      </article>
+
+      <article class="item" data-n="11">
+        <div class="palco">
+          <button class="b-deploy" type="button" data-estado="parado">
+            <span class="b-deploy__ic" aria-hidden="true"><svg class="ic"><use href="#i-seta-diag"/></svg><span class="giro"></span><svg class="ic ok"><use href="#i-check"/></svg></span>
+            <span class="b-deploy__txt" aria-live="polite">Colocar meu site no ar</span>
+          </button>
+        </div>
+        <footer class="nota-b"><b>11 · Deploy</b><p>Clique: "Publicando…" e depois "Está no ar". Tem estado de carregando e de sucesso, ótimo para formulários.</p><button class="pick" type="button" aria-pressed="false">Escolher</button></footer>
+      </article>
+
+      <article class="item" data-n="12">
+        <div class="palco">
+          <a class="b-camadas" href="#">
+            <span class="b-camadas__c c3" aria-hidden="true"></span>
+            <span class="b-camadas__c c2" aria-hidden="true"></span>
+            <span class="b-camadas__c c1">Ver site em 3D <svg class="ic"><use href="#i-seta"/></svg></span>
+          </a>
+        </div>
+        <footer class="nota-b"><b>12 · Camadas 3D</b><p>Três camadas se abrem em profundidade no hover. Pensado para a página de sites 3D e produtos 3D.</p><button class="pick" type="button" aria-pressed="false">Escolher</button></footer>
+      </article>
+
+      <article class="item" data-n="13">
+        <div class="palco">
+          <button class="b-cmdk" type="button"><svg class="ic"><use href="#i-busca"/></svg><span>Procurar um serviço…</span><kbd>Ctrl</kbd><kbd>K</kbd></button>
+        </div>
+        <footer class="nota-b"><b>13 · Paleta de comandos</b><p>Botão de busca no estilo ⌘K dos apps modernos. Útil no menu para achar entre os 20+ serviços.</p><button class="pick" type="button" aria-pressed="false">Escolher</button></footer>
+      </article>
+    </div>
+
+    <!-- ========== GRUPO 3: MARKETING E AUTOMAÇÃO ========== -->
+    <h2 class="grupo wrap">Marketing e automação <span>contam resultado e conversa</span></h2>
+    <div class="grade wrap">
+
+      <article class="item" data-n="14">
+        <div class="palco">
+          <a class="b-whats" href="#">
+            <span class="b-whats__balao" aria-hidden="true"><span class="dig"><i></i><i></i><i></i></span><span class="msg">Oi! Quero tirar meu projeto do papel.</span></span>
+            <span class="b-whats__ponto" aria-hidden="true"></span>
+            Chamar no WhatsApp
+          </a>
+        </div>
+        <footer class="nota-b"><b>14 · Conversa no WhatsApp</b><p>No hover surge o balão "digitando…" e depois a primeira mensagem. Já mostra o que acontece depois do clique.</p><button class="pick" type="button" aria-pressed="false">Escolher</button></footer>
+      </article>
+
+      <article class="item" data-n="15">
+        <div class="palco">
+          <a class="b-fluxo" href="#">
+            <span class="b-fluxo__txt">Automatizar atendimento</span>
+            <span class="b-fluxo__mapa" aria-hidden="true">
+              <span class="fx-no"><i></i>lead</span><span class="fx-fio"><b></b></span><span class="fx-no"><i></i>bot</span><span class="fx-fio"><b></b></span><span class="fx-no"><i></i>você</span>
+            </span>
+          </a>
+        </div>
+        <footer class="nota-b"><b>15 · Fluxo de automação</b><p>Um mini fluxo lead → bot → você. No hover um pulso percorre o caminho. Para as páginas de automação.</p><button class="pick" type="button" aria-pressed="false">Escolher</button></footer>
+      </article>
+
+      <article class="item" data-n="16">
+        <div class="palco">
+          <a class="b-graf" href="#">
+            Ver resultados
+            <span class="b-graf__barras" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </a>
+        </div>
+        <footer class="nota-b"><b>16 · Gráfico que sobe</b><p>Quatro barras crescem em escada no hover. Fala de crescimento sem precisar de número.</p><button class="pick" type="button" aria-pressed="false">Escolher</button></footer>
+      </article>
+
+      <article class="item" data-n="17">
+        <div class="palco">
+          <button class="b-switch" type="button" role="switch" aria-checked="false">
+            <span class="b-switch__trilho" aria-hidden="true"><span class="b-switch__bola"></span></span>
+            <span class="b-switch__txt">Modo grande empresa <small>desligado</small></span>
+          </button>
+        </div>
+        <footer class="nota-b"><b>17 · Liga o modo grande empresa</b><p>Um interruptor que puxa a frase do hero: "tecnologia de grande empresa". Clique para ligar.</p><button class="pick" type="button" aria-pressed="false">Escolher</button></footer>
+      </article>
+
+      <article class="item" data-n="18">
+        <div class="palco">
+          <div class="b-arraste" data-arraste>
+            <span class="b-arraste__fundo" aria-hidden="true"></span>
+            <span class="b-arraste__txt">Arraste para começar</span>
+            <button class="b-arraste__mao" type="button" aria-label="Arraste ou aperte Enter para começar"><svg class="ic"><use href="#i-seta"/></svg></button>
+          </div>
+        </div>
+        <footer class="nota-b"><b>18 · Arrastar para começar</b><p>Gesto de celular: arrastar para confirmar. Funciona com teclado também (Enter).</p><button class="pick" type="button" aria-pressed="false">Escolher</button></footer>
+      </article>
+
+      <article class="item" data-n="19">
+        <div class="palco">
+          <a class="b-ticket" href="#">
+            <span class="b-ticket__corpo"><small>Pacote</small>Ver planos e preços</span>
+            <span class="b-ticket__canhoto"><svg class="ic"><use href="#i-seta"/></svg></span>
+          </a>
+        </div>
+        <footer class="nota-b"><b>19 · Tíquete de vitrine</b><p>Um tíquete com picote e canhoto que se solta no hover. Combina com a linguagem "preço na vitrine".</p><button class="pick" type="button" aria-pressed="false">Escolher</button></footer>
+      </article>
+    </div>
+
+    <!-- ========== GRUPO 4: CLÁSSICOS COM ACABAMENTO ========== -->
+    <h2 class="grupo wrap">Clássicos bem acabados <span>discretos, para usar em todo lugar</span></h2>
+    <div class="grade wrap">
+
+      <article class="item" data-n="20">
+        <div class="palco">
+          <a class="b-rola" href="#" data-letras>Fale com a gente</a>
+        </div>
+        <footer class="nota-b"><b>20 · Letras que rolam</b><p>Cada letra sobe e é trocada por uma azul, em cascata. Discreto e cheio de capricho.</p><button class="pick" type="button" aria-pressed="false">Escolher</button></footer>
+      </article>
+
+      <article class="item" data-n="21">
+        <div class="palco">
+          <a class="b-mag" href="#" data-mag><span>Vamos conversar</span></a>
+        </div>
+        <footer class="nota-b"><b>21 · Magnético</b><p>O botão é puxado pelo cursor quando ele chega perto. Pede pouco espaço e chama muito a atenção.</p><button class="pick" type="button" aria-pressed="false">Escolher</button></footer>
+      </article>
+
+      <article class="item" data-n="22">
+        <div class="palco">
+          <a class="b-gota" href="#" data-gota>Pedir orçamento <svg class="ic"><use href="#i-seta"/></svg></a>
+        </div>
+        <footer class="nota-b"><b>22 · Preenche de onde entrou</b><p>O azul nasce exatamente no ponto onde o mouse entra e se espalha. Sai pelo mesmo lado.</p><button class="pick" type="button" aria-pressed="false">Escolher</button></footer>
+      </article>
+
+      <article class="item" data-n="23">
+        <div class="palco">
+          <a class="b-cantos" href="#"><i></i><i></i><i></i><i></i>Ver portfólio</a>
+        </div>
+        <footer class="nota-b"><b>23 · Marcas de corte</b><p>Só os quatro cantos, como marcas de gráfica. No hover eles abrem e o texto ganha peso.</p><button class="pick" type="button" aria-pressed="false">Escolher</button></footer>
+      </article>
+
+      <article class="item" data-n="24">
+        <div class="palco">
+          <a class="b-edit" href="#">Ver todos os serviços <svg class="ic"><use href="#i-seta-diag"/></svg></a>
+        </div>
+        <footer class="nota-b"><b>24 · Link editorial</b><p>Texto grande com sublinhado que se desenha. Para quando o botão não deve parecer botão.</p><button class="pick" type="button" aria-pressed="false">Escolher</button></footer>
+      </article>
+
+      <article class="item" data-n="25">
+        <div class="palco">
+          <div class="b-par">
+            <a class="b-par__pri" href="#"><svg class="ic"><use href="#i-whats"/></svg>Chamar no WhatsApp</a>
+            <a class="b-par__sec" href="#">Ver projetos</a>
+          </div>
+        </div>
+        <footer class="nota-b"><b>25 · Par principal + secundário</b><p>A dupla segura: ação cheia em azul e alternativa com contorno. Base para o resto do site.</p><button class="pick" type="button" aria-pressed="false">Escolher</button></footer>
+      </article>
+    </div>
+  </main>
+
+  <aside class="bandeja" aria-live="polite">
+    <span class="bandeja__qtd"><b data-qtd>0</b> escolhidos</span>
+    <span class="bandeja__lista" data-lista>Nenhum ainda</span>
+    <button type="button" data-copiar>Copiar lista</button>
+    <button type="button" data-limpar>Limpar</button>
+  </aside>
+
+  <script src="botoes.js"></script>
+</body>
+
+</html>
