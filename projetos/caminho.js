@@ -264,8 +264,7 @@ export function criarCaminho({ raiz, projetos, abrir, whatsapp, rolar }) {
   const fimTitulo = el('p', 'caminho__fim-titulo', 'O próximo pode ser o seu.');
   const fimAcoes = el('div', 'caminho__fim-acoes');
   const fimBtn = el('a', 'btn', 'Começar projeto');
-  fimBtn.href = whatsapp; fimBtn.target = '_blank'; fimBtn.rel = 'noopener';
-  fimBtn.setAttribute('data-wa', ''); fimBtn.dataset.origem = 'caminho';
+  fimBtn.href = '/comecar-projeto/?origem=caminho';
   const fimIndice = el('a', 'caminho__fim-link', 'Ver todos ano a ano'); fimIndice.href = '#indice';
   fimAcoes.append(fimBtn, fimIndice);
   fim.append(fimTitulo, fimAcoes);

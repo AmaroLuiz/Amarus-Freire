@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#03060B">
+  <title>Começar projeto | Monte o seu projeto | Amarus Freire</title>
+  <meta name="description"
+    content="Monte o projeto da sua empresa em um minuto: escolha sites, sistemas, marketing ou automação, veja o valor a partir de e envie tudo pronto no WhatsApp da Amarus Freire.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://amarusfreire.com.br/comecar-projeto/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Amarus Freire">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Monte o seu projeto | Amarus Freire">
+  <meta property="og:description" content="Escolha o que a sua empresa precisa, veja o valor a partir de e leve tudo pronto para o WhatsApp.">
+  <meta property="og:url" content="https://amarusfreire.com.br/comecar-projeto/">
+  <meta property="og:image" content="https://amarusfreire.com.br/imagens/hero_banner_blue.png">
+
+  <!-- Google tag (gtag.js), carregado depois da página -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-6SG0ZPD6FY');
+    addEventListener('load', function () {
+      var s = document.createElement('script');
+      s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-6SG0ZPD6FY';
+      document.head.appendChild(s);
+    });
+  </script>
+
+  <link rel="preload" as="font" type="font/woff2" href="/quem-somos/fontes/space-grotesk-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/quem-somos/fontes/inter-latin.woff2" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/comecar-projeto/comecar.css">
+  <link rel="stylesheet" href="/css/botoes.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+
+<body>
+  <a class="pular" href="#passos">Pular para as perguntas</a>
+
+  <header class="topo">
+    <a class="topo__logo" href="/" aria-label="Amarus Freire, voltar ao início">
+      <img src="/imagens/logoBranca.webp" alt="" width="125" height="111" decoding="async">
+      <img class="topo__nome" src="/imagens/nomeLogo.webp" alt="Amarus Freire" width="443" height="33" decoding="async">
+    </a>
+
+    <ol class="trilho" aria-label="Etapas">
+      <li class="trilho__passo is-atual" data-ir="0"><button type="button"><span>1</span> Objetivo</button></li>
+      <li class="trilho__passo" data-ir="1"><button type="button"><span>2</span> Serviços</button></li>
+      <li class="trilho__passo" data-ir="2"><button type="button"><span>3</span> Hoje</button></li>
+      <li class="trilho__passo" data-ir="3"><button type="button"><span>4</span> Empresa</button></li>
+    </ol>
+
+    <a class="topo__sair" href="/">Voltar ao site</a>
+  </header>
+
+  <main class="palco">
+
+    <!-- ============ PERGUNTAS ============ -->
+    <section class="passos" id="passos">
+
+      <!-- 1 · OBJETIVO -->
+      <div class="passo is-atual" data-passo="0">
+        <h1 class="passo__titulo">Monte o seu <span class="realce">projeto.</span></h1>
+        <p class="passo__texto">Primeiro, o que você quer resolver? Cada escolha vira uma peça do seu projeto, já com o valor a partir de.</p>
+
+        <div class="objetivos" role="radiogroup" aria-label="O que você quer resolver" data-objetivos></div>
+
+        <div class="sugestao" data-sugestao hidden>
+          <p class="sugestao__texto" data-sugestao-texto></p>
+          <button class="sugestao__bt" type="button" data-sugestao-bt>Colocar na mesa</button>
+        </div>
+      </div>
+
+      <!-- 2 · SERVIÇOS -->
+      <div class="passo" data-passo="1" hidden>
+        <h2 class="passo__titulo">O que entra no <span class="realce">projeto?</span></h2>
+        <p class="passo__texto">Toque para colocar ou tirar. Pode escolher de mais de uma frente: elas trabalham juntas.</p>
+        <div class="frentes" data-frentes></div>
+      </div>
+
+      <!-- 3 · HOJE -->
+      <div class="passo" data-passo="2" hidden>
+        <h2 class="passo__titulo">O que a empresa já tem <span class="realce">hoje?</span></h2>
+        <p class="passo__texto">Assim a gente sabe se começa do zero ou aproveita o que existe.</p>
+
+        <fieldset class="grupo">
+          <legend class="grupo__nome">Já existe</legend>
+          <div class="fichas" data-hoje></div>
+        </fieldset>
+
+        <label class="campo">
+          <span class="campo__nome">O que mais trava hoje? <em>opcional</em></span>
+          <textarea name="trava" rows="3" maxlength="400" placeholder="Ex.: os pedidos chegam pelo WhatsApp e se perdem no meio do dia." data-campo="trava"></textarea>
+        </label>
+
+        <label class="campo">
+          <span class="campo__nome">Referências que você gosta <em>opcional</em></span>
+          <input name="referencias" type="text" maxlength="200" placeholder="Um site, perfil ou marca que você admira" data-campo="referencias">
+        </label>
+      </div>
+
+      <!-- 4 · EMPRESA -->
+      <div class="passo" data-passo="3" hidden>
+        <h2 class="passo__titulo">Sobre você e a <span class="realce">empresa.</span></h2>
+        <p class="passo__texto">Nada é enviado agora. Tudo vai na mensagem que você mesmo manda no WhatsApp.</p>
+
+        <div class="campos">
+          <label class="campo">
+            <span class="campo__nome">Seu nome</span>
+            <input name="nome" type="text" autocomplete="given-name" maxlength="60" required data-campo="nome" aria-describedby="erro-nome">
+            <span class="campo__erro" id="erro-nome" data-erro="nome" hidden>Diga seu nome para a gente te chamar certo.</span>
+          </label>
+          <label class="campo">
+            <span class="campo__nome">Empresa</span>
+            <input name="empresa" type="text" autocomplete="organization" maxlength="80" data-campo="empresa">
+          </label>
+          <label class="campo">
+            <span class="campo__nome">Ramo</span>
+            <input name="ramo" type="text" maxlength="60" placeholder="Ex.: clínica, loja de roupas, oficina" data-campo="ramo">
+          </label>
+          <label class="campo">
+            <span class="campo__nome">Cidade</span>
+            <input name="cidade" type="text" autocomplete="address-level2" maxlength="60" placeholder="Goioerê" data-campo="cidade">
+          </label>
+        </div>
+
+        <fieldset class="grupo">
+          <legend class="grupo__nome">Para quando?</legend>
+          <div class="fichas" role="radiogroup" data-prazo></div>
+        </fieldset>
+
+        <fieldset class="grupo">
+          <legend class="grupo__nome">Quanto pensa investir para começar?</legend>
+          <div class="fichas" role="radiogroup" data-investimento></div>
+        </fieldset>
+      </div>
+
+      <!-- navegação entre etapas -->
+      <div class="guia">
+        <button class="guia__voltar bt-traco" type="button" data-voltar hidden>
+          <svg class="bt-traco__svg" aria-hidden="true" preserveAspectRatio="none"><rect pathLength="100" /></svg>
+          <svg class="bt-ic guia__seta-esq" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" /></svg>
+          Voltar
+        </button>
+        <button class="guia__seguir" type="button" data-seguir>
+          <span class="bt-whats__ponto guia__ponto" aria-hidden="true"></span>
+          <span data-seguir-rotulo>Continuar</span>
+          <svg class="bt-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" /></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============ A MESA (o projeto montado) ============ -->
+    <aside class="mesa" aria-label="Seu projeto" data-mesa>
+      <button class="mesa__alca" type="button" aria-expanded="false" data-alca>
+        <span class="mesa__mini" aria-hidden="true" data-mini></span>
+        <span class="mesa__resumo" data-resumo-curto>Seu projeto está vazio</span>
+        <svg class="bt-ic mesa__seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" /></svg>
+      </button>
+
+      <div class="mesa__corpo" data-corpo>
+        <p class="mesa__rotulo"><span data-contagem>Seu projeto</span></p>
+
+        <div class="pilha" data-pilha>
+          <div class="pilha__vazio" data-vazio aria-hidden="true">
+            <i></i><i></i><i>A primeira peça entra aqui.</i>
+          </div>
+        </div>
+
+        <p class="pacote" data-pacote hidden></p>
+
+        <div class="base">
+          <div class="base__linha">
+          <div class="total" aria-live="polite">
+            <span class="total__rotulo">A partir de</span>
+            <span class="total__valor" data-total>R$ —</span>
+            <span class="total__mes" data-total-mes></span>
+          </div>
+          <a class="enviar bt-whats" href="https://wa.me/5544920011084" target="_blank" rel="noopener" data-wa data-origem="comecar-projeto" data-enviar>
+            <span class="bt-whats__balao" aria-hidden="true"><span class="bt-whats__dig"><i></i><i></i><i></i></span><span class="bt-whats__msg">Oi! Montei meu projeto aqui no site.</span></span>
+            <span class="bt-whats__ponto" aria-hidden="true"></span>
+            <span data-enviar-rotulo>Levar para o WhatsApp</span>
+          </a>
+          </div>
+          <ul class="ficha" data-ficha></ul>
+          <p class="base__nota">Valor de referência. A proposta fechada sai na conversa, por etapa.</p>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- a pilha encolhe e vira a mensagem: camada da animação de envio -->
+  <div class="voo" data-voo aria-hidden="true">
+    <div class="voo__bloco" data-voo-bloco></div>
+    <div class="voo__alvo" data-voo-alvo>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5A12.4 12.4 0 0 0 5.3 22.2L3.6 28.4l6.4-1.7A12.4 12.4 0 1 0 16 3.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /><path d="M11.6 10.4c.3-.7.7-.7 1-.7h.8c.3 0 .6.1.8.6l1 2.4c.1.3 0 .6-.1.8l-.7.9c-.2.2-.2.5 0 .8.6 1 1.4 1.9 2.4 2.5.3.2.6.2.8 0l.9-.9c.2-.2.5-.3.8-.2l2.3 1.1c.4.2.5.5.5.8 0 .9-.6 2-1.6 2.3-1 .3-3 .2-5.4-1.6s-3.7-4-4-5.2c-.4-1.3 0-2.4.5-3.6Z" fill="currentColor" /></svg>
+    </div>
+    <p class="voo__texto" data-voo-texto>Abrindo o WhatsApp com o seu projeto…</p>
+  </div>
+
+  <div class="pronto" data-pronto hidden>
+    <div class="pronto__caixa" role="dialog" aria-modal="false" aria-labelledby="pronto-titulo">
+      <h2 id="pronto-titulo">Sua mensagem está pronta no WhatsApp.</h2>
+      <p>Falta um toque: no WhatsApp, é só apertar enviar. Se ele não abriu sozinho, use o botão abaixo.</p>
+      <a class="enviar bt-whats" href="https://wa.me/5544920011084" target="_blank" rel="noopener" data-wa data-origem="comecar-projeto-reserva" data-reserva>
+        <span class="bt-whats__balao" aria-hidden="true"><span class="bt-whats__dig"><i></i><i></i><i></i></span><span class="bt-whats__msg">Oi! Montei meu projeto aqui no site.</span></span>
+        <span class="bt-whats__ponto" aria-hidden="true"></span>
+        Abrir o WhatsApp
+      </a>
+      <button class="pronto__editar" type="button" data-editar>Mexer no projeto</button>
+    </div>
+  </div>
+
+  <noscript>
+    <div class="sem-js">
+      <p>Para montar o projeto, ative o JavaScript. Ou fale direto com a gente:</p>
+      <a href="https://wa.me/5544920011084?text=Ol%C3%A1!%20Quero%20come%C3%A7ar%20um%20projeto%20com%20a%20Amarus%20Freire.">Abrir o WhatsApp</a>
+    </div>
+  </noscript>
+
+  <script src="/servicos/dados-servicos.js" defer></script>
+  <script src="/comecar-projeto/comecar.js" defer></script>
+</body>
+
+</html>
