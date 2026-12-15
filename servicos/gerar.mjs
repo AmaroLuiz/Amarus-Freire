@@ -20,6 +20,8 @@ import path from 'node:path';
 import { waConversa, AUTOMACAO } from './telas-automacao.mjs';
 import { MARKETING } from './telas-marketing.mjs';
 import { SOFTWARE } from './telas-software.mjs';
+import { CTAS, SPRITE_CTA } from './ctas.mjs';
+import { CTAS_SERV, SPRITE_SERV } from './ctas-servicos.mjs';
 
 const require = createRequire(import.meta.url);
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
@@ -39,6 +41,42 @@ const esc = (s) => String(s ?? '')
 const brl = (n) => 'R$ ' + Number(n).toLocaleString('pt-BR', { maximumFractionDigits: 0 });
 
 const wa = (msg) => `https://wa.me/${D.whatsapp}?text=${encodeURIComponent(msg)}`;
+
+/* ---------------------------------------------------------------------
+   BOTÕES (os 8 escolhidos em /teste-botoes/, estilos em /css/botoes.css)
+   --------------------------------------------------------------------- */
+const SETA_BT = '<svg class="bt-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>';
+const SETA_BAIXO_BT = '<svg class="bt-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>';
+
+/* 14 · Conversa no WhatsApp: o balão mostra a primeira mensagem */
+function btWhats({ href, rotulo, origem, classe = '', balao = 'Oi! Quero tirar meu projeto do papel.', extra = '' }) {
+  return `<a class="${classe} bt-whats" href="${href}" target="_blank" rel="noopener" data-wa data-origem="${origem}"${extra}><span class="bt-whats__balao" aria-hidden="true"><span class="bt-whats__dig"><i></i><i></i><i></i></span><span class="bt-whats__msg">${esc(balao)}</span></span><span class="bt-whats__ponto" aria-hidden="true"></span>${esc(rotulo)}</a>`;
+}
+
+/* 05 · Traço que acende: ações secundárias */
+function btTraco({ href, rotulo, classe = '', icone = SETA_BT }) {
+  return `<a class="bt-traco${classe ? ' ' + classe : ''}" href="${href}"><svg class="bt-traco__svg" aria-hidden="true" preserveAspectRatio="none"><rect pathLength="100"/></svg>${esc(rotulo)} ${icone}</a>`;
+}
+
+/* 19 · Tíquete de vitrine: pacotes e planos */
+function btTicket({ href, rotulo, origem, classe = '', etiqueta = 'Pacote', variante = '' }) {
+  return `<a class="${classe} bt-ticket${variante ? ' ' + variante : ''}" href="${href}" target="_blank" rel="noopener" data-wa data-origem="${origem}"><span class="bt-ticket__corpo"><small>${esc(etiqueta)}</small>${esc(rotulo)}</span><span class="bt-ticket__canhoto" aria-hidden="true">${SETA_BT}</span></a>`;
+}
+
+/* botão final: cada categoria fala a sua língua.
+   Software → 08 Compilar · 3D → 12 Camadas · Marketing → 16 Gráfico · Automação → 15 Fluxo */
+const SERVICOS_3D = new Set(['sites-3d', 'produtos-3d', 'motion-3d']);
+function tipoFinal(categoria, id) {
+  if (id && SERVICOS_3D.has(id)) return 'camadas';
+  return { software: 'build', marketing: 'graf', automacao: 'fluxo' }[categoria] || 'build';
+}
+function btFinal({ tipo, href, origem, rotulo = 'Pedir orçamento', classe = 'final__bt' }) {
+  const a = (cls, dentro) => `<a class="${cls} ${classe}" href="${href}" target="_blank" rel="noopener" data-wa data-origem="${origem}" data-rise>${dentro}</a>`;
+  if (tipo === 'graf') return a('bt-graf', `${esc(rotulo)} <span class="bt-graf__barras" aria-hidden="true"><i></i><i></i><i></i><i></i></span>`);
+  if (tipo === 'fluxo') return a('bt-fluxo', `<span>${esc(rotulo)}</span><span class="bt-fluxo__mapa" aria-hidden="true"><span class="bt-fluxo__no"><i></i>você</span><span class="bt-fluxo__fio"><b></b></span><span class="bt-fluxo__no"><i></i>bot</span><span class="bt-fluxo__fio"><b></b></span><span class="bt-fluxo__no"><i></i>cliente</span></span>`);
+  if (tipo === 'camadas') return a('bt-camadas', `<span class="bt-camadas__c bt-camadas__c--3" aria-hidden="true"></span><span class="bt-camadas__c bt-camadas__c--2" aria-hidden="true"></span><span class="bt-camadas__c bt-camadas__c--1">${esc(rotulo)} ${SETA_BT}</span>`);
+  return a('bt-build', `<span class="bt-build__txt">${esc(rotulo)} ${SETA_BT}</span><span class="bt-build__status" aria-hidden="true"><span>pronto para compilar</span><span>build ok · 100%</span></span><span class="bt-build__barra" aria-hidden="true"></span>`);
+}
 
 const cat = (id) => D.categorias.find((c) => c.id === id);
 const svc = (id) => D.servicos.find((s) => s.id === id);
@@ -289,9 +327,9 @@ function head({ title, description, canonical, jsonld, three = false, css = [], 
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
 
 ${semCarregamento ? '' : '  <link rel="stylesheet" href="/css/preloader.css">\n'}  <link rel="stylesheet" href="/servicos/servicos.css?v=${VERSAO}">
-${css.map((c) => `  <link rel="stylesheet" href="/servicos/${c}?v=${VERSAO}">
-`).join('')}
-  <link rel="stylesheet" href="/css/footer.css" media="print" onload="this.media='all'">
+${css.filter((c) => c !== 'ctas.css' && c !== 'ctas-servicos.css').map((c) => `  <link rel="stylesheet" href="/servicos/${c}?v=${VERSAO}">
+`).join('')}  <link rel="stylesheet" href="/css/botoes.css?v=${VERSAO}">
+${css.filter((c) => c === 'ctas.css' || c === 'ctas-servicos.css').map((c) => `  <link rel="stylesheet" href="/servicos/${c}?v=${VERSAO}">\n`).join('')}  <link rel="stylesheet" href="/css/footer.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="/css/footer.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
   <link rel="stylesheet" href="/css/cursor-notebook.css">
 ${three ? `  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>\n` : ''}
@@ -647,7 +685,7 @@ function blocoPacote(p) {
             <p class="preco"><span class="preco__de">a partir de</span> <span class="preco__valor">${brl(p.preco.inicial)}</span></p>
             <p class="preco__apoio">+ ${brl(p.preco.mensal)}/mês${economia > 0 ? `<br>separados: ${brl(sep.unico)} + ${brl(sep.mensal)}/mês` : ''}</p>
           </div>
-          <a class="btn btn--pacote" href="${wa(p.mensagem)}" target="_blank" rel="noopener" data-wa data-origem="pacote-${p.id}">Pedir o ${esc(p.nome)}</a>
+          ${btTicket({ href: wa(p.mensagem), rotulo: `Pedir o ${p.nome}`, origem: `pacote-${p.id}`, classe: 'btn btn--pacote', variante: 'bt-ticket--escuro' })}
         </article>`;
 }
 
@@ -699,7 +737,7 @@ function blocoOfertas(lista, { titulo, lede, teaser = false }) {
                   <p class="oferta__mes">+ ${brl(p.preco.mensal)}/mês <s>${brl(sep.mensal)}/mês</s></p>
                 </div>
                 ${eco > 0 ? `<p class="oferta__eco"><b>${brl(eco)}</b> a menos no primeiro ano <span>(${pct}%)</span></p>` : ''}
-                <a class="btn oferta__btn" href="${wa(p.mensagem)}" target="_blank" rel="noopener" data-wa data-origem="pacote-${p.id}">Quero o ${esc(p.nome)}</a>
+                ${btTicket({ href: wa(p.mensagem), rotulo: `Quero o ${p.nome}`, origem: `pacote-${p.id}`, classe: 'btn oferta__btn', variante: destaque ? 'bt-ticket--canhoto-noite' : 'bt-ticket--escuro' })}
               </article>
             </li>`;
             }).join('\n            ')}
@@ -731,14 +769,14 @@ function blocoPacotes(lista, { titulo, lede, id = 'pacotes' }) {
     </section>`;
 }
 
-function ctaFinal({ titulo, texto, msg, origem }) {
+function ctaFinal({ titulo, texto, msg, origem, tipo = 'build' }) {
   return `
     <section class="final f-night" id="orcamento" aria-labelledby="final-titulo">
       <div class="wrap">
         <h2 class="t-mega final__titulo" id="final-titulo" data-lines>${linhas(titulo)}</h2>
         <div class="final__baixo">
           <p class="final__texto" data-rise>${esc(texto)}</p>
-          <a class="btn btn--grande" href="${wa(msg)}" target="_blank" rel="noopener" data-wa data-origem="${origem}" data-rise>Pedir orçamento no WhatsApp</a>
+          ${btFinal({ tipo, href: wa(msg), origem })}
           <dl class="ficha ficha--final" data-rise>
             <div><dt>WhatsApp</dt><dd>(44) 92001-1084</dd></div>
             <div><dt>Resposta</dt><dd>em poucas horas, em horário comercial</dd></div>
@@ -753,6 +791,32 @@ function ctaFinal({ titulo, texto, msg, origem }) {
    título enorme, uma linha e um botão só. Liga serviço por serviço enquanto
    está em teste; os carros-chefe vão ganhar página própria. */
 const CTA_NOVO = new Set(['trafego-pago', 'automacao-whatsapp']);
+
+/* CTAs finais especiais (escolhidos em /teste-cta-categorias/): uma página
+   ganha o seu no lugar do CTA padrão. Chave "cat:<id>" para categoria. */
+const CTA_ESPECIAL = {
+  'cat:marketing': 'm1', 'trafego-pago': 'm2', 'estrategia-digital': 'm3',
+  'sites': 's1', 'cat:software': 's2',
+  'automacao-whatsapp': 'a1', 'cat:automacao': 'a2', 'processos-internos': 'a3',
+  /* escolhidos em /teste-cta-servicos/ */
+  'sistemas': 'as2', 'sites-3d': 'tr2', 'motion': 'mv2', 'motion-3d': 'mt2',
+  'gestao-redes': 'rd1', 'automacao-leads': 'ld4', 'integracoes': 'ig5'
+};
+/* qual arquivo de CSS a CTA especial da página usa */
+function cssEspecial(chave) {
+  const k = CTA_ESPECIAL[chave];
+  return !k ? [] : CTAS_SERV[k] ? ['ctas-servicos.css'] : ['ctas.css'];
+}
+function ctaEspecial(chave, { msg, origem }) {
+  const k = CTA_ESPECIAL[chave];
+  if (!k) return '';
+  const serv = Boolean(CTAS_SERV[k]);
+  const sprite = serv ? SPRITE_SERV : SPRITE_CTA;
+  return `
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">${sprite.replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg>
+    ${(serv ? CTAS_SERV : CTAS)[k].replaceAll('__WA__', wa(msg)).replaceAll('__ORIGEM__', origem)}
+    <script src="/servicos/${serv ? 'ctas-servicos' : 'ctas'}.js?v=${VERSAO}" defer></script>`;
+}
 
 function ctaServico({ titulo, texto, msg, origem }) {
   return `
@@ -834,8 +898,8 @@ function heroCartazServico(s, c) {
         <p class="cartaz__promessa">${esc(s.promessa)}</p>
       </div>
       <div class="cartaz__acao">
-        <a class="cartaz__btn" href="${wa(msgServico(s))}" target="_blank" rel="noopener" data-wa data-origem="servico-abertura">Pedir orçamento no WhatsApp</a>
-        <a class="cartaz__seta" href="#demonstracao">Ver a demonstração ↓</a>
+        ${btWhats({ classe: 'cartaz__btn', href: wa(msgServico(s)), rotulo: 'Pedir orçamento no WhatsApp', origem: 'servico-abertura', balao: `Oi! Quero um orçamento de ${s.nome}.` })}
+        ${btTraco({ href: '#demonstracao', rotulo: 'Ver a demonstração', classe: 'cartaz__seta bt-traco--claro', icone: SETA_BAIXO_BT })}
       </div>
     </section>`;
 }
@@ -934,8 +998,8 @@ ${celularPlaca(lista, msg)}
         ${voos.slice(0, 6).map((v, i) => { const [id, rot] = Array.isArray(v) ? v : [v, curto(svc(v))]; return `<li class="voo voo--${i + 1}" data-voo="${(i % 3) + 1}"><a href="${urlServico(svc(id))}">${esc(rot)}</a></li>`; }).join('')}
       </ul>
       <div class="cartaz__acao">
-        <a class="cartaz__btn" href="${wa(msg)}" target="_blank" rel="noopener" data-wa data-origem="${origem}">Pedir orçamento no WhatsApp</a>
-        <a class="cartaz__seta" href="${seta[0]}">${esc(seta[1])} ↓</a>
+        ${btWhats({ classe: 'cartaz__btn', href: wa(msg), rotulo: 'Pedir orçamento no WhatsApp', origem })}
+        ${btTraco({ href: seta[0], rotulo: seta[1], classe: 'cartaz__seta bt-traco--claro', icone: SETA_BAIXO_BT })}
       </div>
     </section>`;
 }
@@ -1054,7 +1118,7 @@ function paginaIndice() {
             <p class="plano2__preco"><span class="plano2__de">a partir de</span><span class="plano2__valor">${t.valor}</span><span class="plano2__per">/mês</span></p>
             <p class="plano2__dia">≈ ${porDia(pl.preco.inicial)} por dia${pl.preco.implantacao ? ` · + ${brl(pl.preco.implantacao)} de implantação, uma vez` : ' · sem fidelidade longa <span class="todo">TODO: confirmar</span>'}</p>
             <ul class="plano2__inclui">${pl.inclui.map((x) => `<li>${esc(x).replace('(TODO: confirmar)', '<span class="todo">TODO: confirmar</span>')}</li>`).join('')}</ul>
-            <a class="btn plano2__btn" href="${wa(pl.mensagem)}" target="_blank" rel="noopener" data-wa data-origem="plano-${pl.id}">Quero este plano</a>
+            ${btTicket({ href: wa(pl.mensagem), rotulo: 'Quero este plano', origem: `plano-${pl.id}`, classe: 'btn plano2__btn', etiqueta: pl.nome, variante: forte ? 'bt-ticket--canhoto-noite' : 'bt-ticket--escuro' })}
           </article>`;
   }).join('\n          ');
 
@@ -1075,7 +1139,7 @@ function paginaIndice() {
             <span class="conversa__linha" data-texto="mensagem.">mensagem.</span>
           </h2>
           <p class="conversa__lede" data-rise>Quem responde é quem faz o trabalho. Em poucas horas, em horário comercial, você recebe o caminho e o preço por etapa.</p>
-          <a class="btn btn--grande" href="${wa(MSG_GERAL)}" target="_blank" rel="noopener" data-wa data-origem="final" data-rise>Começar a conversa</a>
+          ${btWhats({ classe: 'btn btn--grande', href: wa(MSG_GERAL), rotulo: 'Começar a conversa', origem: 'final', extra: ' data-rise' })}
         </div>
         <div class="fone fone--chat" aria-label="Exemplo de como a conversa começa no WhatsApp" role="img">
           <div class="fone__tela">
@@ -1265,10 +1329,10 @@ ${blocoCartaz({
     </section>
 ${blocoEtapas(c.etapas, { titulo: ['Como fazemos', c.nome.toLowerCase() + '.'], lede: 'As mesmas quatro etapas para qualquer projeto. Você aprova cada uma antes da próxima começar.', detalhe: c.etapasDetalhe, tipo: c.id })}
 ${pacotes.length ? blocoOfertas(pacotes, { titulo: ['Pacotes com', c.nome.toLowerCase() + '.'], lede: 'Quando um serviço puxa o outro, sai mais barato contratar junto. O preço riscado é a soma de cada um.' }) : ''}
-${ctaFinal({ titulo: ['Qual desses', 'é o seu?'], texto: 'Se não souber qual escolher, tudo bem. Conta o problema e a gente indica o caminho mais curto e mais barato para resolver.', msg: msgCategoria(c), origem: 'categoria-final' })}`;
+${ctaEspecial('cat:' + c.id, { msg: msgCategoria(c), origem: 'categoria-final' }) || ctaFinal({ titulo: ['Qual desses', 'é o seu?'], texto: 'Se não souber qual escolher, tudo bem. Conta o problema e a gente indica o caminho mais curto e mais barato para resolver.', msg: msgCategoria(c), origem: 'categoria-final', tipo: tipoFinal(c.id) })}`;
 
   return pagina({
-    headOpts: { title: c.seo.title, description: c.seo.description, canonical: urlCategoria(c), jsonld, css: ['indice.css'], semCarregamento: true },
+    headOpts: { title: c.seo.title, description: c.seo.description, canonical: urlCategoria(c), jsonld, css: ['indice.css', ...cssEspecial('cat:' + c.id)], semCarregamento: true },
     corpo,
     classe: `pg pg--categoria pg--${c.id}`
   });
@@ -1447,8 +1511,8 @@ function paginaServico(s) {
             ${precoHTML(s.preco, { classe: 'preco--claro' })}
           </div>
           <p class="sv-hero__acoes" data-rise>
-            <a class="btn" href="${wa(msgServico(s))}" target="_blank" rel="noopener" data-wa data-origem="servico-abertura">Pedir orçamento</a>
-            <a class="link-seta link-seta--claro" href="#demonstracao">Ver a demonstração</a>
+            ${btWhats({ classe: 'btn', href: wa(msgServico(s)), rotulo: 'Pedir orçamento', origem: 'servico-abertura', balao: `Oi! Quero um orçamento de ${s.nome}.` })}
+            ${btTraco({ href: '#demonstracao', rotulo: 'Ver a demonstração', icone: SETA_BAIXO_BT })}
           </p>
         </div>
         ${e3d ? '' : `<div class="sv-hero__midia" data-mask>${capa(s, { sizes: '(max-width: 767px) 92vw, 40vw' })}</div>`}
@@ -1512,20 +1576,22 @@ ${demonstracao(s)}
         </div>
       </div>
     </section>
-${CTA_NOVO.has(s.id)
+${CTA_ESPECIAL[s.id]
+    ? ctaEspecial(s.id, { msg: msgServico(s), origem: 'servico-final' })
+    : CTA_NOVO.has(s.id)
     ? ctaServico({ titulo: ['Vamos fazer', 'o seu?'], texto: 'A mensagem já vai pronta. Você conta o contexto e recebe a proposta.', msg: msgServico(s), origem: 'servico-final' })
-    : ctaFinal({ titulo: ['Vamos fazer', 'o seu?'], texto: `A mensagem já vai pronta, citando ${s.nome}. Você conta o contexto e recebe a proposta por etapa.`, msg: msgServico(s), origem: 'servico-final' })}
+    : ctaFinal({ titulo: ['Vamos fazer', 'o seu?'], texto: `A mensagem já vai pronta, citando ${s.nome}. Você conta o contexto e recebe a proposta por etapa.`, msg: msgServico(s), origem: 'servico-final', tipo: tipoFinal(s.categoria, s.id) })}
 
-    <nav class="vizinhos ${CTA_NOVO.has(s.id) ? 'vizinhos--aba f-night' : 'f-surface'}" aria-label="Outros serviços de ${esc(c.nome)}">
+    <nav class="vizinhos f-night" aria-label="Outros serviços de ${esc(c.nome)}">
       <div class="wrap vizinhos__grade">
         <a class="vizinho vizinho--ant" href="${urlServico(ant)}" rel="prev"><small>Anterior</small><span>${esc(ant.nome)}</span></a>
-        <a class="vizinho vizinho--cat" href="${urlCategoria(c)}"><small>Todos de</small><span>${esc(c.nome)}</span></a>
+        <a class="vizinho vizinho--cat vizinho--voltar" href="${urlCategoria(c)}" aria-label="Voltar para ${esc(c.nome)}"><small>← Voltar</small><span style="font-size: clamp(16px, 1.3vw, 20px)">${esc(c.nome)}</span></a>
         <a class="vizinho vizinho--prox" href="${urlServico(prox)}" rel="next"><small>Próximo</small><span>${esc(prox.nome)}</span></a>
       </div>
     </nav>`;
 
   return pagina({
-    headOpts: { title: s.seo.title, description: s.seo.description, canonical: urlServico(s), jsonld, three: e3d, css: cartazNovo ? ['indice.css'] : [] },
+    headOpts: { title: s.seo.title, description: s.seo.description, canonical: urlServico(s), jsonld, three: e3d, css: [...(cartazNovo ? ['indice.css'] : []), ...cssEspecial(s.id)] },
     corpo,
     classe: `pg pg--servico pg--${s.categoria} pg--${s.id}`,
     modulo: e3d ? 'cena-3d.js' : null

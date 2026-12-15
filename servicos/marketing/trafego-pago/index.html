@@ -59,9 +59,10 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
 
   <link rel="stylesheet" href="/css/preloader.css">
-  <link rel="stylesheet" href="/servicos/servicos.css?v=mxl53a8j">
-  <link rel="stylesheet" href="/servicos/indice.css?v=mxl53a8j">
-
+  <link rel="stylesheet" href="/servicos/servicos.css?v=mxnru9ku">
+  <link rel="stylesheet" href="/servicos/indice.css?v=mxnru9ku">
+  <link rel="stylesheet" href="/css/botoes.css?v=mxnru9ku">
+  <link rel="stylesheet" href="/servicos/ctas.css?v=mxnru9ku">
   <link rel="stylesheet" href="/css/footer.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="/css/footer.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
   <link rel="stylesheet" href="/css/cursor-notebook.css">
@@ -436,8 +437,8 @@
         <p class="cartaz__promessa">Anúncio que chega em quem pode comprar, perto de você, e não em qualquer um.</p>
       </div>
       <div class="cartaz__acao">
-        <a class="cartaz__btn" href="https://wa.me/5544920011084?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20de%20Tr%C3%A1fego%20pago%20no%20site%20da%20Amarus%20Freire%20e%20quero%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener" data-wa data-origem="servico-abertura">Pedir orçamento no WhatsApp</a>
-        <a class="cartaz__seta" href="#demonstracao">Ver a demonstração ↓</a>
+        <a class="cartaz__btn bt-whats" href="https://wa.me/5544920011084?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20de%20Tr%C3%A1fego%20pago%20no%20site%20da%20Amarus%20Freire%20e%20quero%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener" data-wa data-origem="servico-abertura"><span class="bt-whats__balao" aria-hidden="true"><span class="bt-whats__dig"><i></i><i></i><i></i></span><span class="bt-whats__msg">Oi! Quero um orçamento de Tráfego pago.</span></span><span class="bt-whats__ponto" aria-hidden="true"></span>Pedir orçamento no WhatsApp</a>
+        <a class="bt-traco cartaz__seta bt-traco--claro" href="#demonstracao"><svg class="bt-traco__svg" aria-hidden="true" preserveAspectRatio="none"><rect pathLength="100"/></svg>Ver a demonstração <svg class="bt-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></a>
       </div>
     </section>
 
@@ -609,23 +610,45 @@
       </div>
     </section>
 
-    <section class="final final--azul f-blue" id="orcamento" aria-labelledby="final-titulo">
-      <div class="wrap">
-        <h2 class="t-mega final__titulo" id="final-titulo" data-lines><span class="line"><span>Vamos fazer</span></span><span class="line"><span>o seu?</span></span></h2>
-        <p class="final__texto" data-rise>A mensagem já vai pronta. Você conta o contexto e recebe a proposta.</p>
-        <div class="forja" data-forja data-rise>
-          <a class="final__btn" href="https://wa.me/5544920011084?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20de%20Tr%C3%A1fego%20pago%20no%20site%20da%20Amarus%20Freire%20e%20quero%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener" data-wa data-origem="servico-final">Pedir orçamento <span class="final__seta" aria-hidden="true">→</span></a>
-          <span class="forja__clarao" aria-hidden="true"></span>
-          <span class="forja__martelo" aria-hidden="true"></span>
-        </div>
-        <p class="final__nota" data-rise>Resposta em poucas horas, em horário comercial</p>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-seta" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></symbol>
+    <symbol id="i-coracao" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.5 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-balao" viewBox="0 0 24 24"><path d="M4.5 19.5 5.6 16A8 8 0 1 1 8.3 18.6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-envio" viewBox="0 0 24 24"><path d="M21.5 3 10 13.6M21.5 3l-6.8 18-4.7-7.4L2.5 9.6 21.5 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-salvar" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.5-6 4.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M4.5 19.5 5.6 16A8 8 0 1 1 8.3 18.6Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9 9.5c.3 1.8 2.6 4.4 5 5l1.2-1.4-1.8-.9-.8.8c-.9-.4-1.8-1.3-2.2-2.2l.8-.8-.9-1.8z" fill="currentColor"/></symbol>
+    <symbol id="i-robo" viewBox="0 0 24 24"><rect x="4.5" y="8" width="15" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 4.5V8M9 13h.01M15 13h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-tabela" viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="15" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 10h16M4 15h16M10 4.5v15" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-pessoa" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-sino" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 20.5h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  </svg>
+    <section id="orcamento" class="final-esp m2 f-paper" data-m2>
+    <div class="wrap m2__topo">
+      <h2 class="m2__tit">Bora fazer seu anúncio<br>dar retorno?</h2>
+      <div class="m2__lado">
+        <p>Anúncio no Instagram, no Facebook e no Google, com verba sob controle. A gente acompanha toda semana e ajusta para mais gente chamar no WhatsApp.</p>
+        <a class="bt-graf m2__bt" href="https://wa.me/5544920011084?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20de%20Tr%C3%A1fego%20pago%20no%20site%20da%20Amarus%20Freire%20e%20quero%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener" data-wa data-origem="servico-final">Pedir orçamento <span class="bt-graf__barras" aria-hidden="true"><i></i><i></i><i></i><i></i></span></a>
       </div>
-    </section>
+    </div>
+    <div class="m2__grafico" aria-hidden="true">
+      <svg viewBox="0 0 1200 420" preserveAspectRatio="none">
+        <g class="m2__grade"><path d="M0 105H1200M0 210H1200M0 315H1200"/></g>
+        <path class="m2__area" d="M0 360 C 200 358, 320 352, 470 340 S 700 300, 820 230 S 1020 70, 1200 30 L1200 420 L0 420Z"/>
+        <path class="m2__linha" pathLength="100" d="M0 360 C 200 358, 320 352, 470 340 S 700 300, 820 230 S 1020 70, 1200 30"/>
+      </svg>
+      <span class="m2__marco m2__marco--hoje">hoje</span>
+      <span class="m2__marco m2__marco--vira">campanha no ar</span>
+      <span class="m2__marco m2__marco--fim">mais mensagens</span>
+      <span class="m2__ponto"></span>
+    </div>
+  </section>
+    <script src="/servicos/ctas.js?v=mxnru9ku" defer></script>
 
-    <nav class="vizinhos vizinhos--aba f-night" aria-label="Outros serviços de Marketing">
+    <nav class="vizinhos f-night" aria-label="Outros serviços de Marketing">
       <div class="wrap vizinhos__grade">
         <a class="vizinho vizinho--ant" href="/servicos/marketing/estrategia-digital/" rel="prev"><small>Anterior</small><span>Estratégia digital</span></a>
-        <a class="vizinho vizinho--cat" href="/servicos/marketing/"><small>Todos de</small><span>Marketing</span></a>
+        <a class="vizinho vizinho--cat vizinho--voltar" href="/servicos/marketing/" aria-label="Voltar para Marketing"><small>← Voltar</small><span style="font-size: clamp(16px, 1.3vw, 20px)">Marketing</span></a>
         <a class="vizinho vizinho--prox" href="/servicos/marketing/google-business/" rel="next"><small>Próximo</small><span>Google Business Profile</span></a>
       </div>
     </nav>
@@ -690,7 +713,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-  <script src="/servicos/servicos.js?v=mxl53a8j" defer></script>
+  <script src="/servicos/servicos.js?v=mxnru9ku" defer></script>
   <script src="/js/cursor-notebook.js" defer></script>
 </body>
 

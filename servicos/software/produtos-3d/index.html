@@ -59,8 +59,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
 
   <link rel="stylesheet" href="/css/preloader.css">
-  <link rel="stylesheet" href="/servicos/servicos.css?v=mxl53a8j">
-
+  <link rel="stylesheet" href="/servicos/servicos.css?v=mxnru9ku">
+  <link rel="stylesheet" href="/css/botoes.css?v=mxnru9ku">
   <link rel="stylesheet" href="/css/footer.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="/css/footer.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
   <link rel="stylesheet" href="/css/cursor-notebook.css">
@@ -403,8 +403,8 @@
             <p class="preco preco--claro"><span class="preco__de">a partir de</span> <span class="preco__valor">R$ 2.900</span></p><p class="preco__apoio">por produto</p>
           </div>
           <p class="sv-hero__acoes" data-rise>
-            <a class="btn" href="https://wa.me/5544920011084?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20de%20Produtos%20em%203D%20no%20site%20da%20Amarus%20Freire%20e%20quero%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener" data-wa data-origem="servico-abertura">Pedir orçamento</a>
-            <a class="link-seta link-seta--claro" href="#demonstracao">Ver a demonstração</a>
+            <a class="btn bt-whats" href="https://wa.me/5544920011084?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20de%20Produtos%20em%203D%20no%20site%20da%20Amarus%20Freire%20e%20quero%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener" data-wa data-origem="servico-abertura"><span class="bt-whats__balao" aria-hidden="true"><span class="bt-whats__dig"><i></i><i></i><i></i></span><span class="bt-whats__msg">Oi! Quero um orçamento de Produtos em 3D.</span></span><span class="bt-whats__ponto" aria-hidden="true"></span>Pedir orçamento</a>
+            <a class="bt-traco" href="#demonstracao"><svg class="bt-traco__svg" aria-hidden="true" preserveAspectRatio="none"><rect pathLength="100"/></svg>Ver a demonstração <svg class="bt-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></a>
           </p>
         </div>
         <div class="sv-hero__midia" data-mask><div class="capa capa--produto-3d"><div class="desenho desenho--produto" aria-hidden="true">
@@ -555,7 +555,7 @@
         <h2 class="t-mega final__titulo" id="final-titulo" data-lines><span class="line"><span>Vamos fazer</span></span><span class="line"><span>o seu?</span></span></h2>
         <div class="final__baixo">
           <p class="final__texto" data-rise>A mensagem já vai pronta, citando Produtos em 3D. Você conta o contexto e recebe a proposta por etapa.</p>
-          <a class="btn btn--grande" href="https://wa.me/5544920011084?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20de%20Produtos%20em%203D%20no%20site%20da%20Amarus%20Freire%20e%20quero%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener" data-wa data-origem="servico-final" data-rise>Pedir orçamento no WhatsApp</a>
+          <a class="bt-camadas final__bt" href="https://wa.me/5544920011084?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20de%20Produtos%20em%203D%20no%20site%20da%20Amarus%20Freire%20e%20quero%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener" data-wa data-origem="servico-final" data-rise><span class="bt-camadas__c bt-camadas__c--3" aria-hidden="true"></span><span class="bt-camadas__c bt-camadas__c--2" aria-hidden="true"></span><span class="bt-camadas__c bt-camadas__c--1">Pedir orçamento <svg class="bt-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></span></a>
           <dl class="ficha ficha--final" data-rise>
             <div><dt>WhatsApp</dt><dd>(44) 92001-1084</dd></div>
             <div><dt>Resposta</dt><dd>em poucas horas, em horário comercial</dd></div>
@@ -565,10 +565,10 @@
       </div>
     </section>
 
-    <nav class="vizinhos f-surface" aria-label="Outros serviços de Software">
+    <nav class="vizinhos f-night" aria-label="Outros serviços de Software">
       <div class="wrap vizinhos__grade">
         <a class="vizinho vizinho--ant" href="/servicos/software/sites-3d/" rel="prev"><small>Anterior</small><span>Sites 3D imersivos</span></a>
-        <a class="vizinho vizinho--cat" href="/servicos/software/"><small>Todos de</small><span>Software</span></a>
+        <a class="vizinho vizinho--cat vizinho--voltar" href="/servicos/software/" aria-label="Voltar para Software"><small>← Voltar</small><span style="font-size: clamp(16px, 1.3vw, 20px)">Software</span></a>
         <a class="vizinho vizinho--prox" href="/servicos/software/landing-pages/" rel="next"><small>Próximo</small><span>Landing pages</span></a>
       </div>
     </nav>
@@ -633,7 +633,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-  <script src="/servicos/servicos.js?v=mxl53a8j" defer></script>
+  <script src="/servicos/servicos.js?v=mxnru9ku" defer></script>
   <script src="/js/cursor-notebook.js" defer></script>
 </body>
 
