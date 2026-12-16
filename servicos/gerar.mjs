@@ -96,6 +96,7 @@ const dois = (n) => String(n).padStart(2, '0');
 const msgServico = (s) => `Olá! Vi a página de ${s.nome} no site da Amarus Freire e quero pedir um orçamento.`;
 const msgCategoria = (c) => `Olá! Vi os serviços de ${c.nome} no site da Amarus Freire e quero pedir um orçamento.`;
 const MSG_GERAL = 'Olá! Vi a página de serviços da Amarus Freire e quero pedir um orçamento para a minha empresa.';
+const MSG_RODAPE = 'Olá! Vim pelo site da Amarus Freire e quero conversar sobre um projeto.';
 
 /* preço: o valor principal e as linhas de apoio */
 function precoTexto(p) {
@@ -331,7 +332,7 @@ ${css.filter((c) => c !== 'ctas.css' && c !== 'ctas-servicos.css').map((c) => ` 
 `).join('')}  <link rel="stylesheet" href="/css/botoes.css?v=${VERSAO}">
 ${css.filter((c) => c === 'ctas.css' || c === 'ctas-servicos.css').map((c) => `  <link rel="stylesheet" href="/servicos/${c}?v=${VERSAO}">\n`).join('')}  <link rel="stylesheet" href="/css/footer.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="/css/footer.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
-  <link rel="stylesheet" href="/css/cursor-notebook.css">
+  <link rel="stylesheet" href="/css/cursor-notebook.css?v=5">
 ${three ? `  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>\n` : ''}
   <!-- com JavaScript e sem pedido de menos movimento, liga as animações.
        Travas: se o script não iniciar, tudo aparece; a tela de carregamento sai sozinha. -->
@@ -384,23 +385,24 @@ function nav() {
       <div class="nav__menu-panel">
         <ul class="nav__menu-list">
           <li><a href="/">Início</a></li>
-          <li><a href="/servicos/" aria-current="page">Serviços</a></li>
-          <li><a href="/servicos/software/">Software</a></li>
-          <li><a href="/servicos/marketing/">Marketing</a></li>
-          <li><a href="/servicos/automacao/">Automação</a></li>
           <li><a href="/quem-somos/">Quem somos</a></li>
+          <li>
+            <a href="/servicos/" aria-current="page">Serviços</a>
+          </li>
+          <li><a href="/#depoimentos">Caso real</a></li>
+          <li><a href="#contato">Contato</a></li>
         </ul>
         <a class="nav__menu-outline" href="/projetos/">Nossos projetos</a>
         <div class="nav__menu-actions">
           <a class="nav__menu-action" href="${wa('Olá! Quero agendar uma conversa com a Amarus Freire.')}" target="_blank" rel="noopener" data-wa data-origem="menu">Agendar conversa</a>
-          <a class="nav__menu-action nav__menu-action--solid" href="${wa(MSG_GERAL)}" target="_blank" rel="noopener" data-wa data-origem="menu">Pedir orçamento</a>
+          <a class="nav__menu-action nav__menu-action--solid" href="/comecar-projeto/?origem=menu">Começar projeto</a>
         </div>
       </div>
     </nav>
   </header>`;
 }
 
-function rodape() {
+function rodape({ servicosAtual = false } = {}) {
   return `  <footer class="site-footer" id="rodape">
     <div class="site-footer__grain" aria-hidden="true"></div>
     <div class="site-footer__inner">
@@ -414,7 +416,7 @@ function rodape() {
             </a>
           </li>
           <li class="site-footer__social-item">
-            <a href="https://wa.me/${D.whatsapp}" target="_blank" rel="noopener" data-wa data-origem="rodape-social">
+            <a href="${wa(MSG_RODAPE)}" target="_blank" rel="noopener" data-wa data-origem="rodape-social">
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.2 17.7 4.5 21l3.4-1.7A8.5 8.5 0 1 0 4.5 12a8.4 8.4 0 0 0 1.7 5.1Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /><path d="M9 9.6c0-.6.5-1.1 1-1.1.4 0 .6.1.8.5.2.5.6 1.5.6 1.6.1.2.1.4 0 .6-.1.2-.2.3-.4.5-.2.2-.4.4-.2.7.2.4 1 1.5 2.1 2.1.6.3.9.3 1.2.1.2-.1.4-.5.7-.7.2-.2.4-.2.6-.1l1.6.8c.2.1.4.2.4.5 0 .8-.4 1.5-1.2 1.8-.8.3-1.7.4-3.7-.6-2.1-1.1-3.4-3-3.5-3.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
               <span class="site-footer__social-divider" aria-hidden="true"></span><span>(44) 92001-1084</span>
             </a>
@@ -428,30 +430,30 @@ function rodape() {
           <li class="site-footer__social-item">
             <a href="https://www.facebook.com/profile.php?id=61594200395837" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 21v-7h2.4l.4-3H14.5v-1.9c0-.9.2-1.5 1.5-1.5h1.6V4.9c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9V11H9v3h2.5v7h3Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" /></svg>
-              <span class="site-footer__social-divider" aria-hidden="true"></span><span>amarus_Freire</span>
+              <span class="site-footer__social-divider" aria-hidden="true"></span><span>amarus_freire</span>
             </a>
           </li>
         </ul>
       </div>
       <div class="site-footer__cta">
         <p class="site-footer__cta-line1" data-reveal>Vamos construir o próximo passo do seu negócio?</p>
-        <p class="site-footer__cta-line2" data-reveal>Entre em contato...</p>
+        <p class="site-footer__cta-line2" data-reveal>Chama no WhatsApp ou manda um e-mail.</p>
       </div>
       <div class="site-footer__email-row">
         <span class="site-footer__rule" aria-hidden="true"></span>
-        <a class="site-footer__email" href="mailto:amarusfreire@gmail.com">amarusfreire@gmail.com</a>
+        <a class="site-footer__email" href="mailto:contato@amarusfreire.com.br">contato@amarusfreire.com.br</a>
         <span class="site-footer__rule" aria-hidden="true"></span>
       </div>
       <div class="site-footer__bottom">
         <nav class="site-footer__nav" aria-label="Links do rodapé">
-          <a href="/servicos/">Serviços</a>
+          <a href="/servicos/"${servicosAtual ? ' aria-current="page"' : ''}>Serviços</a>
           <a href="/projetos/">Projetos</a>
           <a href="/quem-somos/">Quem somos</a>
-          <a href="/#faq">Perguntas</a>
+          <a href="/comecar-projeto/?origem=rodape">Começar projeto</a>
         </nav>
-        <a class="site-footer__btn" href="https://wa.me/${D.whatsapp}" target="_blank" rel="noopener" data-wa data-origem="rodape">Falar com a gente</a>
+        <a class="site-footer__btn" href="${wa(MSG_RODAPE)}" target="_blank" rel="noopener" data-wa data-origem="rodape">Falar com a gente</a>
       </div>
-      <p class="site-footer__copyright">&copy; <span id="copyright-year">2026</span> Amarus Freire. Todos os direitos reservados.</p>
+      <p class="site-footer__copyright">&copy; <span id="copyright-year">2026</span> Amarus Freire · Goioerê, PR. Todos os direitos reservados.</p>
     </div>
   </footer>`;
 }
@@ -462,7 +464,7 @@ ${semCarregamento ? '' : '  <script src="/js/preloader.js" defer></script>\n'}
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
   <script src="/servicos/servicos.js?v=${VERSAO}" defer></script>
-${modulo ? `  <script type="module" src="/servicos/${modulo}?v=${VERSAO}"></script>\n` : ''}  <script src="/js/cursor-notebook.js" defer></script>`;
+${modulo ? `  <script type="module" src="/servicos/${modulo}?v=${VERSAO}"></script>\n` : ''}  <script src="/js/cursor-notebook.js?v=7" defer></script>`;
 }
 
 function pagina({ headOpts, corpo, classe, modulo, pular = '#conteudo' }) {
@@ -478,7 +480,7 @@ ${nav()}
 ${corpo}
   </main>
 
-${rodape()}
+${rodape({ servicosAtual: headOpts.canonical === '/servicos/' })}
 
 ${scripts({ modulo, semCarregamento: headOpts.semCarregamento })}
 </body>
@@ -514,7 +516,7 @@ const ORG_LD = {
   url: SITE + '/',
   logo: SITE + '/imagens/logo.svg',
   telephone: '+5544920011084',
-  email: 'amarusfreire@gmail.com',
+  email: 'contato@amarusfreire.com.br',
   address: { '@type': 'PostalAddress', addressLocality: 'Goioerê', addressRegion: 'PR', addressCountry: 'BR' },
   areaServed: AREA
 };
@@ -1135,7 +1137,7 @@ function paginaIndice() {
       <div class="wrap conversa__grade">
         <div class="conversa__texto">
           <h2 class="conversa__titulo" id="final-titulo">
-            <span class="conversa__linha" data-texto="Manda a">Manda a</span>
+            <span class="conversa__linha" data-texto="Manda">Manda</span>
             <span class="conversa__linha" data-texto="mensagem.">mensagem.</span>
           </h2>
           <p class="conversa__lede" data-rise>Quem responde é quem faz o trabalho. Em poucas horas, em horário comercial, você recebe o caminho e o preço por etapa.</p>
