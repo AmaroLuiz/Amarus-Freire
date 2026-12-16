@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=block">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; background: #03060B; }
+  body {
+    position: relative; color: #F5F7FA; font-family: Inter, Arial, sans-serif;
+    background:
+      radial-gradient(ellipse 60% 70% at 85% 80%, rgba(21, 94, 231, .28), transparent 70%),
+      radial-gradient(circle at 1px 1px, rgba(110, 156, 245, .16) 1px, transparent 1.4px) 0 0 / 28px 28px,
+      #03060B;
+  }
+  .marca { position: absolute; left: 64px; top: 56px; display: flex; align-items: center; gap: 16px; }
+  .marca svg { width: 52px; height: auto; }
+  .marca span { font: 600 20px/1 "Space Grotesk", sans-serif; letter-spacing: .32em; text-transform: uppercase; color: #C9D1DE; }
+  .sobre { position: absolute; right: 64px; top: 62px; font: 500 18px/1 Inter, sans-serif; color: #8F99AA; letter-spacing: .02em; }
+  h1 {
+    position: absolute; left: 64px; right: 64px; top: 168px;
+    font: 700 86px/0.98 "Space Grotesk", sans-serif; letter-spacing: -0.035em; text-wrap: balance;
+  }
+  h1 em { font-style: normal; color: #6E9CF5; }
+  .lede { position: absolute; left: 64px; bottom: 60px; max-width: 640px; font: 400 24px/1.35 Inter, sans-serif; color: #C9D1DE; }
+  .pill {
+    position: absolute; right: 64px; bottom: 56px; padding: 20px 30px; background: #155EE7; color: #F5F7FA;
+    font: 600 22px/1 Inter, sans-serif; border-radius: 2px;
+  }
+  .linha { position: absolute; left: 64px; right: 64px; bottom: 150px; height: 1px; background: rgba(201, 209, 222, .18); }
+</style>
+</head>
+<body>
+  <div class="marca">
+    <svg viewBox="152 170 711 616" aria-hidden="true"><path fill="#F5F7FA" d="M 638.54 756.25 C639.17,757.89 637.23,758.00 606.24,758.00 L 573.26 758.00 L 543.26 704.25 C526.76,674.69 496.05,619.67 475.00,582.00 C453.96,544.33 424.61,491.77 409.78,465.21 C391.98,433.31 383.04,416.35 383.46,415.25 C385.37,410.25 507.44,198.05 508.01,198.71 C509.07,199.92 630.80,413.32 631.56,415.28 C632.17,416.90 626.79,417.00 541.11,417.00 C491.00,417.00 450.00,417.26 450.00,417.57 C450.00,417.88 467.39,449.27 488.63,487.32 C509.88,525.37 542.34,583.50 560.76,616.50 C579.18,649.50 604.07,694.05 616.06,715.50 C628.06,736.95 638.18,755.29 638.54,756.25 ZM 831.00 757.58 C831.00,757.81 803.84,758.00 770.65,758.00 L 710.31 758.00 L 693.24 728.75 C683.86,712.66 658.59,669.44 637.09,632.70 C615.590,595.96 598.00,565.70 598.00,565.46 C598.00,565.22 613.37,564.91 632.16,564.76 L 666.33 564.50 L 673.17 544.00 C676.94,532.72 680.27,522.71 680.58,521.75 C681.10,520.10 678.09,520.00 626.82,519.98 C596.94,519.980 572.01,519.64 571.41,519.23 C570.81,518.83 564.90,509.27 558.27,498.00 L 546.22 477.50 L 606.86 477.24 C640.21,477.10 667.62,477.33 667.76,477.74 C667.91,478.16 683.70,505.27 702.85,538.00 C789.82,686.63 831.00,757.19 831.00,757.58 Z"/><path fill="#155EE7" d="M 526.97 757.25 C526.97,757.66 449.79,758.00 355.44,758.00 C261.22,758.00 184.29,757.66 184.29,757.25 L 184.29 757.25 C195.01,737.77 355.41,458.01 355.85,458.03 C356.34,458.06 412.17,555.18 426.84,581.52 L 429.18 585.72 L 411.02 617.47 C401.03,634.93 392.61,649.84 392.32,650.60 C391.88,651.75 397.97,652.02 429.61,652.24 L 467.42 652.50 L 497.18 704.50 C513.55,733.10 526.95,756.84 526.97,757.25 Z"/></svg>
+    <span>Amarus Freire</span>
+  </div>
+  <p class="sobre" id="sobre"></p>
+  <h1 id="titulo"></h1>
+  <div class="linha"></div>
+  <p class="lede" id="lede"></p>
+  <p class="pill" id="pill"></p>
+<script>
+  const q = new URLSearchParams(location.search);
+  document.getElementById('titulo').innerHTML = q.get('t');   // texto meu, com <em> no destaque
+  document.getElementById('lede').textContent = q.get('l');
+  document.getElementById('pill').textContent = q.get('p');
+  document.getElementById('sobre').textContent = q.get('s') || 'Goioerê, PR';
+</script>
+</body>
+</html>

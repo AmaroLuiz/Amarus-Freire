@@ -264,9 +264,11 @@ function capa(s, { sizes = '(max-width: 767px) 92vw, 30vw', foto: usarFoto = tru
    PEDAÇOS COMUNS
    --------------------------------------------------------------------- */
 function head({ title, description, canonical, jsonld, three = false, css = [], semCarregamento = false }) {
-  const og = fs.existsSync(path.join(AQUI, 'midia', 'og-servicos.jpg'))
-    ? `${SITE}/servicos/midia/og-servicos.jpg`
-    : `${SITE}/quem-somos/img/og-quem-somos.jpg`;
+  /* imagem de compartilhamento: a da categoria (midia/og-software.jpg…),
+     senão a geral de Serviços, senão a da Quem somos */
+  const cat = (canonical.match(/^\/servicos\/([a-z-]+)\//) || [])[1];
+  const ogArq = [cat && `og-${cat}.jpg`, 'og-servicos.jpg'].find((a) => a && fs.existsSync(path.join(AQUI, 'midia', a)));
+  const og = ogArq ? `${SITE}/servicos/midia/${ogArq}` : `${SITE}/quem-somos/img/og-quem-somos.jpg`;
   return `<!DOCTYPE html>
 <html lang="pt-BR"${semCarregamento ? '' : ' class="is-preloading"'}>
 
@@ -1618,3 +1620,74 @@ D.categorias.forEach((c) => {
 });
 
 console.log(`${feitos.length} páginas geradas em /servicos/`);
+
+/* ---------------------------------------------------------------------
+   404 (na raiz: /404.html). Usa o mesmo cabeçalho, rodapé e estilos das
+   páginas de serviço; não entra no Google (noindex) nem tem canonical.
+   --------------------------------------------------------------------- */
+function pagina404() {
+  const corpo = `    <section class="erro f-night" aria-labelledby="erro-titulo">
+      <style>
+        .erro { min-height: 100svh; display: grid; align-content: center; padding-block: 140px 96px; }
+        .erro__codigo { margin: 0 0 12px; font-family: var(--mono, 'JetBrains Mono', monospace); color: var(--accent); letter-spacing: .12em; }
+        .erro h1 { margin: 0; max-width: 16ch; font-family: var(--display, 'Space Grotesk', sans-serif); font-size: clamp(44px, 7vw, 104px); line-height: .98; letter-spacing: -0.035em; }
+        .erro__lede { max-width: 46ch; margin: 24px 0 0; color: var(--soft); font-size: clamp(17px, 1.4vw, 20px); }
+        .erro__links { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 32px 0 0; padding: 0; list-style: none; font-size: 18px; }
+        .erro__links a { color: var(--ink); text-underline-offset: 5px; }
+        .erro__acoes { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 40px; }
+      </style>
+      <div class="wrap">
+        <p class="erro__codigo">Erro 404</p>
+        <h1 id="erro-titulo">Essa página não existe por aqui.</h1>
+        <p class="erro__lede">O link pode estar errado ou a página mudou de endereço. Daqui você chega no que procura:</p>
+        <ul class="erro__links">
+          <li><a href="/">Início</a></li>
+          <li><a href="/servicos/">Serviços</a></li>
+          <li><a href="/projetos/">Projetos</a></li>
+          <li><a href="/quem-somos/">Quem somos</a></li>
+        </ul>
+        <div class="erro__acoes">
+          <a class="btn btn--claro" href="/comecar-projeto/?origem=404">Começar projeto</a>
+          ${btWhats({ classe: 'btn', href: wa('Olá! Cheguei numa página que não existe no site da Amarus Freire e quero conversar.'), rotulo: 'Falar no WhatsApp', origem: '404' })}
+        </div>
+      </div>
+    </section>`;
+  return pagina({
+    headOpts: { title: 'Página não encontrada | Amarus Freire', description: 'Essa página não existe. Veja os serviços, os projetos ou fale com a Amarus Freire no WhatsApp.', canonical: '/404.html', jsonld: { '@context': 'https://schema.org', '@graph': [ORG_LD] }, semCarregamento: true },
+    corpo,
+    classe: 'pg pg--404'
+  })
+    .replace('<meta name="robots" content="index, follow">', '<meta name="robots" content="noindex, follow">')
+    .replace(/\n  <link rel="canonical"[^>]*>/, '')
+    .replace(/ aria-current="page"/g, ''); // no 404 nenhuma página do menu é "a atual"
+}
+fs.writeFileSync(path.join(AQUI, '..', '404.html'), pagina404());
+console.log('404.html gerado');
+
+/* ---------------------------------------------------------------------
+   SITEMAP (o do site inteiro, na raiz). As páginas fora de /servicos/
+   ficam nesta lista: página nova no site, acrescente aqui.
+   --------------------------------------------------------------------- */
+const FORA = [
+  ['/', '1.0'],
+  ['/servicos/', '0.9'],
+  ['/projetos/', '0.8'],
+  ['/quem-somos/', '0.8'],
+  ['/comecar-projeto/', '0.7']
+];
+const urls = [...FORA];
+D.categorias.forEach((c) => {
+  urls.push([urlCategoria(c), '0.7']);
+  daCategoria(c.id).forEach((s) => urls.push([urlServico(s), '0.6']));
+});
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map(([u, p]) => `  <url>
+    <loc>${SITE}${u}</loc>
+    <changefreq>monthly</changefreq>
+    <priority>${p}</priority>
+  </url>`).join('\n')}
+</urlset>
+`;
+fs.writeFileSync(path.join(AQUI, '..', 'sitemap.xml'), sitemap);
+console.log(`sitemap.xml com ${urls.length} endereços`);
