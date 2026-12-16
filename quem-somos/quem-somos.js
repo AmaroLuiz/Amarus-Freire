@@ -109,7 +109,10 @@
   function marcarHora() {
     if (!el.hora) return;
     var d = new Date();
-    el.hora.textContent = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+    var hhmm = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+    el.hora.textContent = hhmm;
+    /* o relógio do tablet e a lista de conversas mostram a mesma hora */
+    $('[data-status-time]').forEach(function (t) { t.textContent = hhmm; });
   }
   marcarHora();
 
@@ -473,23 +476,81 @@
     });
   });
   fila.push(function () {
-    /* manifesto: a frase atravessa a tela enquanto o palco segura */
+    /* manifesto: o avião atravessa o céu puxando a frase numa faixa.
+       A rolagem conduz o voo e as nuvens (as de perto andam mais);
+       a faixa ondula sozinha, letra por letra, só enquanto está na tela. */
     var manifesto = document.querySelector('[data-manifesto]');
     if (manifesto) {
-      var corre = manifesto.querySelector('[data-run]');
+      var voo = manifesto.querySelector('[data-run]');
+      var bob = manifesto.querySelector('[data-bob]');
+      var faixa = manifesto.querySelector('[data-banner]');
+      var aviao = manifesto.querySelector('.plane');
       var resto = manifesto.querySelector('[data-rest]');
-      var palco = manifesto.querySelector('.manifesto__stage');
+
+      /* a frase vira letras de pano; o texto inteiro fica para leitores de tela */
+      var frase = faixa.textContent;
+      faixa.textContent = '';
+      var lida = document.createElement('span');
+      lida.className = 'visually-hidden';
+      lida.textContent = frase;
+      faixa.appendChild(lida);
+      var letras = frase.split('').map(function (c) {
+        var l = document.createElement('span');
+        l.className = 'banner__l';
+        l.setAttribute('aria-hidden', 'true');
+        l.textContent = c === ' ' || c === '\u00a0' ? '\u00a0' : c;
+        faixa.appendChild(l);
+        return l;
+      });
       manifesto.setAttribute('data-ready', '');
-      var distancia = function () { return Math.max(0, corre.scrollWidth - palco.clientWidth + 2 * parseFloat(getComputedStyle(palco).paddingLeft)); };
+
+      var percurso = function () { return window.innerWidth + voo.offsetWidth; };
       var altura = function () {
-        var fator = window.innerWidth < 768 ? 0.85 : 0.5;
-        manifesto.style.height = Math.round(window.innerHeight + Math.min(distancia() * fator, window.innerHeight * 1.2)) + 'px';
+        var fator = window.innerWidth < 768 ? 0.6 : 0.42;
+        manifesto.style.height = Math.round(window.innerHeight + Math.min(percurso() * fator, window.innerHeight * 2.6)) + 'px';
       };
       altura();
       ST.addEventListener('refreshInit', altura);
-      gsap.timeline({ scrollTrigger: { trigger: manifesto, start: 'top top', end: 'bottom bottom', scrub: 0.6, invalidateOnRefresh: true } })
-        .fromTo(corre, { x: function () { return window.innerWidth * 0.06; } }, { x: function () { return -distancia(); }, ease: 'none', duration: 1 }, 0)
-        .fromTo(resto, { opacity: 0, y: 28 }, { opacity: 1, y: 0, ease: 'power2.out', duration: 0.18 }, 0.74);
+      gsap.timeline({ scrollTrigger: { trigger: manifesto, start: 'top top', end: 'bottom bottom', scrub: 0.8, invalidateOnRefresh: true } })
+        .fromTo(voo, { x: function () { return window.innerWidth * 1.02; } }, { x: function () { return -voo.offsetWidth - 20; }, ease: 'none', duration: 1 }, 0)
+        .fromTo('.sky__layer--far', { xPercent: -3 }, { xPercent: 3, ease: 'none', duration: 1 }, 0)
+        .fromTo('.sky__layer--mid', { xPercent: -10 }, { xPercent: 10, ease: 'none', duration: 1 }, 0)
+        .fromTo('.sky__layer--near', { xPercent: -24 }, { xPercent: 24, ease: 'none', duration: 1 }, 0)
+        .fromTo(resto, { opacity: 0, y: 28 }, { opacity: 1, y: 0, ease: 'power2.out', duration: 0.16 }, 0.72);
+
+      /* o vento: cada letra sobe e desce com um atraso em relação à da
+         frente, e a onda cresce em direção à ponta solta da faixa */
+      if (!parado) {
+        var n = letras.length;
+        var peso = letras.map(function (_, i) { return Math.pow(i / (n - 1), 0.8); });
+        var ativo = false;
+        var vento = function (tempo) {
+          if (!ativo) return;
+          var t = tempo / 1000;
+          var em = parseFloat(getComputedStyle(voo).fontSize);
+          var amp = em * 0.09;
+          /* a dobra do pano: o lado que desce fica um pouco mais escuro;
+             cada letra vai do tom dela ao da vizinha, sem emenda */
+          var luz = function (i) { return (97 - Math.cos(t * 3.2 - i * 0.2) * 4 * peso[Math.min(i, n - 1)]).toFixed(1); };
+          var atual = luz(0);
+          for (var i = 0; i < n; i++) {
+            var fase = t * 3.2 - i * 0.2;
+            var prox = luz(i + 1);
+            letras[i].style.transform = 'translate3d(0,' + (Math.sin(fase) * amp * peso[i]).toFixed(2) + 'px,0)';
+            letras[i].style.backgroundImage = 'linear-gradient(90deg,hsl(220,40%,' + atual + '%),hsl(220,40%,' + prox + '%))';
+            atual = prox;
+          }
+          /* o avião balança de leve no ar */
+          bob.style.transform = 'translate3d(0,' + (Math.sin(t * 1.3) * em * 0.08).toFixed(2) + 'px,0)';
+          aviao.style.transform = 'rotate(' + (Math.sin(t * 1.3 + 0.8) * 2.2).toFixed(2) + 'deg)';
+          requestAnimationFrame(vento);
+        };
+        new IntersectionObserver(function (e) {
+          var antes = ativo;
+          ativo = e[0].isIntersecting;
+          if (ativo && !antes) requestAnimationFrame(vento);
+        }).observe(manifesto);
+      }
     }
   });
   fila.push(function () {

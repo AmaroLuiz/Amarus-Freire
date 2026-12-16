@@ -1,0 +1,775 @@
+/* =================================================================
+   "Nós resolvemos isso." (home, #solutions)
+   Base: teste-solucoes/v4 (Mescla). Tokens ficam presos à seção e aos
+   dois <dialog> dela (tela cheia e foto ampliada), para não vazar para
+   o resto da página.
+   ================================================================= */
+
+.v4,
+.v4-modal,
+.v4-amplia {
+  --noite: #03060B;
+  --chao: #06090F;          /* o preto da seção, um passo acima da noite */
+  --sup-1: #0C121C;         /* superfície um tom acima */
+  --sup-2: #131B28;
+  --azul: #155EE7;
+  --azul-fundo: #0F4FCB;
+  --ceu: #6E9CF5;
+  --papel: #F5F7FA;
+  --papel-2: #E4E9F0;
+  --cinza: #AAB2C0;
+
+  --display: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --texto: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+
+  --margem: clamp(20px, 3vw, 48px);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-io: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* resets presos à seção, com :where() para não pesar mais que as classes */
+:where(.v4, .v4-modal, .v4-amplia) img { display: block; max-width: 100%; }
+:where(.v4, .v4-modal, .v4-amplia) button { font: inherit; color: inherit; }
+:where(.v4) ::selection { background: var(--azul); color: #fff; }
+:where(.v4, .v4-modal, .v4-amplia) :focus-visible { outline: 2px solid var(--ceu); outline-offset: 3px; }
+
+/* ---------- textura do preto: grão fino + fibra quase invisível ---------- */
+.textura { position: relative; isolation: isolate; background-color: var(--chao); }
+.textura::before,
+.textura::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.textura::before {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+  background-size: 240px;
+  opacity: 0.06;
+}
+.textura::after {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='900' height='600'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.0035 0.42' numOctaves='2' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -0.35'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>");
+  background-size: 900px 600px;
+  opacity: 0.04;
+}
+
+/* ---------- o "vídeo" provisório: um quadro por foto ---------- */
+.filme {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 600ms var(--ease), visibility 0s 600ms;
+}
+.filme.is-ativo { opacity: 1; visibility: visible; transition: opacity 600ms var(--ease), visibility 0s; }
+.filme video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; }
+.quadro {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 900ms var(--ease);
+}
+.quadro.is-ativo { opacity: 1; }
+.quadro img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); }
+.filme.is-ativo .quadro.is-ativo img { animation: c-respira 6s var(--ease) both; }
+@keyframes c-respira { from { transform: scale(1.08); } to { transform: scale(1); } }
+
+/* imagem alta (tela de celular, conversa, painel) num quadro largo:
+   coluna no centro sobre um campo chapado, e a imagem "rola" */
+.alto { background: var(--fundo-alto, #0C121C); }
+.alto img {
+  width: auto;
+  height: 100%;
+  aspect-ratio: var(--prop, 9 / 19.5);
+  margin-inline: auto;
+  object-position: 50% var(--de, 0%);
+}
+.filme.is-ativo .quadro.alto.is-ativo img { animation: c-rola 5.4s cubic-bezier(0.45, 0, 0.25, 1) both; }
+@keyframes c-rola {
+  from { object-position: 50% var(--de, 0%); }
+  to { object-position: 50% var(--ate, 30%); }
+}
+
+/* mídia das fotos (os 3 cards) */
+.midia { display: block; position: relative; overflow: hidden; background: var(--sup-1); }
+.midia img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); }
+.midia.alto img { width: auto; margin-inline: auto; object-position: 50% var(--de, 0%); }
+
+/* grupos de fotos empilhados no mesmo lugar: só o ativo aparece */
+[data-fotos] { visibility: hidden; }
+[data-fotos].is-ativo { visibility: visible; }
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.v4) *, :where(.v4) *::before, :where(.v4) *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+}
+
+/* =================================================================
+   Versão 4 · Mescla
+   O título gigante da versão 1 (cheio de tinta com o scroll) agora
+   fica atravessado na borda do campo azul: a metade de cima no preto,
+   o pé das letras já dentro do azul. Dentro do campo vem o palco da
+   versão 3: vídeo emoldurado em papel, torto e vivo (inclina com o
+   mouse, dá um tranco ao trocar), opções em tíquetes e as 3 fotos
+   impressas coladas por cima da borda de baixo, caindo no preto.
+   Marketing espelha tudo (título à direita, tinta da direita para a
+   esquerda, palco invertido) para o ritmo não ficar repetido.
+   ================================================================= */
+
+.v4 {
+  --tam: clamp(84px, 17.6vw, 320px);   /* tamanho do título gigante */
+  --sobra: clamp(150px, 16vw, 280px);  /* quanto as fotos passam do campo */
+  padding-block: clamp(120px, 12vw, 200px) calc(var(--sobra) + clamp(110px, 11vw, 190px));
+  overflow: clip;
+}
+.v4__intro,
+.v4-tit,
+.v4-topo,
+.v4-grade,
+.v4-fotos { max-width: 1560px; margin-inline: auto; padding-inline: var(--margem); }
+
+/* ---------- abertura ---------- */
+.v4__intro h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(56px, 10.4vw, 180px);
+  line-height: 0.86;
+  letter-spacing: -0.06em;
+}
+.v4__intro p {
+  margin: clamp(28px, 3vw, 44px) 0 0 auto;
+  max-width: 28ch;
+  font-size: clamp(20px, 1.8vw, 28px);
+  line-height: 1.32;
+}
+
+/* ---------- frente ---------- */
+.v4-p { margin-top: clamp(150px, 15vw, 260px); }
+.v4-p + .v4-p { margin-top: calc(var(--sobra) + clamp(130px, 13vw, 230px)); }
+
+/* o nome gigante, cheio de tinta pelo scroll (--r: 0→1) */
+.v4-tit {
+  position: relative;
+  z-index: 2;
+  margin-block: 0;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: var(--tam);
+  line-height: 0.8;
+  letter-spacing: -0.065em;
+  white-space: nowrap;
+  translate: 0 calc((1 - var(--r, 1)) * 0.12em);
+}
+.v4-tit span {
+  position: relative;
+  display: inline-block;
+  margin-left: -0.05em;
+  padding-bottom: 0.12em; /* espaço para o ç e o ã */
+  color: rgba(245, 247, 250, 0.1);
+}
+.v4-tit span::after {
+  content: attr(data-texto);
+  position: absolute;
+  inset: 0;
+  color: var(--papel);
+  clip-path: inset(-0.2em calc((1 - var(--r, 1)) * 100%) -0.2em 0);
+}
+.v4-p--espelho .v4-tit { text-align: right; }
+.v4-p--espelho .v4-tit span { margin-left: 0; margin-right: -0.04em; }
+.v4-p--espelho .v4-tit span::after { clip-path: inset(-0.2em 0 -0.2em calc((1 - var(--r, 1)) * 100%)); }
+
+/* ---------- o campo azul, que o título atravessa ---------- */
+.v4-campo {
+  position: relative;
+  display: flow-root; /* sem isso a margem negativa das fotos "vaza" e o campo não encolhe */
+  margin-top: calc(var(--tam) * -0.4);
+  padding-top: calc(var(--tam) * 0.4 + clamp(32px, 3.6vw, 60px));
+  background: var(--azul);
+  color: var(--papel);
+}
+
+.v4-topo {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: end;
+  gap: 20px clamp(16px, 2vw, 32px);
+}
+.v4-topo p {
+  grid-column: 1 / 7;
+  margin: 0;
+  max-width: 44ch;
+  font-size: clamp(18px, 1.45vw, 22px);
+  line-height: 1.5;
+}
+.v4-link { grid-column: 9 / -1; justify-self: end; --bt-cor: var(--papel); color: var(--papel); }
+.v4-p--espelho .v4-topo p { grid-column: 7 / -1; grid-row: 1; }
+.v4-p--espelho .v4-link { grid-column: 1 / 5; grid-row: 1; justify-self: start; margin-left: -26px; }
+
+.v4-grade {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(20px, 2.4vw, 40px);
+  align-items: center;
+  margin-top: clamp(44px, 5vw, 84px);
+}
+
+/* o vídeo como cartaz: chega torto com o scroll, inclina com o mouse */
+.v4-cartaz {
+  --giro-inicio: -7deg;
+  --giro-final: -1.6deg;
+  grid-column: 1 / 9;
+  rotate: calc(var(--giro-inicio) + var(--r, 1) * (var(--giro-final) - var(--giro-inicio)));
+  translate: 0 calc((1 - var(--r, 1)) * 90px);
+  transform: perspective(1600px) rotateY(calc(var(--ix, 0) * 7deg)) rotateX(calc(var(--iy, 0) * -6deg));
+  transition: transform 500ms var(--ease);
+}
+.v4-cartaz__papel {
+  padding: clamp(8px, 0.9vw, 14px) clamp(8px, 0.9vw, 14px) 0;
+  background: var(--papel);
+  color: var(--noite);
+  /* sombra chapada, sem desfoque: o papel descolado do campo */
+  box-shadow: clamp(10px, 1.1vw, 18px) clamp(12px, 1.3vw, 20px) 0 #0B44B8; /* taste-skill-ignore: sombra chapada do papel impresso, sem desfoque */
+}
+/* troca de vídeo: o papel vira como uma folha e mostra o vídeo novo no verso.
+   Cada metade tem a sua curva (acelera até ficar de lado, freia ao voltar)
+   e o vídeo troca de uma vez no meio, quando o papel está de perfil. */
+.v4-campo.is-trocando .v4-cartaz__papel {
+  animation: v4-vira 720ms linear;
+  transform-origin: 50% 50%;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+.v4-campo.is-trocando .filme { transition: opacity 0s 360ms, visibility 0s 360ms; }
+.v4-campo.is-trocando .filme .quadro { transition: none; }
+@keyframes v4-vira {
+  0%     { transform: perspective(1500px) rotateY(0deg) scale(1);         animation-timing-function: cubic-bezier(0.33, 0.05, 0.7, 0.4); }
+  50%    { transform: perspective(1500px) rotateY(-90deg) scale(0.95); }
+  50.01% { transform: perspective(1500px) rotateY(90deg) scale(0.95);     animation-timing-function: cubic-bezier(0.1, 0.55, 0.3, 1); }
+  100%   { transform: perspective(1500px) rotateY(0deg) scale(1); }
+}
+.v4-p--espelho .v4-campo.is-trocando .v4-cartaz__papel { animation-direction: reverse; }
+.v4-tela { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--noite); }
+.v4-cartaz__pe {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 4px 14px;
+  font-size: 15px;
+}
+.v4-cartaz__tipo { font-weight: 600; }
+.v4-cartaz__tempo { margin-left: auto; font-variant-numeric: tabular-nums; }
+.v4-pausa {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border: 0;
+  background: var(--noite);
+  color: var(--papel);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 200ms;
+}
+.v4-pausa:hover { background: var(--azul); }
+.v4-pausa:active { scale: 0.97; }
+.v4-pausa svg { width: 12px; height: 12px; }
+.v4-pausa .ic-tocar, .v4-pausa[aria-pressed="true"] .ic-pausar { display: none; }
+.v4-pausa[aria-pressed="true"] .ic-tocar { display: block; }
+
+/* as opções, como tíquetes */
+.v4-ops { grid-column: 9 / -1; display: grid; gap: 12px; }
+.v4-ops__dica { margin: 0 0 4px; font-size: 16px; font-weight: 500; }
+.v4-op {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(70px, 6.2vw, 100px) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 18px 14px 12px;
+  border: 0;
+  background: var(--papel);
+  color: var(--noite);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 300ms var(--ease), color 300ms var(--ease), translate 400ms var(--ease);
+}
+.v4-op:hover { translate: -8px 0; }
+.v4-op:active { scale: 0.985; }
+.v4-op__mini { aspect-ratio: 1; }
+.v4-op__txt { display: grid; gap: 4px; min-width: 0; }
+.v4-op__nome {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(18px, 1.55vw, 25px);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+.v4-op__sobre { font-size: 14.5px; line-height: 1.35; opacity: 0.75; }
+.v4-op__seta {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--azul);
+  color: #fff;
+  transition: background-color 300ms var(--ease), color 300ms var(--ease), scale 400ms var(--ease);
+}
+.v4-op__seta svg { width: 12px; height: 12px; margin-left: 2px; }
+.v4-op:hover .v4-op__seta { scale: 1.12; }
+.v4-op.is-ativo { background: var(--noite); color: var(--papel); }
+.v4-op.is-ativo .v4-op__seta { background: var(--papel); color: var(--noite); }
+.v4-op__barra { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; }
+.v4-op__barra i {
+  display: block;
+  height: 100%;
+  background: var(--ceu);
+  transform: scaleX(var(--p, 0));
+  transform-origin: left;
+}
+
+/* espelho: palco à direita, tíquetes à esquerda */
+.v4-p--espelho .v4-cartaz { grid-column: 5 / -1; grid-row: 1; --giro-inicio: 7deg; --giro-final: 1.6deg; }
+.v4-p--espelho .v4-cartaz__papel { box-shadow: calc(-1 * clamp(10px, 1.1vw, 18px)) clamp(12px, 1.3vw, 20px) 0 #0B44B8; /* taste-skill-ignore: sombra chapada do papel impresso, sem desfoque */ }
+.v4-p--espelho .v4-ops { grid-column: 1 / 5; grid-row: 1; }
+.v4-p--espelho .v4-op:hover { translate: 8px 0; }
+
+/* ---------- as fotos impressas, coladas na borda de baixo ---------- */
+.v4-fotos {
+  display: grid;
+  margin-top: clamp(56px, 6vw, 100px);
+  margin-bottom: calc(-1 * var(--sobra));
+}
+.v4-grupo {
+  grid-area: 1 / 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  opacity: 0;
+  transition: opacity 500ms var(--ease);
+}
+.v4-grupo.is-ativo { opacity: 1; }
+.v4-foto {
+  --ri: clamp(0, calc((var(--r, 1) - var(--d, 0)) / (1 - var(--d, 0))), 1);
+  position: relative;
+  flex: 0 0 29%;
+  margin-inline: -0.8%;
+  padding: clamp(8px, 0.8vw, 12px) clamp(8px, 0.8vw, 12px) 0;
+  border: 0;
+  background: var(--papel);
+  color: var(--noite);
+  text-align: left;
+  cursor: pointer;
+  opacity: calc(var(--ri) * 2);
+  translate: 0 calc((1 - var(--ri)) * var(--voo, 170px));
+  rotate: calc(var(--rot) + (1 - var(--ri)) * var(--giro));
+  scale: calc(1 + (1 - var(--ri)) * 0.18);
+  transition: rotate 600ms var(--ease), scale 600ms var(--ease), translate 600ms var(--ease);
+}
+.v4-foto:nth-child(2) { margin-top: clamp(30px, 4vw, 70px); z-index: 1; }
+.v4-foto__img { aspect-ratio: 4 / 5; background: var(--sup-1); }
+.v4-foto__pe {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 4px 16px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(16px, 1.4vw, 22px);
+  letter-spacing: -0.02em;
+}
+.v4-foto__t { font-family: var(--texto); font-weight: 500; font-size: 14px; letter-spacing: 0; opacity: 0.6; font-variant-numeric: tabular-nums; align-self: center; }
+.v4-foto__barra { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; }
+.v4-foto__barra i {
+  display: block;
+  height: 100%;
+  background: var(--azul);
+  transform: scaleX(var(--p, 0));
+  transform-origin: left;
+}
+.v4-foto.is-agora { z-index: 2; rotate: 0deg; scale: 1.06; translate: 0 -16px; }
+.v4-foto.is-agora .v4-foto__t { opacity: 1; color: var(--azul); }
+.v4-foto:not(.is-agora):hover { rotate: calc(var(--rot) * 0.4); translate: 0 -6px; }
+
+/* entradas */
+.v4 [data-entra] { transition: opacity 900ms var(--ease), transform 1000ms var(--ease); }
+.v4 [data-entra]:not(.entrou) { opacity: 0; transform: translateY(32px); }
+
+
+/* ---------- o campo azul sobe como tinta enchendo (--r do campo) ---------- */
+.v4-campo { clip-path: inset(calc((1 - var(--r, 1)) * 38%) -30vw -100vh -30vw); }
+
+/* ---------- título que reage ao mouse: a tinta e o fantasma se separam ---------- */
+.v4-tit span { transform: translate(calc(var(--mx, 0) * -14px), calc(var(--my, 0) * -8px)); transition: transform 600ms var(--ease); }
+.v4-tit span::after { transform: translate(calc(var(--mx, 0) * 30px), calc(var(--my, 0) * 16px)); transition: transform 700ms var(--ease); }
+
+/* ---------- fita adesiva nas fotos impressas ---------- */
+.v4-foto::before {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: -16px;
+  left: 50%;
+  width: 40%;
+  height: 30px;
+  translate: -50% 0;
+  rotate: -4deg;
+  background: rgba(236, 230, 210, 0.62);
+  pointer-events: none;
+}
+.v4-foto:nth-child(2)::before { rotate: 3deg; width: 34%; left: 44%; }
+.v4-foto:nth-child(3)::before { rotate: -2deg; left: 58%; }
+/* ---------- WhatsApp com o contexto do vídeo escolhido ---------- */
+.v4-whats {
+  justify-self: start;
+  margin-top: 6px;
+  min-height: 54px;
+  padding: 0 22px;
+  background: #25D366;
+  color: var(--noite);
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  transition: background-color 200ms, scale 300ms var(--ease);
+}
+.v4-whats:hover { background: #3DE57A; }
+.v4-whats:active { scale: 0.97; }
+.v4-whats .bt-whats__ponto { background: var(--noite); box-shadow: 0 0 0 3px rgba(3, 6, 11, 0.18); /* taste-skill-ignore: anel do ponto, sem desfoque */ }
+.v4-whats__nome { font-weight: 500; opacity: 0.75; }
+
+/* ---------- tela cheia ---------- */
+.v4-cheia {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 0;
+  background: none;
+  color: var(--noite);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+.v4-cheia:hover { background: var(--papel-2); }
+.v4-cheia svg { width: 13px; height: 13px; }
+html.v4-travado { overflow: hidden; }
+.v4-modal {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: var(--margem);
+  border: 0;
+  background: transparent;
+  place-items: center;
+}
+.v4-modal[open] { display: grid; animation: v4-abre 450ms var(--ease); }
+.v4-modal::backdrop { background: rgba(3, 6, 11, 0.94); }
+.v4-modal .v4-cartaz__papel { width: min(100%, calc((100vh - 2 * var(--margem) - 64px) * 1.6)); box-shadow: none; /* taste-skill-ignore */ }
+@keyframes v4-abre { from { opacity: 0; scale: 0.96; } to { opacity: 1; scale: 1; } }
+
+
+@media (prefers-reduced-motion: reduce) {
+  .v4-campo { clip-path: none; }
+  .v4-tit span, .v4-tit span::after { transform: none; }
+  .v4-tit { translate: none; }
+  .v4-cartaz { translate: none; transform: none; }
+  .v4-foto { opacity: 1; translate: none; scale: none; rotate: var(--rot); }
+}
+
+/* o botão de WhatsApp fica embaixo dos tíquetes, fora da lista que rola no celular */
+.v4-whats { grid-column: 9 / -1; grid-row: 2; align-self: start; margin-top: -8px; }
+.v4-p--espelho .v4-whats { grid-column: 1 / 5; }
+
+/* =================================================================
+   Celular e tablet: composição própria, não a do computador espremida
+   - título gigante ajustado para caber na largura exata (v4.js mede
+     a palavra e grava --tam na frente; 17.5vw é o plano B)
+   - cartaz na largura toda, com rodapé de toque (44px)
+   - as 3 opções sempre visíveis, uma embaixo da outra
+   - fotos grandes, em colagem alternada esquerda/direita
+   ================================================================= */
+@media (max-width: 900px) {
+  .v4 { --tam: 17.5vw; --sobra: 24vw; padding-top: clamp(88px, 22vw, 140px); }
+  .v4__intro h2 { font-size: clamp(48px, 15.5vw, 120px); }
+  .v4__intro p { margin-left: 0; font-size: 19px; max-width: 32ch; }
+
+  .v4-p { margin-top: clamp(110px, 26vw, 180px); }
+  .v4-p + .v4-p { margin-top: calc(var(--sobra) + clamp(96px, 24vw, 160px)); }
+  .v4-tit { translate: none; }
+  .v4-campo { padding-top: calc(var(--tam) * 0.4 + 28px); }
+
+  .v4-topo { row-gap: 22px; }
+  .v4-topo p,
+  .v4-p--espelho .v4-topo p { grid-column: 1 / -1; grid-row: auto; font-size: 17px; max-width: none; }
+  .v4-link,
+  .v4-p--espelho .v4-link { grid-column: 1 / -1; grid-row: auto; justify-self: stretch; margin-left: 0; }
+
+  .v4-grade { gap: 28px; margin-top: 36px; }
+  .v4-cartaz,
+  .v4-p--espelho .v4-cartaz { grid-column: 1 / -1; grid-row: auto; --giro-inicio: -3deg; --giro-final: -0.8deg; transform: none; }
+  .v4-p--espelho .v4-cartaz { --giro-inicio: 3deg; --giro-final: 0.8deg; }
+  .v4-cartaz__papel { padding: 8px 8px 0; box-shadow: 8px 10px 0 #0B44B8; /* taste-skill-ignore: sombra chapada do papel impresso, sem desfoque */ }
+  .v4-p--espelho .v4-cartaz__papel { box-shadow: -8px 10px 0 #0B44B8; /* taste-skill-ignore: sombra chapada do papel impresso, sem desfoque */ }
+  .v4-cartaz__pe { gap: 8px; padding: 8px 0 8px 4px; font-size: 14px; }
+  .v4-cartaz__tipo { display: none; }
+  .v4-cartaz__tempo { order: -1; margin-left: 0; margin-right: auto; white-space: nowrap; font-size: 15px; }
+  .v4-pausa { min-height: 44px; padding: 0 16px; }
+  .v4-cheia { width: 44px; height: 44px; justify-content: center; padding: 0; background: var(--papel-2); }
+  .v4-cheia span { display: none; }
+  .v4-cheia svg { width: 15px; height: 15px; }
+
+  /* as opções: as três à vista, empilhadas */
+  .v4-ops,
+  .v4-p--espelho .v4-ops { grid-column: 1 / -1; grid-row: auto; gap: 10px; }
+  .v4-ops__dica { display: block; font-size: 16px; }
+  .v4-op { grid-template-columns: 64px minmax(0, 1fr) 36px; gap: 14px; padding: 10px 14px 12px 10px; }
+  .v4-op:hover, .v4-p--espelho .v4-op:hover { translate: none; }
+  .v4-op__nome { font-size: 19px; }
+  .v4-op__sobre {
+    font-size: 14px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .v4-op__seta { width: 36px; height: 36px; }
+
+  .v4-whats,
+  .v4-p--espelho .v4-whats {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    justify-self: stretch;
+    justify-content: center;
+    margin-top: -6px;
+    min-height: 56px;
+    padding: 12px 18px;
+    text-align: center;
+  }
+  .v4-whats .bt-whats__balao { display: none; }
+
+  /* as fotos: colagem grande, alternando os lados */
+  .v4-fotos { --voo: 80px; margin-top: 44px; }
+  .v4-grupo { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .v4-foto,
+  .v4-foto:nth-child(2) { width: 60%; margin: 0; }
+  .v4-foto:nth-child(1) { justify-self: start; }
+  .v4-foto:nth-child(2) { justify-self: end; margin-top: -12vw; }
+  .v4-foto:nth-child(3) { justify-self: start; margin-top: -10vw; margin-left: 4%; }
+  .v4-foto__pe { font-size: 16px; padding: 10px 2px 12px; }
+  .v4-foto__t { font-size: 13px; }
+  .v4-foto.is-agora { scale: 1.04; translate: 0 -8px; }
+  .v4-foto::before { height: 22px; top: -11px; }
+}
+
+@media (max-width: 380px) {
+  .v4-op { grid-template-columns: 56px minmax(0, 1fr) 32px; gap: 12px; }
+  .v4-op__seta { width: 32px; height: 32px; }
+  .v4-foto, .v4-foto:nth-child(2) { width: 64%; }
+}
+@media (max-width: 600px) {
+  .v4-modal { padding: 10px; }
+}
+
+/* ---------- foto clicada amplia (v4.js, parte 5) ---------- */
+.v4-foto { cursor: zoom-in; }
+.v4-foto.is-ampliada { visibility: hidden; }
+.v4-amplia {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 24px 88px;
+  border: 0;
+  background: transparent;
+  color: var(--papel);
+  place-items: center;
+  overflow: hidden;
+}
+.v4-amplia[open] { display: grid; }
+.v4-amplia::backdrop { background: rgba(3, 6, 11, 0.94); animation: v4-escurece 400ms var(--ease); }
+.v4-amplia.is-saindo::backdrop { opacity: 0; transition: opacity 400ms; }
+@keyframes v4-escurece { from { opacity: 0; } }
+
+.v4-amplia__papel {
+  position: relative;
+  display: grid;
+  max-width: 100%;
+  padding: 12px 12px 0;
+  background: var(--papel);
+  color: var(--noite);
+  transform-origin: 50% 50%;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* a fita adesiva continua prendendo a foto ampliada */
+.v4-amplia__papel::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: -16px;
+  left: 50%;
+  width: min(32%, 180px);
+  height: 32px;
+  translate: -50% 0;
+  rotate: -3deg;
+  background: rgba(236, 230, 210, 0.62);
+  pointer-events: none;
+}
+.v4-amplia__tela { overflow: hidden; background: var(--noite); }
+.v4-amplia__tela img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(calc(100vw - 200px), 1200px);
+  max-height: calc(100dvh - 150px);
+}
+/* captura comprida: largura fixa, rola por dentro */
+.v4-amplia__papel.is-longa .v4-amplia__tela {
+  width: min(calc(100vw - 200px), 520px);
+  height: calc(100dvh - 150px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.v4-amplia__papel.is-longa .v4-amplia__tela img { width: 100%; max-width: none; max-height: none; }
+
+.v4-amplia__pe { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 12px 4px 14px; }
+.v4-amplia__nome { margin: 0; font-family: var(--display); font-weight: 600; font-size: 20px; letter-spacing: -0.02em; }
+.v4-amplia__info { margin: 0; font-size: 14px; color: #4A5566; white-space: nowrap; }
+
+.v4-amplia__fechar,
+.v4-amplia__seta {
+  position: fixed;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--papel);
+  color: var(--noite);
+  cursor: pointer;
+  transition: background-color 200ms, scale 300ms var(--ease);
+}
+.v4-amplia__fechar:hover,
+.v4-amplia__seta:hover { background: var(--azul); color: var(--papel); }
+.v4-amplia__fechar:active,
+.v4-amplia__seta:active { scale: 0.92; }
+.v4-amplia__fechar svg, .v4-amplia__seta svg { width: 16px; height: 16px; }
+.v4-amplia__fechar { top: 20px; right: 20px; }
+.v4-amplia__seta { top: 50%; translate: 0 -50%; }
+.v4-amplia__seta--ant { left: 20px; }
+.v4-amplia__seta--prox { right: 20px; }
+.v4-amplia.is-uma .v4-amplia__seta { display: none; }
+.v4-amplia.is-saindo .v4-amplia__fechar,
+.v4-amplia.is-saindo .v4-amplia__seta { opacity: 0; transition: opacity 200ms; }
+
+@media (max-width: 900px) {
+  .v4-amplia { padding: 76px 12px 92px; }
+  .v4-amplia__tela img { max-width: calc(100vw - 48px); max-height: calc(100dvh - 250px); }
+  .v4-amplia__papel.is-longa .v4-amplia__tela { width: calc(100vw - 48px); height: calc(100dvh - 250px); }
+  .v4-amplia__fechar { top: 14px; right: 14px; }
+  .v4-amplia__seta { top: auto; bottom: 20px; translate: none; }
+  .v4-amplia__seta--ant { left: calc(50% - 64px); }
+  .v4-amplia__seta--prox { right: calc(50% - 64px); }
+  .v4-amplia__nome { font-size: 18px; }
+  .v4-amplia__pe { flex-direction: column; gap: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v4-amplia::backdrop { animation: none; }
+}
+
+/* ---------- na home ---------- */
+:where(.v4) { color: var(--papel); font-family: var(--texto); font-size: 17px; line-height: 1.55; }
+.v4-p { scroll-margin-top: 72px; }
+
+/* ---------- cursor dentro da foto ampliada e da tela cheia ----------
+   O cursor de caderno da home esconde o do sistema (cursor: none) e é
+   desenhado numa camada abaixo dos <dialog>. Com um deles aberto,
+   esconde a camada e devolve o cursor normal. */
+html.nbc-on .v4-amplia,
+html.nbc-on .v4-amplia *,
+html.nbc-on .v4-modal,
+html.nbc-on .v4-modal * { cursor: auto !important; }
+html.nbc-on .v4-amplia button,
+html.nbc-on .v4-amplia button *,
+html.nbc-on .v4-modal button,
+html.nbc-on .v4-modal button * { cursor: pointer !important; }
+html.v4-travado .nbc { visibility: hidden; }
+
+/* ---------- foto sob o mouse (ou com foco do teclado) vem para a frente ---------- */
+.v4-foto:hover,
+.v4-foto:focus-visible { z-index: 4; }
+.v4-foto:not(.is-agora):hover { scale: 1.08; }
+.v4-foto.is-agora:hover { scale: 1.12; }
+@media (hover: none) { .v4-foto:not(.is-agora):hover { scale: 1; } .v4-foto.is-agora:hover { scale: 1.04; } }
+
+/* ---------- "Quero algo assim": envio da mensagem (js/solucoes.js, parte 6) ---------- */
+/* o balão fica à vista durante todo o envio, inclusive no celular */
+.v4-whats.is-digitando .bt-whats__balao,
+.v4-whats.is-enviando .bt-whats__balao { display: grid; opacity: 1; transform: none; transition: background-color 220ms, color 220ms; }
+.v4-whats.is-digitando .bt-whats__dig { opacity: 1; transition: none; }
+.v4-whats.is-digitando .bt-whats__msg { opacity: 0; transition: none; }
+.v4-whats.is-enviando .bt-whats__dig { opacity: 0; transition: opacity 120ms; }
+.v4-whats.is-enviando .bt-whats__msg { opacity: 1; transition: opacity 160ms; }
+@media (max-width: 900px) {
+  .v4-whats.is-digitando .bt-whats__balao,
+  .v4-whats.is-enviando .bt-whats__balao { left: 0; right: 0; max-width: none; width: auto; }
+}
+
+/* ✓ de entregue (cinza) → ✓✓ de lida (azul), no canto do balão */
+.v4-whats .bt-whats__balao::after {
+  content: "✓";
+  justify-self: end;
+  align-self: end;
+  margin: 4px -4px -4px 0;
+  grid-row: 2;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.2em;
+  color: #8696A0;
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 140ms, transform 260ms cubic-bezier(.34,1.56,.64,1), color 160ms;
+}
+.v4-whats.is-entregue .bt-whats__balao::after { opacity: 1; transform: none; }
+.v4-whats.is-enviada .bt-whats__balao::after { content: "✓✓"; color: #53BDEB; }
+
+/* lida: o balão ganha o verde de mensagem enviada do WhatsApp */
+.v4-whats .bt-whats__balao { transition: opacity 250ms, transform 450ms var(--bt-ease), background-color 220ms, color 220ms; }
+.v4-whats.is-enviada .bt-whats__balao { background: #D9FDD3; color: #111B21; }
+
+/* saindo: o ponto dá lugar ao ícone do WhatsApp */
+.v4-whats .bt-whats__ponto { transition: opacity 200ms, scale 300ms var(--ease); }
+.v4-whats__ic {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  margin-top: -11px;
+  color: var(--noite);
+  opacity: 0;
+  scale: 0.3;
+  rotate: -25deg;
+  transition: opacity 220ms, scale 420ms cubic-bezier(.34,1.56,.64,1), rotate 420ms var(--ease);
+  pointer-events: none;
+}
+.v4-whats__ic svg { display: block; width: 100%; height: 100%; }
+.v4-whats.is-saindo .bt-whats__ponto { opacity: 0; scale: 0.3; }
+.v4-whats.is-saindo .v4-whats__ic { opacity: 1; scale: 1; rotate: 0deg; transition-delay: 120ms; }
+
+/* chegou: o botão acende e o ícone pulsa, e o WhatsApp abre */
+.v4-whats.is-chegou { animation: v4-recebe 520ms var(--ease); }
+.v4-whats.is-chegou .v4-whats__ic { animation: v4-ponto-ic 520ms var(--ease); }
+@keyframes v4-recebe { 30% { scale: 1.05; background: #3DE57A; } 100% { scale: 1; } }
+@keyframes v4-ponto-ic { 40% { scale: 1.25; } 100% { scale: 1; } }

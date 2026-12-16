@@ -127,7 +127,7 @@
       "url": "https://amarusfreire.com.br/",
       "logo": "https://amarusfreire.com.br/imagens/logo.svg",
       "image": "https://amarusfreire.com.br/quem-somos/img/og-quem-somos.jpg",
-      "email": "amarusfreire@gmail.com",
+      "email": "contato@amarusfreire.com.br",
       "telephone": "+5544920011084",
       "foundingDate": "2023",
       "foundingLocation": { "@type": "Place", "name": "Goioerê, PR" },
@@ -185,7 +185,7 @@
   ]
 }
   </script>
-  <link rel="stylesheet" href="/css/cursor-notebook.css">
+  <link rel="stylesheet" href="/css/cursor-notebook.css?v=5">
 </head>
 
 <body>
@@ -225,15 +225,14 @@
           <li>
             <a href="/servicos/">Serviços</a>
           </li>
-          <li><a href="/#results">Resultados</a></li>
-          <li><a href="/#processo">Processo</a></li>
+          <li><a href="/#depoimentos">Caso real</a></li>
           <li><a href="#contato">Contato</a></li>
         </ul>
 
         <a class="nav__menu-outline" href="/projetos/">Nossos projetos</a>
 
         <div class="nav__menu-actions">
-          <a class="nav__menu-action" href="https://wa.me/5544920011084" target="_blank" rel="noopener" data-wa data-origem="menu">Agendar
+          <a class="nav__menu-action" href="https://wa.me/5544920011084?text=Ol%C3%A1!%20Quero%20agendar%20uma%20conversa%20com%20a%20Amarus%20Freire." target="_blank" rel="noopener" data-wa data-origem="menu">Agendar
             conversa</a>
           <a class="nav__menu-action nav__menu-action--solid" href="/comecar-projeto/?origem=menu">Começar projeto</a>
         </div>
@@ -399,13 +398,84 @@
       </ul>
     </section>
 
-    <!-- ============ MANIFESTO: uma linha enorme que corre com a rolagem ============ -->
+    <!-- ============ MANIFESTO: um avião atravessa o céu puxando a frase numa faixa ============
+         Céu e nuvens em três camadas (as de perto passam mais rápido), um monomotor
+         em SVG e a frase numa faixa de pano que ondula letra por letra (quem-somos.js).
+         Sem movimento: o céu fica parado e a frase aparece inteira, na faixa. -->
     <section class="manifesto f-sky" id="manifesto" aria-labelledby="manifesto-title" data-manifesto>
       <h2 class="visually-hidden" id="manifesto-title">Manifesto</h2>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="nuvem-tom" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#FFFFFF"/>
+            <stop offset="0.65" stop-color="#F1F5FF"/>
+            <stop offset="1" stop-color="#C9D9FB"/>
+          </linearGradient>
+          <symbol id="nuvem" viewBox="0 0 200 90">
+            <path fill="url(#nuvem-tom)" d="M30 82C9 82 3 58 23 53C20 31 49 21 64 36C70 13 109 8 119 34C131 21 158 25 158 46C180 43 196 64 182 79C180 81 176 82 172 82Z"/>
+          </symbol>
+        </defs>
+      </svg>
       <div class="manifesto__stage">
+        <div class="sky" aria-hidden="true">
+          <div class="sky__sun"></div>
+            <div class="sky__layer sky__layer--far">
+              <svg class="cloud" style="left:4%;top:14%;width:9%" viewBox="0 0 200 90" focusable="false"><use href="#nuvem"/></svg>
+              <svg class="cloud" style="left:31%;top:8%;width:6%" viewBox="0 0 200 90" focusable="false"><use href="#nuvem"/></svg>
+              <svg class="cloud" style="left:58%;top:19%;width:8%" viewBox="0 0 200 90" focusable="false"><use href="#nuvem"/></svg>
+              <svg class="cloud" style="left:83%;top:10%;width:7%" viewBox="0 0 200 90" focusable="false"><use href="#nuvem"/></svg>
+              <svg class="cloud" style="left:110%;top:16%;width:8%" viewBox="0 0 200 90" focusable="false"><use href="#nuvem"/></svg>
+            </div>
+            <div class="sky__layer sky__layer--mid">
+              <svg class="cloud" style="left:-6%;top:28%;width:16%" viewBox="0 0 200 90" focusable="false"><use href="#nuvem"/></svg>
+              <svg class="cloud" style="left:40%;top:30%;width:13%" viewBox="0 0 200 90" focusable="false"><use href="#nuvem"/></svg>
+              <svg class="cloud" style="left:74%;top:24%;width:18%" viewBox="0 0 200 90" focusable="false"><use href="#nuvem"/></svg>
+              <svg class="cloud" style="left:104%;top:31%;width:14%" viewBox="0 0 200 90" focusable="false"><use href="#nuvem"/></svg>
+            </div>
+            <div class="sky__layer sky__layer--near">
+              <svg class="cloud" style="left:-10%;top:72%;width:34%" viewBox="0 0 200 90" focusable="false"><use href="#nuvem"/></svg>
+              <svg class="cloud" style="left:30%;top:80%;width:28%" viewBox="0 0 200 90" focusable="false"><use href="#nuvem"/></svg>
+              <svg class="cloud" style="left:62%;top:70%;width:38%" viewBox="0 0 200 90" focusable="false"><use href="#nuvem"/></svg>
+              <svg class="cloud" style="left:98%;top:78%;width:30%" viewBox="0 0 200 90" focusable="false"><use href="#nuvem"/></svg>
+            </div>
+        </div>
         <!-- ⟦provisório⟧ manifesto -->
         <blockquote class="manifesto__quote">
-          <p class="manifesto__line" data-run>Empresa do interior não precisa de site do&nbsp;interior.</p>
+          <div class="flight" data-run>
+            <div class="flight__bob" data-bob>
+              <svg class="plane" viewBox="0 0 240 90" aria-hidden="true" focusable="false">
+                <!-- trem de pouso -->
+                <path d="M62 56 58 74M78 56 84 74M216 47l3 10" stroke="#1B2433" stroke-width="3" stroke-linecap="round" fill="none"/>
+                <circle cx="57" cy="76" r="7" fill="#0B1019"/><circle cx="57" cy="76" r="2.5" fill="#9AA6B8"/>
+                <circle cx="85" cy="76" r="7" fill="#0B1019"/><circle cx="85" cy="76" r="2.5" fill="#9AA6B8"/>
+                <circle cx="219" cy="59" r="3" fill="#0B1019"/>
+                <!-- deriva e profundor -->
+                <path d="M190 40 211 9h18l-3 36Z" fill="#155EE7"/>
+                <path d="M211 9h18l-1 10h-20Z" fill="#F5F7FA"/>
+                <ellipse cx="208" cy="45" rx="22" ry="3.4" fill="#0F4FCB"/>
+                <!-- fuselagem -->
+                <path d="M14 44C14 35 26 31 44 31L118 29C142 29 164 34 224 40L228 46C182 53 152 57 118 58L44 58C26 58 14 53 14 44Z" fill="#F5F7FA"/>
+                <path d="M18 50C60 50 150 50 227 45L226 48C176 54 150 57 118 58L44 58C30 58 21 55 18 50Z" fill="#155EE7"/>
+                <path d="M44 31L118 29C142 29 164 34 224 40L225 42C160 37 120 34 44 35Z" fill="#FFFFFF" opacity=".8"/>
+                <!-- capô e janelas -->
+                <path d="M14 44C14 35 24 31 36 31L38 57C24 56 14 52 14 44Z" fill="#C8D2E0"/>
+                <path d="M60 35L100 34 106 46 60 47Z" fill="#0B1019"/>
+                <path d="M82 34.5V46.5" stroke="#F5F7FA" stroke-width="2.5"/>
+                <path d="M64 37L78 36.6 76 40 64 40.4Z" fill="#6E9CF5" opacity=".55"/>
+                <!-- asa alta e montante -->
+                <path d="M54 26L146 24C153 24 153 31 146 31L54 32C47 32 47 26 54 26Z" fill="#E6ECF5"/>
+                <path d="M54 29.5L148 28" stroke="#155EE7" stroke-width="2"/>
+                <path d="M72 57 104 31" stroke="#8C97A8" stroke-width="2.5"/>
+                <!-- hélice -->
+                <path d="M9 40C6 40 5 48 9 48C11 48 12 40 9 40Z" fill="#1B2433"/>
+                <ellipse class="plane__prop" cx="8" cy="44" rx="2.6" ry="27" fill="#1B2433" opacity=".35"/>
+              </svg>
+              <svg class="flight__rope" viewBox="0 0 175 172" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <path d="M0 0 118 98M118 98 175 40M118 98 175 172" fill="none" stroke="#0B1019" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+              </svg>
+              <p class="manifesto__line banner" data-banner>Empresa do interior não precisa de site do&nbsp;interior.</p>
+            </div>
+          </div>
           <p class="manifesto__rest" data-rest>A gente existe para colocar quem é daqui no mesmo nível das grandes, com tecnologia que trabalha 24 horas por elas.</p>
         </blockquote>
       </div>
@@ -445,10 +515,10 @@
       <ul class="wall" data-services>
         <li class="tile tile--word f-blue">
           <p class="tile__big" aria-hidden="true">+</p>
-          <p class="tile__cap">O site traz o cliente, o WhatsApp responde, o sistema organiza.</p>
+          <p class="tile__cap">O site traz o cliente, o vídeo segura a atenção, a automação responde e o sistema organiza.</p>
         </li>
 
-        <li class="tile tile--svc" data-servico="site institucional com SEO local" data-quem="luiz">
+        <li class="tile tile--svc" data-servico="um site com manutenção mensal" data-quem="luiz">
           <figure class="tile__pic">
             <picture>
               <source type="image/avif" srcset="/quem-somos/img/servicos/sites-400.avif 400w, /quem-somos/img/servicos/sites-720.avif 720w" sizes="(max-width: 767px) 50vw, 25vw">
@@ -457,13 +527,13 @@
             </picture>
           </figure>
           <button class="tile__btn" type="button" aria-pressed="false" data-add>
-            <span class="tile__name">Sites institucionais + SEO local</span>
+            <span class="tile__name">Sites + Manutenção mensal</span>
             <span class="tile__who">com o Luiz</span>
             <span class="tile__mark" aria-hidden="true"></span>
           </button>
         </li>
 
-        <li class="tile tile--svc" data-servico="sistema web com dashboard" data-quem="luiz">
+        <li class="tile tile--svc" data-servico="um sistema web por assinatura" data-quem="luiz">
           <figure class="tile__pic">
             <picture>
               <source type="image/avif" srcset="/quem-somos/img/servicos/sistemas-400.avif 400w, /quem-somos/img/servicos/sistemas-720.avif 720w" sizes="(max-width: 767px) 50vw, 25vw">
@@ -472,13 +542,13 @@
             </picture>
           </figure>
           <button class="tile__btn" type="button" aria-pressed="false" data-add>
-            <span class="tile__name">Sistemas web + Dashboards</span>
+            <span class="tile__name">Sistemas web por assinatura</span>
             <span class="tile__who">com o Luiz</span>
             <span class="tile__mark" aria-hidden="true"></span>
           </button>
         </li>
 
-        <li class="tile tile--svc" data-servico="automação com n8n" data-quem="luiz">
+        <li class="tile tile--svc" data-servico="integração entre sistemas" data-quem="luiz">
           <figure class="tile__pic">
             <picture>
               <source type="image/avif" srcset="/quem-somos/img/servicos/automacao-400.avif 400w, /quem-somos/img/servicos/automacao-720.avif 720w" sizes="(max-width: 767px) 50vw, 25vw">
@@ -487,13 +557,13 @@
             </picture>
           </figure>
           <button class="tile__btn" type="button" aria-pressed="false" data-add>
-            <span class="tile__name">Automação + n8n</span>
+            <span class="tile__name">Integrações entre sistemas</span>
             <span class="tile__who">com o Luiz</span>
             <span class="tile__mark" aria-hidden="true"></span>
           </button>
         </li>
 
-        <li class="tile tile--svc" data-servico="WhatsApp com atendimento automático" data-quem="luiz">
+        <li class="tile tile--svc" data-servico="automação de WhatsApp" data-quem="luiz">
           <figure class="tile__pic">
             <picture>
               <source type="image/avif" srcset="/quem-somos/img/servicos/whatsapp-400.avif 400w, /quem-somos/img/servicos/whatsapp-480.avif 480w" sizes="(max-width: 767px) 50vw, 25vw">
@@ -502,7 +572,7 @@
             </picture>
           </figure>
           <button class="tile__btn" type="button" aria-pressed="false" data-add>
-            <span class="tile__name">WhatsApp + Atendimento automático</span>
+            <span class="tile__name">Automação de WhatsApp</span>
             <span class="tile__who">com o Luiz</span>
             <span class="tile__mark" aria-hidden="true"></span>
           </button>
@@ -513,7 +583,7 @@
           <p class="tile__cap">O atendimento automático responde de madrugada, no sábado e no feriado.</p>
         </li>
 
-        <li class="tile tile--svc" data-servico="Instagram com conteúdo" data-quem="roger">
+        <li class="tile tile--svc" data-servico="gestão de redes sociais" data-quem="roger">
           <figure class="tile__pic">
             <picture>
               <source type="image/avif" srcset="/quem-somos/img/servicos/instagram-400.avif 400w, /quem-somos/img/servicos/instagram-720.avif 720w" sizes="(max-width: 767px) 50vw, 25vw">
@@ -522,13 +592,13 @@
             </picture>
           </figure>
           <button class="tile__btn" type="button" aria-pressed="false" data-add>
-            <span class="tile__name">Instagram + Conteúdo</span>
+            <span class="tile__name">Gestão de redes sociais</span>
             <span class="tile__who" data-who>com o Roger</span>
             <span class="tile__mark" aria-hidden="true"></span>
           </button>
         </li>
 
-        <li class="tile tile--svc" data-servico="TikTok com vídeos curtos" data-quem="roger">
+        <li class="tile tile--svc" data-servico="vídeos motion para Reels e anúncios" data-quem="roger">
           <figure class="tile__pic">
             <picture>
               <source type="image/avif" srcset="/quem-somos/img/servicos/tiktok-400.avif 400w, /quem-somos/img/servicos/tiktok-720.avif 720w" sizes="(max-width: 767px) 50vw, 25vw">
@@ -537,13 +607,13 @@
             </picture>
           </figure>
           <button class="tile__btn" type="button" aria-pressed="false" data-add>
-            <span class="tile__name">TikTok + Vídeos curtos</span>
+            <span class="tile__name">Vídeos motion</span>
             <span class="tile__who" data-who>com o Roger</span>
             <span class="tile__mark" aria-hidden="true"></span>
           </button>
         </li>
 
-        <li class="tile tile--svc" data-servico="formulário para captar clientes" data-quem="luiz">
+        <li class="tile tile--svc" data-servico="automação de leads" data-quem="luiz">
           <figure class="tile__pic">
             <picture>
               <source type="image/avif" srcset="/quem-somos/img/servicos/formularios-400.avif 400w, /quem-somos/img/servicos/formularios-720.avif 720w" sizes="(max-width: 767px) 50vw, 25vw">
@@ -552,7 +622,7 @@
             </picture>
           </figure>
           <button class="tile__btn" type="button" aria-pressed="false" data-add>
-            <span class="tile__name">Formulários + Captação de clientes</span>
+            <span class="tile__name">Automação de leads</span>
             <span class="tile__who">com o Luiz</span>
             <span class="tile__mark" aria-hidden="true"></span>
           </button>
@@ -567,7 +637,7 @@
             </picture>
           </figure>
           <button class="tile__btn" type="button" aria-pressed="false" data-add>
-            <span class="tile__name">Identidade visual + Design</span>
+            <span class="tile__name">Identidade visual</span>
             <span class="tile__who" data-who>com o Roger</span>
             <span class="tile__mark" aria-hidden="true"></span>
           </button>
@@ -580,7 +650,7 @@
           </a>
         </li>
 
-        <li class="tile tile--svc" data-servico="catálogo online para vender" data-quem="luiz">
+        <li class="tile tile--svc" data-servico="uma loja virtual" data-quem="luiz">
           <figure class="tile__pic">
             <picture>
               <source type="image/avif" srcset="/quem-somos/img/servicos/catalogo-400.avif 400w, /quem-somos/img/servicos/catalogo-720.avif 720w" sizes="(max-width: 767px) 50vw, 25vw">
@@ -589,7 +659,7 @@
             </picture>
           </figure>
           <button class="tile__btn" type="button" aria-pressed="false" data-add>
-            <span class="tile__name">Catálogo online + Vendas</span>
+            <span class="tile__name">Loja virtual</span>
             <span class="tile__who">com o Luiz</span>
             <span class="tile__mark" aria-hidden="true"></span>
           </button>
@@ -769,13 +839,60 @@
         <button class="cta__reset" type="button" data-reset hidden>Limpar escolhas</button>
       </div>
 
-      <div class="chat" data-rise>
+      <!-- No desktop a conversa aparece dentro de um tablet deitado, com a
+           lista de conversas ao lado, como o WhatsApp fica numa tela grande.
+           Abaixo de 901px a moldura some e fica só a conversa. -->
+      <div class="tablet" data-rise>
+        <span class="tablet__cam" aria-hidden="true"></span>
+        <div class="tablet__screen">
+          <div class="tablet__bar" aria-hidden="true">
+            <span data-status-time></span>
+            <span class="tablet__icons">
+              <svg viewBox="0 0 20 14" focusable="false"><path d="M10 12.6 1.2 4.4a12.8 12.8 0 0 1 17.6 0L10 12.6Z" fill="currentColor"/></svg>
+              <span class="tablet__pct">87%</span>
+              <span class="tablet__battery"><span></span></span>
+            </span>
+          </div>
+          <div class="tablet__app">
+            <div class="wa-list" aria-hidden="true">
+              <div class="wa-list__top">
+                <span class="wa-list__title">Conversas</span>
+                <span class="wa-list__search">Pesquisar</span>
+              </div>
+              <ul class="wa-list__items">
+                <li class="wa-list__item is-open">
+                  <span class="wa-list__pic wa-list__pic--logo"><img src="/imagens/logoBranca.webp" width="125" height="111" alt="" decoding="async" loading="lazy"></span>
+                  <span class="wa-list__txt"><b>Amarus Freire</b><small>Oi! Aqui é da Amarus Freire…</small></span>
+                  <span class="wa-list__meta" data-status-time></span>
+                </li>
+                <li class="wa-list__item">
+                  <span class="wa-list__pic">F</span>
+                  <span class="wa-list__txt"><b>Fornecedor</b><small>Pedido sai amanhã cedo.</small></span>
+                  <span class="wa-list__meta">ontem</span>
+                </li>
+                <li class="wa-list__item">
+                  <span class="wa-list__pic">C</span>
+                  <span class="wa-list__txt"><b>Contador</b><small>Recebi as notas, obrigado.</small></span>
+                  <span class="wa-list__meta">seg.</span>
+                </li>
+                <li class="wa-list__item">
+                  <span class="wa-list__pic">E</span>
+                  <span class="wa-list__txt"><b>Equipe da loja</b><small>Vitrine montada ✔</small></span>
+                  <span class="wa-list__meta">sáb.</span>
+                </li>
+              </ul>
+            </div>
+      <div class="chat">
         <div class="chat__head">
           <img class="chat__avatar" src="/imagens/logoBranca.webp" width="125" height="111" alt="" decoding="async" loading="lazy">
           <p class="chat__who">
             <span class="chat__name" data-msg-to>Amarus Freire</span>
             <span class="chat__status">Goioerê, PR · (44) 92001-1084</span>
           </p>
+          <span class="chat__tools" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><rect x="2.5" y="6" width="13" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15.5 10.5 6-3.5v10l-6-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            <svg viewBox="0 0 24 24" focusable="false"><path d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.1 6.1l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          </span>
         </div>
         <div class="chat__body">
           <p class="chat__day">Hoje</p>
@@ -793,6 +910,9 @@
           <span data-msg-next>Enviar no WhatsApp</span>
           <svg class="chat__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 20.5 21.5 12 3 3.5l2.6 8.5L3 20.5Zm2.6-8.5h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
         </a>
+      </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -819,7 +939,7 @@
             </a>
           </li>
           <li class="site-footer__social-item">
-            <a href="https://wa.me/5544920011084" target="_blank" rel="noopener" data-wa data-origem="rodape-social">
+            <a href="https://wa.me/5544920011084?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Amarus%20Freire%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener" data-wa data-origem="rodape-social">
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M6.2 17.7 4.5 21l3.4-1.7A8.5 8.5 0 1 0 4.5 12a8.4 8.4 0 0 0 1.7 5.1Z" stroke="currentColor"
                   stroke-width="1.6" stroke-linejoin="round" />
@@ -853,7 +973,7 @@
                   stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
               </svg>
               <span class="site-footer__social-divider" aria-hidden="true"></span>
-              <span>amarus_Freire</span>
+              <span>amarus_freire</span>
             </a>
           </li>
         </ul>
@@ -861,27 +981,27 @@
 
       <div class="site-footer__cta">
         <p class="site-footer__cta-line1" data-reveal>Vamos construir o próximo passo do seu negócio?</p>
-        <p class="site-footer__cta-line2" data-reveal>Entre em contato...</p>
+        <p class="site-footer__cta-line2" data-reveal>Chama no WhatsApp ou manda um e-mail.</p>
       </div>
 
       <div class="site-footer__email-row">
         <span class="site-footer__rule" aria-hidden="true"></span>
-        <a class="site-footer__email" href="mailto:amarusfreire@gmail.com">amarusfreire@gmail.com</a>
+        <a class="site-footer__email" href="mailto:contato@amarusfreire.com.br">contato@amarusfreire.com.br</a>
         <span class="site-footer__rule" aria-hidden="true"></span>
       </div>
 
       <div class="site-footer__bottom">
         <nav class="site-footer__nav" aria-label="Links do rodapé">
           <a href="/servicos/">Serviços</a>
-          <a href="/#results">Resultados</a>
           <a href="/projetos/">Projetos</a>
           <a href="/quem-somos/" aria-current="page">Quem somos</a>
+          <a href="/comecar-projeto/?origem=rodape">Começar projeto</a>
         </nav>
-        <a class="site-footer__btn" href="https://wa.me/5544920011084" target="_blank" rel="noopener" data-wa data-origem="rodape">Falar com a
+        <a class="site-footer__btn" href="https://wa.me/5544920011084?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Amarus%20Freire%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener" data-wa data-origem="rodape">Falar com a
           gente</a>
       </div>
 
-      <p class="site-footer__copyright">&copy; <span id="copyright-year">2026</span> Amarus Freire. Todos os direitos
+      <p class="site-footer__copyright">&copy; <span id="copyright-year">2026</span> Amarus Freire · Goioerê, PR. Todos os direitos
         reservados.</p>
       <p class="site-footer__copyright site-footer__credits">Foto do centro de Goioerê, em domínio público, via Wikimedia Commons:
         <a href="https://commons.wikimedia.org/wiki/File:Centro_Goio.jpg" target="_blank" rel="noopener">por IdrabmoL</a>.
@@ -898,7 +1018,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
   <script src="/quem-somos/quem-somos.js" defer></script>
-  <script src="/js/cursor-notebook.js" defer></script>
+  <script src="/js/cursor-notebook.js?v=7" defer></script>
 </body>
 
 </html>

@@ -128,3 +128,5 @@
         transition: none !important;
     }
 }
+
+.faq__answer a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }

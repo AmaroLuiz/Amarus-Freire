@@ -897,10 +897,17 @@ html:not(.js) .hero__pause { visibility: hidden; }
 }
 
 /* =================================================================
-   MANIFESTO: a frase corre de lado enquanto a página desce
+   MANIFESTO: um avião atravessa o céu puxando a frase numa faixa.
+   Tudo da faixa e do avião é medido em em: o tamanho da letra da
+   faixa (--banner) manda no conjunto inteiro.
    ================================================================= */
-.manifesto { position: relative; }
+.manifesto {
+  position: relative;
+  --banner: clamp(44px, 7.4vw, 128px);
+  background: linear-gradient(180deg, #0B3A9E 0%, #1B5FE0 34%, #4F88F0 64%, #9DBDF8 88%, #C7DAFC 100%);
+}
 .manifesto__stage {
+  position: relative;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
@@ -909,20 +916,55 @@ html:not(.js) .hero__pause { visibility: hidden; }
   padding: var(--section) var(--m);
   overflow: clip;
 }
-.manifesto__line {
-  font-size: clamp(24px, 5vw, 92px);
-  line-height: 0.95;
+
+/* o céu: sol difuso e três camadas de nuvens */
+.sky { position: absolute; inset: 0; pointer-events: none; }
+.sky__sun {
+  position: absolute;
+  top: -30%;
+  right: -10%;
+  width: 70vw;
+  height: 70vw;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 246, 220, 0.55), rgba(255, 246, 220, 0.12) 45%, transparent 72%);
 }
+.sky__layer { position: absolute; inset: 0; will-change: transform; }
+.cloud { position: absolute; height: auto; overflow: visible; }
+.sky__layer--far .cloud { opacity: 0.45; filter: blur(1.5px); }
+.sky__layer--mid .cloud { opacity: 0.8; }
+.sky__layer--near .cloud { opacity: 0.95; filter: drop-shadow(0 -6px 30px rgba(255, 255, 255, 0.35)); }
+
+.manifesto__quote { position: relative; z-index: 1; }
+
+/* a faixa: pano claro, letra escura, haste na ponta da frente */
+.manifesto__line.banner {
+  font-size: var(--banner);
+  line-height: 1.4;
+  color: var(--night);
+}
+.motion .manifesto[data-ready] .manifesto__line.banner { line-height: 1; }
+.banner {
+  /* sem movimento: a frase quebra em linhas, cada uma num pedaço de pano */
+  display: inline;
+  padding: 0.12em 0.22em;
+  background: #F7F9FD;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  box-shadow: 0 0.06em 0 rgba(3, 6, 11, 0.12);
+}
+.plane, .flight__rope { display: none; }
+
 .manifesto__rest {
   margin-top: clamp(28px, 3vw, 48px);
   max-width: 34ch;
   font-size: var(--fs-state);
   line-height: 1.32;
   font-weight: 500;
+  color: var(--night);
 }
 
-/* com movimento: a frase fica numa linha só, no tamanho de cartaz,
-   e o palco segura a tela enquanto ela atravessa */
+/* com movimento: o palco segura a tela e o voo atravessa da direita
+   para a esquerda; a faixa vira uma linha só, de letras que ondulam */
 .motion .manifesto[data-ready] .manifesto__stage {
   position: sticky;
   top: 0;
@@ -930,16 +972,86 @@ html:not(.js) .hero__pause { visibility: hidden; }
   min-height: 0;
   padding-top: 0;
   padding-bottom: 0;
+  justify-content: flex-end;
+  padding-bottom: clamp(48px, 9vh, 110px);
 }
-.motion .manifesto[data-ready] .manifesto__line {
-  font-size: var(--fs-poster);
-  white-space: nowrap;
-  width: max-content;
+.motion .manifesto[data-ready] .manifesto__quote { position: static; }
+.motion .manifesto[data-ready] .flight {
+  position: absolute;
+  top: 24%;
+  left: 0;
+  font-size: var(--banner);
   will-change: transform;
 }
+.motion .manifesto[data-ready] .flight__bob {
+  position: relative;
+  padding-left: 4.2em;
+  padding-top: 0.9em;
+  width: max-content;
+}
+.motion .manifesto[data-ready] .plane {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2.6em;
+  height: auto;
+  overflow: visible;
+  transform-origin: 90% 50%;
+  filter: drop-shadow(0 0.08em 0.1em rgba(3, 6, 11, 0.28));
+}
+.plane__prop { transform-box: fill-box; transform-origin: center; animation: helice 0.09s linear infinite; }
+@keyframes helice { 0% { transform: scaleY(1); } 50% { transform: scaleY(0.25); } 100% { transform: scaleY(1); } }
+.motion .manifesto[data-ready] .flight__rope {
+  display: block;
+  position: absolute;
+  top: 0.5em;
+  left: 2.45em;
+  width: 1.75em;
+  height: 1.72em;
+  overflow: visible;
+}
+.motion .manifesto[data-ready] .banner {
+  position: relative;
+  display: flex;
+  margin: 0;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  white-space: nowrap;
+  letter-spacing: 0;
+  filter: drop-shadow(0 0.1em 0.08em rgba(3, 6, 11, 0.22));
+}
+/* a haste que mantém a frente da faixa esticada */
+.motion .manifesto[data-ready] .banner::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -0.04em;
+  bottom: -0.04em;
+  left: -0.04em;
+  width: 0.06em;
+  border-radius: 0.03em;
+  background: #1B2433;
+}
+.banner__l {
+  display: inline-block;
+  padding: 0.16em 0;
+  margin-right: -1px; /* cada letra cobre 1px da próxima: o pano fica sem fresta */
+  padding-right: 1px;
+  background: #F7F9FD;
+  letter-spacing: -0.045em;
+  will-change: transform;
+}
+.banner__l:first-child { padding-left: 0.3em; }
+.banner__l:last-child { padding-right: 0.4em; clip-path: polygon(0 0, 100% 0, 88% 50%, 100% 100%, 0 100%); }
 
 @media (max-width: 767px) {
-  .motion .manifesto[data-ready] .manifesto__line { font-size: 15vw; }
+  .manifesto { --banner: clamp(40px, 12vw, 64px); }
+  .motion .manifesto[data-ready] .flight { top: 22%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plane__prop { animation: none; }
 }
 
 /* =================================================================
@@ -1380,7 +1492,7 @@ html:not(.js) .region__shapes [data-map-city] { fill: #24407C; }
   align-items: end;
   padding: var(--section) var(--m);
 }
-.cta__copy { grid-column: 1 / 7; }
+.cta__copy { grid-column: 1 / 6; }
 .cta__title { font-size: var(--fs-head); }
 .cta__lede {
   margin-top: clamp(28px, 3vw, 48px);
@@ -1396,13 +1508,150 @@ html:not(.js) .region__shapes [data-map-city] { fill: #24407C; }
   color: var(--grey);
 }
 
+/* O tablet: moldura de alumínio escuro, câmera na borda de cima,
+   barra de status e o WhatsApp em duas colunas (lista + conversa). */
+.tablet {
+  grid-column: 6 / -1;
+  position: relative;
+  container-type: inline-size;
+  padding: clamp(14px, 1.3vw, 20px);
+  border-radius: clamp(26px, 2.4vw, 38px);
+  background: linear-gradient(150deg, #2A2F38 0%, #14171D 38%, #0A0C10 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    inset 0 0 0 3px #07090C,
+    0 0 0 1px rgba(0, 0, 0, 0.6),
+    0 40px 80px -30px rgba(0, 0, 0, 0.9);
+}
+.tablet__cam {
+  position: absolute;
+  top: calc(clamp(14px, 1.3vw, 20px) / 2 - 3px);
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #3B4A66 0 30%, #05070A 60%);
+}
+.tablet__screen {
+  display: flex;
+  flex-direction: column;
+  min-height: 75cqw; /* tela 4:3, mas cresce se a mensagem ficar longa */
+  overflow: hidden;
+  border-radius: clamp(12px, 1.1vw, 18px);
+  background: var(--surface-1);
+  box-shadow: 0 0 0 1px #000;
+}
+.tablet__bar {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 26px;
+  padding: 0 16px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--paper);
+  background: var(--surface-2);
+  font-variant-numeric: tabular-nums;
+}
+.tablet__icons { display: flex; align-items: center; gap: 6px; }
+.tablet__icons svg { width: 15px; height: 11px; }
+.tablet__pct { font-weight: 500; }
+.tablet__battery {
+  position: relative;
+  width: 22px;
+  height: 11px;
+  padding: 1.5px;
+  border: 1px solid rgba(245, 247, 250, 0.6);
+  border-radius: 3px;
+}
+.tablet__battery::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  right: -3px;
+  width: 2px;
+  height: 4px;
+  border-radius: 0 1px 1px 0;
+  background: rgba(245, 247, 250, 0.6);
+}
+.tablet__battery span { display: block; width: 87%; height: 100%; border-radius: 1px; background: var(--paper); }
+.tablet__app {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(190px, 36%) minmax(0, 1fr);
+  min-height: 0;
+}
+
+/* lista de conversas, à esquerda */
+.wa-list {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-right: 1px solid rgba(245, 247, 250, 0.08);
+  background: var(--night);
+}
+.wa-list__top { padding: 14px 14px 10px; }
+.wa-list__title {
+  display: block;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 20px;
+}
+.wa-list__search {
+  display: block;
+  margin-top: 10px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--grey);
+  background: var(--surface-2);
+}
+.wa-list__items { list-style: none; margin: 0; padding: 0; }
+.wa-list__item {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-top: 1px solid rgba(245, 247, 250, 0.05);
+}
+.wa-list__item.is-open { background: var(--surface-2); }
+.wa-list__pic {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--grey);
+  background: #1A2230;
+}
+.wa-list__pic--logo { padding: 8px; background: var(--blue); }
+.wa-list__pic img { width: 100%; height: 100%; object-fit: contain; }
+.wa-list__txt { min-width: 0; line-height: 1.25; }
+.wa-list__txt b { display: block; font-size: 14px; font-weight: 600; }
+.wa-list__txt small {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 12.5px;
+  color: var(--grey);
+}
+.wa-list__meta { align-self: start; padding-top: 2px; font-size: 11px; color: var(--grey); }
+.wa-list__item.is-open .wa-list__meta { color: var(--blue-text, #6E9CF5); }
+
 .chat {
-  grid-column: 8 / -1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   background: var(--surface-1);
-  border: 1px solid rgba(245, 247, 250, 0.08);
 }
+.chat__tools { display: flex; gap: 18px; margin-left: auto; color: var(--grey); }
+.chat__tools svg { width: 22px; height: 22px; }
 .chat__head {
   display: flex;
   align-items: center;
@@ -1429,6 +1678,8 @@ html:not(.js) .region__shapes [data-map-city] { fill: #24407C; }
 .chat__status { display: block; font-size: 14px; color: var(--grey); }
 
 .chat__body {
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -1507,11 +1758,44 @@ html:not(.js) .region__shapes [data-map-city] { fill: #24407C; }
   .chat__send:hover .chat__arrow { transform: translateX(5px); }
 }
 
+/* dentro do tablet a conversa é uma tela menor: letra e folgas mais justas */
+.tablet .chat__head { padding: 10px 16px; }
+.tablet .chat__avatar { width: 40px; height: 40px; padding: 9px; }
+.tablet .chat__name { font-size: 16px; }
+.tablet .chat__status { font-size: 12.5px; }
+.tablet .chat__body { padding: 16px; }
+.tablet .chat__bubble { font-size: 15px; }
+.tablet .chat__bubble--out { font-size: clamp(15px, 1.15vw, 18px); }
+.tablet .chat__send { min-height: 56px; padding: 0 18px; }
+
+/* tablet mais estreito: sai a lista, fica a conversa */
+@media (max-width: 1180px) {
+  .tablet__app { grid-template-columns: minmax(0, 1fr); }
+  .wa-list { display: none; }
+}
+
 @media (max-width: 900px) {
   .cta__copy,
-  .chat { grid-column: 1 / -1; }
-  .chat { margin-top: clamp(40px, 8vw, 64px); }
-  .chat__body { min-height: 260px; padding: 16px; }
+  .tablet { grid-column: 1 / -1; }
+  .tablet { margin-top: clamp(40px, 8vw, 64px); }
+  /* no celular, sem moldura: a própria tela já é um aparelho */
+  .tablet {
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .tablet__cam,
+  .tablet__bar { display: none; }
+  .tablet__screen {
+    min-height: 0;
+    border-radius: 0;
+    box-shadow: none;
+    border: 1px solid rgba(245, 247, 250, 0.08);
+  }
+  .chat__body,
+  .tablet .chat__body { min-height: 260px; padding: 16px; }
+  .chat__tools { display: none; }
 }
 
 /* =================================================================

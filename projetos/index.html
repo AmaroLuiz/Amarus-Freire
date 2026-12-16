@@ -50,6 +50,9 @@
   <!-- Estilos só desta página (não pesam nas outras páginas do site) -->
   <link rel="stylesheet" href="/css/preloader.css">
   <link rel="stylesheet" href="/projetos/projetos.css">
+  <link rel="stylesheet" href="/css/botoes.css">
+  <link rel="stylesheet" href="/projetos/link.css">
+  <link rel="stylesheet" href="/projetos/pedido.css">
   <!-- o rodapé é o mesmo da página inicial: usa o mesmo arquivo de estilo -->
   <link rel="stylesheet" href="/css/footer.css">
 
@@ -83,7 +86,7 @@
         "name": "Amarus Freire",
         "url": "https://amarusfreire.com.br/",
         "telephone": "+5544920011084",
-        "email": "amarusfreire@gmail.com",
+        "email": "contato@amarusfreire.com.br",
         "address": { "@type": "PostalAddress", "addressLocality": "Goioerê", "addressRegion": "PR", "addressCountry": "BR" }
       }
     },
@@ -103,7 +106,7 @@
       html.is-preloading, html.is-preloading body { overflow: visible; height: auto; }
     </style>
   </noscript>
-  <link rel="stylesheet" href="/css/cursor-notebook.css">
+  <link rel="stylesheet" href="/css/cursor-notebook.css?v=5">
 </head>
 
 <body id="topo">
@@ -143,15 +146,14 @@
           <li>
             <a href="/servicos/">Serviços</a>
           </li>
-          <li><a href="/#results">Resultados</a></li>
-          <li><a href="/#processo">Processo</a></li>
+          <li><a href="/#depoimentos">Caso real</a></li>
           <li><a href="#contato">Contato</a></li>
         </ul>
 
         <a class="nav__menu-outline" href="#trabalhos" aria-current="page">Nossos projetos</a>
 
         <div class="nav__menu-actions">
-          <a class="nav__menu-action" href="https://wa.me/5544920011084" target="_blank" rel="noopener" data-wa data-origem="menu">Agendar
+          <a class="nav__menu-action" href="https://wa.me/5544920011084?text=Ol%C3%A1!%20Quero%20agendar%20uma%20conversa%20com%20a%20Amarus%20Freire." target="_blank" rel="noopener" data-wa data-origem="menu">Agendar
             conversa</a>
           <a class="nav__menu-action nav__menu-action--solid" href="/comecar-projeto/?origem=menu">Começar projeto</a>
         </div>
@@ -215,18 +217,85 @@
       </div>
     </section>
 
-    <!-- ============ NÚMEROS + VITRINE (calculados a partir da lista de projetos) ============ -->
-    <section class="intro" aria-labelledby="intro-title">
-      <div class="intro__top">
-        <p class="kicker" data-rv>Trabalho recente</p>
-        <h2 class="intro__title" id="intro-title" data-rv>Sites que dá orgulho <em>mandar o link.</em></h2>
-        <p class="intro__note" data-rv>Cada tela foi desenhada para a empresa do cliente, não tirada de um modelo pronto. Toque em um site para ver o projeto completo.</p>
+    <!-- ============ O LINK: escolha um projeto e veja o link chegando no celular
+         (estilos em /projetos/link.css, comportamento em /projetos/link.js;
+         veio do laboratório /teste-projetos-topo/, versão 2) ============ -->
+    <section class="v2" id="o-link" aria-labelledby="v2-titulo">
+      <div class="v2__texto">
+        <h2 class="v2__titulo" data-rv id="v2-titulo">Sites que dá orgulho mandar o <span class="v2__link" data-v2-palavra>link</span>.</h2>
+        <p class="v2__lede" data-rv>Escolha um projeto e veja o link chegando no celular de quem recebe.</p>
+
+        <div class="v2__lista" role="radiogroup" aria-label="Escolher projeto" data-v2-lista>
+          <!-- botões criados pelo script a partir de lista-de-projetos.js -->
+        </div>
+
+        <p class="v2__soma" data-rv>Quatro sites em 2026, 54 telas no total, todos feitos aqui em Goioerê.</p>
       </div>
-      <ul class="facts" data-facts>
-        <!-- preenchido por projetos.js -->
-      </ul>
-      <!-- as capas dos sites em janelas de navegador (projetos.js) -->
-      <div class="vitrine" data-vitrine></div>
+
+      <figure class="v2__palco">
+        <!-- o aparelho: moldura, botões laterais, ilha e a tela com o WhatsApp -->
+        <div class="fone apagado" data-ui data-fone>
+          <span class="fone__botao fone__botao--acao" aria-hidden="true"></span>
+          <span class="fone__botao fone__botao--vol1" aria-hidden="true"></span>
+          <span class="fone__botao fone__botao--vol2" aria-hidden="true"></span>
+          <span class="fone__botao fone__botao--lig" aria-hidden="true"></span>
+
+          <div class="fone__tela">
+            <div class="fone__status" aria-hidden="true">
+              <span class="fone__hora">9:41</span>
+              <span class="fone__ilha"></span>
+              <span class="fone__icones">
+                <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+                <svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0L8 11.5Zm-4-4.1L2.4 5.8a8 8 0 0 1 11.2 0L12 7.4a5.7 5.7 0 0 0-8 0ZM.8 4.2 0 3.4a11.3 11.3 0 0 1 16 0l-.8.8-.8.8a10 10 0 0 0-12.8 0l-.8-.8Z"/></svg>
+                <svg viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.5" y="2.5" width="17" height="8" rx="2"/><path d="M25 4.5v4a2 2 0 0 0 0-4Z" opacity=".45"/></svg>
+              </span>
+            </div>
+
+            <div class="wa__topo">
+              <svg class="wa__voltar" viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <img class="wa__avatar" data-zap-avatar src="/projetos/img/capa-af-arquitetura-800.webp" alt="">
+              <span class="wa__quem"><b data-zap-nome>Amarus Freire Arquitetura</b><small data-zap-estado>online</small></span>
+              <svg class="wa__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h10A1.5 1.5 0 0 1 16 7.5v9a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 3 16.5v-9Zm13 3 5-3v9l-5-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              <svg class="wa__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4-1.9 1.3a11 11 0 0 0 6.5 6.5l1.3-1.9 4 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+            </div>
+
+            <div class="wa__conversa">
+              <p class="wa__data">Hoje</p>
+              <div class="wa__historico" data-zap-historico aria-hidden="true"></div>
+              <a class="wa__balao" data-zap-link href="https://amaroluiz.github.io/AFArquitetura/" target="_blank" rel="noopener">
+                <span class="wa__previa"><span class="wa__previa-in">
+                  <img data-zap-capa src="/projetos/img/capa-af-arquitetura-800.webp" width="800" height="500" alt="">
+                  <span class="wa__meta">
+                    <b data-zap-titulo>Amarus Freire Arquitetura</b>
+                    <span data-zap-desc>Site de arquitetura e interiores com portfólio de casas</span>
+                    <small data-zap-host>amaroluiz.github.io</small>
+                  </span>
+                </span></span>
+                <span class="wa__msg">Nosso site novo ficou pronto, dá uma olhada: <u data-zap-url>amaroluiz.github.io/AFArquitetura</u></span>
+                <span class="wa__hora">9:41 <svg class="wa__tiques" data-zap-tiques viewBox="0 0 18 11" aria-hidden="true"><path d="M1 6l3 3 6-7M7 9l1 0 7-8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+              </a>
+            </div>
+
+            <div class="wa__barra" aria-hidden="true">
+              <span class="wa__campo">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 10h.01M15 10h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <span class="wa__digitado" data-zap-digitando>Mensagem</span>
+                <svg viewBox="0 0 24 24"><path d="m15.5 7.5-6.8 6.8a1.8 1.8 0 0 0 2.5 2.5l7.2-7.2a3.6 3.6 0 0 0-5.1-5.1L6 11.8a5.4 5.4 0 0 0 7.6 7.6l5.9-5.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </span>
+              <span class="wa__enviar" data-zap-enviar>
+                <svg class="wa__mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <svg class="wa__seta" viewBox="0 0 24 24"><path d="M4 20 21 12 4 4l2.5 8L4 20Zm2.5-8H13" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+            <div class="wa__teclado" data-zap-teclado aria-hidden="true"></div>
+            <div class="fone__site" data-zap-site aria-hidden="true"><img src="/projetos/img/capa-af-arquitetura-800.webp" alt="" data-zap-site-img></div>
+            <span class="fone__brilho" aria-hidden="true"></span>
+            <span class="fone__home" aria-hidden="true"></span>
+          </div>
+        </div>
+        <figcaption>Toque na prévia para abrir o site<span class="v2__dica"> · deslize o celular para trocar de projeto</span>.</figcaption>
+        <a class="bt-whats v2__cta" data-v2-cta href="https://wa.me/5544920011084?text=Ol%C3%A1!%20Vi%20os%20projetos%20no%20site%20da%20Amarus%20Freire%20e%20quero%20conversar%20sobre%20o%20meu." target="_blank" rel="noopener" data-wa data-origem="projetos-link"><span class="bt-whats__balao" aria-hidden="true"><span class="bt-whats__dig"><i></i><i></i><i></i></span><span class="bt-whats__msg" data-v2-cta-msg>Oi! Quero um site assim.</span></span><span class="bt-whats__ponto" aria-hidden="true"></span><span data-v2-cta-txt>Quero um site assim</span></a>
+      </figure>
     </section>
 
     <!-- ============ PROJETOS (cards grandes) ============ -->
@@ -256,8 +325,8 @@
 
       <noscript>
         <p class="noscript">Para ver os projetos, ative o JavaScript do navegador. Se preferir, fale com a gente pelo
-          <a href="https://wa.me/5544920011084">WhatsApp (44) 92001-1084</a> ou veja nosso trabalho no
-          <a href="https://instagram.com/amarus_freire">Instagram @amarus_freire</a>.</p>
+          <a href="https://wa.me/5544920011084?text=Ol%C3%A1!%20Vi%20os%20projetos%20no%20site%20da%20Amarus%20Freire%20e%20quero%20conversar%20sobre%20o%20meu." target="_blank" rel="noopener">WhatsApp (44) 92001-1084</a> ou veja nosso trabalho no
+          <a href="https://instagram.com/amarus_freire" target="_blank" rel="noopener">Instagram @amarus_freire</a>.</p>
       </noscript>
     </section>
 
@@ -274,47 +343,55 @@
       <div class="index__float" data-float aria-hidden="true"></div>
     </section>
 
-    <!-- ============ FECHAMENTO: o próximo capítulo ============ -->
-    <section class="cta" id="contato" aria-labelledby="cta-title" tabindex="-1">
-      <div class="cta__glow" aria-hidden="true"></div>
-      <div class="cta__copy">
-        <p class="kicker" data-rv><span class="cta__live" aria-hidden="true"></span> <span data-next-chapter>Próximo capítulo</span></p>
-        <h2 class="cta__title" id="cta-title" data-rv><span>Bora tirar o seu</span> <span>site do <em>rabisco?</em></span></h2>
-        <p class="cta__lede" data-rv>Conte o que sua empresa precisa. Respondemos no WhatsApp em poucas horas, sem compromisso.</p>
-        <div class="cta__actions" data-rv>
-          <a class="cta__btn" href="https://wa.me/5544920011084?text=Ol%C3%A1!%20Vi%20o%20portf%C3%B3lio%20da%20Amarus%20Freire%20e%20quero%20conversar%20sobre%20um%20projeto%20para%20a%20minha%20empresa."
-            target="_blank" rel="noopener" data-wa data-wa-main data-origem="fechamento">
-            <svg class="cta__wa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>
-            <span>Conversar no WhatsApp</span>
-            <svg class="cta__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M19 5H9M19 5v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <p class="cta__note">Resposta em poucas horas · Sem compromisso</p>
+    <!-- ============ FECHAMENTO: o talão de pedido (projetos/pedido.css + pedido.js) ============
+         O visitante escreve o nome da empresa e marca o que precisa, como num
+         talão de balcão. O botão leva tudo para /comecar-projeto/. Nada aqui
+         depende de data, contagem ou posição na lista. -->
+    <section class="pedido" id="contato" aria-labelledby="pedido-titulo" tabindex="-1" data-pedido>
+      <h2 class="pedido__titulo" id="pedido-titulo"><span>Pode fazer</span> <span>o seu pedido.</span></h2>
+      <p class="pedido__lede">Do jeito que você explicaria no balcão: o nome da empresa e o que ela precisa. O resto a gente pergunta com calma, e quem responde é quem vai fazer.</p>
+
+      <div class="talao" data-talao>
+        <span class="talao__cola" aria-hidden="true"></span>
+        <span class="talao__bloco" aria-hidden="true"></span>
+        <span class="talao__carbono" aria-hidden="true"></span>
+
+        <div class="folha" data-folha>
+          <header class="folha__topo">
+            <p class="folha__marca"><b>Amarus Freire</b>Software · Marketing · Automação</p>
+            <p class="folha__via">1ª via · cliente</p>
+          </header>
+          <p class="folha__tit" aria-hidden="true">Pedido</p>
+
+          <label class="folha__empresa">
+            <span class="folha__rot">Empresa</span>
+            <input type="text" name="empresa" maxlength="80" autocomplete="organization" placeholder="o nome da sua empresa" data-pedido-empresa>
+          </label>
+
+          <fieldset class="folha__itens">
+            <legend class="folha__rot">O que ela precisa</legend>
+            <label class="item"><input type="checkbox" name="servico" value="sites"><span class="item__caixa" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path pathLength="1" d="M3.5 13.2c1.7 1.1 3.4 3.1 4.8 5.6C11 12.6 15.4 7.2 21 3.6"/></svg></span><span class="item__txt"><span>Um site para a empresa</span></span></label>
+            <label class="item"><input type="checkbox" name="servico" value="ecommerce"><span class="item__caixa" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path pathLength="1" d="M3.5 13.2c1.7 1.1 3.4 3.1 4.8 5.6C11 12.6 15.4 7.2 21 3.6"/></svg></span><span class="item__txt"><span>Uma loja para vender on-line</span></span></label>
+            <label class="item"><input type="checkbox" name="servico" value="sistemas"><span class="item__caixa" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path pathLength="1" d="M3.5 13.2c1.7 1.1 3.4 3.1 4.8 5.6C11 12.6 15.4 7.2 21 3.6"/></svg></span><span class="item__txt"><span>Um sistema para organizar a rotina</span></span></label>
+            <label class="item"><input type="checkbox" name="servico" value="gestao-redes"><span class="item__caixa" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path pathLength="1" d="M3.5 13.2c1.7 1.1 3.4 3.1 4.8 5.6C11 12.6 15.4 7.2 21 3.6"/></svg></span><span class="item__txt"><span>Alguém cuidando do Instagram</span></span></label>
+            <label class="item"><input type="checkbox" name="servico" value="trafego-pago"><span class="item__caixa" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path pathLength="1" d="M3.5 13.2c1.7 1.1 3.4 3.1 4.8 5.6C11 12.6 15.4 7.2 21 3.6"/></svg></span><span class="item__txt"><span>Anúncios que tragam cliente</span></span></label>
+            <label class="item"><input type="checkbox" name="servico" value="automacao-whatsapp"><span class="item__caixa" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path pathLength="1" d="M3.5 13.2c1.7 1.1 3.4 3.1 4.8 5.6C11 12.6 15.4 7.2 21 3.6"/></svg></span><span class="item__txt"><span>O WhatsApp respondendo sozinho</span></span></label>
+            <label class="item"><input type="checkbox" name="servico" value=""><span class="item__caixa" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path pathLength="1" d="M3.5 13.2c1.7 1.1 3.4 3.1 4.8 5.6C11 12.6 15.4 7.2 21 3.6"/></svg></span><span class="item__txt"><span>Ainda não sei, quero ajuda</span></span></label>
+          </fieldset>
+
+          <dl class="folha__pe">
+            <div><dt>Atendimento</dt><dd>direto com quem faz</dd></div>
+            <div><dt>Pagamento</dt><dd>por etapa</dd></div>
+            <div><dt>Código e conteúdo</dt><dd>ficam com você</dd></div>
+          </dl>
+
+          <p class="carimbo" aria-hidden="true">Anotado<small>Amarus Freire</small></p>
         </div>
-        <ol class="cta__steps" data-rv>
-          <li><b>01</b><span>Você conta o que precisa</span></li>
-          <li><b>02</b><span>A gente rabisca e desenha</span></li>
-          <li><b>03</b><span>Seu site vai para o ar</span></li>
-        </ol>
       </div>
 
-      <!-- o rabisco de um site novo se desenhando, com a mensagem pronta -->
-      <div class="cta__stage" data-rv>
-        <div class="sketch" aria-hidden="true">
-          <div class="sketch__bar"><i></i><i></i><i></i><span>suaempresa.com.br</span></div>
-          <svg class="sketch__draw" viewBox="0 0 480 300" focusable="false">
-            <path pathLength="1" d="M28 30h46M330 30h22M366 30h22M402 30h50"/>
-            <path pathLength="1" d="M28 92c40-2 120 2 190-1M28 122c30 1 90-1 150 1"/>
-            <path pathLength="1" d="M28 154h170M28 168h140M28 182h156"/>
-            <path class="sketch__btn" pathLength="1" d="M30 208h106v34H30z"/>
-            <path pathLength="1" d="M262 70h190v150H262zM262 70l190 150M452 70 262 220"/>
-            <path pathLength="1" d="M28 266h120M180 266h120M332 266h120"/>
-          </svg>
-        </div>
-        <p class="bubble">
-          <span class="bubble__label">Mensagem pronta</span>
-          <q data-msg>Olá! Vi o portfólio da Amarus Freire e quero conversar sobre um projeto para a minha empresa.</q>
-          <svg class="bubble__check" viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6.5 4.5 10 11 2.5M7.5 10 14 2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </p>
+      <div class="pedido__acao">
+        <a class="bt-ticket pedido__bt" href="/comecar-projeto/?origem=projetos-cta" data-pedido-ir><span class="bt-ticket__corpo"><small data-pedido-qtd>Seu pedido</small>Montar o meu projeto</span><span class="bt-ticket__canhoto" aria-hidden="true"><svg class="bt-ic" viewBox="0 0 24 24" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></span></a>
+        <p class="pedido__alt">Prefere conversar antes? <a href="https://wa.me/5544920011084?text=Ol%C3%A1!%20Vi%20o%20portf%C3%B3lio%20da%20Amarus%20Freire%20e%20quero%20conversar%20sobre%20um%20projeto%20para%20a%20minha%20empresa." target="_blank" rel="noopener" data-wa data-wa-main data-origem="fechamento">Chamar no WhatsApp</a></p>
       </div>
     </section>
 
@@ -341,7 +418,7 @@
             </a>
           </li>
           <li class="site-footer__social-item">
-            <a href="https://wa.me/5544920011084" target="_blank" rel="noopener">
+            <a href="https://wa.me/5544920011084?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Amarus%20Freire%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener" data-wa data-origem="rodape-social">
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M6.2 17.7 4.5 21l3.4-1.7A8.5 8.5 0 1 0 4.5 12a8.4 8.4 0 0 0 1.7 5.1Z" stroke="currentColor"
                   stroke-width="1.6" stroke-linejoin="round" />
@@ -375,7 +452,7 @@
                   stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
               </svg>
               <span class="site-footer__social-divider" aria-hidden="true"></span>
-              <span>amarus_Freire</span>
+              <span>amarus_freire</span>
             </a>
           </li>
         </ul>
@@ -383,27 +460,27 @@
 
       <div class="site-footer__cta">
         <p class="site-footer__cta-line1" data-reveal>Vamos construir o próximo passo do seu negócio?</p>
-        <p class="site-footer__cta-line2" data-reveal>Entre em contato...</p>
+        <p class="site-footer__cta-line2" data-reveal>Chama no WhatsApp ou manda um e-mail.</p>
       </div>
 
       <div class="site-footer__email-row">
         <span class="site-footer__rule" aria-hidden="true"></span>
-        <a class="site-footer__email" href="mailto:amarusfreire@gmail.com">amarusfreire@gmail.com</a>
+        <a class="site-footer__email" href="mailto:contato@amarusfreire.com.br">contato@amarusfreire.com.br</a>
         <span class="site-footer__rule" aria-hidden="true"></span>
       </div>
 
       <div class="site-footer__bottom">
         <nav class="site-footer__nav" aria-label="Links do rodapé">
           <a href="/servicos/">Serviços</a>
-          <a href="/#results">Resultados</a>
           <a href="/projetos/" aria-current="page">Projetos</a>
           <a href="/quem-somos/">Quem somos</a>
+          <a href="/comecar-projeto/?origem=rodape">Começar projeto</a>
         </nav>
-        <a class="site-footer__btn" href="https://wa.me/5544920011084" target="_blank" rel="noopener" data-wa data-origem="rodape">Falar com a
+        <a class="site-footer__btn" href="https://wa.me/5544920011084?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Amarus%20Freire%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener" data-wa data-origem="rodape">Falar com a
           gente</a>
       </div>
 
-      <p class="site-footer__copyright">&copy; <span id="copyright-year">2026</span> Amarus Freire. Todos os direitos
+      <p class="site-footer__copyright">&copy; <span id="copyright-year">2026</span> Amarus Freire · Goioerê, PR. Todos os direitos
         reservados.</p>
       <p class="site-footer__copyright site-footer__credits">Fotos de Goioerê:
         <a href="https://commons.wikimedia.org/wiki/File:Centro_Goio.jpg" target="_blank" rel="noopener">IdrabmoL</a> e
@@ -423,7 +500,7 @@
           <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M14 8H2.5M7 3 2 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" /></svg>
           Voltar
         </button>
-        <a class="pill pill--dark" href="https://wa.me/5544920011084" target="_blank" rel="noopener" data-wa data-origem="projeto-topo" data-case-talk>
+        <a class="pill pill--dark" href="https://wa.me/5544920011084?text=Ol%C3%A1!%20Vi%20os%20projetos%20no%20site%20da%20Amarus%20Freire%20e%20quero%20conversar%20sobre%20o%20meu." target="_blank" rel="noopener" data-wa data-origem="projeto-topo" data-case-talk>
           Vamos conversar <span class="pill__dot" aria-hidden="true"></span>
         </a>
       </div>
@@ -485,7 +562,9 @@
   <script src="/js/hero.js" defer></script>
   <script src="/js/preloader.js" defer></script>
   <script src="/projetos/projetos.js" defer></script>
-  <script src="/js/cursor-notebook.js" defer></script>
+  <script src="/projetos/link.js" defer></script>
+  <script src="/projetos/pedido.js" defer></script>
+  <script src="/js/cursor-notebook.js?v=7" defer></script>
 </body>
 
 </html>

@@ -33,8 +33,6 @@
 
     renderFacts(projects);
     var vitrine = renderVitrine(projects);
-    var next = document.querySelector('[data-next-chapter]');
-    if (next && projects.length) next.textContent = 'Capítulo ' + String(projects.length + 1).padStart(2, '0') + ': o seu';
     var cats = categories(projects);
     renderFilters(cats, projects);
     renderServiceLinks(cats);
@@ -947,7 +945,7 @@
     document.addEventListener('click', function (e) {
       var a = e.target.closest('[data-wa]');
       if (!a || typeof window.gtag !== 'function') return;
-      window.gtag('event', 'clique_whatsapp', { origem: a.dataset.origem || 'projetos', filtro: state.filter || 'todos' });
+      window.gtag('event', 'click_whatsapp', { pagina: 'projetos', origem: a.dataset.origem || 'projetos', filtro: state.filter || 'todos' });
     });
   }
 
@@ -970,7 +968,7 @@
       });
     }, { rootMargin: '0px 0px -12% 0px', threshold: 0.01 });
 
-    document.querySelectorAll('[data-rv], .proj, .facts, .index__rows, .cta__title').forEach(function (n) { io.observe(n); });
+    document.querySelectorAll('[data-rv], .proj, .facts, .index__rows').forEach(function (n) { io.observe(n); });
     root.classList.add('motion-ready');
 
     var go = function () { requestAnimationFrame(function () { root.classList.add('is-loaded'); }); };

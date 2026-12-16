@@ -70,7 +70,10 @@
   (q.get('servico') || '').split(',').forEach(function (id) {
     if (porId[id] && E.itens.indexOf(id) < 0) E.itens.push(id);
   });
-  var ORIGEM = q.get('origem') || 'comecar-projeto';
+  /* o talão de /projetos/ pode mandar o nome da empresa já escrito */
+  var empresaUrl = (q.get('empresa') || '').trim().slice(0, 80);
+  if (empresaUrl && !E.campos.empresa) E.campos.empresa = empresaUrl;
+  var ORIGEM = /^[a-z0-9-]{1,40}$/.test(q.get('origem') || '') ? q.get('origem') : 'comecar-projeto';
 
   function salvar() { try { sessionStorage.setItem(CHAVE, JSON.stringify(E)); } catch (e) { } }
 
@@ -496,7 +499,7 @@
       if (precisaAbrir) pilha.scrollTop = 0;
       return animarEnvio(c);
     }).then(function () {
-      abrir(href);
+      avisoPronto(abrir(href));
       setTimeout(function () {
         $('[data-voo]').classList.remove('is-ativo');
         $('[data-voo-bloco]').innerHTML = '';
@@ -507,11 +510,25 @@
     });
   }
 
+  /* devolve false quando o navegador barra a janela nova (Safari e Firefox
+     costumam barrar, porque ela abre depois da animação e não no clique) */
   function abrir(href) {
     var toque = matchMedia('(hover: none) and (pointer: coarse)').matches;
-    if (toque) { location.href = href; return; }
+    if (toque) { location.href = href; return true; }
     var w = window.open(href, '_blank');
     if (w) { try { w.opener = null; } catch (e) { } }
+    return !!w;
+  }
+
+  /* o painel final avisa quando a janela não abriu sozinha */
+  var TXT_PRONTO = {
+    titulo: $('#pronto-titulo').textContent,
+    texto: $('[data-pronto-texto]').textContent
+  };
+  function avisoPronto(abriu) {
+    $('#pronto-titulo').textContent = abriu ? TXT_PRONTO.titulo : 'Falta só abrir o WhatsApp.';
+    $('[data-pronto-texto]').textContent = abriu ? TXT_PRONTO.texto
+      : 'O navegador segurou a janela nova. Use o botão abaixo: a sua mensagem já vai pronta.';
   }
 
   function fecharPronto() { $('[data-pronto]').hidden = true; }

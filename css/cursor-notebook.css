@@ -1,8 +1,8 @@
 @charset "UTF-8";
 
 /* =================================================================
-   Cursor notebook — um notebook no lugar da seta, que vai soltando
-   pedaços de código (com cores de sintaxe) por onde passa.
+   Cursor notebook — um notebook no lugar da seta. Sobre algo
+   clicável ele encolhe, para não tampar o botão, e a tela acende em azul com "</>".
    Só liga com mouse de verdade (pointer: fine); no toque não existe.
    ================================================================= */
 
@@ -50,12 +50,6 @@ html.nbc-on * {
     transition: fill .25s ease;
 }
 
-.nbc__light {
-    fill: #155EE7;
-    opacity: 0;
-    transition: opacity .25s ease;
-}
-
 .nbc__base { fill: #F5F7FA; }
 .nbc__notch { fill: #8F99AA; }
 
@@ -85,34 +79,7 @@ html.nbc-on * {
 }
 
 /* sobre algo clicável: a tela acende em azul e mostra </> */
-.nbc.is-hov .nbc__screen { fill: #0A2A6B; }
+.nbc.is-hov .nbc__screen { fill: #155EE7; }
+.nbc.is-hov .nbc__lid { stroke: #F5F7FA; }
 .nbc.is-hov .nbc__code { opacity: 0; }
 .nbc.is-hov .nbc__glyph { opacity: 1; }
-
-/* ---------- pedaços de código soltos ---------- */
-.nbc__tok {
-    position: absolute;
-    top: 0;
-    left: 0;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 1;
-    white-space: pre;
-    opacity: 0;
-    will-change: transform, opacity;
-}
-
-.nbc__tok--kw { color: #6E9CF5; }
-.nbc__tok--str { color: #5FD4FF; }
-.nbc__tok--num { color: #5FD4FF; }
-.nbc__tok--tag { color: #F5F7FA; }
-.nbc__tok--fn { color: #F5F7FA; }
-.nbc__tok--id { color: #C9D1DE; }
-.nbc__tok--punct { color: #8F99AA; }
-
-/* em seções claras os pedaços ficam escuros para continuar legíveis */
-.nbc__tok.is-light { color: #0D1420; }
-.nbc__tok.is-light.nbc__tok--kw { color: #155EE7; }
-.nbc__tok.is-light.nbc__tok--str,
-.nbc__tok.is-light.nbc__tok--num { color: #0B7FB0; }

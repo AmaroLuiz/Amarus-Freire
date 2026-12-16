@@ -1,0 +1,469 @@
+/* =================================================================
+   FECHAMENTO DE /projetos/ — o talão de pedido
+   Campo azul da marca; em cima dele, um talão de balcão (papel, picote,
+   cola âmbar, carbono por baixo). O visitante escreve o nome da empresa
+   e marca o que precisa: a caneta risca, o marca-texto passa, o carimbo
+   violeta desce. O botão é o Tíquete de vitrine, com o canhoto âmbar.
+   ================================================================= */
+.pedido {
+  --p-campo: #155EE7;
+  --p-papel: #FFFDF6;
+  --p-papel-2: #F3EEDF;
+  --p-tinta: #1450CC;          /* impressão do talão */
+  --p-caneta: #14204A;         /* o que o dono escreve */
+  --p-ambar: #FFB020;
+  --p-violeta: #6A4BF0;
+  --p-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --p-grao: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .1 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 540px);
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas:
+    "tit  talao"
+    "lede talao"
+    "acao talao";
+  column-gap: clamp(56px, 7vw, 128px);
+  margin-top: var(--section, 160px);
+  padding: clamp(104px, 11vw, 168px) max(var(--m, 28px), calc((100vw - 1320px) / 2));
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--p-campo);
+  color: #fff;
+}
+/* o mesmo grão do papel, bem de leve, para o azul não ficar de plástico */
+.pedido::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--p-grao);
+  opacity: 0.55;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.pedido:focus { outline: none; }
+
+/* ---------- texto ---------- */
+.pedido__titulo {
+  grid-area: tit;
+  align-self: end;
+  margin: 0;
+  font-family: var(--display, 'Space Grotesk', sans-serif);
+  font-weight: 600;
+  font-size: clamp(54px, 7.4vw, 120px);
+  line-height: 0.9;
+  letter-spacing: -0.048em;
+  color: #fff;
+}
+.pedido__titulo span { display: block; }
+
+.pedido__lede {
+  grid-area: lede;
+  max-width: 31ch;
+  margin: 36px 0 0;
+  font-family: var(--text, 'Inter', sans-serif);
+  font-size: clamp(18px, 1.35vw, 21px);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.9);
+  text-wrap: pretty;
+}
+
+.pedido__acao { grid-area: acao; align-self: start; margin-top: 48px; }
+.pedido__bt {
+  --tk-canhoto: var(--p-ambar);
+  --tk-canhoto-tinta: #03060B;
+  --tk-corpo: var(--p-papel);
+  --tk-tinta: var(--p-caneta);
+  font-size: 18px;
+  box-shadow: 0 24px 40px -22px rgba(3, 10, 40, 0.7);
+}
+.pedido__bt .bt-ticket__corpo { min-height: 72px; padding-right: 30px; }
+.pedido__bt .bt-ticket__canhoto { width: 68px; }
+.pedido__bt:focus-visible { outline: 3px solid var(--p-ambar); outline-offset: 5px; }
+
+.pedido__alt {
+  margin: 22px 0 0;
+  font-family: var(--text, 'Inter', sans-serif);
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.82);
+}
+.pedido__alt a {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(255, 255, 255, 0.45);
+  transition: text-decoration-color 200ms ease;
+}
+.pedido__alt a:hover { text-decoration-color: var(--p-ambar); }
+.pedido__alt a:focus-visible { outline: 2px solid var(--p-ambar); outline-offset: 3px; border-radius: 2px; }
+
+/* ---------- o talão ---------- */
+.talao {
+  grid-area: talao;
+  position: relative;
+  align-self: center;
+  padding-top: 18px;           /* espaço da cola */
+  transform: rotate(-2deg);
+  transform-origin: 50% 30%;
+  color: var(--p-caneta);
+}
+/* a cola da lombada: a faixa âmbar que segura o bloco */
+.talao__cola {
+  position: absolute;
+  top: 0;
+  left: -4px;
+  right: -4px;
+  z-index: 3;
+  height: 26px;
+  border-radius: 3px 3px 1px 1px;
+  background: var(--p-ambar);
+  box-shadow:
+    inset 0 -3px 0 rgba(150, 90, 0, 0.22),
+    inset 0 2px 0 rgba(255, 255, 255, 0.35),
+    0 3px 6px -2px rgba(3, 10, 40, 0.35);
+}
+/* as folhas de baixo do bloco */
+.talao__bloco {
+  position: absolute;
+  inset: 18px 0 0;
+  z-index: 0;
+  border-radius: 0 0 4px 4px;
+  background: var(--p-papel-2);
+  box-shadow:
+    0 3px 0 -1px #ECE6D4,
+    0 6px 0 -2px #E3DCC7,
+    0 9px 0 -3px #D9D1BA,
+    0 50px 80px -28px rgba(3, 10, 40, 0.65),
+    0 18px 30px -18px rgba(3, 10, 40, 0.45);
+}
+/* o carbono azul aparecendo na quina */
+.talao__carbono {
+  position: absolute;
+  right: -3px;
+  bottom: -10px;
+  z-index: 1;
+  width: 58%;
+  height: 22%;
+  border-radius: 2px 2px 4px 2px;
+  background: #1C2A8C;
+  transform: rotate(1.8deg);
+  transform-origin: 100% 100%;
+  box-shadow: 0 2px 4px rgba(3, 10, 40, 0.3);
+}
+
+.folha {
+  position: relative;
+  z-index: 2;
+  padding: 26px 38px 34px;
+  border-radius: 0 0 4px 4px;
+  background: var(--p-grao), var(--p-papel);
+  box-shadow: 0 1px 2px rgba(3, 10, 40, 0.12);
+  transform-origin: 14% 0;
+}
+/* o picote logo abaixo da cola */
+.folha::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 10px;
+  right: 10px;
+  height: 6px;
+  background: radial-gradient(circle at 3px 3px, rgba(20, 32, 74, 0.26) 1.4px, transparent 1.9px) 0 0 / 9px 6px repeat-x;
+}
+
+.folha__topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 14px;
+  color: var(--p-tinta);
+}
+.folha__marca,
+.folha__via {
+  margin: 0;
+  font-family: var(--text, 'Inter', sans-serif);
+  font-size: 14px;
+  line-height: 1.35;
+}
+.folha__marca b {
+  display: block;
+  font-family: var(--display, 'Space Grotesk', sans-serif);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+.folha__via {
+  flex: none;
+  padding: 3px 8px;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+.folha__tit {
+  margin: 22px 0 20px;
+  font-family: var(--display, 'Space Grotesk', sans-serif);
+  font-weight: 700;
+  font-size: 46px;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--p-tinta);
+}
+
+.folha__rot {
+  display: block;
+  padding: 0;
+  font-family: var(--text, 'Inter', sans-serif);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--p-tinta);
+}
+
+/* nome da empresa, escrito na linha */
+.folha__empresa { display: block; }
+.folha__empresa input {
+  display: block;
+  width: 100%;
+  margin: 4px 0 0;
+  padding: 6px 0 8px;
+  border: 0;
+  border-bottom: 1.5px solid rgba(20, 80, 204, 0.45);
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--display, 'Space Grotesk', sans-serif);
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--p-caneta);
+  caret-color: var(--p-tinta);
+  outline: none;
+  transition: border-color 200ms ease;
+}
+.folha__empresa input::placeholder { color: rgba(20, 32, 74, 0.34); }
+.folha__empresa input:focus { border-bottom-color: var(--p-tinta); border-bottom-width: 2px; padding-bottom: 7.5px; }
+
+/* a lista: caixinha impressa, risco de caneta, marca-texto */
+.folha__itens {
+  margin: 28px 0 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.folha__itens legend { margin-bottom: 6px; }
+
+.item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 16px;
+  min-height: 46px;
+  border-bottom: 1px dashed rgba(20, 80, 204, 0.24);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.item input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.item__caixa {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  border: 1.6px solid var(--p-tinta);
+  border-radius: 2px;
+  transition: background-color 160ms ease;
+}
+.item__caixa svg {
+  position: absolute;
+  left: -3px;
+  top: -9px;
+  width: 34px;
+  height: 34px;
+  overflow: visible;
+}
+.item__caixa path {
+  fill: none;
+  stroke: var(--p-caneta);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 320ms var(--p-ease);
+}
+.item__txt {
+  justify-self: start;
+  padding: 0 2px;
+  font-family: var(--text, 'Inter', sans-serif);
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 1.35;
+  color: var(--p-tinta);
+  transition: color 200ms ease;
+}
+.item__txt span {
+  background-image: linear-gradient(rgba(255, 176, 32, 0.62), rgba(255, 176, 32, 0.62));
+  background-repeat: no-repeat;
+  background-position: 0 86%;
+  background-size: 0% 52%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 420ms var(--p-ease) 120ms;
+}
+.item:hover .item__caixa { background: rgba(20, 80, 204, 0.07); }
+.item input:checked + .item__caixa path { stroke-dashoffset: 0; }
+.item input:checked ~ .item__txt { color: var(--p-caneta); }
+.item input:checked ~ .item__txt span { background-size: 100% 52%; }
+.item input:focus-visible + .item__caixa { outline: 2.5px solid var(--p-violeta); outline-offset: 3px; }
+
+/* o rodapé impresso: o que já vem preenchido pela equipe */
+.folha__pe {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, auto));
+  justify-content: space-between;
+  gap: 18px;
+  margin: 26px 0 0;
+  padding-top: 16px;
+  border-top: 2px solid var(--p-tinta);
+}
+.folha__pe dt {
+  font-family: var(--text, 'Inter', sans-serif);
+  font-weight: 600;
+  font-size: 12.5px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--p-tinta);
+}
+.folha__pe dd {
+  margin: 4px 0 0;
+  font-family: var(--display, 'Space Grotesk', sans-serif);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.25;
+  color: var(--p-caneta);
+}
+
+/* o carimbo violeta que desce quando o primeiro item é marcado */
+.carimbo {
+  --c-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 1.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+  position: absolute;
+  top: 104px;
+  right: 30px;
+  z-index: 3;
+  margin: 0;
+  padding: 8px 16px 7px;
+  border: 3px solid currentColor;
+  border-radius: 7px;
+  outline: 1.5px solid currentColor;
+  outline-offset: 3px;
+  font-family: var(--display, 'Space Grotesk', sans-serif);
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--p-violeta);
+  opacity: 0;
+  transform: rotate(-12deg) scale(1.7);
+  mix-blend-mode: multiply;
+  -webkit-mask: var(--c-mask) 0 0 / 140px 140px;
+  mask: var(--c-mask) 0 0 / 140px 140px;
+  pointer-events: none;
+  transition: opacity 120ms ease, transform 0ms linear 120ms;
+}
+.carimbo small {
+  display: block;
+  margin-top: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+}
+.talao.tem-pedido .carimbo {
+  opacity: 0.9;
+  transform: rotate(-12deg) scale(1);
+  transition: opacity 90ms ease, transform 260ms cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+/* destacar a folha: ela solta pelo picote e sai voando */
+.folha.destaca { animation: pedido-destaca 560ms cubic-bezier(0.55, 0, 0.75, 0.2) forwards; pointer-events: none; }
+@keyframes pedido-destaca {
+  0%   { transform: none; }
+  28%  { transform: translateY(-4px) rotate(-2.5deg); }
+  100% { transform: translate(60px, -130%) rotate(-16deg); opacity: 0; }
+}
+
+/* ---------- entrada (só com JS e com movimento liberado) ---------- */
+.pedido--anima .pedido__titulo span,
+.pedido--anima .pedido__lede,
+.pedido--anima .pedido__acao {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 900ms var(--p-ease), transform 900ms var(--p-ease);
+}
+.pedido--anima .pedido__titulo span:nth-child(2) { transition-delay: 90ms; }
+.pedido--anima .pedido__lede { transition-delay: 220ms; }
+.pedido--anima .pedido__acao { transition-delay: 340ms; }
+.pedido--anima .talao {
+  opacity: 0;
+  transform: translateY(90px) rotate(5deg);
+  transition: opacity 700ms var(--p-ease) 120ms, transform 1300ms cubic-bezier(0.16, 1, 0.3, 1) 120ms;
+}
+.pedido--anima.is-vis .pedido__titulo span,
+.pedido--anima.is-vis .pedido__lede,
+.pedido--anima.is-vis .pedido__acao { opacity: 1; transform: none; }
+.pedido--anima.is-vis .talao { opacity: 1; transform: rotate(-2deg); }
+
+/* ---------- telas menores ---------- */
+@media (max-width: 1023px) {
+  .pedido {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: "tit" "lede" "talao" "acao";
+  }
+  .talao { width: min(100%, 560px); margin-top: 64px; transform: rotate(-1.2deg); }
+  .pedido--anima.is-vis .talao { transform: rotate(-1.2deg); }
+  .pedido__acao { margin-top: 56px; }
+}
+@media (max-width: 600px) {
+  .pedido { padding-top: 96px; padding-bottom: 96px; }
+  .pedido__titulo { font-size: clamp(46px, 14vw, 64px); }
+  .pedido__lede { margin-top: 24px; font-size: 17px; }
+  .talao { margin-top: 48px; }
+  .folha { padding: 22px 20px 26px; }
+  .folha__marca { font-size: 13px; }
+  .folha__marca b { font-size: 15px; }
+  .folha__tit { font-size: 36px; margin: 18px 0 16px; }
+  .folha__empresa input { font-size: 21px; }
+  .item { column-gap: 14px; min-height: 48px; padding: 6px 0; }
+  .item__txt { font-size: 16px; }
+  .folha__pe { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .folha__pe div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .folha__pe dd { margin: 0; text-align: right; font-size: 15px; }
+  .carimbo { top: 128px; right: 14px; font-size: 22px; padding: 7px 11px 6px; }
+  .pedido__acao { margin-top: 44px; }
+  .pedido__bt { display: flex !important; width: 100%; }
+  .pedido__bt .bt-ticket__corpo { flex: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item__caixa path, .item__txt span, .carimbo { transition: none !important; }
+  .folha.destaca { animation: none; }
+}

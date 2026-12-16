@@ -1,47 +1,10 @@
-/* Cursor notebook — o mouse vira um notebook que solta código ao andar.
-   Uso: incluir cursor-notebook.css + este arquivo. Seções de fundo claro
-   podem ganhar data-nbc-light para o código cair em cores escuras. */
+/* Cursor notebook — o mouse vira um notebook. Sobre qualquer coisa
+   clicável ele encolhe, para não tampar o botão, e a tela acende em azul com "</>".
+   Uso: incluir cursor-notebook.css + este arquivo. */
 (() => {
     'use strict';
 
     if (!matchMedia('(pointer: fine)').matches) return; // toque: cursor normal
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    /* ---------- o código que vai caindo, na ordem ---------- */
-    const SNIPPET = [
-        'const site = new Projeto({ cliente: "você", cidade: "Goioerê" });',
-        'site.design().codigo().publicar();',
-        'if (visitante.gostou) { return "orçamento"; }',
-        '<section class="hero"><h1>Amarus Freire</h1></section>',
-        'git commit -m "detalhe a detalhe" && git push',
-        'npm run build // 100%',
-        'function vender() { return site.rapido && site.bonito; }',
-        'await automacao.whatsapp("novo lead");',
-    ].join('  ');
-
-    const KW = new Set(['const', 'let', 'new', 'if', 'return', 'function', 'await', 'class', 'git', 'npm', 'run', 'commit', 'push', 'build']);
-    const RE = /"[^"]*"|\/\/[^\n]*|<\/?[a-z0-9]+|\/?>|\d+%?|[A-Za-zÀ-ÿ_$][\wÀ-ÿ$]*(?:\(\))?|&&|=>|[{}()[\];.,=:!-]/g;
-
-    const tokens = (SNIPPET.match(RE) || []).map(t => {
-        let type = 'id';
-        if (t[0] === '"') type = 'str';
-        else if (t.startsWith('//')) type = 'punct';
-        else if (t[0] === '<' || t === '>' || t === '/>') type = 'tag';
-        else if (/^\d/.test(t)) type = 'num';
-        else if (KW.has(t)) type = 'kw';
-        else if (/\($/.test(t) || /\(\)$/.test(t)) type = 'fn';
-        else if (/^[{}()[\];.,=:!&-]+$/.test(t) || t === '=>') type = 'punct';
-        return { t, type };
-    });
-    // une pontuação solta ao token anterior ("({", ");") para o rastro ler como código
-    const stream = [];
-    tokens.forEach(tok => {
-        const last = stream[stream.length - 1];
-        if (tok.type === 'punct' && last && last.t.length < 6 && last.type === 'punct') last.t += tok.t;
-        else stream.push({ ...tok });
-    });
-    let cursorIdx = 0;
-    const nextToken = () => stream[cursorIdx++ % stream.length];
 
     /* ---------- monta a camada ---------- */
     const root = document.documentElement;
@@ -65,54 +28,64 @@
             </svg>
         </div>`;
 
-    const POOL = reduced ? 0 : 56;
-    const parts = [];
-    for (let i = 0; i < POOL; i++) {
-        const el = document.createElement('span');
-        el.className = 'nbc__tok';
-        layer.appendChild(el);
-        parts.push({ el, alive: false, x: 0, y: 0, vx: 0, vy: 0, rot: 0, vr: 0, age: 0, life: 1 });
-    }
-
     const mount = () => {
         document.body.appendChild(layer);
         root.classList.add('nbc-on');
     };
     if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
 
+    /* Uma janela aberta com showModal() (ex.: o projeto em /projetos/) fica
+       numa camada acima de qualquer z-index, escondendo o cursor. Enquanto
+       ela estiver aberta, o cursor mora dentro dela. */
+    const acompanhaJanela = () => {
+        const abertas = [...document.querySelectorAll('dialog[open]')].filter(d => d.matches(':modal'));
+        const casa = abertas.length ? abertas[abertas.length - 1] : document.body;
+        if (layer.parentNode !== casa) casa.appendChild(layer);
+        confereHover();
+    };
+    new MutationObserver(acompanhaJanela).observe(document.documentElement, {
+        subtree: true, attributes: true, attributeFilter: ['open']
+    });
+
     const laptop = layer.querySelector('.nbc__laptop');
 
     /* ---------- estado ---------- */
-    const CLICKABLE = 'a, button, [role="button"], input, select, textarea, label, summary, [data-cursor]';
+    // tudo que dá para clicar ou tocar: links, botões, campos e os
+    // controles feitos com role (abas, opções, chaves) ou data-*
+    const CLICKABLE = [
+        'a[href]', 'button', 'summary', 'label', 'select', 'textarea',
+        'input:not([type="hidden"])',
+        '[role="button"]', '[role="link"]', '[role="tab"]', '[role="radio"]',
+        '[role="checkbox"]', '[role="switch"]', '[role="menuitem"]', '[role="option"]',
+        '[onclick]', '[data-cursor]', '[data-open]', '[data-wa]'
+    ].join(', ');
     let mx = -200, my = -200;
-    let lastX = mx, lastY = my;
+    let lastX = mx;
     let tilt = 0, scale = 1, scaleTarget = 1;
-    let travel = 0;
     let hovering = false, down = false;
     let raf = 0, lastT = 0, idleFrames = 0;
 
-    const isLightAt = (x, y) => {
-        const el = document.elementFromPoint(x, y);
-        return !!(el && el.closest('[data-nbc-light]'));
+    const clicavel = el => {
+        const alvo = el && el.closest ? el.closest(CLICKABLE) : null;
+        return !!(alvo && !alvo.disabled && alvo.getAttribute('aria-disabled') !== 'true');
     };
 
-    const spawn = (x, y, vx, vy, light) => {
-        const p = parts.find(q => !q.alive);
-        if (!p) return;
-        const tok = nextToken();
-        p.el.textContent = tok.t;
-        p.el.className = `nbc__tok nbc__tok--${tok.type}${light ? ' is-light' : ''}`;
-        Object.assign(p, {
-            alive: true, x, y, vx, vy,
-            rot: (Math.random() - 0.5) * 20,
-            vr: (Math.random() - 0.5) * 4,
-            age: 0,
-            life: 900 + Math.random() * 700,
-        });
+    // sobre algo clicável o notebook encolhe (não tampa o botão) e a tela
+    // acende em azul com </>
+    const setScale = () => { scaleTarget = down ? (hovering ? 0.7 : 0.86) : hovering ? 0.82 : 1; };
+    const marcaHover = h => {
+        if (h === hovering) return;
+        hovering = h;
+        layer.classList.toggle('is-hov', h);
+        setScale();
+        wake();
     };
-
-    // ponto de onde o código sai: o centro da tela do notebook
-    const screenPoint = () => ({ x: mx + 16, y: my + 10 });
+    // o que está debaixo do mouse muda sem o mouse mexer (rolagem, janela
+    // abrindo, menu entrando): confere de novo pelo ponto
+    const confereHover = () => {
+        if (mx < -100) return;
+        marcaHover(clicavel(document.elementFromPoint(mx, my)));
+    };
 
     const frame = t => {
         const dt = Math.min(48, lastT ? t - lastT : 16.7);
@@ -121,104 +94,54 @@
 
         // notebook: fica exatamente no mouse (precisão) e só inclina com a velocidade
         const vx = mx - lastX;
-        lastX = mx; lastY = my;
+        lastX = mx;
         const tiltTarget = Math.max(-16, Math.min(16, vx * 0.9));
         tilt += (tiltTarget - tilt) * Math.min(1, 0.14 * f);
         scale += (scaleTarget - scale) * Math.min(1, 0.25 * f);
         laptop.style.transform = `translate3d(${mx - 4}px, ${my - 1}px, 0) rotate(${(-6 + tilt).toFixed(2)}deg) scale(${scale.toFixed(3)})`;
 
-        // pedaços de código: sobem um pouco, caem com gravidade e somem
-        let alive = 0;
-        for (const p of parts) {
-            if (!p.alive) continue;
-            p.age += dt;
-            if (p.age >= p.life) {
-                p.alive = false;
-                p.el.style.opacity = 0;
-                continue;
-            }
-            alive++;
-            p.vy += 0.075 * f;
-            p.vx *= Math.pow(0.985, f);
-            p.x += p.vx * f;
-            p.y += p.vy * f;
-            p.rot += p.vr * f;
-            const k = p.age / p.life;
-            const pop = Math.min(1, p.age / 140);
-            p.el.style.opacity = ((1 - k * k) * pop).toFixed(3);
-            p.el.style.transform = `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, 0) rotate(${p.rot.toFixed(1)}deg) scale(${(0.6 + 0.4 * pop).toFixed(3)})`;
-        }
-
-        // sem nada vivo e o notebook parado: desliga o loop até o próximo movimento
+        // notebook parado: desliga o loop até o próximo movimento
         const settled = Math.abs(tilt - tiltTarget) < 0.05 && Math.abs(scale - scaleTarget) < 0.002;
-        idleFrames = !alive && settled ? idleFrames + 1 : 0;
+        idleFrames = settled ? idleFrames + 1 : 0;
         raf = idleFrames > 3 ? 0 : requestAnimationFrame(frame);
     };
 
-    const wake = () => {
+    function wake() {
         if (!raf) { lastT = 0; raf = requestAnimationFrame(frame); }
-    };
-
-    const setScale = () => { scaleTarget = down ? 0.86 : 1; };
+    }
 
     window.addEventListener('pointermove', e => {
         if (e.pointerType !== 'mouse') return;
         const first = mx < -100;
-        const dx = e.clientX - mx, dy = e.clientY - my;
         mx = e.clientX;
         my = e.clientY;
-        if (first) { lastX = mx; lastY = my; }
+        if (first) lastX = mx;
         layer.classList.remove('is-out');
-
-        const h = !!(e.target.closest && e.target.closest(CLICKABLE));
-        if (h !== hovering) {
-            hovering = h;
-            layer.classList.toggle('is-hov', h);
-            setScale();
-        }
-
-        // um pedaço de código a cada ~26px percorridos (no máximo 3 por evento)
-        if (POOL && !first) {
-            travel += Math.hypot(dx, dy);
-            let n = 0;
-            if (travel >= 26) {
-                const sp = screenPoint();
-                const light = isLightAt(sp.x, sp.y);
-                while (travel >= 26 && n < 3) {
-                    travel -= 26;
-                    n++;
-                    spawn(
-                        sp.x + (Math.random() - 0.5) * 10,
-                        sp.y + (Math.random() - 0.5) * 6,
-                        -Math.max(-40, Math.min(40, dx)) * 0.12 + (Math.random() - 0.5) * 1.2,
-                        -1.4 - Math.random() * 1.2,
-                        light,
-                    );
-                }
-                travel = Math.min(travel, 26);
-            }
-        }
+        marcaHover(clicavel(e.target));
         wake();
     }, { passive: true });
 
-    // clique: o notebook "aperta" e solta uma rajada de código em leque
+    let pedido = false;
+    window.addEventListener('scroll', () => {
+        if (pedido) return;
+        pedido = true;
+        requestAnimationFrame(() => { pedido = false; confereHover(); });
+    }, { passive: true, capture: true });
+
     window.addEventListener('pointerdown', e => {
         if (e.pointerType !== 'mouse') return;
         down = true;
         setScale();
-        if (POOL) {
-            const sp = screenPoint();
-            const light = isLightAt(sp.x, sp.y);
-            for (let i = 0; i < 8; i++) {
-                const a = -Math.PI / 2 + (i / 7 - 0.5) * Math.PI * 0.9;
-                const v = 2.6 + Math.random() * 1.4;
-                spawn(sp.x, sp.y, Math.cos(a) * v, Math.sin(a) * v, light);
-            }
-        }
         wake();
     });
 
-    window.addEventListener('pointerup', () => { down = false; setScale(); wake(); });
+    window.addEventListener('pointerup', () => {
+        down = false;
+        setScale();
+        wake();
+        // o clique pode ter aberto ou fechado algo debaixo do mouse
+        setTimeout(confereHover, 60);
+    });
 
     document.addEventListener('mouseleave', () => layer.classList.add('is-out'));
     document.addEventListener('mouseenter', () => layer.classList.remove('is-out'));
