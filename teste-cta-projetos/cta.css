@@ -1,0 +1,265 @@
+/* =================================================================
+   Laboratório: chamada final de /projetos/ · rodada 2
+   Valem para as três:
+   - leva para /comecar-projeto/ (montar o projeto), não para o WhatsApp;
+   - nada que precise ser atualizado com o tempo: sem ano, sem contagem
+     de projetos, sem "o quinto da lista";
+   - sem celular, sem rótulo em cima do título, sem gradiente, sem
+     01/02/03, sem palavra colorida ou itálica no título.
+   ================================================================= */
+
+:root {
+  --bg: #03060B;
+  --surface: #0A111C;
+  --surface-2: #101A29;
+  --ink: #F5F7FA;
+  --soft: #AAB2C0;
+  --accent: #155EE7;
+  --accent-ink: #6E9CF5;
+  --papel: #F5F7FA;
+  --papel-2: #E3E8EF;
+  --papel-3: #D3DBE6;
+  --tinta-suave: #4A5361;
+
+  --display: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --text: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+
+  --m: 28px;
+  --gap: 20px;
+  --section: clamp(120px, 12vw, 180px);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (max-width: 767px) {
+  :root { --m: 16px; --gap: 12px; --section: 88px; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+::selection { background: var(--accent); color: #fff; }
+img { display: block; max-width: 100%; height: auto; }
+h2, h3, p, figure, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+button { font: inherit; color: inherit; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
+
+/* ---------- moldura do laboratório (não vai para o site) ---------- */
+.lab {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px;
+  padding: 12px var(--m);
+  background: var(--ink); color: var(--bg);
+  font-size: 15px;
+}
+.lab__nome { font-weight: 600; margin-right: auto; }
+.lab a { text-decoration: none; font-weight: 500; }
+.lab a:hover { color: var(--accent); }
+.lab-faixa {
+  scroll-margin-top: 48px;
+  padding: 18px var(--m);
+  background: #DDE3EC; color: var(--bg);
+  font-size: 16px;
+}
+.lab-faixa--topo { background: #C9D2DF; }
+.lab-faixa p { max-width: 75ch; }
+.lab-faixa b { font-weight: 600; }
+
+/* ---------- entrada: cada parte sobe uma vez, em sequência ----------
+   (só esconde quando o script está ativo: nada some se ele falhar) */
+html.js [data-entra] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 800ms var(--ease-out), transform 800ms var(--ease-out);
+  transition-delay: calc(var(--d, 0) * 80ms);
+}
+html.js [data-entra].dentro { opacity: 1; transform: none; }
+
+
+/* =================================================================
+   VERSÃO 4 · QUANTO FICA UM SITE ASSIM?
+   ================================================================= */
+.c4 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 56px var(--gap);
+  align-items: end;
+  padding: var(--section) var(--m);
+  background: var(--papel);
+  color: var(--bg);
+}
+.c4 :focus-visible { outline-color: var(--accent); }
+.c4__texto { grid-column: 1 / 8; display: grid; gap: 28px; }
+.c4__titulo {
+  max-width: 12ch;
+  font-family: var(--display); font-weight: 600;
+  font-size: clamp(40px, 6.6vw, 108px); line-height: 0.95; letter-spacing: -0.04em;
+}
+.c4__lede { max-width: 46ch; font-size: 19px; }
+
+.c4__pecas { margin: 12px 0 0; padding: 0; border: 0; min-width: 0; }
+.c4__pecas legend { padding: 0; margin-bottom: 16px; font-weight: 600; font-size: 17px; }
+.c4__lista { display: flex; flex-wrap: wrap; gap: 10px; }
+.peca {
+  display: inline-grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 12px;
+  min-height: 64px; padding: 10px 20px 10px 14px;
+  border: 0; border-radius: 0;
+  background: var(--papel-2); color: var(--bg);
+  text-align: left; cursor: pointer;
+  transition: background-color 180ms, color 180ms, transform 140ms var(--ease-out);
+}
+.peca:hover { background: var(--papel-3); }
+.peca:active { transform: scale(0.97); }
+.peca__caixa {
+  grid-row: span 2;
+  display: grid; place-items: center;
+  width: 26px; height: 26px;
+  background: var(--papel); color: transparent;
+  transition: background-color 180ms, color 180ms;
+}
+.peca__caixa svg { width: 18px; height: 18px; transform: scale(0.4); transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+.peca__nome { font-weight: 600; font-size: 17px; line-height: 1.2; }
+.peca__preco { font-size: 14px; line-height: 1.3; color: var(--tinta-suave); font-variant-numeric: tabular-nums; }
+.peca[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.peca[aria-pressed="true"] .peca__preco { color: #fff; }
+.peca[aria-pressed="true"] .peca__caixa { background: #fff; color: var(--accent); }
+.peca[aria-pressed="true"] .peca__caixa svg { transform: none; }
+.peca[aria-pressed="true"]:hover { background: #0F4FCB; }
+
+.c4__conta { grid-column: 8 / 13; display: grid; justify-items: start; align-content: end; }
+.c4__de { font-family: var(--display); font-weight: 500; font-size: 22px; }
+.c4__valor {
+  font-family: var(--display); font-weight: 600;
+  font-size: clamp(56px, 6.6vw, 112px); line-height: 1; letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.c4__valor span { display: inline-block; }
+.c4__valor span.muda { animation: c4-muda 420ms var(--ease-out); }
+@keyframes c4-muda { from { opacity: 0.2; transform: translateY(14px); } }
+.c4__mes { min-height: 1.5em; margin-top: 10px; font-size: 17px; color: var(--tinta-suave); }
+.c4__bt { margin-top: 36px; }
+.c4__nota { max-width: 40ch; margin-top: 22px; font-size: 16px; color: var(--tinta-suave); }
+
+@media (max-width: 1099px) {
+  .c4__texto { grid-column: 1 / -1; }
+  .c4__conta { grid-column: 1 / -1; }
+}
+@media (max-width: 767px) {
+  .c4 { gap: 48px var(--gap); }
+  .c4__lede { font-size: 18px; }
+  .c4__lista { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .peca { width: 100%; }
+  .c4__conta { padding: 28px 20px 32px; margin-inline: calc(var(--m) * -1); background: var(--papel-2); }
+  .c4__bt { width: calc(100% - 14px); }
+  .c4__bt .bt-camadas__c { justify-content: center; padding: 0 20px; }
+}
+
+
+/* =================================================================
+   VERSÃO 5 · FEITO AQUI
+   ================================================================= */
+.c5 { padding-top: var(--section); overflow: hidden; }
+.c5__texto {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 48px var(--gap);
+  padding: 0 var(--m);
+}
+.c5__titulo {
+  grid-column: 1 / -1;
+  max-width: 11ch;
+  font-family: var(--display); font-weight: 600;
+  font-size: clamp(40px, 8vw, 132px); line-height: 0.92; letter-spacing: -0.045em;
+}
+.c5__lado { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: end; }
+.c5__lede { grid-column: 1 / 7; max-width: 48ch; font-size: 20px; line-height: 1.5; }
+.c5__acao { grid-column: 8 / 13; justify-self: end; }
+
+.c5__horizonte {
+  height: clamp(150px, 17vw, 250px);
+  margin-top: clamp(80px, 10vw, 150px);
+  overflow: hidden;
+  background: #9FC3E8;
+}
+.c5__horizonte img {
+  width: auto; max-width: none; height: 100%;
+  animation: c5-anda 70s ease-in-out infinite alternate;
+}
+/* o horizonte é mais largo que a tela: anda de uma ponta à outra e volta */
+@keyframes c5-anda { to { transform: translateX(calc(100vw - 100%)); } }
+html.js .c5__horizonte[data-entra] { transform: none; clip-path: inset(100% 0 0 0); transition: clip-path 1200ms var(--ease-out), opacity 400ms; }
+html.js .c5__horizonte[data-entra].dentro { clip-path: inset(0 0 0 0); }
+
+@media (max-width: 899px) {
+  .c5__lede { grid-column: 1 / -1; }
+  .c5__acao { grid-column: 1 / -1; justify-self: start; }
+}
+@media (max-width: 767px) {
+  .c5__lede { font-size: 18px; }
+  .c5__acao, .c5__acao .bt-ticket { width: 100%; }
+  .c5__acao .bt-ticket__corpo { flex: 1; }
+}
+
+
+/* =================================================================
+   VERSÃO 6 · VOCÊ CONTA. A GENTE FAZ O RESTO.
+   ================================================================= */
+.c6 { padding: var(--section) var(--m); }
+.c6__titulo {
+  font-family: var(--display); font-weight: 600;
+  font-size: clamp(40px, 7vw, 116px); line-height: 0.93; letter-spacing: -0.045em;
+}
+.c6__linha { display: block; }
+@media (max-width: 767px) { .c6__titulo { font-size: clamp(30px, 8.6vw, 40px); } }
+.c6__campos {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  margin-top: clamp(56px, 6vw, 88px);
+}
+.c6__campo { display: grid; align-content: start; gap: 32px; padding: clamp(28px, 4.2vw, 64px); }
+.c6__campo--voce { background: var(--surface-2); }
+.c6__campo--gente { background: var(--accent); }
+.c6__quem { font-family: var(--display); font-weight: 600; font-size: clamp(26px, 2.4vw, 36px); line-height: 1.1; letter-spacing: -0.02em; }
+.c6__itens { display: grid; gap: 22px; }
+.c6__itens li {
+  max-width: 30ch;
+  font-family: var(--display); font-weight: 500;
+  font-size: clamp(20px, 1.75vw, 27px); line-height: 1.35; letter-spacing: -0.01em;
+}
+.c6__acao { margin-top: 16px; }
+
+/* as frases entram alternando os lados, como uma conversa */
+html.js .c6__campo--voce [data-entra] { transform: translateX(-28px); }
+html.js .c6__campo--gente [data-entra] { transform: translateX(28px); }
+html.js .c6 [data-entra].dentro { transform: none; }
+
+@media (max-width: 899px) {
+  .c6__campos { grid-template-columns: minmax(0, 1fr); margin-inline: calc(var(--m) * -1); }
+  .c6__campo { padding: 40px var(--m); }
+  .c6__itens li { max-width: none; }
+  html.js .c6__campo--voce [data-entra], html.js .c6__campo--gente [data-entra] { transform: translateY(20px); }
+}
+@media (max-width: 767px) {
+  .c6__acao .bt-build { width: 100%; padding-inline: 24px; }
+}
+
+
+/* ---------- quem pediu menos movimento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  html.js [data-entra], html.js .c6 [data-entra] { opacity: 1; transform: none; transition: none; }
+  html.js .c5__horizonte[data-entra] { clip-path: none; transition: none; }
+  .c5__horizonte img { animation: none; }
+  .c4__valor span.muda { animation: none; }
+  .peca, .peca__caixa, .peca__caixa svg { transition: none; }
+}

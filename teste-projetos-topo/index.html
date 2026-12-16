@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#03060B">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Teste · Topo de Projetos | Amarus Freire</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/css/botoes.css">
+  <link rel="stylesheet" href="/teste-projetos-topo/topo.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+
+<body>
+
+  <!-- ===== barra do laboratório (não vai para o site) ===== -->
+  <nav class="lab" aria-label="Versões">
+    <p class="lab__nome">Topo de /projetos/ · três caminhos</p>
+    <a href="#v1">1 · A frase</a>
+    <a href="#v2">2 · O link</a>
+    <a href="#v3">3 · As 54 telas</a>
+  </nav>
+
+  <!-- ================================================================
+       VERSÃO 1 — A FRASE
+       Os quatro números viram uma frase grande. As próprias telas
+       aparecem dentro do texto, como palavras, e a janela ao lado
+       mostra a tela em que você passa o dedo ou o mouse.
+       ================================================================ -->
+  <div class="lab-faixa" id="v1">
+    <p><strong>Versão 1 · A frase.</strong> Sai a grade de números: eles viram uma frase, e as telas reais entram no meio do texto. Passe o mouse (ou toque) nas miniaturas.</p>
+  </div>
+
+  <section class="v1" aria-labelledby="v1-titulo">
+    <h2 class="v1__titulo" id="v1-titulo" data-entra>Sites que dá orgulho mandar o link.</h2>
+
+    <div class="v1__corpo">
+      <p class="v1__frase" data-entra>
+        <b>Quatro sites</b>
+        <span class="chips" role="group" aria-label="Capas dos quatro sites">
+          <button class="chip" type="button" data-img="/projetos/img/capa-af-arquitetura-800.webp" data-cap="Amarus Freire Arquitetura · abertura"><img src="/projetos/img/capa-af-arquitetura-800.webp" alt="Capa do site Amarus Freire Arquitetura"></button><button class="chip" type="button" data-img="/projetos/img/capa-af-marcenaria-800.webp" data-cap="Amarus Freire Marcenaria · abertura"><img src="/projetos/img/capa-af-marcenaria-800.webp" alt="Capa do site Amarus Freire Marcenaria"></button><button class="chip" type="button" data-img="/projetos/img/capa-japa-arte-800.webp" data-cap="Japa Arte · abertura"><img src="/projetos/img/capa-japa-arte-800.webp" alt="Capa do site Japa Arte"></button><button class="chip" type="button" data-img="/projetos/img/capa-af-estetica-800.webp" data-cap="Amarus Freire Estética · abertura"><img src="/projetos/img/capa-af-estetica-800.webp" alt="Capa do site Amarus Freire Estética"></button>
+        </span>
+        entregues em 2026 para empresas de Goioerê
+        <button class="chip chip--foto" type="button" data-img="/projetos/img/goioere-centro-paisagem-720.webp" data-cap="Centro de Goioerê, visto do alto"><img src="/projetos/img/goioere-centro-paisagem-720.webp" alt="Vista aérea do centro de Goioerê"></button>.
+        São <b>54 telas</b> desenhadas uma a uma, do celular
+        <button class="chip chip--pe" type="button" data-img="/projetos/img/japa-arte/02-celular.webp" data-cap="Japa Arte · abertura no celular" data-pe><img src="/projetos/img/japa-arte/02-celular.webp" alt="Abertura do site Japa Arte no celular"></button>
+        ao computador
+        <button class="chip" type="button" data-img="/projetos/img/af-arquitetura/05-960.webp" data-cap="Amarus Freire Arquitetura · Casa Basalto"><img src="/projetos/img/af-arquitetura/05-960.webp" alt="Tela Casa Basalto do site Amarus Freire Arquitetura"></button>,
+        e nenhuma saiu de modelo pronto.
+      </p>
+
+      <figure class="v1__janela" data-entra aria-live="polite">
+        <div class="v1__quadro">
+          <img data-janela-img src="/projetos/img/capa-af-arquitetura.webp" width="1600" height="1000" alt="">
+        </div>
+        <figcaption data-janela-cap>Amarus Freire Arquitetura · abertura</figcaption>
+      </figure>
+    </div>
+
+    <a class="bt-traco v1__ir" href="#v2"><svg class="bt-traco__svg" aria-hidden="true" preserveAspectRatio="none"><rect pathLength="100"/></svg>Ver os quatro projetos <svg class="bt-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></a>
+  </section>
+
+  <!-- ================================================================
+       VERSÃO 2 — O LINK
+       O título fala em "mandar o link". Então a seção mostra o link
+       chegando no WhatsApp, com a prévia real de cada site.
+       Os números passam a ser de cada projeto, não da página.
+       ================================================================ -->
+  <div class="lab-faixa" id="v2">
+    <p><strong>Versão 2 · O link.</strong> O título vira cena: escolha um projeto e veja o link dele chegando num celular de verdade, digitado e enviado no WhatsApp, com a prévia real do site. Os números passam a ser de cada site.</p>
+  </div>
+
+  <section class="v2" aria-labelledby="v2-titulo">
+    <div class="v2__texto">
+      <h2 class="v2__titulo" id="v2-titulo" data-entra>Sites que dá orgulho mandar o <span class="v2__link" data-v2-palavra>link</span>.</h2>
+      <p class="v2__lede" data-entra>Escolha um projeto e veja o link chegando no celular de quem recebe.</p>
+
+      <div class="v2__lista" role="radiogroup" aria-label="Escolher projeto" data-entra data-v2-lista>
+        <!-- botões criados pelo script a partir de lista-de-projetos.js -->
+      </div>
+
+      <p class="v2__soma" data-entra>Quatro sites em 2026, 54 telas no total, todos feitos aqui em Goioerê.</p>
+    </div>
+
+    <figure class="v2__palco" data-entra>
+      <!-- o aparelho: moldura, botões laterais, ilha e a tela com o WhatsApp -->
+      <div class="fone apagado" data-ui data-fone>
+        <span class="fone__botao fone__botao--acao" aria-hidden="true"></span>
+        <span class="fone__botao fone__botao--vol1" aria-hidden="true"></span>
+        <span class="fone__botao fone__botao--vol2" aria-hidden="true"></span>
+        <span class="fone__botao fone__botao--lig" aria-hidden="true"></span>
+
+        <div class="fone__tela">
+          <div class="fone__status" aria-hidden="true">
+            <span class="fone__hora">9:41</span>
+            <span class="fone__ilha"></span>
+            <span class="fone__icones">
+              <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+              <svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0L8 11.5Zm-4-4.1L2.4 5.8a8 8 0 0 1 11.2 0L12 7.4a5.7 5.7 0 0 0-8 0ZM.8 4.2 0 3.4a11.3 11.3 0 0 1 16 0l-.8.8-.8.8a10 10 0 0 0-12.8 0l-.8-.8Z"/></svg>
+              <svg viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.5" y="2.5" width="17" height="8" rx="2"/><path d="M25 4.5v4a2 2 0 0 0 0-4Z" opacity=".45"/></svg>
+            </span>
+          </div>
+
+          <div class="wa__topo">
+            <svg class="wa__voltar" viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <img class="wa__avatar" data-zap-avatar src="/projetos/img/capa-af-arquitetura-800.webp" alt="">
+            <span class="wa__quem"><b data-zap-nome>Amarus Freire Arquitetura</b><small data-zap-estado>online</small></span>
+            <svg class="wa__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h10A1.5 1.5 0 0 1 16 7.5v9a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 3 16.5v-9Zm13 3 5-3v9l-5-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+            <svg class="wa__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4-1.9 1.3a11 11 0 0 0 6.5 6.5l1.3-1.9 4 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          </div>
+
+          <div class="wa__conversa">
+            <p class="wa__data">Hoje</p>
+            <div class="wa__historico" data-zap-historico aria-hidden="true"></div>
+            <a class="wa__balao" data-zap-link href="https://amaroluiz.github.io/AFArquitetura/" target="_blank" rel="noopener">
+              <span class="wa__previa"><span class="wa__previa-in">
+                <img data-zap-capa src="/projetos/img/capa-af-arquitetura-800.webp" width="800" height="500" alt="">
+                <span class="wa__meta">
+                  <b data-zap-titulo>Amarus Freire Arquitetura</b>
+                  <span data-zap-desc>Site de arquitetura e interiores com portfólio de casas</span>
+                  <small data-zap-host>amaroluiz.github.io</small>
+                </span>
+              </span></span>
+              <span class="wa__msg">Nosso site novo ficou pronto, dá uma olhada: <u data-zap-url>amaroluiz.github.io/AFArquitetura</u></span>
+              <span class="wa__hora">9:41 <svg class="wa__tiques" data-zap-tiques viewBox="0 0 18 11" aria-hidden="true"><path d="M1 6l3 3 6-7M7 9l1 0 7-8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+            </a>
+          </div>
+
+          <div class="wa__barra" aria-hidden="true">
+            <span class="wa__campo">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 10h.01M15 10h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <span class="wa__digitado" data-zap-digitando>Mensagem</span>
+              <svg viewBox="0 0 24 24"><path d="m15.5 7.5-6.8 6.8a1.8 1.8 0 0 0 2.5 2.5l7.2-7.2a3.6 3.6 0 0 0-5.1-5.1L6 11.8a5.4 5.4 0 0 0 7.6 7.6l5.9-5.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </span>
+            <span class="wa__enviar" data-zap-enviar>
+              <svg class="wa__mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <svg class="wa__seta" viewBox="0 0 24 24"><path d="M4 20 21 12 4 4l2.5 8L4 20Zm2.5-8H13" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+          <div class="wa__teclado" data-zap-teclado aria-hidden="true"></div>
+          <div class="fone__site" data-zap-site aria-hidden="true"><img src="/projetos/img/capa-af-arquitetura-800.webp" alt="" data-zap-site-img></div>
+          <span class="fone__brilho" aria-hidden="true"></span>
+          <span class="fone__home" aria-hidden="true"></span>
+        </div>
+      </div>
+      <figcaption>Toque na prévia para abrir o site<span class="v2__dica"> · deslize o celular para trocar de projeto</span>.</figcaption>
+      <a class="bt-whats v2__cta" data-v2-cta href="https://wa.me/5544920011084" target="_blank" rel="noopener" data-wa data-origem="projetos-link"><span class="bt-whats__balao" aria-hidden="true"><span class="bt-whats__dig"><i></i><i></i><i></i></span><span class="bt-whats__msg" data-v2-cta-msg>Oi! Quero um site assim.</span></span><span class="bt-whats__ponto" aria-hidden="true"></span><span data-v2-cta-txt>Quero um site assim</span></a>
+    </figure>
+  </section>
+
+  <!-- ================================================================
+       VERSÃO 3 — AS 54 TELAS
+       O "54" deixa de ser um número numa caixa: as 54 telas estão
+       todas na tela, em quatro faixas, uma por projeto. As faixas
+       andam de lado conforme a página rola.
+       ================================================================ -->
+  <div class="lab-faixa" id="v3">
+    <p><strong>Versão 3 · As 54 telas.</strong> Em vez de dizer "54 telas", a seção mostra as 54, uma faixa por projeto, andando de lado com a rolagem. Toque numa tela para abrir o site.</p>
+  </div>
+
+  <section class="v3" aria-labelledby="v3-titulo">
+    <div class="v3__topo">
+      <p class="v3__numero" aria-hidden="true" data-entra>54</p>
+      <div class="v3__texto">
+        <h2 class="v3__titulo" id="v3-titulo" data-entra>Sites que dá orgulho mandar o link.</h2>
+        <p class="v3__lede" data-entra>São 54 telas desenhadas uma a uma para quatro empresas de Goioerê, em 2026. Estão todas aqui embaixo, do celular ao computador.</p>
+      </div>
+    </div>
+
+    <div class="v3__faixas" data-v3-faixas>
+      <!-- faixas criadas pelo script a partir de lista-de-projetos.js -->
+    </div>
+  </section>
+
+  <script src="/projetos/lista-de-projetos.js"></script>
+  <script src="/teste-projetos-topo/topo.js" defer></script>
+</body>
+
+</html>

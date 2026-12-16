@@ -1,0 +1,164 @@
+/* =================================================================
+   Base comum às 3 versões de "Nós resolvemos isso."
+   Marca: noite, azul, céu, papel · Space Grotesk + Inter.
+   Regras desta rodada: sem fonte mono, sem numeração 01/02, sem fios
+   finos, sem degradê decorativo, sem sombra em coisa parada. O peso
+   vem de escala, de campos de cor chapada e de fotos de verdade.
+   ================================================================= */
+
+:root {
+  --noite: #03060B;
+  --chao: #06090F;          /* o preto da seção, um passo acima da noite */
+  --sup-1: #0C121C;         /* superfície um tom acima */
+  --sup-2: #131B28;
+  --azul: #155EE7;
+  --azul-fundo: #0F4FCB;
+  --ceu: #6E9CF5;
+  --papel: #F5F7FA;
+  --papel-2: #E4E9F0;
+  --cinza: #AAB2C0;
+
+  --display: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --texto: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+
+  --margem: clamp(20px, 3vw, 48px);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-io: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--noite);
+  color: var(--papel);
+  font-family: var(--texto);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; }
+::selection { background: var(--azul); color: #fff; }
+:focus-visible { outline: 2px solid var(--ceu); outline-offset: 3px; }
+
+/* ---------- textura do preto: grão fino + fibra quase invisível ---------- */
+.textura { position: relative; isolation: isolate; background-color: var(--chao); }
+.textura::before,
+.textura::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.textura::before {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+  background-size: 240px;
+  opacity: 0.06;
+}
+.textura::after {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='900' height='600'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.0035 0.42' numOctaves='2' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -0.35'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>");
+  background-size: 900px 600px;
+  opacity: 0.04;
+}
+
+/* ---------- o "vídeo" provisório: um quadro por foto ---------- */
+.filme {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 600ms var(--ease), visibility 0s 600ms;
+}
+.filme.is-ativo { opacity: 1; visibility: visible; transition: opacity 600ms var(--ease), visibility 0s; }
+.filme video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; }
+.quadro {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 900ms var(--ease);
+}
+.quadro.is-ativo { opacity: 1; }
+.quadro img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); }
+.filme.is-ativo .quadro.is-ativo img { animation: c-respira 6s var(--ease) both; }
+@keyframes c-respira { from { transform: scale(1.08); } to { transform: scale(1); } }
+
+/* imagem alta (tela de celular, conversa, painel) num quadro largo:
+   coluna no centro sobre um campo chapado, e a imagem "rola" */
+.alto { background: var(--fundo-alto, #0C121C); }
+.alto img {
+  width: auto;
+  height: 100%;
+  aspect-ratio: var(--prop, 9 / 19.5);
+  margin-inline: auto;
+  object-position: 50% var(--de, 0%);
+}
+.filme.is-ativo .quadro.alto.is-ativo img { animation: c-rola 5.4s cubic-bezier(0.45, 0, 0.25, 1) both; }
+@keyframes c-rola {
+  from { object-position: 50% var(--de, 0%); }
+  to { object-position: 50% var(--ate, 30%); }
+}
+
+/* mídia das fotos (os 3 cards) */
+.midia { display: block; position: relative; overflow: hidden; background: var(--sup-1); }
+.midia img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); }
+.midia.alto img { width: auto; margin-inline: auto; object-position: 50% var(--de, 0%); }
+
+/* grupos de fotos empilhados no mesmo lugar: só o ativo aparece */
+[data-fotos] { visibility: hidden; }
+[data-fotos].is-ativo { visibility: visible; }
+
+/* ---------- barra para trocar de versão (só no teste) ---------- */
+.versoes {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  z-index: 60;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 4px;
+  padding: 5px;
+  background: var(--papel);
+  font-family: var(--texto);
+  font-size: 14px;
+  font-weight: 500;
+}
+.versoes a {
+  padding: 10px 14px;
+  color: var(--noite);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 200ms, color 200ms;
+}
+.versoes a:hover { background: var(--papel-2); }
+.versoes a[aria-current="page"] { background: var(--azul); color: #fff; }
+.aviso {
+  margin: 0;
+  padding: 14px var(--margem);
+  background: #FFE08A;
+  color: var(--noite);
+  font-size: 15px;
+}
+.vizinha {
+  display: grid;
+  place-items: center;
+  min-height: 50vh;
+  background: var(--noite);
+  color: #4A5361;
+  font-size: 15px;
+}
+.vizinha--clara { background: var(--papel); }
+
+@media (max-width: 600px) {
+  .versoes { left: 12px; right: 12px; transform: none; justify-content: center; }
+  .versoes a { padding: 10px 10px; font-size: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+}
+
+@media (max-width: 600px) { .so-largo { display: none; } }
