@@ -44,8 +44,10 @@ const TAM = [1440, 756];
              está no segundo, então o print sai antes)
    recorte - seletor do bloco a fotografar, em vez da tela (em Projetos o
              título ocupa a altura da tela mas começa abaixo do menu, e o
-             "Goioerê" ficaria cortado) */
+             "Goioerê" ficaria cortado)
+   html    - troca o conteúdo de um elemento só no print (o site não muda) */
 const AJUSTES = {
+  '/': { espera: 12000, html: ['.hs__frase', 'Seu negócio merece tecnologia de <span class="hs__destaque">grandes empresas</span>.'] },
   '/quem-somos/': { espera: 4500 },
   '/projetos/': { recorte: '.hero__pin' }
 };
@@ -149,6 +151,10 @@ try {
     await Promise.race([carregou, dorme(20000)]);
     const aj = AJUSTES[url] || {};
     await dorme(aj.espera || ESPERA);
+    if (aj.html) {
+      await cdp.mandar('Runtime.evaluate', { expression: `document.querySelector(${JSON.stringify(aj.html[0])}).innerHTML = ${JSON.stringify(aj.html[1])}` });
+      await dorme(300);
+    }
     let clip;
     if (aj.recorte) {
       const r = await cdp.mandar('Runtime.evaluate', {
