@@ -4,11 +4,19 @@
    Cursor notebook — um notebook no lugar da seta. Sobre algo
    clicável ele encolhe, para não tampar o botão, e a tela acende em azul com "</>".
    Só liga com mouse de verdade (pointer: fine); no toque não existe.
+   Com "reduzir movimento" o script nem liga: fica a seta do sistema.
+   Em campos de digitar volta o cursor de texto e o notebook some.
    ================================================================= */
 
 html.nbc-on,
 html.nbc-on * {
     cursor: none !important;
+}
+
+html.nbc-on :is(textarea, [contenteditable=""], [contenteditable="true"], input:not([type]),
+    input[type="text"], input[type="email"], input[type="tel"], input[type="search"],
+    input[type="url"], input[type="number"], input[type="password"]) {
+    cursor: text !important;
 }
 
 .nbc {
@@ -20,7 +28,8 @@ html.nbc-on * {
     contain: strict;
 }
 
-.nbc.is-out .nbc__laptop { opacity: 0; }
+.nbc.is-out .nbc__laptop,
+.nbc.is-texto .nbc__laptop { opacity: 0; }
 
 /* ---------- o notebook ---------- */
 .nbc__laptop {

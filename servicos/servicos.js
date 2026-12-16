@@ -460,7 +460,8 @@
       gsap.to(grande, { yPercent: 18, scale: 0.94, ease: 'none', scrollTrigger: sc });
       /* por variável: o GSAP leria o translate da entrada como base */
       gsap.to('.cartaz .fone-palco', { '--py': '-90px', ease: 'none', scrollTrigger: sc });
-      gsap.to('.cartaz__fundo', { xPercent: -8, ease: 'none', scrollTrigger: sc });
+      /* só o cartaz antigo tem a palavra de fundo */
+      if (document.querySelector('.cartaz__fundo')) gsap.to('.cartaz__fundo', { xPercent: -8, ease: 'none', scrollTrigger: sc });
     }
     /* colagem: cada peça rola numa velocidade própria */
     $('[data-colagem] .peca').forEach(function (p) {

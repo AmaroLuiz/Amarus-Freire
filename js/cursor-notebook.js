@@ -5,6 +5,8 @@
     'use strict';
 
     if (!matchMedia('(pointer: fine)').matches) return; // toque: cursor normal
+    // quem pediu "reduzir movimento" no sistema fica com a seta de sempre
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     /* ---------- monta a camada ---------- */
     const root = document.documentElement;
@@ -65,6 +67,15 @@
     let hovering = false, down = false;
     let raf = 0, lastT = 0, idleFrames = 0;
 
+    // campos de digitar: o notebook some e volta o cursor de texto (|)
+    const TEXTO = 'textarea, [contenteditable=""], [contenteditable="true"], input:not([type]), ' +
+        'input[type="text"], input[type="email"], input[type="tel"], input[type="search"], ' +
+        'input[type="url"], input[type="number"], input[type="password"]';
+    const marcaTexto = el => {
+        const t = !!(el && el.closest && el.closest(TEXTO));
+        layer.classList.toggle('is-texto', t);
+    };
+
     const clicavel = el => {
         const alvo = el && el.closest ? el.closest(CLICKABLE) : null;
         return !!(alvo && !alvo.disabled && alvo.getAttribute('aria-disabled') !== 'true');
@@ -84,7 +95,9 @@
     // abrindo, menu entrando): confere de novo pelo ponto
     const confereHover = () => {
         if (mx < -100) return;
-        marcaHover(clicavel(document.elementFromPoint(mx, my)));
+        const el = document.elementFromPoint(mx, my);
+        marcaTexto(el);
+        marcaHover(clicavel(el));
     };
 
     const frame = t => {
@@ -117,6 +130,7 @@
         my = e.clientY;
         if (first) lastX = mx;
         layer.classList.remove('is-out');
+        marcaTexto(e.target);
         marcaHover(clicavel(e.target));
         wake();
     }, { passive: true });

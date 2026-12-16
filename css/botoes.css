@@ -182,7 +182,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bt-whats *, .bt-traco *, .bt-ticket *, .bt-build *, .bt-camadas *, .bt-graf *, .bt-fluxo *, .bt-switch * { transition-duration: 1ms !important; animation: none !important; }
+  /* o próprio botão e tudo dentro dele: sem movimento e sem espera */
+  .bt-whats, .bt-traco, .bt-ticket, .bt-build, .bt-camadas, .bt-graf, .bt-fluxo, .bt-switch,
+  .bt-whats *, .bt-traco *, .bt-ticket *, .bt-build *, .bt-camadas *, .bt-graf *, .bt-fluxo *, .bt-switch * { transition-duration: 1ms !important; transition-delay: 0s !important; animation: none !important; }
   .bt-whats:hover .bt-whats__dig { opacity: 0; transition-delay: 0s !important; }
   .bt-whats:hover .bt-whats__msg { opacity: 1; transition-delay: 0s !important; }
 }

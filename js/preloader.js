@@ -14,6 +14,10 @@
 
    <div id="preloader" data-rapido> não espera as imagens da página
    (só o tempo mínimo). Sem o atributo, espera o "load" (limite de 6 s).
+
+   A persiana inteira só roda na primeira página da visita. Nas
+   seguintes (mesma aba, sessionStorage) ela só conta e some, como
+   com "reduzir movimento".
    ================================================================= */
 (function () {
     "use strict";
@@ -24,6 +28,11 @@
 
     var parado = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var rapido = pre.hasAttribute("data-rapido");
+    var visto = false;
+    try {
+        visto = sessionStorage.getItem("af-persiana") === "1";
+        sessionStorage.setItem("af-persiana", "1");
+    } catch (e) { }
     var AF = "cubic-bezier(0.8, 0, 0.12, 1)";
 
     /* ---------- avisos para a página ---------- */
@@ -80,8 +89,8 @@
     function lado(i) { return i % 2 ? 1 : -1; }   /* pares correm para a esquerda */
     var MEIO = 3;
 
-    /* ---------- sem movimento: só conta e some ---------- */
-    if (parado) {
+    /* ---------- sem movimento, ou já vista nesta visita: só conta e some ---------- */
+    if (parado || visto) {
         esperarCarga(250, function (p) { num.textContent = pad(p); }).then(function () {
             avisar();
             pre.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: "forwards" }).onfinish = remover;
@@ -116,7 +125,7 @@
     });
     function velocidade(v) { lacos.forEach(function (a) { a.playbackRate = v; }); }
 
-    var MINIMO = 2000;
+    var MINIMO = 1700;   /* igual à entrada: a persiana não fica parada esperando */
     Promise.all([
         esperarCarga(MINIMO, function (p) { num.textContent = pad(p); velocidade(2.4 - p * 1.9); }),
         new Promise(function (r) { setTimeout(r, 1700); })   /* a entrada termina */

@@ -490,8 +490,9 @@ export function criarCaminho({ raiz, projetos, abrir, whatsapp, rolar }) {
     tex.anisotropy = aniso;
     descartar.push(tex);
     const largura = 9.5, altura = largura * H / W;
-    const placa = new THREE.Mesh(new THREE.PlaneGeometry(largura, altura),
-      new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }));
+    const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false });
+    const placa = new THREE.Mesh(new THREE.PlaneGeometry(largura, altura), mat);
+    c.placaMat = mat; // a do capítulo 01 fica escondida enquanto o título da abertura está na tela
     const { P, T } = moldura(c.s);
     const t2 = new THREE.Vector3(T.x, T.y, 0).normalize();
     const r2 = new THREE.Vector3(t2.y, -t2.x, 0);
@@ -822,7 +823,10 @@ export function criarCaminho({ raiz, projetos, abrir, whatsapp, rolar }) {
     const prontas = clamp(carregadas / Math.min(16, urls.length), 0, 1);
     rabisco01 += (prontas - rabisco01) * f60(0.04);
     aberturaTraco.style.strokeDashoffset = String(rabiscoLen * (1 - rabisco01));
-    abertura.style.opacity = String(clamp(1 - atual * 40, 0, 1));
+    const aberturaOp = clamp(1 - atual * 40, 0, 1);
+    abertura.style.opacity = String(aberturaOp);
+    // a placa do capítulo 01 fica bem atrás do título: só aparece quando ele sai
+    if (capitulos[0] && capitulos[0].placaMat) capitulos[0].placaMat.opacity = 1 - aberturaOp;
     aberturaDica.style.opacity = String(smootherstep(rabisco01, 0.85, 1));
 
     if (atual > 0.01) evento('caminho_entrou');
