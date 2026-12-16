@@ -266,8 +266,9 @@ function capa(s, { sizes = '(max-width: 767px) 92vw, 30vw', foto: usarFoto = tru
 function head({ title, description, canonical, jsonld, three = false, css = [], semCarregamento = false }) {
   /* imagem de compartilhamento: a da categoria (midia/og-software.jpg…),
      senão a geral de Serviços, senão a da Quem somos */
-  const cat = (canonical.match(/^\/servicos\/([a-z-]+)\//) || [])[1];
-  const ogArq = [cat && `og-${cat}.jpg`, 'og-servicos.jpg'].find((a) => a && fs.existsSync(path.join(AQUI, 'midia', a)));
+  // print do hero da própria página (ferramentas/og/capturar.mjs); se faltar, o da categoria, depois o geral
+  const partes = canonical.split('/').filter(Boolean);
+  const ogArq = [partes.length && `og-${partes[partes.length - 1]}.jpg`, partes[1] && `og-${partes[1]}.jpg`, 'og-servicos.jpg'].find((a) => a && fs.existsSync(path.join(AQUI, 'midia', a)));
   const og = ogArq ? `${SITE}/servicos/midia/${ogArq}` : `${SITE}/quem-somos/img/og-quem-somos.jpg`;
   return `<!DOCTYPE html>
 <html lang="pt-BR"${semCarregamento ? '' : ' class="is-preloading"'}>
