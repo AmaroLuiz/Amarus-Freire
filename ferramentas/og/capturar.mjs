@@ -47,7 +47,7 @@ const TAM = [1440, 756];
              "Goioerê" ficaria cortado)
    html    - troca o conteúdo de um elemento só no print (o site não muda) */
 const AJUSTES = {
-  '/': { espera: 12000, html: ['.hs__frase', 'Seu negócio merece tecnologia de <span class="hs__destaque">grandes empresas</span>.'] },
+  '/': { espera: 12000, html: ['.hs__frase', 'Seu negócio merece tecnologias de <span class="hs__destaque">grandes empresas</span>.'] },
   '/quem-somos/': { espera: 4500 },
   '/projetos/': { recorte: '.hero__pin' }
 };
