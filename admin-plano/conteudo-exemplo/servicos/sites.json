@@ -1,0 +1,104 @@
+{
+  "id": "sites",
+  "ativo": true,
+  "categoria": "software",
+  "ordem": 20,
+  "nome": "Sites",
+  "nomeCurto": "Site",
+  "rotuloAtalho": "Sites",
+  "selos": [
+    "prioridade"
+  ],
+  "peso": 3,
+  "resumo": "Site rápido, bonito e achado no Google. Com manutenção mensal.",
+  "promessa": "O site que faz o cliente confiar antes de mandar a primeira mensagem.",
+  "cartaz": {
+    "script": "Sites",
+    "grande": "Profissionais",
+    "canto": [
+      "Rápido no celular",
+      "Aparece no Google",
+      "Leva para o WhatsApp",
+      "Goioerê e região"
+    ],
+    "hora": "14:05"
+  },
+  "paraQuem": "Para a empresa que hoje depende só do Instagram, tem um site antigo que ninguém atualiza ou nem tem site. E para quem perde cliente para o concorrente que parece mais profissional, mesmo sem ser.",
+  "problema": "O cliente pesquisa antes de chamar. Se encontra um site lento, desatualizado ou nada, ele vai para o próximo. Um site bem feito trabalha 24 horas: explica, convence e leva a pessoa direto para o seu WhatsApp.",
+  "inclui": [
+    "Design exclusivo, sem modelo pronto",
+    "Textos escritos com você, pensados para quem procura no Google",
+    "Versão para celular feita junto, não adaptada depois",
+    "SEO local para Goioerê e as cidades que você atende",
+    "Botões e formulários que levam ao seu WhatsApp",
+    "Google Analytics e Search Console configurados",
+    "Domínio e e-mail profissional orientados na configuração"
+  ],
+  "formatos": [
+    {
+      "nome": "Site institucional",
+      "texto": "Até 6 páginas: empresa, serviços, portfólio, contato.",
+      "preco": 2400
+    },
+    {
+      "nome": "Site com blog e SEO local",
+      "texto": "Institucional mais blog e páginas por cidade atendida.",
+      "preco": 3600
+    }
+  ],
+  "etapas": {
+    "diagnostico": "Conversamos sobre seus clientes, seus concorrentes e o que o site precisa fazer.",
+    "estrategia": "Montamos o mapa de páginas e os textos principais para você aprovar.",
+    "desenvolvimento": "Desenhamos e programamos, com link de teste para você navegar antes de ir ao ar.",
+    "otimizacao": "Com a manutenção mensal, cuidamos de hospedagem, segurança, backups e pequenas mudanças."
+  },
+  "foto": {
+    "arquivo": "/midia/servicos/sites.jpg",
+    "alt": "Site da AF Arquitetura aberto no celular"
+  },
+  "demo": {
+    "modelo": "sites",
+    "tipo": "projetos",
+    "lede": "Um site que explica, prova e leva para o WhatsApp. Rápido no celular e encontrado no Google."
+  },
+  "preco": {
+    "inicial": 2400,
+    "recorrente": false,
+    "mensalidade": {
+      "valor": 149,
+      "rotulo": "manutenção e hospedagem"
+    }
+  },
+  "combinaCom": [
+    "google-business",
+    "identidade-visual",
+    "trafego-pago"
+  ],
+  "perguntas": [
+    {
+      "pergunta": "A manutenção mensal é obrigatória?",
+      "resposta": "Não. Mas sem ela você mesmo cuida de hospedagem, atualizações e backups. Com ela, o site fica no ar, seguro e com pequenas alterações incluídas."
+    },
+    {
+      "pergunta": "Eu consigo mudar textos e fotos sozinho?",
+      "resposta": "Pode pedir pelo WhatsApp dentro da manutenção. Se preferir editar sozinho, combinamos um painel simples na proposta."
+    },
+    {
+      "pergunta": "O site fica no meu nome?",
+      "resposta": "Fica. Domínio, conteúdo e código são da sua empresa. TODO: confirmar."
+    },
+    {
+      "pergunta": "Vocês fazem o site aparecer no Google?",
+      "resposta": "Entregamos o site preparado para o Google, com SEO local e Search Console. Primeira posição ninguém pode prometer com honestidade; aparecer para quem procura na sua cidade, sim."
+    }
+  ],
+  "cta": {
+    "especial": "s1"
+  },
+  "seo": {
+    "title": "Criação de sites em Goioerê, PR, com manutenção mensal | Amarus Freire",
+    "description": "Sites institucionais rápidos, com design exclusivo, SEO local e WhatsApp, para empresas de Goioerê e região. A partir de R$ 2.400, com manutenção e hospedagem a partir de R$ 149 por mês.",
+    "imagem": "/servicos/midia/og-sites.jpg",
+    "noindex": false
+  }
+}

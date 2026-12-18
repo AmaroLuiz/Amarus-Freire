@@ -1,0 +1,84 @@
+{
+  "id": "automacao-whatsapp",
+  "ativo": true,
+  "categoria": "automacao",
+  "ordem": 180,
+  "peso": 1,
+  "selos": [],
+  "nome": "Automação de WhatsApp",
+  "nomeCurto": "WhatsApp automático",
+  "rotuloAtalho": "WhatsApp",
+  "resumo": "Responde na hora, agenda, qualifica e chama um humano.",
+  "promessa": "Seu WhatsApp responde em segundos, às 23h de um domingo.",
+  "cartaz": {
+    "script": "Automação de",
+    "grande": "WhatsApp",
+    "canto": [
+      "Responde 24 h",
+      "Menu automático",
+      "Passa para o atendente",
+      "Goioerê e região"
+    ],
+    "hora": "23:04"
+  },
+  "paraQuem": "Para quem recebe muita mensagem com a mesma pergunta, perde cliente porque demorou a responder ou tem uma pessoa só para cuidar do atendimento.",
+  "problema": "Quem demora a responder perde a venda para quem responde primeiro. A automação atende na hora, responde as dúvidas comuns, coleta os dados e passa para uma pessoa só quando precisa.",
+  "inclui": [
+    "Mapa das conversas mais comuns",
+    "Menu e respostas automáticas com o tom da sua marca",
+    "Agendamento, orçamento ou pedido direto na conversa",
+    "Passagem para atendente humano com o histórico",
+    "Integração com planilha, agenda ou sistema",
+    "Relatório de atendimentos"
+  ],
+  "etapas": {
+    "diagnostico": "Lemos conversas reais e separamos as perguntas que se repetem.",
+    "estrategia": "Desenhamos o fluxo da conversa e você aprova as respostas.",
+    "desenvolvimento": "Montamos, testamos com números de teste e ligamos no seu WhatsApp.",
+    "otimizacao": "Lemos as conversas onde o robô travou e melhoramos o fluxo."
+  },
+  "foto": {
+    "arquivo": "/quem-somos/img/servicos/whatsapp-480.webp",
+    "alt": "Conversa no WhatsApp com o assistente automático, que responde na hora sobre entregas no sábado"
+  },
+  "demo": {
+    "modelo": "automacao-whatsapp",
+    "tipo": "fluxo",
+    "variante": "whatsapp",
+    "lede": "O cliente pergunta, o assistente responde, agenda e lembra. Você só entra quando precisa."
+  },
+  "preco": {
+    "inicial": 1900,
+    "recorrente": false,
+    "mensalidade": {
+      "valor": 190,
+      "rotulo": "servidor e manutenção"
+    }
+  },
+  "combinaCom": [
+    "automacao-leads",
+    "sistemas",
+    "notificacoes"
+  ],
+  "perguntas": [
+    {
+      "pergunta": "Meu número pode ser bloqueado?",
+      "resposta": "Usamos a API oficial do WhatsApp sempre que possível, que é o caminho seguro. Explicamos as opções no diagnóstico."
+    },
+    {
+      "pergunta": "O cliente vai perceber que é robô?",
+      "resposta": "Deixamos claro quando é automático, com linguagem natural, e passamos para uma pessoa sempre que a conversa pede."
+    },
+    {
+      "pergunta": "Funciona com Instagram também?",
+      "resposta": "Funciona. O mesmo fluxo pode atender o direct do Instagram."
+    }
+  ],
+  "cta": {
+    "especial": "a1"
+  },
+  "seo": {
+    "title": "Automação de WhatsApp para empresas em Goioerê, PR | Amarus Freire",
+    "description": "Atendimento automático no WhatsApp com respostas, agendamento, orçamento e passagem para humano. A partir de R$ 1.900."
+  }
+}

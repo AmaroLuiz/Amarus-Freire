@@ -1,0 +1,79 @@
+{
+  "id": "google-business",
+  "ativo": true,
+  "categoria": "marketing",
+  "ordem": 160,
+  "peso": 1,
+  "selos": [],
+  "nome": "Google Business Profile",
+  "nomeCurto": "Google Business",
+  "rotuloAtalho": "Google",
+  "resumo": "Apareça no mapa quando procuram o que você vende.",
+  "promessa": "Quando alguém da cidade procura o que você faz, você aparece no mapa.",
+  "cartaz": {
+    "script": "Perfil no",
+    "grande": "Google",
+    "canto": [
+      "Aparecer no mapa",
+      "Fotos e horários",
+      "Avaliações respondidas",
+      "Goioerê e região"
+    ],
+    "hora": "11:40"
+  },
+  "paraQuem": "Para qualquer negócio com endereço ou área de atendimento: loja, clínica, oficina, restaurante, escritório, prestador de serviço.",
+  "problema": "Muita gente procura \"perto de mim\" antes de sair de casa. Perfil incompleto, sem foto e sem avaliação perde a vez para o concorrente do lado. É o canal mais barato da internet para negócio local.",
+  "inclui": [
+    "Criação ou recuperação do perfil",
+    "Verificação e categorias corretas",
+    "Fotos, horários, serviços e produtos cadastrados",
+    "Descrição escrita para as buscas da sua cidade",
+    "Estratégia para pedir avaliações aos clientes",
+    "Modelos de resposta para avaliações"
+  ],
+  "etapas": {
+    "diagnostico": "Vemos como você aparece hoje e como aparecem os concorrentes.",
+    "estrategia": "Escolhemos categorias, palavras e fotos que mais pesam.",
+    "desenvolvimento": "Montamos e otimizamos o perfil completo.",
+    "otimizacao": "No plano mensal, publicamos novidades e respondemos avaliações."
+  },
+  "demo": {
+    "modelo": "google-business",
+    "tipo": "mapa",
+    "lede": "Quem procura na cidade encontra você primeiro: com foto, horário, avaliação e o botão de rota."
+  },
+  "preco": {
+    "inicial": 490,
+    "recorrente": false,
+    "mensalidade": {
+      "valor": 149,
+      "rotulo": "gestão do perfil"
+    }
+  },
+  "combinaCom": [
+    "sites",
+    "identidade-visual",
+    "trafego-pago"
+  ],
+  "perguntas": [
+    {
+      "pergunta": "Já tenho perfil, mas não consigo acessar. Resolve?",
+      "resposta": "Resolve na maioria dos casos. Fazemos a recuperação junto com você."
+    },
+    {
+      "pergunta": "Vocês compram avaliações?",
+      "resposta": "Não, e isso pode derrubar o perfil. Montamos um jeito simples de pedir avaliação aos clientes reais."
+    },
+    {
+      "pergunta": "O perfil é pago?",
+      "resposta": "O Google não cobra pelo perfil. O valor é do nosso trabalho de montar e cuidar."
+    }
+  ],
+  "cta": {
+    "especial": "padrao"
+  },
+  "seo": {
+    "title": "Google Business Profile (Google Meu Negócio) em Goioerê, PR | Amarus Freire",
+    "description": "Criação, verificação e otimização do perfil da sua empresa no Google Maps e na busca local. A partir de R$ 490."
+  }
+}

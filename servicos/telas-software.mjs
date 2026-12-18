@@ -77,9 +77,6 @@ export function plataforma() {
 
 export const SOFTWARE = {
   sistemas: {
-    titulo: ['Sistemas', 'Web'],
-    hora: '09:12',
-    canto: ['Feito para a sua rotina', 'No celular e no computador', 'Evolui todo mês', 'Goioerê e região'],
     tela: () => painel({ rotulo: 'Exemplo de sistema de ordens de serviço no celular', titulo: 'Ordens de serviço', sub: 'atualizado agora', abas: ['Hoje', 'Abertas', 'Atrasadas', 'Concluídas'], itens: [
       { t: 'OS 1042 · Hilux 2019', s: 'Revisão 60 mil · Box 2', tag: 'Em andamento', cor: 'azul', v: 'R$ 1.380', ini: 'H', h: 220, novo: true },
       { t: 'OS 1041 · Onix 2021', s: 'Troca de pastilhas', tag: 'Aguardando peça', cor: 'amarelo', v: 'R$ 420', ini: 'O', h: 40 },
@@ -88,7 +85,6 @@ export const SOFTWARE = {
       { t: 'OS 1038 · Ranger 2020', s: 'Diagnóstico eletrônico', tag: 'Entregue', cor: 'cinza', v: 'R$ 250', ini: 'R', h: 220 }
     ], rodape: 'Cliente avisado no WhatsApp quando fica pronto' }),
     colagem: {
-      lede: 'A rotina da empresa num sistema só seu. Do balcão ao financeiro, no celular e no computador.',
       pecas: [
         { classe: 'form', legenda: ['01', 'Abrir uma OS', 'em 30 segundos no balcão'], vel: 6, html: formulario({ titulo: 'Nova ordem de serviço', campos: [['Cliente', 'Carlos Mendes'], ['Veículo', 'Hilux 2019 · BCD-4F21'], ['Serviço', 'Revisão 60 mil km'], ['Previsão', 'Hoje, 17h']], botao: 'Abrir OS', ok: 'OS 1042 aberta. Cliente avisado.' }) },
         { classe: 'tela', legenda: ['02', 'Tudo na palma da mão', 'cada OS com status'], vel: -10, html: '' },
@@ -98,12 +94,8 @@ export const SOFTWARE = {
   },
 
   sites: {
-    titulo: ['Sites', 'Profissionais'],
-    hora: '14:05',
-    canto: ['Rápido no celular', 'Aparece no Google', 'Leva para o WhatsApp', 'Goioerê e região'],
     tela: () => siteMovel({ rotulo: 'Exemplo de site profissional aberto no celular', url: 'clinicasorriso.com.br', marca: 'Clínica Sorriso', h: 190, selo: 'Goioerê · desde 2009', titulo: 'O sorriso que você adia, resolvido em 3 consultas.', texto: 'Implantes, clareamento e ortodontia com horário marcado pelo WhatsApp.', botao: 'Agendar avaliação', prova: '4,9 no Google · 312 avaliações', cards: [['Implantes', 'a partir de 12x'], ['Clareamento', 'em 1 sessão'], ['Aparelho', 'avaliação grátis']] }),
     colagem: {
-      lede: 'Um site que explica, prova e leva para o WhatsApp. Rápido no celular e encontrado no Google.',
       pecas: [
         { classe: 'nav', legenda: ['01', 'No computador', 'a primeira impressão'], vel: 6, html: navegador({ url: 'clinicasorriso.com.br', marca: 'Clínica Sorriso', h: 190, titulo: 'O sorriso que você adia, resolvido em 3 consultas.', texto: 'Implantes, clareamento e ortodontia em Goioerê.', botao: 'Agendar avaliação' }) },
         { classe: 'tela', legenda: ['02', 'No celular', 'onde o cliente está'], vel: -10, html: '' },
@@ -113,12 +105,8 @@ export const SOFTWARE = {
   },
 
   'landing-pages': {
-    titulo: ['Landing', 'Pages'],
-    hora: '19:48',
-    canto: ['Uma página, um objetivo', 'Pronta para anúncio', 'Testada em A/B', 'Goioerê e região'],
     tela: () => siteMovel({ rotulo: 'Exemplo de landing page aberta no celular', url: 'oferta.academiaforte.com.br', marca: 'Academia Forte', h: 15, selo: 'Só 40 vagas em janeiro', titulo: 'Primeiro mês por R$ 49.', texto: 'Musculação, funcional e avaliação física. Sem taxa de matrícula.', botao: 'Garantir minha vaga', prova: '1.200 alunos treinando hoje', cards: [['Musculação', 'horário livre'], ['Funcional', '3x por semana'], ['Avaliação', 'grátis']] }),
     colagem: {
-      lede: 'Uma página com um único trabalho: transformar a visita do anúncio em conversa.',
       pecas: [
         { classe: 'form', legenda: ['01', 'Formulário curto', 'só o que precisa'], vel: 6, html: formulario({ titulo: 'Garanta sua vaga', campos: [['Nome', 'Lucas Andrade'], ['WhatsApp', '(44) 9 9123-4567'], ['Horário preferido', 'Noite']], botao: 'Garantir minha vaga', ok: 'Vaga reservada! Te chamamos já.' }) },
         { classe: 'tela', legenda: ['02', 'A página do anúncio', 'direto ao ponto'], vel: -10, html: '' },
@@ -128,12 +116,8 @@ export const SOFTWARE = {
   },
 
   dashboards: {
-    titulo: ['Dashboards', 'Gerenciais'],
-    hora: '07:30',
-    canto: ['Vendas, caixa e estoque', 'Atualiza sozinho', 'No celular do dono', 'Goioerê e região'],
     tela: () => resultados({ titulo: 'Como está a empresa', periodo: 'hoje, 7:30', kpis: [['Vendas ontem', 'R$ 12,4 mil', '+8%'], ['Caixa', 'R$ 48,9 mil', ''], ['A receber', 'R$ 21,3 mil', '7 dias']], barras: [8, 10, 9, 12, 11, 14, 13], rotulos: ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'] }),
     colagem: {
-      lede: 'Vendas, caixa e estoque numa tela só, atualizada sozinha. Sem ninguém montar planilha.',
       pecas: [
         { classe: 'res', legenda: ['01', 'Vendas por vendedor', 'quem está batendo a meta'], vel: 6, html: resultados({ titulo: 'Vendas por vendedor', periodo: 'dezembro · meta R$ 40 mil', kpis: [['Ana', 'R$ 46,2 mil', '115%'], ['Bruno', 'R$ 38,7 mil', '97%'], ['Carla', 'R$ 29,1 mil', '73%']], barras: [46, 39, 29, 22], rotulos: ['Ana', 'Bruno', 'Carla', 'Diego'] }) },
         { classe: 'tela', legenda: ['02', 'No celular do dono', 'às 7h30 da manhã'], vel: -10, html: '' },
@@ -147,12 +131,8 @@ export const SOFTWARE = {
   },
 
   plataformas: {
-    titulo: ['Plataformas', 'Web'],
-    hora: '20:30',
-    canto: ['Do rascunho ao ar', 'Login e pagamento', 'Escala com você', 'Goioerê e região'],
     tela: () => plataforma(),
     colagem: {
-      lede: 'A sua ideia vira produto digital no ar: login, pagamento, área do cliente e painel de controle.',
       pecas: [
         { classe: 'doc', legenda: ['01', 'Do rascunho', 'o escopo da primeira versão'], vel: 6, html: documento({ titulo: 'Plataforma de cursos · v1', sub: 'entrega em 8 semanas', blocos: [['Aluno', ['Login com e-mail ou Google', 'Aulas em vídeo com progresso', 'Certificado em PDF']], ['Pagamento', ['Pix, cartão e assinatura']], ['Painel do dono', ['Alunos, vendas e aulas mais vistas']]] }) },
         { classe: 'tela', legenda: ['02', 'Ao produto no ar', 'área do aluno no celular'], vel: -10, html: '' },
@@ -162,12 +142,8 @@ export const SOFTWARE = {
   },
 
   ecommerce: {
-    titulo: ['Loja', 'Virtual'],
-    hora: '22:17',
-    canto: ['Pix, cartão e boleto', 'Frete calculado', 'Aberta 24 horas', 'Goioerê e região'],
     tela: () => produto({ nome: 'Tênis Corrida Leve', preco: 'R$ 279,90', parcela: 'ou 6x de R$ 46,65 sem juros', h: 20, frete: 'Frete grátis para Goioerê · chega amanhã' }),
     colagem: {
-      lede: 'A loja aberta 24 horas: o cliente escolhe, paga no Pix e acompanha a entrega sozinho.',
       pecas: [
         { classe: 'chk', legenda: ['01', 'Pagamento aprovado', 'Pix, cartão ou boleto'], vel: 6, html: checkout() },
         { classe: 'tela', legenda: ['02', 'A vitrine no celular', 'às 22h de um domingo'], vel: -10, html: '' },

@@ -1,0 +1,618 @@
+# =====================================================================
+# RASCUNHO do admin/config.yml — Sveltia CMS (compatível com Decap CMS)
+# ---------------------------------------------------------------------
+# Fase 1: só proposta. NÃO está ligado a nada. Vai para admin/config.yml
+# na fase 5, depois de revisado. Comentários em português para o dono.
+#
+# Convenções
+#  - Todo conteúdo em JSON dentro de conteudo/ (um arquivo por página,
+#    um arquivo por serviço/projeto).
+#  - Rótulos do painel em português; nomes dos campos (name) iguais aos
+#    do código atual sempre que possível, para o build mudar pouco.
+#  - maxlength = limite duro (bloqueia publicar). O "ideal" vai no hint.
+#    No Decap, maxlength é ignorado; por isso os campos críticos repetem
+#    a regra em `pattern` (funciona nos dois).
+#  - Imagem sempre acompanhada de "alt" obrigatório (objeto imagem+alt).
+#  - Vídeo: só .mp4/.mov/.webm, até 30 s, sem som (duração e som são
+#    checados no GitHub Actions; o painel só limita tipo e tamanho).
+#
+# A conferir na fase 5 (não testado ainda, nenhum parser YAML nesta máquina):
+#  - se o Sveltia aceita as chaves de topo "x-…" usadas só para guardar
+#    âncoras (&seo, &imagem…); senão, repetir os blocos por extenso;
+#  - "select" com valores numéricos (peso 0–3);
+#  - "readonly" (Sveltia) — no Decap vira campo normal.
+# =====================================================================
+
+backend:
+  name: github
+  repo: AmaroLuiz/Amarus-Freire
+  branch: main
+  base_url: https://sveltia-cms-auth.<SUA-CONTA>.workers.dev   # fase 5 (Worker)
+  commit_messages:
+    create: 'Painel: cria {{collection}} “{{slug}}”'
+    update: 'Painel: atualiza {{collection}} “{{slug}}”'
+    delete: 'Painel: apaga {{collection}} “{{slug}}”'
+    uploadMedia: 'Painel: envia {{path}}'
+    deleteMedia: 'Painel: remove {{path}}'
+
+publish_mode: simple          # sem rascunho/aprovação: publicar = commit no main
+site_url: https://amarusfreire.com.br
+display_url: https://amarusfreire.com.br
+locale: pt                    # confirmar na fase 5 se o Sveltia tem pt; senão fica em inglês
+
+# Uploads entram como ORIGINAL; o build gera WebP/AVIF em vários tamanhos.
+media_folder: midia/originais
+public_folder: /midia/originais
+
+media_libraries:
+  default:
+    config:
+      max_file_size: 52428800          # 50 MB (vídeo bruto; o Actions comprime)
+      transformations:
+        raster_image:
+          format: webp                 # Sveltia só converte para WebP e 1 tamanho;
+          quality: 90                  # AVIF e tamanhos responsivos ficam no build
+          width: 2400
+          height: 2400
+
+# ---------------------------------------------------------------------
+# BLOCOS REUTILIZÁVEIS (âncoras YAML; Sveltia e Decap aceitam)
+# ---------------------------------------------------------------------
+x-seo: &seo
+  name: seo
+  label: Google e compartilhamento
+  widget: object
+  collapsed: true
+  fields:
+    - name: title
+      label: Título no Google
+      widget: string
+      maxlength: 70
+      hint: 'Ideal até 60 caracteres. Termine com “| Amarus Freire”.'
+      pattern: ['^.{10,70}$', 'Entre 10 e 70 caracteres (ideal até 60).']
+    - name: description
+      label: Descrição no Google
+      widget: text
+      maxlength: 165
+      hint: 'Ideal entre 120 e 155 caracteres.'
+      pattern: ['^[\s\S]{50,165}$', 'Entre 50 e 165 caracteres (ideal até 155).']
+    - name: compartilhamento
+      label: Texto diferente para WhatsApp/Facebook (opcional)
+      widget: object
+      collapsed: true
+      required: false
+      fields:
+        - { name: titulo, label: Título, widget: string, required: false, maxlength: 90 }
+        - { name: descricao, label: Descrição, widget: text, required: false, maxlength: 200 }
+    - name: imagem
+      label: Imagem de compartilhamento (1200 × 630)
+      widget: image
+      required: false
+      hint: 'Vazio = usa a captura automática da página.'
+    - name: imagemAlt
+      label: Descrição da imagem de compartilhamento
+      widget: string
+      required: false
+      maxlength: 120
+    - name: noindex
+      label: Esconder do Google
+      widget: boolean
+      default: false
+
+x-imagem: &imagem
+  name: imagem
+  label: Imagem
+  widget: object
+  fields:
+    - { name: arquivo, label: Arquivo, widget: image }
+    - name: alt
+      label: Texto alternativo (o que aparece na imagem)
+      widget: string
+      minlength: 10
+      maxlength: 160
+      pattern: ['^.{10,160}$', 'Descreva a imagem (10 a 160 caracteres).']
+
+x-video: &video
+  name: video
+  label: Vídeo (sem som, até 30 s)
+  widget: object
+  fields:
+    - name: arquivo
+      label: Arquivo de vídeo
+      widget: file
+      accept: 'video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm'
+      hint: 'Até 30 segundos. O som é removido e o vídeo é comprimido ao publicar.'
+    - name: poster
+      label: Imagem de capa (opcional)
+      widget: image
+      required: false
+      hint: 'Vazio = primeiro quadro do vídeo.'
+    - name: descricao
+      label: Descrição do vídeo (acessibilidade)
+      widget: string
+      maxlength: 160
+    - name: formato
+      label: Formato
+      widget: select
+      options: [{ label: 'Em pé (9:16)', value: vertical }, { label: 'Deitado (16:9)', value: horizontal }, { label: 'Quadrado', value: quadrado }]
+      default: vertical
+
+x-cta-whats: &ctaWhats
+  name: cta
+  label: Botão de WhatsApp
+  widget: object
+  fields:
+    - { name: rotulo, label: Texto do botão, widget: string, maxlength: 24 }
+    - name: mensagem
+      label: Mensagem que já vai escrita no WhatsApp
+      widget: text
+      maxlength: 300
+    - { name: balao, label: Balão ao passar o mouse, widget: string, required: false, maxlength: 60 }
+
+x-cta-especial: &ctaEspecial
+  name: especial
+  label: Qual chamada final esta página usa
+  widget: select
+  default: padrao
+  options:
+    - { label: 'Padrão', value: padrao }
+    - { label: 'm1 · feed de marketing', value: m1 }
+    - { label: 'm2 · gráfico de anúncio', value: m2 }
+    - { label: 'm3 · muro de palavras', value: m3 }
+    - { label: 's1 · cartão vira site', value: s1 }
+    - { label: 's2 · endereço digitado', value: s2 }
+    - { label: 'a1 · robô do fluxo', value: a1 }
+    - { label: 'a2 · tela de bloqueio 3h12', value: a2 }
+    - { label: 'a3 · hoje × automação', value: a3 }
+    - { label: 'as2 · recibo da mensalidade', value: as2 }
+    - { label: 'tr2 · porta do site 3D', value: tr2 }
+    - { label: 'mv2 · texto em movimento', value: mv2 }
+    - { label: 'mt2 · produto girando', value: mt2 }
+    - { label: 'rd1 · calendário cheio', value: rd1 }
+    - { label: 'ld4 · caminho dos leads', value: ld4 }
+    - { label: 'ig5 · telefone sem fio', value: ig5 }
+
+# ---------------------------------------------------------------------
+# COLEÇÕES
+# ---------------------------------------------------------------------
+collections:
+
+  # ================= CONFIGURAÇÕES GERAIS =================
+  - name: geral
+    label: Geral
+    icon: settings
+    files:
+      - name: site
+        label: Contatos e dados do site
+        file: conteudo/site.json
+        format: json
+        fields:
+          - name: whatsapp
+            label: WhatsApp (só números, com 55 e DDD)
+            widget: string
+            pattern: ['^55\d{10,11}$', 'Use só números: 55 + DDD + número. Ex.: 5544920011084']
+          - { name: whatsappVisivel, label: WhatsApp como aparece na tela, widget: string, maxlength: 20 }
+          - { name: mensagemPadrao, label: Mensagem padrão do WhatsApp, widget: text, maxlength: 200 }
+          - { name: email, label: E-mail, widget: string, required: false, pattern: ['^$|^[^@\s]+@[^@\s]+\.[^@\s]+$', 'E-mail inválido'] }
+          - { name: cidade, label: Cidade / região, widget: string, maxlength: 40 }
+          - name: redes
+            label: Redes sociais
+            widget: list
+            summary: '{{rede}}'
+            fields:
+              - { name: rede, label: Rede, widget: select, options: [instagram, tiktok, facebook, linkedin, youtube] }
+              - { name: url, label: Endereço, widget: string, pattern: ['^https://', 'Comece com https://'] }
+              - { name: ativo, label: Mostrar, widget: boolean, default: true }
+          - name: aviso
+            label: Aviso no rodapé (“Site em construção”)
+            widget: object
+            collapsed: true
+            fields:
+              - { name: ativo, label: Mostrar aviso, widget: boolean, default: true }
+              - { name: texto, label: Texto, widget: text, maxlength: 160 }
+              - { name: versao, label: Versão (troque para mostrar de novo a quem já fechou), widget: string }
+
+      - name: navegacao
+        label: Menu e rodapé
+        file: conteudo/navegacao.json
+        format: json
+        fields:
+          - name: menu
+            label: Itens do menu
+            widget: list
+            summary: '{{rotulo}}'
+            fields:
+              - { name: rotulo, label: Texto, widget: string, maxlength: 18 }
+              - { name: destino, label: Endereço, widget: string }
+          - { name: botaoMenu, label: Botão do menu, widget: object, fields: [{ name: rotulo, label: Texto, widget: string, maxlength: 18 }] }
+          - name: rodape
+            label: Rodapé
+            widget: object
+            fields:
+              - { name: frase, label: Frase de fechamento, widget: text, maxlength: 140 }
+              - { name: copyright, label: Linha de direitos, widget: string, maxlength: 80 }
+              # colunas de links: detalhar na fase 3 conforme INVENTARIO.md (rodapé)
+
+  - divider: true
+
+  # ================= PÁGINAS =================
+  # Cada página é um arquivo. Os campos de cada uma seguem o
+  # INVENTARIO.md seção por seção; aqui só o esqueleto da home e o
+  # padrão. A lista completa de campos entra na fase 3.
+  - name: paginas
+    label: Páginas
+    icon: description
+    files:
+      - name: home
+        label: Início
+        file: conteudo/paginas/home.json
+        format: json
+        fields:
+          - *seo
+          # hero, dores, soluções, processo, resultados, oferta, depoimentos,
+          # FAQ, CTA final → ver INVENTARIO.md › Home
+      - { name: servicos, label: Serviços (índice), file: conteudo/paginas/servicos.json, format: json, fields: [*seo] }
+      - { name: projetos, label: Projetos (página), file: conteudo/paginas/projetos.json, format: json, fields: [*seo] }
+      - { name: quem-somos, label: Quem somos, file: conteudo/paginas/quem-somos.json, format: json, fields: [*seo] }
+      - name: comecar-projeto
+        label: Começar projeto
+        file: conteudo/paginas/comecar-projeto.json
+        format: json
+        fields:
+          - *seo
+          - name: objetivos
+            label: Objetivos (passo 1)
+            widget: list
+            summary: '{{nome}}'
+            fields:
+              - { name: id, label: Código (não mude depois de publicado), widget: string, pattern: ['^[a-z0-9-]+$', 'Só letras minúsculas, números e hífen'] }
+              - { name: nome, label: Nome, widget: string, maxlength: 40 }
+              - { name: texto, label: Texto, widget: string, maxlength: 60 }
+              - name: sugere
+                label: Serviços sugeridos
+                widget: relation
+                collection: servicos
+                value_field: id
+                search_fields: [nome, id]
+                display_fields: [nome]
+                multiple: true
+                required: false
+                max: 4
+          - name: hoje
+            label: Passo 3 · o que a empresa já tem
+            widget: object
+            fields:
+              - { name: legenda, label: Legenda, widget: string, maxlength: 45 }
+              - { name: opcoes, label: Opções, widget: list, max: 10, field: { name: opcao, label: Opção, widget: string, maxlength: 25 } }
+              - { name: opcaoNenhuma, label: Opção “não tenho nada” (desmarca as outras), widget: string, maxlength: 25 }
+          - name: prazos
+            label: Passo 4 · prazos
+            widget: object
+            fields:
+              - { name: legenda, label: Legenda, widget: string, maxlength: 45 }
+              - { name: opcoes, label: Opções, widget: list, min: 2, max: 5, field: { name: opcao, label: Opção, widget: string, maxlength: 25 } }
+          - name: investimento
+            label: Passo 4 · faixas de investimento
+            widget: object
+            fields:
+              - { name: legenda, label: Legenda, widget: string, maxlength: 45 }
+              - { name: opcoes, label: Opções, widget: list, min: 2, max: 5, field: { name: opcao, label: Opção, widget: string, maxlength: 25 } }
+          # trilho, passos (título com **destaque** ≤ 40, texto ≤ 130), mesa,
+          # mensagem e envio: ver conteudo-exemplo/paginas/comecar-projeto.json
+      - name: nao-disponivel
+        label: Serviço não disponível
+        file: conteudo/paginas/nao-disponivel.json
+        format: json
+        fields:
+          - { name: titulo, label: Título, widget: string, maxlength: 50, default: 'Este serviço não está mais disponível.' }
+          - { name: texto, label: Texto, widget: text, maxlength: 160 }
+          - { name: botao, label: Texto do botão para /servicos/, widget: string, maxlength: 24, default: 'Ver todos os serviços' }
+      - name: erro-404
+        label: Página não encontrada (404)
+        file: conteudo/paginas/404.json
+        format: json
+        fields:
+          - { name: titulo, label: Título, widget: string, maxlength: 50 }
+          - { name: texto, label: Texto, widget: text, maxlength: 160 }
+          - *ctaWhats
+
+  - divider: true
+
+  # ================= SERVIÇOS =================
+  - name: categorias
+    label: Categorias de serviço
+    icon: category
+    folder: conteudo/categorias
+    format: json
+    extension: json
+    identifier_field: nome
+    slug: '{{fields.id}}'
+    create: false            # as 3 categorias têm cores, cenas e botões próprios no código
+    delete: false
+    fields:
+      - { name: id, label: Código, widget: string, readonly: true }
+      - { name: nome, label: Nome, widget: string, maxlength: 14 }
+      - { name: numero, label: Número de ordem, widget: string, pattern: ['^\d{2}$', 'Dois dígitos, ex.: 01'] }
+      - { name: ordem, label: Ordem, widget: number, value_type: int }
+      - { name: frase, label: Frase curta, widget: string, maxlength: 70 }
+      - name: cartaz
+        label: Cartaz do topo (animado letra a letra)
+        widget: object
+        fields:
+          - { name: script, label: Parte cursiva, widget: string, maxlength: 40 }
+          - { name: grande, label: Palavra grande (uma palavra), widget: string, maxlength: 12, pattern: ['^\S{1,12}$', 'Uma palavra só, até 12 letras'] }
+      # titulo e intro de hoje não aparecem em lugar nenhum: saem (confirmar)
+      - name: etapas
+        label: As 4 etapas (texto curto)
+        widget: object
+        collapsed: true
+        fields:
+          - { name: diagnostico, label: Diagnóstico, widget: text, maxlength: 140 }
+          - { name: estrategia, label: Estratégia, widget: text, maxlength: 140 }
+          - { name: desenvolvimento, label: Desenvolvimento, widget: text, maxlength: 140 }
+          - { name: otimizacao, label: Otimização, widget: text, maxlength: 140 }
+      # etapasDetalhe: por etapa, tag (≤ 42) + exatamente 4 itens (≤ 38) — fase 2
+      - { name: cta, label: Chamada final, widget: object, collapsed: true, fields: [*ctaEspecial] }
+      - *seo
+
+  - name: servicos
+    label: Serviços
+    icon: handyman
+    folder: conteudo/servicos
+    format: json
+    extension: json
+    identifier_field: nome
+    slug: '{{fields.id}}'
+    delete: false            # serviço não se apaga: inativa (o id é URL e é citado em vários lugares)
+    summary: '{{nome}} · {{categoria}} · {{ativo}}'
+    sortable_fields: [ordem, nome, categoria, peso]
+    view_filters:
+      - { label: Ativos, field: ativo, pattern: true }
+      - { label: Inativos, field: ativo, pattern: false }
+      - { label: Software, field: categoria, pattern: software }
+      - { label: Marketing, field: categoria, pattern: marketing }
+      - { label: Automação, field: categoria, pattern: automacao }
+    fields:
+      - name: ativo
+        label: Ativo no site
+        widget: boolean
+        default: true
+        hint: 'Desligado: some do menu, da home, de /servicos/, do Começar projeto e do sitemap. O endereço antigo mostra “Este serviço não está mais disponível”.'
+      - name: id
+        label: Endereço (não mude depois de publicado)
+        widget: string
+        pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Só minúsculas sem acento, números e hífen']
+        hint: 'Vira /servicos/<categoria>/<endereço>/'
+      - { name: categoria, label: Categoria, widget: relation, collection: categorias, value_field: id, display_fields: [nome], search_fields: [nome] }
+      - { name: ordem, label: Ordem na categoria, widget: number, value_type: int, min: 1, hint: 'Menor aparece primeiro. Use 10, 20, 30… para ter espaço.' }
+      - name: peso
+        label: Destaque
+        widget: select
+        options:
+          - { label: '3 · Prioridade máxima', value: 3 }
+          - { label: '2 · Vitrine', value: 2 }
+          - { label: '1 · Normal', value: 1 }
+          - { label: '0 · Sem destaque (fora do índice e dos pacotes)', value: 0 }
+      - { name: selos, label: Selos, widget: select, multiple: true, required: false, options: [{ label: '⭐ Prioridade', value: prioridade }, { label: '🆕 Novo', value: novo }] }
+      - { name: nome, label: Nome, widget: string, maxlength: 32 }
+      - { name: nomeCurto, label: Nome curto (Começar projeto e mensagem), widget: string, maxlength: 24 }
+      - { name: rotuloAtalho, label: Rótulo curto (pílulas do cartaz), widget: string, maxlength: 16 }
+      - { name: resumo, label: Resumo (linha da lista), widget: string, maxlength: 70 }
+      - { name: promessa, label: Promessa (topo da página), widget: string, maxlength: 90 }
+      - name: cartaz
+        label: Cartaz do topo (é o título principal da página)
+        widget: object
+        fields:
+          - { name: script, label: Parte cursiva, widget: string, maxlength: 24 }
+          - { name: grande, label: Palavra grande (uma palavra), widget: string, maxlength: 13, pattern: ['^\S{1,13}$', 'Uma palavra só, até 13 letras'] }
+          - { name: canto, label: Canto (4 linhas), widget: list, min: 4, max: 4, field: { name: linha, label: Linha, widget: string, maxlength: 28 } }
+          - { name: hora, label: Hora no celular, widget: string, pattern: ['^\d{1,2}:\d{2}$', 'Formato 14:05'] }
+      - { name: paraQuem, label: Para quem é, widget: text, maxlength: 220 }
+      - { name: problema, label: O problema que resolve, widget: text, maxlength: 280 }
+      - name: inclui
+        label: O que está incluso
+        widget: list
+        min: 4
+        max: 8
+        field: { name: item, label: Item, widget: string, maxlength: 80 }
+      - name: formatos
+        label: Formatos com preço próprio (opcional)
+        widget: list
+        required: false
+        summary: '{{nome}} · R$ {{preco}}'
+        fields:
+          - { name: nome, label: Nome, widget: string, maxlength: 40 }
+          - { name: texto, label: Texto, widget: string, maxlength: 90 }
+          - { name: preco, label: Preço (R$), widget: number, value_type: int, min: 0 }
+      - name: etapas
+        label: As 4 etapas aplicadas a este serviço
+        widget: object
+        collapsed: true
+        fields:
+          - { name: diagnostico, label: Diagnóstico, widget: text, maxlength: 100 }
+          - { name: estrategia, label: Estratégia, widget: text, maxlength: 100 }
+          - { name: desenvolvimento, label: Desenvolvimento, widget: text, maxlength: 100 }
+          - { name: otimizacao, label: Otimização, widget: text, maxlength: 100 }
+      - name: foto
+        label: Foto real (opcional)
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { name: arquivo, label: Arquivo, widget: image }
+          - { name: alt, label: Texto alternativo, widget: string, minlength: 10, maxlength: 140 }
+      - name: demo
+        label: Demonstração
+        widget: object
+        collapsed: true
+        fields:
+          - { name: modelo, label: Mockup (ligado ao código), widget: string, readonly: true }
+          - name: tipo
+            label: Tipo (ligado ao código; não trocar sem falar com o desenvolvedor)
+            widget: string
+            readonly: true
+          - { name: variante, label: Variante, widget: string, readonly: true, required: false }
+          - { name: lede, label: Frase ao lado da demonstração, widget: string, maxlength: 110 }
+          - name: videos
+            label: Vídeos (só para tipo “video”)
+            widget: list
+            required: false
+            max: 3
+            fields:
+              - name: arquivo
+                label: Arquivo de vídeo
+                widget: file
+                accept: 'video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm'
+              - { name: poster, label: Capa (opcional), widget: image, required: false }
+              - { name: descricao, label: Descrição do vídeo, widget: string, maxlength: 160 }
+              - { name: formato, label: Formato, widget: select, options: [vertical, horizontal, quadrado], default: vertical }
+      - name: preco
+        label: Preço (sempre “a partir de”)
+        widget: object
+        fields:
+          - { name: inicial, label: Valor inicial (R$), widget: number, value_type: int, min: 0 }
+          - { name: recorrente, label: Cobrado por mês, widget: boolean, default: false }
+          - { name: periodo, label: Período, widget: select, required: false, options: [{ label: Mês, value: mes }] }
+          - { name: unidade, label: Unidade (ex.: por vídeo), widget: string, required: false, maxlength: 36 }
+          - { name: unidadeCurta, label: Unidade curta (Começar projeto), widget: string, required: false, maxlength: 20 }
+          - { name: implantacao, label: Entrada de um serviço mensal (R$), widget: number, value_type: int, required: false }
+          - name: mensalidade
+            label: Mensalidade opcional de um serviço avulso
+            widget: object
+            required: false
+            fields:
+              - { name: valor, label: Valor (R$/mês), widget: number, value_type: int }
+              - { name: rotulo, label: O que cobre, widget: string, maxlength: 28 }
+      - name: combinaCom
+        label: Combina com
+        widget: relation
+        collection: servicos
+        value_field: id
+        display_fields: [nome]
+        search_fields: [nome, id]
+        multiple: true
+        min: 2
+        max: 3
+      - name: perguntas
+        label: Perguntas frequentes
+        widget: list
+        min: 3
+        max: 4
+        summary: '{{pergunta}}'
+        fields:
+          - { name: pergunta, label: Pergunta, widget: string, maxlength: 80 }
+          - { name: resposta, label: Resposta, widget: text, maxlength: 320 }
+      - { name: cta, label: Chamada final, widget: object, collapsed: true, fields: [*ctaEspecial] }
+      - *seo
+
+  - name: servicos-extras
+    label: Pacotes, planos e compromissos
+    icon: inventory_2
+    files:
+      - name: extras
+        label: Pacotes, planos, compromissos e depoimentos de serviços
+        file: conteudo/servicos-extras.json
+        format: json
+        fields:
+          - name: pacotes
+            label: Pacotes prontos
+            widget: list
+            summary: '{{nome}}'
+            fields:
+              - { name: ativo, label: Ativo, widget: boolean, default: true }
+              - { name: id, label: Código, widget: string, pattern: ['^[a-z0-9-]+$', 'minúsculas e hífen'] }
+              - { name: nome, label: Nome, widget: string, maxlength: 16 }
+              - { name: frase, label: Frase, widget: string, maxlength: 60 }
+              - { name: servicos, label: Serviços do pacote, widget: relation, collection: servicos, value_field: id, display_fields: [nome], search_fields: [nome], multiple: true, min: 2, max: 4 }
+              - name: preco
+                label: Preço
+                widget: object
+                fields:
+                  - { name: inicial, label: Entrada (R$), widget: number, value_type: int }
+                  - { name: mensal, label: Mensal (R$), widget: number, value_type: int }
+              - { name: mensagem, label: Mensagem do WhatsApp, widget: text, maxlength: 300 }
+          - name: planos
+            label: Planos mensais
+            widget: list
+            summary: '{{nome}}'
+            fields:
+              - { name: ativo, label: Ativo, widget: boolean, default: true }
+              - { name: id, label: Código, widget: string }
+              - { name: nome, label: Nome, widget: string, maxlength: 28 }
+              - { name: frase, label: Frase, widget: string, maxlength: 80 }
+              - { name: inclui, label: Inclui, widget: list, max: 7, field: { name: item, label: Item, widget: string, maxlength: 70 } }
+              - name: preco
+                label: Preço
+                widget: object
+                fields:
+                  - { name: inicial, label: Valor (R$/mês), widget: number, value_type: int }
+                  - { name: recorrente, label: Recorrente, widget: hidden, default: true }
+                  - { name: periodo, label: Período, widget: hidden, default: mes }
+                  - { name: implantacao, label: Entrada (R$), widget: number, value_type: int, required: false }
+              - { name: servico, label: Serviço ligado, widget: relation, collection: servicos, value_field: id, display_fields: [nome], search_fields: [nome] }
+              - { name: mensagem, label: Mensagem do WhatsApp, widget: text, maxlength: 300 }
+          - name: compromissos
+            label: Compromissos
+            widget: list
+            max: 6
+            summary: '{{titulo}}'
+            fields:
+              - { name: titulo, label: Título, widget: string, maxlength: 30 }
+              - { name: texto, label: Texto, widget: text, maxlength: 130 }
+          - name: depoimentos
+            label: Depoimentos (só reais)
+            widget: list
+            summary: '{{nome}}'
+            fields:
+              - { name: ativo, label: Mostrar, widget: boolean, default: false }
+              - { name: texto, label: Depoimento, widget: text, maxlength: 280 }
+              - { name: nome, label: Nome, widget: string, maxlength: 40 }
+              - { name: cargo, label: Cargo / empresa, widget: string, maxlength: 50 }
+              - { name: servico, label: Serviço, widget: relation, collection: servicos, value_field: id, display_fields: [nome], search_fields: [nome] }
+
+  - divider: true
+
+  # ================= PROJETOS =================
+  - name: projetos
+    label: Projetos
+    icon: photo_library
+    folder: conteudo/projetos
+    format: json
+    extension: json
+    identifier_field: cliente
+    slug: '{{fields.slug}}'
+    summary: '{{ordem}} · {{cliente}} · {{ano}}'
+    sortable_fields: [ordem, ano, cliente]
+    view_filters:
+      - { label: Ativos, field: ativo, pattern: true }
+      - { label: Inativos, field: ativo, pattern: false }
+    fields:
+      - { name: ativo, label: Mostrar no site, widget: boolean, default: true }
+      - { name: slug, label: Código (pasta das imagens), widget: string, pattern: ['^[a-z0-9-]+$', 'minúsculas, números e hífen'] }
+      - { name: ordem, label: Ordem, widget: number, value_type: int, min: 1, hint: 'Menor aparece primeiro.' }
+      - { name: exemplo, label: Projeto ilustrativo (mostra “exemplo”), widget: boolean, default: false }
+      - { name: cliente, label: Cliente, widget: string, maxlength: 28, hint: 'Acima de ~15 letras o botão do caminho 3D corta com reticências.' }
+      - { name: titulo, label: O que foi feito, widget: string, maxlength: 70 }
+      - { name: categoria, label: Categoria (filtro), widget: select, options: [Sites, Sistemas, Marketing, Automação, 3D] }
+      - { name: ano, label: Ano, widget: number, value_type: int, min: 2015, max: 2100 }
+      - { name: cidade, label: Cidade, widget: string, maxlength: 24 }
+      - { name: uf, label: Estado (sigla), widget: string, default: PR, pattern: ['^[A-Z]{2}$', 'Duas letras, ex.: PR'] }
+      - name: capa
+        label: Capa (1600 × 1000, o principal no meio)
+        widget: object
+        fields:
+          - { name: arquivo, label: Arquivo, widget: image }
+          - { name: alt, label: O que aparece na capa, widget: string, minlength: 10, maxlength: 200 }
+      - { name: descricao, label: Descrição (2 ou 3 frases), widget: text, maxlength: 230, hint: 'Ideal até 200: acima disso o botão “Abrir o site” sai da janela em notebook.' }
+      - { name: servicos, label: O que foi entregue, widget: list, max: 4, hint: 'Somados, até ~70 letras: a placa do caminho 3D mostra uma linha só.', field: { name: item, label: Item, widget: string, maxlength: 25 } }
+      - { name: link, label: Endereço do site, widget: string, pattern: ['^https://', 'Comece com https://'] }
+      - name: telas
+        label: Telas do site (3 a 5)
+        widget: list
+        min: 3
+        max: 5
+        summary: '{{legenda}}'
+        fields:
+          - { name: arquivo, label: Captura (computador 1920 × 1200 ou celular em pé), widget: image }
+          - { name: legenda, label: Nome da parte (lido por leitores de tela), widget: string, maxlength: 30 }
+          - { name: formato, label: Formato, widget: select, options: [{ label: Computador, value: computador }, { label: Celular (em pé), value: celular }], default: computador }

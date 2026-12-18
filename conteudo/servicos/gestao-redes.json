@@ -1,0 +1,79 @@
+{
+  "id": "gestao-redes",
+  "ativo": true,
+  "categoria": "marketing",
+  "ordem": 110,
+  "peso": 1,
+  "selos": [],
+  "nome": "Gestão de redes sociais",
+  "nomeCurto": "Gestão de redes",
+  "rotuloAtalho": "Redes sociais",
+  "resumo": "Perfil com padrão, frequência e resposta. Todo mês.",
+  "promessa": "Seu perfil com padrão de marca grande, todo mês, sem você parar o dia para postar.",
+  "cartaz": {
+    "script": "Gestão de",
+    "grande": "Redes",
+    "canto": [
+      "Calendário mensal",
+      "Posts, Reels e Stories",
+      "Relatório todo mês",
+      "Goioerê e região"
+    ],
+    "hora": "12:30"
+  },
+  "paraQuem": "Para o dono que posta quando sobra tempo, sem padrão visual, e sente que o perfil não mostra o tamanho real da empresa.",
+  "problema": "Perfil abandonado parece empresa fechada. Perfil sem padrão parece amador. A gestão mensal coloca planejamento, constância e identidade no lugar do improviso.",
+  "inclui": [
+    "Planejamento mensal com calendário aprovado por você",
+    "Posts, carrosséis e stories com a identidade da marca",
+    "Legendas e hashtags escritas para o seu público",
+    "Agendamento e publicação",
+    "Resposta a comentários em horário comercial",
+    "Relatório mensal com o que funcionou"
+  ],
+  "etapas": {
+    "diagnostico": "Analisamos seu perfil, seus concorrentes e o que o seu cliente consome.",
+    "estrategia": "Definimos linha editorial, frequência e o padrão visual.",
+    "desenvolvimento": "Produzimos e publicamos o mês inteiro, com aprovação antecipada.",
+    "otimizacao": "Todo mês, o relatório decide o que repetir e o que cortar."
+  },
+  "foto": {
+    "arquivo": "/quem-somos/img/servicos/instagram-720.webp",
+    "alt": "Perfil no Instagram da LUTE Segurança e Automação, de Goioerê, com as postagens fixadas"
+  },
+  "demo": {
+    "modelo": "gestao-redes",
+    "tipo": "feed",
+    "lede": "O mês inteiro planejado, postado e medido. Você só aprova."
+  },
+  "preco": {
+    "inicial": 1200,
+    "recorrente": true
+  },
+  "combinaCom": [
+    "criacao-conteudo",
+    "motion",
+    "trafego-pago"
+  ],
+  "perguntas": [
+    {
+      "pergunta": "Quantos posts por mês?",
+      "resposta": "O plano inicial tem 12 publicações no feed e stories semanais. Dá para aumentar."
+    },
+    {
+      "pergunta": "Vocês respondem as mensagens do direct?",
+      "resposta": "Respondemos comentários. O direct pode entrar no plano ou ser automatizado com a automação de WhatsApp e Instagram."
+    },
+    {
+      "pergunta": "Tem fidelidade?",
+      "resposta": "O plano é mensal, com aviso de 30 dias para cancelar. TODO: confirmar."
+    }
+  ],
+  "cta": {
+    "especial": "rd1"
+  },
+  "seo": {
+    "title": "Gestão de redes sociais em Goioerê, PR | Amarus Freire",
+    "description": "Planejamento, criação, publicação e relatório mensal das redes sociais da sua empresa, com padrão de marca. A partir de R$ 1.200 por mês."
+  }
+}

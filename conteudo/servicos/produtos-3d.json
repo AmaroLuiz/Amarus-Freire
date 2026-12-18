@@ -1,0 +1,66 @@
+{
+  "id": "produtos-3d",
+  "ativo": true,
+  "categoria": "software",
+  "ordem": 40,
+  "peso": 2,
+  "selos": [
+    "novo"
+  ],
+  "nome": "Produtos em 3D",
+  "nomeCurto": "Produto em 3D",
+  "rotuloAtalho": "Produtos 3D",
+  "resumo": "Seu produto girando na tela, com zoom e troca de cor.",
+  "promessa": "O cliente gira, aproxima e escolhe a cor do seu produto antes de comprar.",
+  "paraQuem": "Para quem fabrica ou vende produto físico: móveis, embalagens, máquinas, peças, roupas, bebidas. E para quem tem tantas variações de cor e acabamento que a foto não dá conta.",
+  "problema": "Foto mostra um ângulo e uma cor. O cliente fica com dúvida e a dúvida vira mensagem, demora ou desistência. Em 3D, ele vê o produto de todos os lados, com o acabamento que quer, no site ou no catálogo.",
+  "inclui": [
+    "Modelagem 3D do produto a partir de fotos, medidas ou projeto",
+    "Materiais realistas: madeira, metal, tecido, vidro, fosco",
+    "Visualizador com giro, zoom e troca de cor ou material",
+    "Arquivo leve, otimizado para carregar rápido na web",
+    "Instalação no seu site, loja ou catálogo",
+    "Imagens renderizadas em alta para redes e anúncios"
+  ],
+  "etapas": {
+    "diagnostico": "Recebemos o produto, as fotos ou o projeto e listamos as variações que importam.",
+    "estrategia": "Definimos nível de detalhe, materiais e as opções que o cliente vai poder trocar.",
+    "desenvolvimento": "Modelamos, texturizamos e montamos o visualizador, com aprovação a cada passo.",
+    "otimizacao": "Medimos o peso e o carregamento e ajustamos para rodar liso no celular."
+  },
+  "demo": {
+    "tipo": "produto-3d"
+  },
+  "preco": {
+    "inicial": 2900,
+    "recorrente": false,
+    "unidade": "por produto",
+    "unidadeCurta": "por produto"
+  },
+  "combinaCom": [
+    "sites-3d",
+    "ecommerce",
+    "motion-3d"
+  ],
+  "perguntas": [
+    {
+      "pergunta": "Preciso mandar o produto para vocês?",
+      "resposta": "Nem sempre. Com boas fotos de vários ângulos e as medidas, conseguimos modelar. Para peças complexas, combinamos uma visita, já que estamos em Goioerê."
+    },
+    {
+      "pergunta": "Posso usar o modelo em outros lugares?",
+      "resposta": "Pode. O arquivo é seu e serve para site, catálogo, apresentação e imagens para anúncio."
+    },
+    {
+      "pergunta": "Quantas cores e materiais posso mostrar?",
+      "resposta": "Quantos o produto tiver. O preço inicial cobre até 4 variações; acima disso entra na proposta."
+    }
+  ],
+  "cta": {
+    "especial": "padrao"
+  },
+  "seo": {
+    "title": "Modelagem e visualizador 3D de produtos para web | Amarus Freire",
+    "description": "Modelagem 3D de produtos com visualizador interativo: giro, zoom e troca de cor e material, para sites, lojas e catálogos. Goioerê, PR. A partir de R$ 2.900 por produto."
+  }
+}

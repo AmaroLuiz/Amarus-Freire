@@ -1,0 +1,84 @@
+{
+  "id": "fluxos-n8n",
+  "ativo": true,
+  "categoria": "automacao",
+  "ordem": 210,
+  "peso": 1,
+  "selos": [],
+  "nome": "Fluxos com n8n",
+  "nomeCurto": "Fluxos com n8n",
+  "rotuloAtalho": "Fluxos n8n",
+  "resumo": "Automação visual e aberta, rodando no seu servidor.",
+  "promessa": "Automação robusta, visual e sem mensalidade por tarefa executada.",
+  "cartaz": {
+    "script": "Fluxos com",
+    "grande": "n8n",
+    "canto": [
+      "Visual e auditável",
+      "Roda no seu servidor",
+      "Sem cobrança por tarefa",
+      "Goioerê e região"
+    ],
+    "hora": "03:00"
+  },
+  "paraQuem": "Para quem já usa Zapier ou Make e viu a conta crescer, e para quem precisa de automações com regras do próprio negócio.",
+  "problema": "Ferramentas de automação cobram por execução, e a conta dispara quando a empresa cresce. O n8n é aberto, roda num servidor seu e permite fluxos complexos sem custo por tarefa.",
+  "inclui": [
+    "Instalação do n8n em servidor próprio",
+    "Fluxos desenhados para a sua operação",
+    "Conexões com WhatsApp, e-mail, planilhas, CRMs e APIs",
+    "Tratamento de erros e reexecução",
+    "Backup dos fluxos",
+    "Treinamento para sua equipe acompanhar"
+  ],
+  "etapas": {
+    "diagnostico": "Listamos as tarefas repetidas e as ferramentas envolvidas.",
+    "estrategia": "Desenhamos cada fluxo como diagrama e priorizamos pelo tempo economizado.",
+    "desenvolvimento": "Construímos no n8n e testamos com dados reais.",
+    "otimizacao": "Monitoramos execuções e evoluímos os fluxos."
+  },
+  "foto": {
+    "arquivo": "/quem-somos/img/servicos/automacao-720.webp",
+    "alt": "Fluxo de automação no n8n: a mensagem chega pelo WhatsApp, passa por uma condição, vai para o banco de dados e é respondida"
+  },
+  "demo": {
+    "modelo": "fluxos-n8n",
+    "tipo": "fluxo",
+    "variante": "n8n",
+    "lede": "Cada fluxo é um desenho que dá para ler. Roda no seu servidor e não cobra por tarefa."
+  },
+  "preco": {
+    "inicial": 1200,
+    "recorrente": false,
+    "mensalidade": {
+      "valor": 150,
+      "rotulo": "servidor e manutenção"
+    }
+  },
+  "combinaCom": [
+    "integracoes",
+    "processos-internos",
+    "notificacoes"
+  ],
+  "perguntas": [
+    {
+      "pergunta": "Vocês migram meus fluxos do Zapier ou Make?",
+      "resposta": "Migramos, e normalmente aproveitamos para simplificar."
+    },
+    {
+      "pergunta": "Preciso ter um servidor?",
+      "resposta": "Não. Contratamos e configuramos, e ele fica no nome da sua empresa. TODO: confirmar."
+    },
+    {
+      "pergunta": "Minha equipe consegue mexer?",
+      "resposta": "Consegue ajustar coisas simples depois do treinamento. O resto fica com a gente."
+    }
+  ],
+  "cta": {
+    "especial": "padrao"
+  },
+  "seo": {
+    "title": "Automação com n8n em servidor próprio | Goioerê, PR | Amarus Freire",
+    "description": "Fluxos de automação com n8n conectando WhatsApp, e-mail, planilhas, CRMs e APIs, sem custo por execução. A partir de R$ 1.200."
+  }
+}

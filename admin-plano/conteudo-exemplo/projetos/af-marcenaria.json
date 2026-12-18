@@ -1,0 +1,51 @@
+{
+  "slug": "af-marcenaria",
+  "ativo": true,
+  "ordem": 20,
+  "exemplo": false,
+  "cliente": "Amarus Freire Marcenaria",
+  "titulo": "Site de móveis planejados com pedido de orçamento",
+  "categoria": "Sites",
+  "ano": 2026,
+  "cidade": "Goioerê",
+  "uf": "PR",
+  "capa": {
+    "arquivo": "/projetos/img/capa-af-marcenaria.webp",
+    "alt": "Página inicial do site Amarus Freire Marcenaria: uma cozinha planejada em madeira escura e o título Planejado com você. Feito para você."
+  },
+  "descricao": "Site para uma marcenaria de móveis planejados em MDF e madeira maciça: ambientes com material e acabamento de cada peça, o processo do esboço à instalação e o pedido de orçamento direto no WhatsApp.",
+  "servicos": [
+    "Site institucional",
+    "Galeria de ambientes",
+    "Textos",
+    "Integração com WhatsApp"
+  ],
+  "link": "https://amaroluiz.github.io/AFMarcenaria/",
+  "telas": [
+    {
+      "arquivo": "/projetos/img/af-marcenaria/01.webp",
+      "legenda": "Abertura",
+      "formato": "computador"
+    },
+    {
+      "arquivo": "/projetos/img/af-marcenaria/02-celular.webp",
+      "legenda": "Abertura no celular",
+      "formato": "celular"
+    },
+    {
+      "arquivo": "/projetos/img/af-marcenaria/03.webp",
+      "legenda": "Manifesto",
+      "formato": "computador"
+    },
+    {
+      "arquivo": "/projetos/img/af-marcenaria/04.webp",
+      "legenda": "Cada casa pede um desenho",
+      "formato": "computador"
+    },
+    {
+      "arquivo": "/projetos/img/af-marcenaria/05.webp",
+      "legenda": "Ambientes",
+      "formato": "computador"
+    }
+  ]
+}

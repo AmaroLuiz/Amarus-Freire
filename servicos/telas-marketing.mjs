@@ -158,12 +158,8 @@ const TILES = [[215, 'Orçamento em 1 min'], [30, ''], [200, ''], [350, 'Antes e
 
 export const MARKETING = {
   motion: {
-    titulo: ['Vídeos', 'Motion'],
-    hora: '19:20',
-    canto: ['15 segundos', 'Roteiro, arte e som', 'Feito para Reels', 'Goioerê e região'],
     tela: () => reel({ rotulo: 'Exemplo de vídeo motion publicado nos Reels', h: 220, selo: 'Novo', frase: 'Seu pedido pronto em 20 minutos.', legenda: 'Do pedido à entrega, em 15 segundos. Peça pelo WhatsApp.', musica: 'Trilha original · Sua Empresa', curtidas: '8.912' }),
     colagem: {
-      lede: 'Roteiro, desenho e trilha montados para o vídeo parar o dedo nos primeiros 2 segundos.',
       pecas: [
         { classe: 'doc', legenda: ['01', 'O roteiro', 'cada segundo pensado'], vel: 6, html: documento({ titulo: 'Roteiro · Vídeo de 15 s', sub: 'Formato vertical · Reels e Stories', blocos: [['0 a 2 s · gancho', ['"Fome agora?" em tela cheia']], ['3 a 10 s · produto', ['Pedido montando em 3 cortes', 'Preço aparece no canto']], ['11 a 15 s · chamada', ['"Peça pelo WhatsApp"', 'Logo e endereço']]] }) },
         { classe: 'tela', legenda: ['02', 'No ar, nos Reels', 'feito para o celular'], vel: -10, html: '' },
@@ -173,12 +169,8 @@ export const MARKETING = {
   },
 
   'motion-3d': {
-    titulo: ['Vídeos motion', '3D'],
-    hora: '20:45',
-    canto: ['Produto em 3D', 'Luz de estúdio', 'Comercial para Reels', 'Goioerê e região'],
     tela: () => reel({ rotulo: 'Exemplo de comercial em 3D publicado nos Reels', h: 225, tipo: '3d', selo: 'Lançamento', frase: 'Feito para durar.', legenda: 'O novo modelo chegou. Veja de todos os ângulos.', musica: 'Trilha original · Sua Empresa', curtidas: '21,7 mil' }),
     colagem: {
-      lede: 'O seu produto vira modelo 3D, ganha luz de estúdio e gira na tela como comercial de TV.',
       pecas: [
         { classe: 'ed', legenda: ['01', 'Cena montada em 3D', 'câmera, luz e material'], vel: 6, html: edicao({ titulo: 'comercial-3d_cena02', tipo: '3d', quadros: [[225, ''], [260, ''], [200, '']] }) },
         { classe: 'tela', legenda: ['02', 'O comercial nos Reels', 'cara de multinacional'], vel: -10, html: '' },
@@ -188,12 +180,8 @@ export const MARKETING = {
   },
 
   'gestao-redes': {
-    titulo: ['Gestão de', 'Redes'],
-    hora: '12:30',
-    canto: ['Calendário mensal', 'Posts, Reels e Stories', 'Relatório todo mês', 'Goioerê e região'],
     tela: () => perfil({ rotulo: 'Exemplo de perfil no Instagram com padrão de marca', bio: 'Materiais de construção em Goioerê\nEntrega na região toda\nOrçamento pelo WhatsApp ↓', tiles: TILES }),
     colagem: {
-      lede: 'O mês inteiro planejado, postado e medido. Você só aprova.',
       pecas: [
         { classe: 'cal', legenda: ['01', 'Calendário do mês', 'tudo aprovado antes'], vel: 6, html: calendario({ mes: 'Janeiro', posts: { 2: ['reel', 'Reels'], 5: ['post', 'Carrossel'], 8: ['story', 'Stories'], 9: ['reel', 'Reels'], 13: ['post', 'Post'], 16: ['reel', 'Reels'], 19: ['story', 'Stories'], 22: ['post', 'Carrossel'], 23: ['reel', 'Reels'], 27: ['post', 'Post'], 30: ['reel', 'Reels'] } }) },
         { classe: 'tela', legenda: ['02', 'O perfil no padrão', 'cara de marca grande'], vel: -10, html: '' },
@@ -203,12 +191,8 @@ export const MARKETING = {
   },
 
   'criacao-conteudo': {
-    titulo: ['Criação de', 'Conteúdo'],
-    hora: '08:15',
-    canto: ['Carrosséis que ensinam', 'Roteiros de Reels', 'Linguagem da sua marca', 'Goioerê e região'],
     tela: () => carrossel({ rotulo: 'Exemplo de carrossel educativo no Instagram', slide: 2, h: 215, titulo: '3 sinais de que o seu telhado precisa de revisão', itens: ['Mancha no forro', 'Telha trincada', 'Goteira só quando venta'], legenda: 'Salve para lembrar antes da chuva. E chame se quiser uma visita.' }),
     colagem: {
-      lede: 'Conteúdo que ensina e mostra o seu jeito de trabalhar. É isso que justifica o seu preço.',
       pecas: [
         { classe: 'doc', legenda: ['01', 'A pauta do mês', 'assuntos que vendem'], vel: 6, html: documento({ titulo: 'Pauta de janeiro', sub: '12 conteúdos · 3 por semana', blocos: [['Ensinar', ['3 sinais de que o telhado precisa de revisão', 'Telha cerâmica ou de concreto?']], ['Mostrar', ['Bastidor de uma obra em 15 s', 'Antes e depois na Vila Guaíra']], ['Provar', ['Depoimento do seu Antônio']]] }) },
         { classe: 'tela', legenda: ['02', 'Carrossel que ensina', 'e é salvo para depois'], vel: -10, html: '' },
@@ -218,12 +202,8 @@ export const MARKETING = {
   },
 
   'identidade-visual': {
-    titulo: ['Identidade', 'Visual'],
-    hora: '10:00',
-    canto: ['Logo e símbolo', 'Cores e fontes', 'Manual de uso', 'Goioerê e região'],
     tela: () => perfil({ rotulo: 'Exemplo de perfil no Instagram com a identidade visual aplicada', usuario: 'belaforma.gyr', nome: 'Bela Forma', bio: 'Estúdio de pilates em Goioerê\nAulas em grupo e individuais\nAgende sua aula experimental ↓', nums: ['96', '2.180', '204'], tiles: [[210, 'Bela Forma'], [40, ''], [210, ''], [40, 'Aula grátis'], [210, ''], [40, ''], [210, 'Agenda aberta'], [40, ''], [210, '']] }),
     colagem: {
-      lede: 'Logo, cores e letras que conversam entre si. A empresa passa a parecer grande em todo lugar.',
       pecas: [
         { classe: 'marca', legenda: ['01', 'A prancha da marca', 'logo, cores e fontes'], vel: 6, html: marca({}) },
         { classe: 'tela', legenda: ['02', 'Aplicada no Instagram', 'tudo no mesmo padrão'], vel: -10, html: '' },
@@ -233,9 +213,6 @@ export const MARKETING = {
   },
 
   'estrategia-digital': {
-    titulo: ['Estratégia', 'Digital'],
-    hora: '08:00',
-    canto: ['Diagnóstico', 'Plano de 90 dias', 'Metas que cabem no caixa', 'Goioerê e região'],
     tela: () => painel({ rotulo: 'Exemplo de plano semanal de marketing', titulo: 'Esta semana', sub: 'plano de 90 dias · semana 3', abas: ['Segunda', 'Terça', 'Quarta', 'Quinta'], itens: [
       { t: 'Postar carrossel de preços', s: 'Instagram · 9h', tag: 'Feito', cor: 'verde', ini: '1', h: 220 },
       { t: 'Responder avaliações', s: 'Google · 10 min', tag: 'Feito', cor: 'verde', ini: '2', h: 220 },
@@ -244,7 +221,6 @@ export const MARKETING = {
       { t: 'Gravar Reels de bastidor', s: 'roteiro pronto', tag: 'Quinta', cor: 'cinza', ini: '5', h: 220 }
     ], rodape: 'Meta do mês: 40 orçamentos · faltam 12' }),
     colagem: {
-      lede: 'Primeiro entender onde está o cliente. Depois um plano curto, com tarefa e meta por semana.',
       pecas: [
         { classe: 'doc', legenda: ['01', 'O diagnóstico', 'onde está o cliente'], vel: 6, html: documento({ titulo: 'Diagnóstico · Sua Empresa', sub: 'O que encontramos', blocos: [['Pontos fortes', ['Boas avaliações no Google (4,8)', 'Clientes voltam']], ['O que falta', ['Instagram sem frequência', 'Nenhum anúncio ativo', 'Site não aparece no celular']], ['Prioridade 1', ['Google Business e anúncio local']]] }) },
         { classe: 'tela', legenda: ['02', 'O plano da semana', 'o que fazer na segunda'], vel: -10, html: '' },
@@ -254,12 +230,8 @@ export const MARKETING = {
   },
 
   'google-business': {
-    titulo: ['Perfil no', 'Google'],
-    hora: '11:40',
-    canto: ['Aparecer no mapa', 'Fotos e horários', 'Avaliações respondidas', 'Goioerê e região'],
     tela: () => mapa({ rotulo: 'Exemplo de empresa aparecendo no Google Maps' }),
     colagem: {
-      lede: 'Quem procura na cidade encontra você primeiro: com foto, horário, avaliação e o botão de rota.',
       pecas: [
         { classe: 'aval', legenda: ['01', 'Avaliações respondidas', 'confiança antes da visita'], vel: 6, html: avaliacoes({ itens: [['Rafael Souza', 200, 'Atendimento rápido e entregaram no mesmo dia. Recomendo!', 'há 2 dias'], ['Cláudia M.', 330, 'Preço justo e o pessoal entende do assunto.', 'há 1 semana']] }) },
         { classe: 'tela', legenda: ['02', 'No topo do mapa', 'perto de quem procura'], vel: -10, html: '' },
@@ -269,12 +241,8 @@ export const MARKETING = {
   },
 
   criativos: {
-    titulo: ['Criativos para', 'Anúncios'],
-    hora: '21:10',
-    canto: ['Feed, Stories e Reels', 'Versões para testar', 'Arte que para o dedo', 'Goioerê e região'],
     tela: () => reel({ rotulo: 'Exemplo de criativo de anúncio nos Stories', autor: 'suaempresa · Patrocinado', h: 350, selo: 'Só até sábado', frase: '20% off na primeira visita.', legenda: 'Toque em Enviar mensagem e garanta o seu horário.', musica: 'Patrocinado', curtidas: '2.391' }),
     colagem: {
-      lede: 'Três versões da mesma oferta, testadas lado a lado. A que vende mais fica no ar.',
       pecas: [
         { classe: 'tela2', legenda: ['01', 'Versão A · Feed', 'oferta direta'], vel: 6, html: carrossel({ rotulo: 'Criativo para o feed', autor: 'suaempresa', slide: 1, de: 3, h: 30, titulo: 'Primeira visita com 20% off', legenda: 'Patrocinado · Enviar mensagem' }) },
         { classe: 'tela', legenda: ['02', 'Versão B · Stories', 'tela cheia, vertical'], vel: -10, html: '' },

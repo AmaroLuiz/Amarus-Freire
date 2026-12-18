@@ -1,0 +1,103 @@
+{
+  "id": "motion",
+  "ativo": true,
+  "categoria": "marketing",
+  "ordem": 10,
+  "nome": "Vídeos motion",
+  "nomeCurto": "Vídeo motion",
+  "rotuloAtalho": "Vídeo motion",
+  "selos": [
+    "prioridade",
+    "novo"
+  ],
+  "peso": 3,
+  "resumo": "Texto, marca e ideia em movimento. Para parar o dedo no feed.",
+  "promessa": "Em 15 segundos, a sua ideia em movimento, clara e com cara de marca grande.",
+  "cartaz": {
+    "script": "Vídeos",
+    "grande": "Motion",
+    "canto": [
+      "15 segundos",
+      "Roteiro, arte e som",
+      "Feito para Reels",
+      "Goioerê e região"
+    ],
+    "hora": "19:20"
+  },
+  "paraQuem": "Para quem precisa explicar um serviço, lançar um produto ou chamar atenção no feed sem gravar com câmera, sem aparecer e sem estúdio.",
+  "problema": "Post parado some no feed. Vídeo gravado no celular, sem roteiro, não passa confiança. Motion design junta texto, ícones, marca e ritmo para contar a mensagem em poucos segundos, do jeito que as grandes marcas fazem.",
+  "inclui": [
+    "Roteiro com gancho nos primeiros 2 segundos",
+    "Direção de arte com as cores e fontes da sua marca",
+    "Animação de texto, ícones, telas e logo",
+    "Trilha sonora licenciada e efeitos sonoros",
+    "Versões para Reels, Stories, feed e YouTube",
+    "Legenda queimada no vídeo, para quem assiste sem som",
+    "Duas rodadas de ajuste"
+  ],
+  "etapas": {
+    "diagnostico": "Entendemos a mensagem, onde o vídeo vai rodar e quem precisa assistir até o fim.",
+    "estrategia": "Escrevemos o roteiro e mostramos quadros-chave do estilo antes de animar.",
+    "desenvolvimento": "Animamos, sonorizamos e exportamos em todos os formatos.",
+    "otimizacao": "Olhamos retenção e alcance e usamos isso no próximo vídeo."
+  },
+  "demo": {
+    "modelo": "motion",
+    "tipo": "video",
+    "videos": [
+      {
+        "arquivo": "/midia/videos/motion-reel-01.mp4",
+        "poster": "",
+        "descricao": "TODO: descrever o vídeo",
+        "formato": "vertical"
+      },
+      {
+        "arquivo": "/midia/videos/motion-reel-02.mp4",
+        "poster": "",
+        "descricao": "TODO: descrever o vídeo",
+        "formato": "vertical"
+      },
+      {
+        "arquivo": "/midia/videos/motion-explicativo.mp4",
+        "poster": "",
+        "descricao": "TODO: descrever o vídeo",
+        "formato": "vertical"
+      }
+    ],
+    "lede": "Roteiro, desenho e trilha montados para o vídeo parar o dedo nos primeiros 2 segundos."
+  },
+  "preco": {
+    "inicial": 900,
+    "recorrente": false,
+    "unidade": "por vídeo de até 30 s",
+    "unidadeCurta": "por vídeo"
+  },
+  "combinaCom": [
+    "trafego-pago",
+    "gestao-redes",
+    "motion-3d"
+  ],
+  "perguntas": [
+    {
+      "pergunta": "Preciso aparecer no vídeo?",
+      "resposta": "Não. Motion é feito de texto, formas, telas e marca. Se quiser, misturamos com gravações suas."
+    },
+    {
+      "pergunta": "Tem pacote mensal?",
+      "resposta": "Tem. A partir de 4 vídeos por mês o valor por vídeo cai. Montamos na proposta."
+    },
+    {
+      "pergunta": "Posso usar o vídeo em anúncio?",
+      "resposta": "Pode. A trilha é licenciada para uso comercial e entregamos as versões nos formatos de anúncio."
+    }
+  ],
+  "cta": {
+    "especial": "mv2"
+  },
+  "seo": {
+    "title": "Vídeo motion design para Reels e anúncios | Goioerê, PR | Amarus Freire",
+    "description": "Vídeos em motion design com roteiro, marca e trilha, para Reels, Stories, anúncios e YouTube. Empresas de Goioerê e região. A partir de R$ 900 por vídeo.",
+    "imagem": "/servicos/midia/og-motion.jpg",
+    "noindex": false
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "pacotes": [
+    {
+      "ativo": true,
+      "id": "presenca",
+      "nome": "Presença",
+      "frase": "Para ser encontrado e levado a sério.",
+      "servicos": [
+        "sites",
+        "google-business",
+        "identidade-visual"
+      ],
+      "preco": {
+        "inicial": 4490,
+        "mensal": 149
+      },
+      "mensagem": "Olá! Vi o pacote Presença (site, Google Business e identidade visual) no site da Amarus Freire e quero um orçamento."
+    },
+    {
+      "ativo": true,
+      "id": "crescimento",
+      "nome": "Crescimento",
+      "frase": "Para transformar anúncio em conversa no WhatsApp.",
+      "servicos": [
+        "sites",
+        "trafego-pago",
+        "criativos",
+        "motion"
+      ],
+      "preco": {
+        "inicial": 3490,
+        "mensal": 890
+      },
+      "mensagem": "Olá! Vi o pacote Crescimento (site, tráfego pago, criativos e vídeo motion) no site da Amarus Freire e quero um orçamento."
+    },
+    {
+      "ativo": true,
+      "id": "operacao",
+      "nome": "Operação",
+      "frase": "Para a empresa parar de depender de planilha e memória.",
+      "servicos": [
+        "sistemas",
+        "automacao-whatsapp",
+        "fluxos-n8n"
+      ],
+      "preco": {
+        "inicial": 4900,
+        "mensal": 790
+      },
+      "mensagem": "Olá! Vi o pacote Operação (sistema por assinatura e automações) no site da Amarus Freire e quero um orçamento."
+    },
+    {
+      "ativo": true,
+      "id": "impacto-3d",
+      "nome": "Impacto 3D",
+      "frase": "Para lançar como as marcas grandes lançam.",
+      "servicos": [
+        "sites-3d",
+        "produtos-3d",
+        "motion-3d"
+      ],
+      "preco": {
+        "inicial": 10900,
+        "mensal": 199
+      },
+      "mensagem": "Olá! Vi o pacote Impacto 3D (site 3D, produto 3D e vídeo motion 3D) no site da Amarus Freire e quero um orçamento."
+    }
+  ],
+  "planos": [
+    {
+      "ativo": true,
+      "id": "manutencao-site",
+      "nome": "Manutenção de site",
+      "frase": "Seu site no ar, seguro e atualizado, sem você pensar nisso.",
+      "inclui": [
+        "Hospedagem rápida e certificado de segurança",
+        "Atualizações e correções de segurança",
+        "Backup semanal com restauração",
+        "Suporte pelo WhatsApp em horário comercial",
+        "Até 2 horas por mês de pequenas alterações (TODO: confirmar)",
+        "Relatório mensal de visitas"
+      ],
+      "preco": {
+        "inicial": 149,
+        "recorrente": true,
+        "periodo": "mes"
+      },
+      "servico": "sites",
+      "mensagem": "Olá! Quero saber mais sobre o plano de Manutenção de site da Amarus Freire."
+    },
+    {
+      "ativo": true,
+      "id": "assinatura-sistema",
+      "nome": "Assinatura de sistema",
+      "frase": "Um sistema que você usa desde o primeiro mês e que não para de melhorar.",
+      "inclui": [
+        "Uso do sistema para até 5 usuários",
+        "Hospedagem, backup diário e segurança",
+        "Horas mensais de evolução: telas e ajustes novos",
+        "Suporte direto com quem programa",
+        "Atualizações sem custo extra",
+        "Seus dados exportáveis a qualquer momento"
+      ],
+      "preco": {
+        "inicial": 590,
+        "recorrente": true,
+        "periodo": "mes",
+        "implantacao": 2900
+      },
+      "servico": "sistemas",
+      "mensagem": "Olá! Quero saber mais sobre a Assinatura de sistema da Amarus Freire."
+    }
+  ],
+  "compromissos": [
+    {
+      "titulo": "Você aprova cada etapa",
+      "texto": "O projeto anda por etapas. Nada segue sem o seu ok, e você vê tudo em link de teste antes de ir ao ar."
+    },
+    {
+      "titulo": "Paga por etapa",
+      "texto": "O pagamento é dividido em parcelas ligadas às entregas: parte no início, parte na entrega."
+    },
+    {
+      "titulo": "O que é seu, é seu",
+      "texto": "Código, conteúdo, domínio e arquivos ficam no nome da sua empresa."
+    },
+    {
+      "titulo": "Suporte depois da entrega",
+      "texto": "30 dias de suporte incluídos após a entrega de qualquer projeto. Depois, planos mensais."
+    },
+    {
+      "titulo": "Fala com quem faz",
+      "texto": "No WhatsApp, você conversa com quem desenha e programa o seu projeto. Sem intermediário."
+    },
+    {
+      "titulo": "Aqui em Goioerê",
+      "texto": "Reunião presencial na sua empresa, em Goioerê e região, sempre que fizer sentido."
+    }
+  ],
+  "depoimentos": [
+    {
+      "ativo": false,
+      "texto": "TODO: inserir depoimento real",
+      "nome": "",
+      "cargo": "",
+      "servico": "gestao-redes",
+      "foto": null
+    },
+    {
+      "ativo": false,
+      "texto": "TODO: inserir depoimento real",
+      "nome": "",
+      "cargo": "",
+      "servico": "motion",
+      "foto": null
+    }
+  ]
+}

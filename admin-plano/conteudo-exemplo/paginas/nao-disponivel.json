@@ -1,0 +1,14 @@
+{
+  "_proposta": "Página nova (não existe hoje). O build gera uma em cada endereço de serviço inativo, com noindex e o visual da 404.",
+  "titulo": "Este serviço não está mais disponível.",
+  "texto": "Ele saiu da nossa lista, mas a gente provavelmente resolve o mesmo problema de outro jeito. Veja os serviços de hoje ou fale com a gente.",
+  "botaoServicos": "Ver todos os serviços",
+  "whatsapp": {
+    "rotulo": "Falar no WhatsApp",
+    "mensagem": "Olá! Procurei o serviço {nome} no site da Amarus Freire e quero conversar sobre o que vocês fazem hoje."
+  },
+  "seo": {
+    "title": "{nome}: serviço não disponível | Amarus Freire",
+    "noindex": true
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "id": "integracao-apis",
+  "ativo": true,
+  "categoria": "automacao",
+  "ordem": 240,
+  "peso": 1,
+  "selos": [],
+  "nome": "Integração com APIs",
+  "nomeCurto": "Integração com APIs",
+  "rotuloAtalho": "APIs",
+  "resumo": "Conexão direta com bancos, marketplaces, fretes e serviços.",
+  "promessa": "Seu sistema conversando direto com bancos, marketplaces e serviços externos.",
+  "cartaz": {
+    "script": "Integração com",
+    "grande": "APIs",
+    "canto": [
+      "Bancos e Pix",
+      "Marketplaces",
+      "Correios e frete",
+      "Goioerê e região"
+    ],
+    "hora": "16:45"
+  },
+  "paraQuem": "Para quem precisa ligar o próprio sistema ou site a serviços de fora: pagamento, nota fiscal, frete, marketplace, consulta de CNPJ, inteligência artificial.",
+  "problema": "Cada serviço externo tem sua API, suas regras e seus erros. Uma integração mal feita quebra em silêncio. Fazemos a conexão com tratamento de erro, registro e aviso.",
+  "inclui": [
+    "Estudo da documentação do serviço",
+    "Desenvolvimento da conexão segura",
+    "Tratamento de erros, limites e reenvio",
+    "Registro de cada chamada",
+    "Testes em ambiente de homologação",
+    "Documentação para o seu time"
+  ],
+  "etapas": {
+    "diagnostico": "Entendemos o que precisa ir e voltar entre os sistemas.",
+    "estrategia": "Estudamos a API e definimos o desenho da conexão.",
+    "desenvolvimento": "Desenvolvemos e testamos em homologação antes de produção.",
+    "otimizacao": "Monitoramos e atualizamos quando a API do serviço muda."
+  },
+  "demo": {
+    "modelo": "integracao-apis",
+    "tipo": "fluxo",
+    "variante": "apis",
+    "lede": "Seu sistema conversa direto com o banco, o marketplace e os Correios. Sem copiar e colar."
+  },
+  "preco": {
+    "inicial": 1800,
+    "recorrente": false,
+    "mensalidade": {
+      "valor": 120,
+      "rotulo": "monitoramento"
+    }
+  },
+  "combinaCom": [
+    "integracoes",
+    "plataformas",
+    "sistemas"
+  ],
+  "perguntas": [
+    {
+      "pergunta": "Vocês integram com inteligência artificial?",
+      "resposta": "Integramos, por exemplo para classificar mensagens, resumir pedidos ou responder dúvidas a partir dos seus documentos."
+    },
+    {
+      "pergunta": "E se a API mudar?",
+      "resposta": "No monitoramento mensal, acompanhamos as mudanças e atualizamos a integração."
+    },
+    {
+      "pergunta": "As chaves de acesso ficam seguras?",
+      "resposta": "Ficam em cofre no servidor, nunca no navegador nem em planilha."
+    }
+  ],
+  "cta": {
+    "especial": "padrao"
+  },
+  "seo": {
+    "title": "Integração com APIs: pagamento, nota, frete e IA | Goioerê, PR | Amarus Freire",
+    "description": "Conexão do seu sistema ou site com APIs de pagamento, nota fiscal, frete, marketplaces e IA, com tratamento de erros. A partir de R$ 1.800."
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "id": "sites-3d",
+  "ativo": true,
+  "categoria": "software",
+  "ordem": 30,
+  "peso": 2,
+  "selos": [
+    "novo"
+  ],
+  "nome": "Sites 3D imersivos",
+  "nomeCurto": "Site 3D",
+  "rotuloAtalho": "Sites 3D",
+  "resumo": "Um site que o cliente não navega: ele atravessa.",
+  "promessa": "Uma experiência em 3D que faz a sua marca parecer do tamanho que ela quer ser.",
+  "paraQuem": "Para a empresa que quer ser lembrada: lançamento de produto, empreendimento imobiliário, marca premium, evento. Para quem precisa causar impacto na primeira tela e virar assunto.",
+  "problema": "Site comum se parece com todos os outros e é esquecido em segundos. Um site 3D prende a atenção, mostra o produto por todos os ângulos e passa a mensagem de que a sua empresa está um passo à frente.",
+  "inclui": [
+    "Conceito visual e roteiro da experiência",
+    "Cena 3D em tempo real que reage à rolagem e ao mouse",
+    "Modelos 3D próprios ou otimizados para a web",
+    "Versão leve para celular, sem travar",
+    "Carregamento progressivo: o texto aparece antes do 3D",
+    "Textos, SEO e chamadas para o WhatsApp",
+    "Teste em computadores e celulares mais simples"
+  ],
+  "etapas": {
+    "diagnostico": "Entendemos o que precisa impressionar: o produto, o espaço ou a própria marca.",
+    "estrategia": "Desenhamos o roteiro da rolagem, cena a cena, e você aprova o storyboard.",
+    "desenvolvimento": "Modelamos, montamos a cena em Three.js e ajustamos o desempenho aparelho por aparelho.",
+    "otimizacao": "Medimos o carregamento real e o tempo na página, e refinamos o que pesa."
+  },
+  "demo": {
+    "tipo": "cena-3d"
+  },
+  "preco": {
+    "inicial": 6900,
+    "recorrente": false,
+    "mensalidade": {
+      "valor": 199,
+      "rotulo": "manutenção e hospedagem"
+    }
+  },
+  "combinaCom": [
+    "produtos-3d",
+    "motion-3d",
+    "trafego-pago"
+  ],
+  "perguntas": [
+    {
+      "pergunta": "Site 3D fica pesado?",
+      "resposta": "Fica, se for mal feito. Carregamos o 3D só quando ele vai aparecer, usamos modelos otimizados e entregamos uma versão leve para celular."
+    },
+    {
+      "pergunta": "Funciona no celular?",
+      "resposta": "Funciona. No celular a cena é simplificada, ou vira uma imagem animada nos aparelhos mais fracos, para ninguém ficar esperando."
+    },
+    {
+      "pergunta": "O Google entende um site 3D?",
+      "resposta": "Entende, porque o texto da página continua sendo texto. O 3D é a camada visual por cima."
+    },
+    {
+      "pergunta": "Preciso ter os modelos 3D prontos?",
+      "resposta": "Não. Podemos modelar a partir de fotos e medidas, ou otimizar arquivos que você já tenha."
+    }
+  ],
+  "cta": {
+    "especial": "tr2"
+  },
+  "seo": {
+    "title": "Site 3D imersivo e interativo em Goioerê, PR | Amarus Freire",
+    "description": "Sites com cenas 3D em tempo real que reagem à rolagem e ao mouse, para lançamentos, marcas premium e empreendimentos. Versão leve para celular. A partir de R$ 6.900."
+  }
+}

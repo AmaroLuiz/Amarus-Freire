@@ -1,19 +1,26 @@
 /* =====================================================================
    GERADOR DAS PÁGINAS DE SERVIÇOS — Amarus Freire
    ---------------------------------------------------------------------
-   Lê servicos/dados-servicos.js e escreve (sobrescreve) todos os
-   index.html da seção /servicos/:
+   Lê o conteúdo de conteudo/ (categorias, serviços, pacotes, planos…)
+   pelo ferramentas/build/carregar.mjs e escreve na pasta do site
+   montado (padrão: _site/):
 
-       node servicos/gerar.mjs
+       servicos/.../index.html  índice, categorias e cada serviço ativo
+       servicos/<cat>/<id>/     serviço INATIVO: página "não disponível"
+       servicos/dados-servicos.js   dados do configurador (só ativos)
+       404.html e sitemap.xml   na raiz
+
+   Normalmente quem chama é o build completo:
+
+       node ferramentas/build/construir.mjs
 
    Cada página sai pronta, com título, descrição, H1, conteúdo, JSON-LD
    e links de WhatsApp já no HTML (bom para o Google e para quem abre
    sem JavaScript). O servicos.js só cuida do movimento e das
-   demonstrações. Não edite os index.html à mão: edite os dados ou este
-   arquivo e rode o comando de novo.
+   demonstrações. Textos se editam em conteudo/ (ou no painel); o
+   desenho das páginas, aqui.
    ===================================================================== */
 
-import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -22,11 +29,11 @@ import { MARKETING } from './telas-marketing.mjs';
 import { SOFTWARE } from './telas-software.mjs';
 import { CTAS, SPRITE_CTA } from './ctas.mjs';
 import { CTAS_SERV, SPRITE_SERV } from './ctas-servicos.mjs';
+import { carregar, dadosServicosJS, RAIZ } from '../ferramentas/build/carregar.mjs';
 
-const require = createRequire(import.meta.url);
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
-delete require.cache[require.resolve('./dados-servicos.js')];
-const D = require('./dados-servicos.js');
+const SAIDA = path.resolve(process.argv[2] || path.join(RAIZ, '_site'));
+const D = carregar();
 
 const SITE = D.site;
 const ORG = SITE + '/#organizacao';
@@ -79,7 +86,10 @@ function btFinal({ tipo, href, origem, rotulo = 'Pedir orçamento', classe = 'fi
 }
 
 const cat = (id) => D.categorias.find((c) => c.id === id);
-const svc = (id) => D.servicos.find((s) => s.id === id);
+/* só os serviços ATIVOS (null quando o serviço está desligado) */
+const svc = (id) => D.servicos.find((s) => s.id === id) || null;
+/* qualquer serviço, mesmo inativo (só para reaproveitar um desenho) */
+const svcTodos = (id) => D.todos.find((s) => s.id === id);
 const urlServico = (s) => `/servicos/${s.categoria}/${s.id}/`;
 const urlCategoria = (c) => `/servicos/${c.id}/`;
 
@@ -697,6 +707,7 @@ function blocoPacote(p) {
 
 /* pacotes em cartaz largo, um por tela, com âncora de preço (índice e categorias) */
 function blocoOfertas(lista, { titulo, lede, teaser = false }) {
+  if (!lista.length) return '';
   const comConta = lista.map((p) => {
     const sep = somaSeparados(p.servicos);
     const anoSep = sep.unico + sep.mensal * 12;
@@ -796,25 +807,26 @@ function ctaFinal({ titulo, texto, msg, origem, tipo = 'build' }) {
 /* CTA final novo das páginas de serviço (opção C de /teste-cta/): campo azul,
    título enorme, uma linha e um botão só. Liga serviço por serviço enquanto
    está em teste; os carros-chefe vão ganhar página própria. */
-const CTA_NOVO = new Set(['trafego-pago', 'automacao-whatsapp']);
+/* Os serviços com "cartaz" no conteúdo abrem com o cartaz azul e, se não
+   tiverem CTA especial, fecham com esse CTA. */
+const temCartaz = (s) => Boolean(s.cartaz);
 
-/* CTAs finais especiais (escolhidos em /teste-cta-categorias/): uma página
-   ganha o seu no lugar do CTA padrão. Chave "cat:<id>" para categoria. */
-const CTA_ESPECIAL = {
-  'cat:marketing': 'm1', 'trafego-pago': 'm2', 'estrategia-digital': 'm3',
-  'sites': 's1', 'cat:software': 's2',
-  'automacao-whatsapp': 'a1', 'cat:automacao': 'a2', 'processos-internos': 'a3',
-  /* escolhidos em /teste-cta-servicos/ */
-  'sistemas': 'as2', 'sites-3d': 'tr2', 'motion': 'mv2', 'motion-3d': 'mt2',
-  'gestao-redes': 'rd1', 'automacao-leads': 'ld4', 'integracoes': 'ig5'
+/* CTAs finais especiais (escolhidos em /teste-cta-categorias/ e
+   /teste-cta-servicos/): o campo "cta.especial" de cada categoria e de
+   cada serviço diz qual usar ("padrao" = o CTA normal da página). */
+const especialDe = (x) => {
+  const k = x && x.cta && x.cta.especial;
+  if (!k || k === 'padrao') return null;
+  if (!CTAS_SERV[k] && !CTAS[k]) throw new Error(`${x.nome}: CTA especial "${k}" não existe`);
+  return k;
 };
 /* qual arquivo de CSS a CTA especial da página usa */
-function cssEspecial(chave) {
-  const k = CTA_ESPECIAL[chave];
+function cssEspecial(x) {
+  const k = especialDe(x);
   return !k ? [] : CTAS_SERV[k] ? ['ctas-servicos.css'] : ['ctas.css'];
 }
-function ctaEspecial(chave, { msg, origem }) {
-  const k = CTA_ESPECIAL[chave];
+function ctaEspecial(x, { msg, origem }) {
+  const k = especialDe(x);
   if (!k) return '';
   const serv = Boolean(CTAS_SERV[k]);
   const sprite = serv ? SPRITE_SERV : SPRITE_CTA;
@@ -867,24 +879,27 @@ const TELA_SERVICO = {
                 <p class="ig__abas" aria-hidden="true"><svg class="ig-i ig-i--ativo" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6.5H9V21H3V10.5z"/></svg><svg class="ig-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.8 15.8 21 21"/></svg><svg class="ig-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg><svg class="ig-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8.5h18M8.5 3l3 5.5M14.5 3l3 5.5M10 12v5.5l4.8-2.75L10 12z"/></svg><i class="ig__perfil"></i></p>
               </div>`
 };
-const CANTO_SERVICO = {
-  'trafego-pago': ['Meta Ads', 'Google Ads', 'Relatório mensal', 'Goioerê e região'],
-  'automacao-whatsapp': ['Responde 24 h', 'Menu automático', 'Passa para o atendente', 'Goioerê e região']
-};
-/* quando o nome do serviço já carrega a categoria, a letra desenhada leva o
-   começo do nome e a palavra grande fica com o produto */
-const TITULO_SERVICO = { 'automacao-whatsapp': ['Automação de', 'WhatsApp'] };
-/* a hora do celular conta a história (a promessa fala das 23h) */
-const HORA_SERVICO = { 'automacao-whatsapp': '23:04' };
 TELA_SERVICO['automacao-whatsapp'] = waConversa;
 const VOOS_SERVICO = [['#como-funciona', 'Como funciona'], ['#demonstracao', 'Demonstração'], ['#investimento', 'Quanto custa'], ['#perguntas', 'Perguntas']];
 
+/* o desenho de código (celular do cartaz e colagem da demonstração) que o
+   serviço usa: campo "demo.modelo" do conteúdo */
+const modelo = (s) => (s.demo && s.demo.modelo) || null;
+
+/* cartaz do serviço, vindo do conteúdo ("cartaz"):
+   script/grande  a letra desenhada e a palavra grande (vazios: nome da
+                  categoria e nome do serviço)
+   canto          as linhas do canto direito
+   hora           a hora no celular (vazia: 9:41) */
 function heroCartazServico(s, c) {
   const t = precoTexto(s.preco);
-  const [script, grande] = TITULO_SERVICO[s.id] || [c.nome, s.nome];
-  return `    <section class="cartaz cartaz--servico${c.id === 'automacao' || SOFTWARE[s.id] ? ' cartaz--noite' : ''}" aria-labelledby="sv-titulo" data-cartaz>
+  const cz = s.cartaz || {};
+  const script = cz.script || c.nome;
+  const grande = cz.grande || s.nome;
+  const tela = TELA_SERVICO[modelo(s)];
+  return `    <section class="cartaz cartaz--servico${c.id === 'automacao' || SOFTWARE[modelo(s)] ? ' cartaz--noite' : ''}" aria-labelledby="sv-titulo" data-cartaz>
       <div class="cartaz__trama" aria-hidden="true"></div>
-      ${CANTO_SERVICO[s.id] ? `<p class="cartaz__canto cartaz__canto--dir" aria-hidden="true">${CANTO_SERVICO[s.id].map(esc).join('<br>')}</p>` : ''}
+      ${cz.canto && cz.canto.length ? `<p class="cartaz__canto cartaz__canto--dir" aria-hidden="true">${cz.canto.map(esc).join('<br>')}</p>` : ''}
       <h1 class="cartaz__titulo" id="sv-titulo">
         <span class="cartaz__script">${letras(script)}</span>
         <span class="cartaz__grande" style="--c:${[...grande].length}; view-transition-name: sv-${s.id}">${letras(grande)}</span>
@@ -892,7 +907,7 @@ function heroCartazServico(s, c) {
         <div class="fone-palco">
           <div class="fone">
             <div class="fone__tela">
-              <p class="fone__status" aria-hidden="true"><span>${HORA_SERVICO[s.id] || '9:41'}</span><span class="fone__ilha"></span><span class="fone__icones"><i></i><i></i><i></i></span></p>${TELA_SERVICO[s.id] ? TELA_SERVICO[s.id]() : `<div class="fone__capa">${capa(s, { sizes: '300px' })}</div>`}
+              <p class="fone__status" aria-hidden="true"><span>${esc(cz.hora || '9:41')}</span><span class="fone__ilha"></span><span class="fone__icones"><i></i><i></i><i></i></span></p>${tela ? tela() : `<div class="fone__capa">${capa(s, { sizes: '300px' })}</div>`}
             </div>
           </div>
         </div>
@@ -934,15 +949,8 @@ function linhaServico(s, i, { comVisor = true, numero = true } = {}) {
    ABERTURA EM CARTAZ (índice e categorias): script fina sobre a palavra
    condensada, celular com a vitrine de preços no centro, etiquetas soltas
    --------------------------------------------------------------------- */
-const CURTO = {
-  sistemas: 'Sistemas', sites: 'Sites', 'sites-3d': 'Sites 3D', 'produtos-3d': 'Produtos 3D', 'landing-pages': 'Landing pages',
-  dashboards: 'Dashboards', plataformas: 'Plataformas', ecommerce: 'Loja virtual', motion: 'Vídeo motion', 'motion-3d': 'Motion 3D',
-  'gestao-redes': 'Redes sociais', 'criacao-conteudo': 'Conteúdo', 'identidade-visual': 'Identidade',
-  'estrategia-digital': 'Estratégia', 'trafego-pago': 'Tráfego pago', 'google-business': 'Google', criativos: 'Criativos',
-  'automacao-whatsapp': 'WhatsApp', 'automacao-leads': 'Leads', integracoes: 'Integrações', 'fluxos-n8n': 'Fluxos n8n',
-  'processos-internos': 'Processos', notificacoes: 'Avisos', 'integracao-apis': 'APIs'
-};
-const curto = (s) => CURTO[s.id] || s.nome;
+/* rótulo das pílulas do cartaz: campo "rotuloAtalho" do serviço */
+const curto = (s) => s.rotuloAtalho || s.nome;
 
 /* ícones de traço no desenho do Instagram (sem a marca: só a linguagem) */
 const IG_ICONES = {
@@ -1001,7 +1009,7 @@ function blocoCartaz({ script, grande, fundo, rotulo, lista, voos, canto, aparti
       </h1>
 ${celularPlaca(lista, msg)}
       <ul class="cartaz__voos" aria-label="Atalhos para os serviços">
-        ${voos.slice(0, 6).map((v, i) => { const [id, rot] = Array.isArray(v) ? v : [v, curto(svc(v))]; return `<li class="voo voo--${i + 1}" data-voo="${(i % 3) + 1}"><a href="${urlServico(svc(id))}">${esc(rot)}</a></li>`; }).join('')}
+        ${voos.filter((v) => svc(Array.isArray(v) ? v[0] : v)).slice(0, 6).map((v, i) => { const [id, rot] = Array.isArray(v) ? v : [v, curto(svc(v))]; return `<li class="voo voo--${i + 1}" data-voo="${(i % 3) + 1}"><a href="${urlServico(svc(id))}">${esc(rot)}</a></li>`; }).join('')}
       </ul>
       <div class="cartaz__acao">
         ${btWhats({ classe: 'cartaz__btn', href: wa(msg), rotulo: 'Pedir orçamento no WhatsApp', origem })}
@@ -1074,19 +1082,21 @@ function paginaIndice() {
 
   /* ---------- vitrine diagonal: o carro-chefe, um produto por tela,
      cada um com a sua cor de fundo ---------- */
+  /* cada cartão da vitrine depende de serviços; se um deles estiver
+     inativo, o cartão sai (os textos daqui vão para o conteúdo na fase 3) */
   const sis = svc('sistemas'); const sit = svc('sites'); const mot = svc('motion'); const s3 = svc('sites-3d'); const p3 = svc('produtos-3d');
   const vitrine = [
-    { cor: '#155EE7', c30: '#D9E6FF', c10: '#03060B', claro: false, num: '01', nome: 'Sistemas por assinatura', frase: sis.promessa, preco: precoHTML(sis.preco), link: [urlServico(sis), 'Ver como funciona'],
+    sis && { cor: '#155EE7', c30: '#D9E6FF', c10: '#03060B', claro: false, nome: 'Sistemas por assinatura', frase: sis.promessa, preco: precoHTML(sis.preco), link: [urlServico(sis), 'Ver como funciona'],
       palavra: 'Organiza.', midia: capa(sis, { foto: false }) },
-    { cor: '#03060B', c30: '#155EE7', c10: '#D9E6FF', claro: false, num: '02', nome: 'Sites com manutenção mensal', frase: sit.promessa, preco: precoHTML(sit.preco), link: [urlServico(sit), 'Ver sites que já fizemos'],
+    sit && { cor: '#03060B', c30: '#155EE7', c10: '#D9E6FF', claro: false, nome: 'Sites com manutenção mensal', frase: sit.promessa, preco: precoHTML(sit.preco), link: [urlServico(sit), 'Ver sites que já fizemos'],
       palavra: 'Convence.', midia: `<img src="/projetos/img/capa-af-arquitetura.webp" srcset="/projetos/img/capa-af-arquitetura-800.webp 800w, /projetos/img/capa-af-arquitetura.webp 1600w" sizes="(max-width: 767px) 92vw, 46vw" width="1600" height="1000" loading="lazy" decoding="async" alt="Página inicial do site Amarus Freire Arquitetura: uma casa moderna iluminada ao entardecer">` },
-    { cor: '#D9E6FF', c30: '#03060B', c10: '#155EE7', claro: true, num: '03', nome: 'Vídeos motion', frase: mot.promessa, preco: precoHTML(mot.preco), link: [urlServico(mot), 'Ver os vídeos'],
+    mot && { cor: '#D9E6FF', c30: '#03060B', c10: '#155EE7', claro: true, nome: 'Vídeos motion', frase: mot.promessa, preco: precoHTML(mot.preco), link: [urlServico(mot), 'Ver os vídeos'],
       palavra: 'Prende.', midia: videoPlayer('motion-reel-01', 'Exemplo de vídeo motion: texto e marca em movimento', 'vertical', mot) },
-    { cor: '#155EE7', c30: '#03060B', c10: '#D9E6FF', claro: false, num: '04', nome: 'A dupla 3D', frase: 'Sites que o cliente atravessa e produtos que ele gira na mão. O que as marcas grandes fazem, no tamanho da sua.',
+    s3 && p3 && { cor: '#155EE7', c30: '#03060B', c10: '#D9E6FF', claro: false, nome: 'A dupla 3D', frase: 'Sites que o cliente atravessa e produtos que ele gira na mão. O que as marcas grandes fazem, no tamanho da sua.',
       preco: `<p class="dest__par"><a class="link-seta" href="${urlServico(s3)}">Sites 3D imersivos</a> <span>${precoTexto(s3.preco).valor}</span></p><p class="dest__par"><a class="link-seta" href="${urlServico(p3)}">Produtos em 3D</a> <span>${precoTexto(p3.preco).valor} ${esc(p3.preco.unidade)}</span></p>`,
       link: null, palavra: 'Impressiona.', midia: `<div class="vit__dupla">${capa(s3)}${capa(p3)}</div>` }
-  ];
-  const destaques = `
+  ].filter(Boolean);
+  const destaques = !vitrine.length ? '' : `
     <section class="vitrine" id="destaques" aria-labelledby="destaques-titulo" data-vitrine style="--n:${vitrine.length}; background-color:${vitrine[0].cor}">
       <div class="vitrine__palco">
         <h2 class="vitrine__titulo" id="destaques-titulo">Onde a gente joga mais forte</h2>
@@ -1274,12 +1284,8 @@ function videoPlayer(arquivo, alt, formato, s) {
 /* ---------------------------------------------------------------------
    PÁGINA: CATEGORIA
    --------------------------------------------------------------------- */
-/* frase de cada categoria: a parte cursiva e a palavra grande */
-const CARTAZ_CATEGORIA = {
-  software: ['Sua empresa merece ir além do', 'possível'],
-  marketing: ['Sua marca merece ser', 'lembrada.'],
-  automacao: ['Menos esforço, mais', 'resultado']
-};
+/* frase de cada categoria (campo "cartaz" do conteúdo): a parte cursiva
+   e a palavra grande */
 
 function paginaCategoria(c) {
   const lista = daCategoria(c.id);
@@ -1309,7 +1315,7 @@ function paginaCategoria(c) {
 
   const corpo = `
 ${blocoCartaz({
-      script: CARTAZ_CATEGORIA[c.id][0], grande: CARTAZ_CATEGORIA[c.id][1], fundo: c.nome, rotulo: c.nome,
+      script: c.cartaz.script, grande: c.cartaz.grande, fundo: c.nome, rotulo: c.nome,
       lista: [...lista].sort((x, y) => y.peso - x.peso),
       voos: [...lista].sort((x, y) => y.peso - x.peso).map((s) => s.id),
       canto: [...lista].sort((x, y) => y.peso - x.peso).slice(0, 4).map(curto),
@@ -1335,10 +1341,10 @@ ${blocoCartaz({
     </section>
 ${blocoEtapas(c.etapas, { titulo: ['Como fazemos', c.nome.toLowerCase() + '.'], lede: 'As mesmas quatro etapas para qualquer projeto. Você aprova cada uma antes da próxima começar.', detalhe: c.etapasDetalhe, tipo: c.id })}
 ${pacotes.length ? blocoOfertas(pacotes, { titulo: ['Pacotes com', c.nome.toLowerCase() + '.'], lede: 'Quando um serviço puxa o outro, sai mais barato contratar junto. O preço riscado é a soma de cada um.' }) : ''}
-${ctaEspecial('cat:' + c.id, { msg: msgCategoria(c), origem: 'categoria-final' }) || ctaFinal({ titulo: ['Qual desses', 'é o seu?'], texto: 'Se não souber qual escolher, tudo bem. Conta o problema e a gente indica o caminho mais curto e mais barato para resolver.', msg: msgCategoria(c), origem: 'categoria-final', tipo: tipoFinal(c.id) })}`;
+${ctaEspecial(c, { msg: msgCategoria(c), origem: 'categoria-final' }) || ctaFinal({ titulo: ['Qual desses', 'é o seu?'], texto: 'Se não souber qual escolher, tudo bem. Conta o problema e a gente indica o caminho mais curto e mais barato para resolver.', msg: msgCategoria(c), origem: 'categoria-final', tipo: tipoFinal(c.id) })}`;
 
   return pagina({
-    headOpts: { title: c.seo.title, description: c.seo.description, canonical: urlCategoria(c), jsonld, css: ['indice.css', ...cssEspecial('cat:' + c.id)], semCarregamento: true },
+    headOpts: { title: c.seo.title, description: c.seo.description, canonical: urlCategoria(c), jsonld, css: ['indice.css', ...cssEspecial(c)], semCarregamento: true },
     corpo,
     classe: `pg pg--categoria pg--${c.id}`
   });
@@ -1352,7 +1358,7 @@ function demoCena3d() {
     <section class="demo demo--cena f-night" id="demonstracao" aria-labelledby="demo-titulo" data-demo="cena">
       <div class="demo-cena__palco">
         <canvas class="demo-cena__canvas" data-cena="demo" aria-hidden="true"></canvas>
-        <div class="demo-cena__fallback" aria-hidden="true">${capaDesenho(svc('sites-3d'))}</div>
+        <div class="demo-cena__fallback" aria-hidden="true">${capaDesenho(svcTodos('sites-3d'))}</div>
         <div class="wrap demo-cena__textos">
           <h2 class="t-xl demo-cena__titulo" id="demo-titulo" data-lines>${linhas(['Isto é um', 'site 3D.'])}</h2>
           <ol class="demo-cena__passos">
@@ -1380,7 +1386,6 @@ function demoPendente(s) {
 /* três peças soltas, cada uma com tamanho, giro e velocidade próprios */
 const COLAGEM = {
   'automacao-whatsapp': {
-    lede: 'O cliente pergunta, o assistente responde, agenda e lembra. Você só entra quando precisa.',
     pecas: [
       { classe: 'lista', legenda: ['01', 'Lista de conversas', 'cada cliente etiquetado sozinho'], vel: 6, html: `
               <p class="pc-lista__topo"><b>WhatsApp Business</b><span><i></i><i></i></span></p>
@@ -1403,7 +1408,6 @@ const COLAGEM = {
     ]
   },
   'trafego-pago': {
-    lede: 'A mesma oferta, montada para cada lugar onde o seu cliente rola o dedo.',
     pecas: [
       { classe: 'feed', legenda: ['01', 'Feed do Instagram', 'raio de 30 km'], vel: 6, html: `
               <p class="pc-feed__autor"><i></i><span><b>Sua Empresa</b><small>Patrocinado</small></span><em>···</em></p>
@@ -1428,18 +1432,15 @@ const COLAGEM = {
   }
 };
 
-/* os serviços de automação trazem hero e colagem prontos do módulo próprio */
+/* os módulos telas-*.mjs trazem o celular do cartaz e as peças da colagem
+   de cada serviço (o texto de apoio, "demo.lede", vem do conteúdo) */
 for (const [id, a] of Object.entries({ ...AUTOMACAO, ...MARKETING, ...SOFTWARE })) {
-  CTA_NOVO.add(id);
-  TITULO_SERVICO[id] = a.titulo;
-  HORA_SERVICO[id] = a.hora;
-  CANTO_SERVICO[id] = a.canto;
   TELA_SERVICO[id] = a.tela;
   COLAGEM[id] = a.colagem;
 }
 
 function demoColagem(s) {
-  const c = COLAGEM[s.id];
+  const c = { ...COLAGEM[modelo(s)], lede: s.demo.lede || '' };
   return `
     <section class="demo demo--colagem f-night" id="demonstracao" aria-labelledby="demo-titulo">
       <div class="wrap">
@@ -1449,7 +1450,7 @@ function demoColagem(s) {
         </div>
         <div class="colagem" data-colagem data-rise>
           ${c.pecas.map((p, i) => `<figure class="peca peca--${'abc'[i]}" data-vel="${p.vel}" style="--k:${i}">
-            <div class="peca__tela pc-${p.classe}" aria-hidden="true">${p.html || TELA_SERVICO[s.id]()}
+            <div class="peca__tela pc-${p.classe}" aria-hidden="true">${p.html || TELA_SERVICO[modelo(s)]()}
             </div>
             <figcaption class="peca__legenda"><b>${p.legenda[0]}</b>${esc(p.legenda[1])}<small>${esc(p.legenda[2])}</small></figcaption>
           </figure>`).join('\n          ')}
@@ -1460,7 +1461,7 @@ function demoColagem(s) {
 
 function demonstracao(s) {
   if (s.demo.tipo === 'cena-3d') return demoCena3d();
-  if (COLAGEM[s.id]) return demoColagem(s);
+  if (COLAGEM[modelo(s)]) return demoColagem(s);
   return demoPendente(s);
 }
 
@@ -1502,7 +1503,7 @@ function paginaServico(s) {
   const selos = s.selos.map((x) => `<span class="selo selo--${x}">${x === 'prioridade' ? 'Mais pedido' : 'Novo'}</span>`).join('');
   const todo = (txt) => esc(txt).replace(/TODO: confirmar[^.]*\.?/g, (m) => `<span class="todo">${m}</span>`);
 
-  const cartazNovo = CTA_NOVO.has(s.id);
+  const cartazNovo = temCartaz(s);
   const heroPadrao = `
     <section class="sv-hero f-night${e3d ? ' sv-hero--3d' : ''}" aria-labelledby="sv-titulo">
       ${e3d ? `<div class="sv-hero__fallback" aria-hidden="true">${capaDesenho(s)}</div>
@@ -1582,9 +1583,9 @@ ${demonstracao(s)}
         </div>
       </div>
     </section>
-${CTA_ESPECIAL[s.id]
-    ? ctaEspecial(s.id, { msg: msgServico(s), origem: 'servico-final' })
-    : CTA_NOVO.has(s.id)
+${especialDe(s)
+    ? ctaEspecial(s, { msg: msgServico(s), origem: 'servico-final' })
+    : temCartaz(s)
     ? ctaServico({ titulo: ['Vamos fazer', 'o seu?'], texto: 'A mensagem já vai pronta. Você conta o contexto e recebe a proposta.', msg: msgServico(s), origem: 'servico-final' })
     : ctaFinal({ titulo: ['Vamos fazer', 'o seu?'], texto: `A mensagem já vai pronta, citando ${s.nome}. Você conta o contexto e recebe a proposta por etapa.`, msg: msgServico(s), origem: 'servico-final', tipo: tipoFinal(s.categoria, s.id) })}
 
@@ -1597,7 +1598,7 @@ ${CTA_ESPECIAL[s.id]
     </nav>`;
 
   return pagina({
-    headOpts: { title: s.seo.title, description: s.seo.description, canonical: urlServico(s), jsonld, three: e3d, css: [...(cartazNovo ? ['indice.css'] : []), ...cssEspecial(s.id)] },
+    headOpts: { title: s.seo.title, description: s.seo.description, canonical: urlServico(s), jsonld, three: e3d, css: [...(cartazNovo ? ['indice.css'] : []), ...cssEspecial(s)] },
     corpo,
     classe: `pg pg--servico pg--${s.categoria} pg--${s.id}`,
     modulo: e3d ? 'cena-3d.js' : null
@@ -1608,7 +1609,7 @@ ${CTA_ESPECIAL[s.id]
    ESCREVER
    --------------------------------------------------------------------- */
 function escrever(rel, html) {
-  const alvo = path.join(AQUI, rel, 'index.html');
+  const alvo = path.join(SAIDA, 'servicos', rel, 'index.html');
   fs.mkdirSync(path.dirname(alvo), { recursive: true });
   fs.writeFileSync(alvo, html);
   return rel || '.';
@@ -1622,6 +1623,50 @@ D.categorias.forEach((c) => {
 });
 
 console.log(`${feitos.length} páginas geradas em /servicos/`);
+
+/* ---------------------------------------------------------------------
+   SERVIÇO INATIVO: o mesmo endereço mostra "Este serviço não está mais
+   disponível" (fora do Google, sem canonical, com caminho de volta).
+   Textos em conteudo/paginas/nao-disponivel.json; {nome} = nome do serviço.
+   --------------------------------------------------------------------- */
+function paginaNaoDisponivel(s) {
+  const T = D.naoDisponivel;
+  const troca = (x) => String(x || '').replaceAll('{nome}', s.nome);
+  const corpo = `    <section class="erro f-night" aria-labelledby="erro-titulo">
+      <style>
+        .erro { min-height: 100svh; display: grid; align-content: center; padding-block: 140px 96px; }
+        .erro__codigo { margin: 0 0 12px; font-family: var(--mono, 'JetBrains Mono', monospace); color: var(--accent); letter-spacing: .12em; }
+        .erro h1 { margin: 0; max-width: 16ch; font-family: var(--display, 'Space Grotesk', sans-serif); font-size: clamp(44px, 7vw, 104px); line-height: .98; letter-spacing: -0.035em; }
+        .erro__lede { max-width: 46ch; margin: 24px 0 0; color: var(--soft); font-size: clamp(17px, 1.4vw, 20px); }
+        .erro__acoes { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 40px; }
+      </style>
+      <div class="wrap">
+        <p class="erro__codigo">${esc(s.nome)}</p>
+        <h1 id="erro-titulo">${esc(troca(T.titulo))}</h1>
+        <p class="erro__lede">${esc(troca(T.texto))}</p>
+        <div class="erro__acoes">
+          <a class="btn btn--claro" href="/servicos/">${esc(troca(T.botaoServicos))}</a>
+          ${btWhats({ classe: 'btn', href: wa(troca(T.whatsapp.mensagem)), rotulo: troca(T.whatsapp.rotulo), origem: 'servico-inativo' })}
+        </div>
+      </div>
+    </section>`;
+  return pagina({
+    headOpts: { title: troca(T.seo.title), description: troca(T.texto), canonical: urlServico(s), jsonld: { '@context': 'https://schema.org', '@graph': [ORG_LD] }, semCarregamento: true },
+    corpo,
+    classe: 'pg pg--404 pg--indisponivel'
+  })
+    .replace('<meta name="robots" content="index, follow">', '<meta name="robots" content="noindex, follow">')
+    .replace(/\n  <link rel="canonical"[^>]*>/, '')
+    .replace(/\n  <meta property="og:url"[^>]*>/, '');
+}
+D.inativos.forEach((s) => {
+  escrever(path.join(s.categoria, s.id), paginaNaoDisponivel(s));
+  console.log(`inativo: /servicos/${s.categoria}/${s.id}/ mostra "não disponível"`);
+});
+
+/* os dados do configurador (/comecar-projeto/), só com o que está ativo */
+fs.writeFileSync(path.join(SAIDA, 'servicos', 'dados-servicos.js'), dadosServicosJS(D));
+console.log('servicos/dados-servicos.js gerado');
 
 /* ---------------------------------------------------------------------
    404 (na raiz: /404.html). Usa o mesmo cabeçalho, rodapé e estilos das
@@ -1663,7 +1708,7 @@ function pagina404() {
     .replace(/\n  <link rel="canonical"[^>]*>/, '')
     .replace(/ aria-current="page"/g, ''); // no 404 nenhuma página do menu é "a atual"
 }
-fs.writeFileSync(path.join(AQUI, '..', '404.html'), pagina404());
+fs.writeFileSync(path.join(SAIDA, '404.html'), pagina404());
 console.log('404.html gerado');
 
 /* ---------------------------------------------------------------------
@@ -1691,5 +1736,8 @@ ${urls.map(([u, p]) => `  <url>
   </url>`).join('\n')}
 </urlset>
 `;
-fs.writeFileSync(path.join(AQUI, '..', 'sitemap.xml'), sitemap);
+fs.writeFileSync(path.join(SAIDA, 'sitemap.xml'), sitemap);
 console.log(`sitemap.xml com ${urls.length} endereços`);
+
+D.avisos.forEach((a) => console.log(`aviso: ${a}`));
+if (D.pendencias.length) console.log(`${D.pendencias.length} texto(s) público(s) ainda com "TODO" (ver: node ferramentas/build/construir.mjs --pendencias)`);

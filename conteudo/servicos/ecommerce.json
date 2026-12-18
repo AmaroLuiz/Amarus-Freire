@@ -1,0 +1,83 @@
+{
+  "id": "ecommerce",
+  "ativo": true,
+  "categoria": "software",
+  "ordem": 80,
+  "peso": 0,
+  "selos": [],
+  "nome": "E-commerce",
+  "nomeCurto": "Loja virtual",
+  "rotuloAtalho": "Loja virtual",
+  "resumo": "Loja virtual com catálogo, carrinho, frete e pagamento.",
+  "promessa": "Sua loja aberta 24 horas, com pagamento e frete resolvidos.",
+  "cartaz": {
+    "script": "Loja",
+    "grande": "Virtual",
+    "canto": [
+      "Pix, cartão e boleto",
+      "Frete calculado",
+      "Aberta 24 horas",
+      "Goioerê e região"
+    ],
+    "hora": "22:17"
+  },
+  "paraQuem": "Para lojas físicas que querem vender para fora da cidade e para marcas que vendem só por direct e precisam de um carrinho de verdade.",
+  "problema": "Vender pelo WhatsApp tem limite: cada pedido é uma conversa, cada pagamento é um comprovante. A loja virtual organiza catálogo, estoque, pagamento e frete, e o pedido chega pronto.",
+  "inclui": [
+    "Loja com catálogo, busca, carrinho e checkout",
+    "Pix, cartão e boleto",
+    "Cálculo de frete e retirada na loja",
+    "Cadastro dos primeiros produtos",
+    "Painel para gerenciar pedidos e estoque",
+    "Treinamento da equipe"
+  ],
+  "etapas": {
+    "diagnostico": "Entendemos catálogo, estoque, frete e formas de pagamento.",
+    "estrategia": "Escolhemos a plataforma certa para o tamanho da operação.",
+    "desenvolvimento": "Montamos a loja, cadastramos produtos e testamos compras de ponta a ponta.",
+    "otimizacao": "Acompanhamos carrinhos abandonados e conversão, e ajustamos."
+  },
+  "foto": {
+    "arquivo": "/quem-somos/img/servicos/catalogo-720.webp",
+    "alt": "Catálogo de obras do site Japa Arte no celular, com a escultura de uma garça feita de vergalhão"
+  },
+  "demo": {
+    "modelo": "ecommerce",
+    "tipo": "loja",
+    "lede": "A loja aberta 24 horas: o cliente escolhe, paga no Pix e acompanha a entrega sozinho."
+  },
+  "preco": {
+    "inicial": 5900,
+    "recorrente": false,
+    "mensalidade": {
+      "valor": 249,
+      "rotulo": "manutenção"
+    }
+  },
+  "combinaCom": [
+    "produtos-3d",
+    "trafego-pago",
+    "automacao-whatsapp"
+  ],
+  "perguntas": [
+    {
+      "pergunta": "Qual plataforma vocês usam?",
+      "resposta": "Depende do tamanho do catálogo e do orçamento. Pode ser uma plataforma pronta configurada ou uma loja sob medida."
+    },
+    {
+      "pergunta": "Integra com meu sistema de estoque?",
+      "resposta": "Na maioria dos casos, sim. Verificamos no diagnóstico."
+    },
+    {
+      "pergunta": "Quem cadastra os produtos?",
+      "resposta": "Cadastramos os primeiros e treinamos sua equipe para o resto."
+    }
+  ],
+  "cta": {
+    "especial": "padrao"
+  },
+  "seo": {
+    "title": "Loja virtual e e-commerce em Goioerê, PR | Amarus Freire",
+    "description": "Lojas virtuais com catálogo, Pix, cartão, frete e painel de pedidos para empresas de Goioerê e região. A partir de R$ 5.900."
+  }
+}

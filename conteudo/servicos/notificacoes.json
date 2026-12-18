@@ -1,0 +1,80 @@
+{
+  "id": "notificacoes",
+  "ativo": true,
+  "categoria": "automacao",
+  "ordem": 230,
+  "peso": 1,
+  "selos": [],
+  "nome": "Notificações automáticas",
+  "nomeCurto": "Notificações automáticas",
+  "rotuloAtalho": "Avisos",
+  "resumo": "O aviso certo, para a pessoa certa, na hora certa.",
+  "promessa": "Ninguém mais esquece: o aviso chega sozinho, na hora certa.",
+  "cartaz": {
+    "script": "Notificações",
+    "grande": "Automáticas",
+    "canto": [
+      "Lembrete de horário",
+      "Cobrança no dia certo",
+      "Aviso de entrega",
+      "Goioerê e região"
+    ],
+    "hora": "08:00"
+  },
+  "paraQuem": "Para clínicas, oficinas, escolas, prestadores e lojas que dependem de lembrete, confirmação e aviso para o cliente e para a equipe.",
+  "problema": "Cliente que falta à consulta, boleto que vence sem aviso, pedido parado que ninguém viu. Avisos automáticos por WhatsApp, e-mail ou SMS resolvem antes de virar prejuízo.",
+  "inclui": [
+    "Lembretes de agendamento e confirmação de presença",
+    "Avisos de vencimento e cobrança",
+    "Status de pedido e entrega para o cliente",
+    "Alertas internos para a equipe",
+    "Envio por WhatsApp, e-mail ou SMS",
+    "Registro de tudo que foi enviado"
+  ],
+  "etapas": {
+    "diagnostico": "Listamos os avisos que hoje dependem da memória de alguém.",
+    "estrategia": "Definimos gatilho, texto, canal e horário de cada aviso.",
+    "desenvolvimento": "Montamos e testamos os envios com dados de teste.",
+    "otimizacao": "Acompanhamos taxas de confirmação e ajustamos textos e horários."
+  },
+  "demo": {
+    "modelo": "notificacoes",
+    "tipo": "fluxo",
+    "variante": "notificacoes",
+    "lede": "O aviso certo, para a pessoa certa, na hora certa. Sem ninguém precisar lembrar."
+  },
+  "preco": {
+    "inicial": 900,
+    "recorrente": false,
+    "mensalidade": {
+      "valor": 90,
+      "rotulo": "envio e manutenção"
+    }
+  },
+  "combinaCom": [
+    "automacao-whatsapp",
+    "sistemas",
+    "processos-internos"
+  ],
+  "perguntas": [
+    {
+      "pergunta": "Tem custo por mensagem?",
+      "resposta": "E-mail é praticamente gratuito. WhatsApp oficial e SMS têm custo por mensagem, que passamos antes."
+    },
+    {
+      "pergunta": "O cliente pode confirmar pela mensagem?",
+      "resposta": "Pode. A resposta dele volta para a sua agenda ou sistema."
+    },
+    {
+      "pergunta": "Dá para mandar só no horário comercial?",
+      "resposta": "Dá. Cada aviso tem horário e dias definidos."
+    }
+  ],
+  "cta": {
+    "especial": "padrao"
+  },
+  "seo": {
+    "title": "Notificações automáticas por WhatsApp e e-mail | Goioerê, PR | Amarus Freire",
+    "description": "Lembretes, confirmações, avisos de cobrança e status de pedido automáticos por WhatsApp, e-mail ou SMS. A partir de R$ 900."
+  }
+}

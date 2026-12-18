@@ -1,0 +1,55 @@
+{
+  "seo": {
+    "title": "Começar projeto | Monte o seu projeto | Amarus Freire",
+    "description": "Monte o projeto da sua empresa em um minuto: escolha sites, sistemas, marketing ou automação, veja o valor a partir de e envie tudo pronto no WhatsApp da Amarus Freire.",
+    "compartilhamento": {
+      "titulo": "Monte o seu projeto | Amarus Freire",
+      "descricao": "Escolha o que a sua empresa precisa, veja o valor a partir de e leve tudo pronto para o WhatsApp."
+    },
+    "imagem": "/imagens/og-comecar.jpg",
+    "imagemAlt": "",
+    "noindex": false
+  },
+  "trilho": ["Objetivo", "Serviços", "Hoje", "Empresa"],
+  "passos": {
+    "objetivo": { "titulo": "Monte o seu **projeto.**", "texto": "Primeiro, o que você quer resolver? Cada escolha vira uma peça do seu projeto, já com o valor a partir de." },
+    "servicos": { "titulo": "O que entra no **projeto?**", "texto": "Toque para colocar ou tirar. Pode escolher de mais de uma frente: elas trabalham juntas." },
+    "hoje": { "titulo": "O que a empresa já tem **hoje?**", "texto": "Assim a gente sabe se começa do zero ou aproveita o que existe." },
+    "empresa": { "titulo": "Sobre você e a **empresa.**", "texto": "Nada é enviado agora. Tudo vai na mensagem que você mesmo manda no WhatsApp." }
+  },
+  "objetivos": [
+    { "id": "encontrado", "nome": "Ser encontrado e levado a sério", "texto": "Site, Google e uma marca que passa confiança", "sugere": ["sites", "google-business", "identidade-visual"] },
+    { "id": "vender", "nome": "Fazer o anúncio virar venda", "texto": "Anúncios mirados e uma página que converte", "sugere": ["trafego-pago", "criativos", "landing-pages"] },
+    { "id": "marca", "nome": "Redes com padrão e constância", "texto": "Conteúdo, vídeo e perfil cuidados todo mês", "sugere": ["gestao-redes", "criacao-conteudo", "motion"] },
+    { "id": "organizar", "nome": "Sair da planilha e do caderno", "texto": "Um sistema do jeito da sua rotina", "sugere": ["sistemas", "dashboards", "processos-internos"] },
+    { "id": "automatizar", "nome": "Parar de repetir tarefa", "texto": "WhatsApp, leads e avisos no automático", "sugere": ["automacao-whatsapp", "automacao-leads", "fluxos-n8n"] },
+    { "id": "impacto", "nome": "Lançar com impacto 3D", "texto": "Site, produto e vídeo em 3D", "sugere": ["sites-3d", "produtos-3d", "motion-3d"] },
+    { "id": "ajuda", "nome": "Ainda não sei, quero ajuda", "texto": "A gente monta junto com você na conversa", "sugere": [] }
+  ],
+  "hoje": {
+    "legenda": "Já existe",
+    "opcoes": ["Instagram", "Facebook", "Site", "Google Business", "Logo e identidade", "Anúncios rodando", "Planilhas", "Algum sistema"],
+    "opcaoNenhuma": "Nada ainda"
+  },
+  "prazos": { "legenda": "Para quando?", "opcoes": ["Pra ontem", "Em até 1 mês", "Em 1 a 3 meses", "Sem pressa"] },
+  "investimento": { "legenda": "Quanto pensa investir para começar?", "opcoes": ["Até R$ 3 mil", "R$ 3 a 10 mil", "Acima de R$ 10 mil", "Quero entender primeiro"] },
+  "mesa": {
+    "rotulo": "Seu projeto",
+    "vazio": "Seu projeto está vazio",
+    "primeiraPeca": "A primeira peça entra aqui.",
+    "botao": "Levar para o WhatsApp",
+    "botaoVazio": "Escolha a primeira peça",
+    "balao": "Oi! Montei meu projeto aqui no site.",
+    "nota": "Valor de referência. A proposta fechada sai na conversa, por etapa."
+  },
+  "mensagem": {
+    "abertura": "Olá! Montei meu projeto no site da Amarus Freire.",
+    "fecho": "Meu nome é {nome}."
+  },
+  "envio": {
+    "titulo": "Sua mensagem está pronta no WhatsApp.",
+    "texto": "Falta um toque: no WhatsApp, é só apertar enviar. Se ele não abriu sozinho, use o botão abaixo.",
+    "tituloBloqueado": "Falta só abrir o WhatsApp.",
+    "textoBloqueado": "O navegador segurou a janela nova. Use o botão abaixo: a sua mensagem já vai pronta."
+  }
+}

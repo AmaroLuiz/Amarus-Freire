@@ -1,0 +1,58 @@
+{
+  "nome": "Amarus Freire",
+  "url": "https://amarusfreire.com.br",
+  "whatsapp": "5544920011084",
+  "whatsappVisivel": "(44) 92001-1084",
+  "mensagemPadrao": "Olá! Vim pelo site da Amarus Freire e quero conversar sobre um projeto.",
+  "email": "contato@amarusfreire.com.br",
+  "cidade": "Goioerê",
+  "uf": "PR",
+  "fundacao": "2023",
+  "raioKm": 70,
+  "redes": [
+    {
+      "rede": "instagram",
+      "rotulo": "@amarus_freire",
+      "url": "https://www.instagram.com/amarus_freire",
+      "ativo": true
+    },
+    {
+      "rede": "tiktok",
+      "rotulo": "amarus_freire",
+      "url": "https://www.tiktok.com/@amarus_freire",
+      "ativo": true
+    },
+    {
+      "rede": "facebook",
+      "rotulo": "amarus_freire",
+      "url": "https://www.facebook.com/profile.php?id=61594200395837",
+      "ativo": true
+    }
+  ],
+  "organizacao": {
+    "descricao": "Agência digital de Goioerê, PR: sites, sistemas web, automações (n8n e WhatsApp) e marketing digital para pequenas e médias empresas.",
+    "areaServida": "ver conteudo/paginas/quem-somos.json › regiao.cidades (lista única usada no mapa e no JSON-LD)",
+    "sabeSobre": [
+      "Sites institucionais",
+      "SEO local",
+      "Sistemas web",
+      "Dashboards",
+      "Automação com n8n",
+      "Atendimento automático no WhatsApp",
+      "Marketing digital",
+      "Identidade visual"
+    ]
+  },
+  "aviso": {
+    "ativo": true,
+    "titulo": "Site em construção.",
+    "texto": "Algumas páginas ainda estão sendo finalizadas, e os valores dos serviços ainda não são definitivos: podem mudar.",
+    "botao": "Entendi",
+    "versao": "2"
+  },
+  "tecnico": {
+    "_comentario": "Não aparece no painel (widget hidden). Fica aqui para o build ter uma fonte só.",
+    "ga4": "G-6SG0ZPD6FY",
+    "googleSiteVerification": "iimR9e2N0FrpIn55ejlgdqJ0-tsZf3bvxD4OYOAsFbM"
+  }
+}

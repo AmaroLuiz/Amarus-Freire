@@ -1,0 +1,83 @@
+{
+  "id": "landing-pages",
+  "ativo": true,
+  "categoria": "software",
+  "ordem": 50,
+  "peso": 1,
+  "selos": [],
+  "nome": "Landing pages",
+  "nomeCurto": "Landing page",
+  "rotuloAtalho": "Landing pages",
+  "resumo": "Uma página, uma oferta, um botão. Feita para converter.",
+  "promessa": "Uma página com um único trabalho: transformar visita em conversa.",
+  "cartaz": {
+    "script": "Landing",
+    "grande": "Pages",
+    "canto": [
+      "Uma página, um objetivo",
+      "Pronta para anúncio",
+      "Testada em A/B",
+      "Goioerê e região"
+    ],
+    "hora": "19:48"
+  },
+  "paraQuem": "Para quem vai anunciar uma oferta, lançar um produto, abrir inscrições ou captar contatos para um serviço específico.",
+  "problema": "Mandar o anúncio para a página inicial do site ou para o perfil do Instagram dispersa o cliente. A landing page tem um assunto só e um caminho só até o WhatsApp ou o formulário.",
+  "inclui": [
+    "Estrutura de página de venda: promessa, prova, oferta, objeções, chamada",
+    "Textos persuasivos escritos para a oferta",
+    "Design exclusivo e rápido no celular",
+    "Formulário ou botão de WhatsApp com mensagem pronta",
+    "Pixel do Meta e Google Analytics instalados",
+    "Uma variação de título para teste A/B"
+  ],
+  "etapas": {
+    "diagnostico": "Entendemos a oferta, o público e de onde vem o tráfego.",
+    "estrategia": "Escrevemos a página inteira em texto antes de desenhar.",
+    "desenvolvimento": "Desenhamos, programamos e testamos o caminho até a conversão.",
+    "otimizacao": "Com o anúncio rodando, comparamos versões e ajustamos o que trava."
+  },
+  "foto": {
+    "arquivo": "/quem-somos/img/servicos/formularios-720.webp",
+    "alt": "Formulário de orçamento no celular, com nome, telefone e veículo, que manda o pedido para o WhatsApp"
+  },
+  "demo": {
+    "modelo": "landing-pages",
+    "tipo": "landing",
+    "lede": "Uma página com um único trabalho: transformar a visita do anúncio em conversa."
+  },
+  "preco": {
+    "inicial": 1500,
+    "recorrente": false,
+    "mensalidade": {
+      "valor": 89,
+      "rotulo": "hospedagem e ajustes"
+    }
+  },
+  "combinaCom": [
+    "trafego-pago",
+    "criativos",
+    "automacao-leads"
+  ],
+  "perguntas": [
+    {
+      "pergunta": "Qual a diferença entre landing page e site?",
+      "resposta": "O site apresenta a empresa inteira. A landing page vende uma coisa só e tira todas as distrações do caminho."
+    },
+    {
+      "pergunta": "Posso usar a mesma página para várias campanhas?",
+      "resposta": "Pode, trocando título e oferta. Para ofertas muito diferentes, vale uma página para cada."
+    },
+    {
+      "pergunta": "Vocês escrevem os textos?",
+      "resposta": "Escrevemos. Você revisa e aprova antes de desenhar."
+    }
+  ],
+  "cta": {
+    "especial": "padrao"
+  },
+  "seo": {
+    "title": "Landing page para anúncios em Goioerê, PR | Amarus Freire",
+    "description": "Landing pages com texto persuasivo, design rápido no celular e WhatsApp com mensagem pronta, feitas para converter tráfego pago. A partir de R$ 1.500."
+  }
+}

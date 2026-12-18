@@ -1,0 +1,80 @@
+{
+  "id": "processos-internos",
+  "ativo": true,
+  "categoria": "automacao",
+  "ordem": 220,
+  "peso": 1,
+  "selos": [],
+  "nome": "Automação de processos internos",
+  "nomeCurto": "Processos internos",
+  "rotuloAtalho": "Processos",
+  "resumo": "Aprovação, relatório, cobrança e cadastro no automático.",
+  "promessa": "A rotina chata da empresa passa a acontecer sozinha.",
+  "cartaz": {
+    "script": "Automação de",
+    "grande": "Processos",
+    "canto": [
+      "Relatório às 7h",
+      "Planilha que se preenche",
+      "Tarefa que se cobra",
+      "Goioerê e região"
+    ],
+    "hora": "07:00"
+  },
+  "paraQuem": "Para a empresa cuja equipe passa horas montando relatório, cobrando cliente, copiando cadastro e pedindo aprovação por mensagem.",
+  "problema": "Tarefa manual repetida custa salário, atrasa a operação e gera erro. Automatizada, ela roda no horário certo, do mesmo jeito, e sua equipe faz o que só uma pessoa pode fazer.",
+  "inclui": [
+    "Mapeamento das tarefas repetidas da equipe",
+    "Cálculo das horas que cada automação economiza",
+    "Relatórios gerados e enviados automaticamente",
+    "Cobranças e lembretes automáticos",
+    "Fluxos de aprovação com registro",
+    "Geração de documentos a partir de modelos"
+  ],
+  "etapas": {
+    "diagnostico": "Conversamos com a equipe e cronometramos as tarefas repetidas.",
+    "estrategia": "Priorizamos pelo tempo economizado e pelo risco de erro.",
+    "desenvolvimento": "Automatizamos uma tarefa por vez, com a equipe testando.",
+    "otimizacao": "Medimos o tempo devolvido e seguimos para a próxima tarefa."
+  },
+  "demo": {
+    "modelo": "processos-internos",
+    "tipo": "fluxo",
+    "variante": "processos",
+    "lede": "O que alguém fazia todo dia na mão agora acontece sozinho, no horário certo."
+  },
+  "preco": {
+    "inicial": 2400,
+    "recorrente": false,
+    "mensalidade": {
+      "valor": 190,
+      "rotulo": "servidor e manutenção"
+    }
+  },
+  "combinaCom": [
+    "sistemas",
+    "fluxos-n8n",
+    "notificacoes"
+  ],
+  "perguntas": [
+    {
+      "pergunta": "Vai substituir alguém da equipe?",
+      "resposta": "A ideia é tirar da equipe o trabalho repetido, para ela atender, vender e resolver."
+    },
+    {
+      "pergunta": "Por onde começar?",
+      "resposta": "Pela tarefa que toma mais tempo e mais irrita. O diagnóstico mostra qual é."
+    },
+    {
+      "pergunta": "Funciona com os programas que já usamos?",
+      "resposta": "Quase sempre. Planilhas, e-mail, sistemas de gestão e bancos de dados entram no fluxo."
+    }
+  ],
+  "cta": {
+    "especial": "a3"
+  },
+  "seo": {
+    "title": "Automação de processos internos | Goioerê, PR | Amarus Freire",
+    "description": "Relatórios, cobranças, aprovações e documentos automáticos para a equipe parar de repetir tarefa. A partir de R$ 2.400."
+  }
+}

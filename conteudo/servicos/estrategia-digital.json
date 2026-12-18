@@ -1,0 +1,76 @@
+{
+  "id": "estrategia-digital",
+  "ativo": true,
+  "categoria": "marketing",
+  "ordem": 140,
+  "peso": 1,
+  "selos": [],
+  "nome": "Estratégia digital",
+  "nomeCurto": "Estratégia digital",
+  "rotuloAtalho": "Estratégia",
+  "resumo": "O plano antes do post: quem, onde, o quê e quanto.",
+  "promessa": "Um plano de marketing que cabe no seu caixa e diz o que fazer na segunda-feira.",
+  "cartaz": {
+    "script": "Estratégia",
+    "grande": "Digital",
+    "canto": [
+      "Diagnóstico",
+      "Plano de 90 dias",
+      "Metas que cabem no caixa",
+      "Goioerê e região"
+    ],
+    "hora": "08:00"
+  },
+  "paraQuem": "Para quem já tentou de tudo um pouco, investiu em post, anúncio e site, e ainda não sabe o que de fato traz cliente.",
+  "problema": "Sem estratégia, cada ação puxa para um lado e o dinheiro some. Com um plano, cada canal tem um papel, uma meta e um orçamento, e você sabe o que cortar.",
+  "inclui": [
+    "Diagnóstico da presença digital atual",
+    "Definição de público e posicionamento",
+    "Funil: como o cliente descobre, decide e compra",
+    "Plano de canais com orçamento sugerido",
+    "Metas e indicadores de cada canal",
+    "Cronograma de 90 dias",
+    "Reunião de apresentação, presencial ou online"
+  ],
+  "etapas": {
+    "diagnostico": "Levantamos números, canais, concorrentes e o caminho atual do cliente.",
+    "estrategia": "Montamos o funil, os canais e o orçamento de cada um.",
+    "desenvolvimento": "Entregamos o plano com cronograma e as primeiras peças, se contratadas.",
+    "otimizacao": "Revisamos o plano a cada 90 dias com os números reais."
+  },
+  "demo": {
+    "modelo": "estrategia-digital",
+    "tipo": "funil",
+    "lede": "Primeiro entender onde está o cliente. Depois um plano curto, com tarefa e meta por semana."
+  },
+  "preco": {
+    "inicial": 1500,
+    "recorrente": false
+  },
+  "combinaCom": [
+    "trafego-pago",
+    "gestao-redes",
+    "sites"
+  ],
+  "perguntas": [
+    {
+      "pergunta": "Vocês executam o plano ou só entregam?",
+      "resposta": "Os dois. Você pode executar com a sua equipe ou contratar a execução com a gente."
+    },
+    {
+      "pergunta": "Serve para empresa pequena?",
+      "resposta": "Serve principalmente para ela, que não pode desperdiçar orçamento."
+    },
+    {
+      "pergunta": "Quanto tempo vale o plano?",
+      "resposta": "Ele é feito para 90 dias, com revisão ao fim de cada ciclo."
+    }
+  ],
+  "cta": {
+    "especial": "m3"
+  },
+  "seo": {
+    "title": "Estratégia de marketing digital para empresas | Goioerê, PR | Amarus Freire",
+    "description": "Plano de marketing digital com público, funil, canais, orçamento e metas para 90 dias. Empresas de Goioerê e região. A partir de R$ 1.500."
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "id": "criacao-conteudo",
+  "ativo": true,
+  "categoria": "marketing",
+  "ordem": 120,
+  "peso": 1,
+  "selos": [],
+  "nome": "Criação de conteúdo",
+  "nomeCurto": "Criação de conteúdo",
+  "rotuloAtalho": "Conteúdo",
+  "resumo": "Roteiros, carrosséis e vídeos que ensinam e vendem.",
+  "promessa": "Conteúdo que faz o cliente entender por que você cobra o que cobra.",
+  "cartaz": {
+    "script": "Criação de",
+    "grande": "Conteúdo",
+    "canto": [
+      "Carrosséis que ensinam",
+      "Roteiros de Reels",
+      "Linguagem da sua marca",
+      "Goioerê e região"
+    ],
+    "hora": "08:15"
+  },
+  "paraQuem": "Para a empresa que já posta, mas não sabe o que dizer, e para quem quer virar referência no seu ramo na região.",
+  "problema": "Post de \"bom dia\" e data comemorativa não vende nada. Conteúdo bom responde as dúvidas que o cliente tem antes de comprar e mostra, sem gritar, que você entende do assunto.",
+  "inclui": [
+    "Pauta mensal com base nas perguntas reais dos seus clientes",
+    "Roteiros de Reels para você gravar, com orientação",
+    "Carrosséis educativos com design",
+    "Edição dos vídeos gravados",
+    "Textos para blog ou site, quando fizer sentido",
+    "Banco de ideias para os próximos meses"
+  ],
+  "etapas": {
+    "diagnostico": "Coletamos com você e com a equipe as perguntas que os clientes mais fazem.",
+    "estrategia": "Viramos isso em pautas e formatos, com um calendário.",
+    "desenvolvimento": "Escrevemos, desenhamos e editamos; você só grava o que for preciso.",
+    "otimizacao": "Vemos o que gerou mensagem e salvamento, e puxamos mais por aí."
+  },
+  "foto": {
+    "arquivo": "/quem-somos/img/servicos/tiktok-720.webp",
+    "alt": "Perfil no TikTok com seguidores, curtidas e a lista de vídeos"
+  },
+  "demo": {
+    "modelo": "criacao-conteudo",
+    "tipo": "pauta",
+    "lede": "Conteúdo que ensina e mostra o seu jeito de trabalhar. É isso que justifica o seu preço."
+  },
+  "preco": {
+    "inicial": 890,
+    "recorrente": true
+  },
+  "combinaCom": [
+    "gestao-redes",
+    "motion",
+    "estrategia-digital"
+  ],
+  "perguntas": [
+    {
+      "pergunta": "Eu preciso gravar?",
+      "resposta": "Para Reels com rosto, sim, e a gente entrega o roteiro e orienta. Carrosséis e vídeos motion não exigem gravação."
+    },
+    {
+      "pergunta": "Qual a diferença para a gestão de redes?",
+      "resposta": "A criação produz o conteúdo. A gestão também planeja, publica, responde e mede. Dá para contratar junto."
+    },
+    {
+      "pergunta": "Vocês vão até a empresa gravar?",
+      "resposta": "Em Goioerê e região, sim, com captação combinada à parte."
+    }
+  ],
+  "cta": {
+    "especial": "padrao"
+  },
+  "seo": {
+    "title": "Criação de conteúdo para Instagram e Reels | Goioerê, PR | Amarus Freire",
+    "description": "Pautas, roteiros de Reels, carrosséis e edição de vídeo que ensinam e vendem, para empresas de Goioerê e região. A partir de R$ 890 por mês."
+  }
+}

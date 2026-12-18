@@ -1,0 +1,84 @@
+{
+  "id": "automacao-leads",
+  "ativo": true,
+  "categoria": "automacao",
+  "ordem": 190,
+  "peso": 1,
+  "selos": [],
+  "nome": "Automação de leads",
+  "nomeCurto": "Automação de leads",
+  "rotuloAtalho": "Leads",
+  "resumo": "Cada contato capturado, qualificado e no lugar certo.",
+  "promessa": "Nenhum contato esquecido: cada lead chega qualificado e com dono.",
+  "cartaz": {
+    "script": "Automação de",
+    "grande": "Leads",
+    "canto": [
+      "Formulário, Instagram e site",
+      "Qualifica sozinho",
+      "Cria no CRM",
+      "Avisa o vendedor"
+    ],
+    "hora": "10:12"
+  },
+  "paraQuem": "Para quem anuncia, recebe contatos de vários lugares e perde parte deles no caminho entre o formulário e a primeira ligação.",
+  "problema": "Lead que espera esfria. Lead anotado em papel some. A automação captura de todos os canais, faz as perguntas de qualificação, distribui para o vendedor certo e lembra de quem não foi atendido.",
+  "inclui": [
+    "Captura de formulários, anúncios, site e WhatsApp",
+    "Perguntas de qualificação automáticas",
+    "Envio para CRM, planilha ou sistema",
+    "Distribuição entre vendedores",
+    "Mensagem de boas-vindas imediata",
+    "Lembretes de follow-up para quem não respondeu"
+  ],
+  "etapas": {
+    "diagnostico": "Mapeamos de onde vêm os contatos e onde eles se perdem.",
+    "estrategia": "Definimos critérios de qualificação e o caminho de cada lead.",
+    "desenvolvimento": "Conectamos os canais e testamos com leads de teste.",
+    "otimizacao": "Medimos tempo de resposta e conversão por origem e ajustamos."
+  },
+  "foto": {
+    "arquivo": "/quem-somos/img/servicos/formularios-720.webp",
+    "alt": "Formulário no celular que captura nome, telefone e veículo e manda o pedido para o WhatsApp"
+  },
+  "demo": {
+    "modelo": "automacao-leads",
+    "tipo": "fluxo",
+    "variante": "leads",
+    "lede": "O contato preenche, o robô qualifica, registra e chama o vendedor certo. Em segundos."
+  },
+  "preco": {
+    "inicial": 1500,
+    "recorrente": false,
+    "mensalidade": {
+      "valor": 150,
+      "rotulo": "servidor e manutenção"
+    }
+  },
+  "combinaCom": [
+    "trafego-pago",
+    "landing-pages",
+    "automacao-whatsapp"
+  ],
+  "perguntas": [
+    {
+      "pergunta": "Preciso ter um CRM?",
+      "resposta": "Não. Pode começar numa planilha organizada e migrar depois. Indicamos o que faz sentido."
+    },
+    {
+      "pergunta": "Funciona com leads do Facebook e do Instagram?",
+      "resposta": "Funciona, incluindo os formulários de anúncio do Meta."
+    },
+    {
+      "pergunta": "O vendedor é avisado na hora?",
+      "resposta": "É, pelo WhatsApp ou e-mail, com os dados do lead."
+    }
+  ],
+  "cta": {
+    "especial": "ld4"
+  },
+  "seo": {
+    "title": "Automação de leads e follow-up | Goioerê, PR | Amarus Freire",
+    "description": "Captura, qualificação e distribuição automática de leads de anúncios, site e WhatsApp, com follow-up. A partir de R$ 1.500."
+  }
+}

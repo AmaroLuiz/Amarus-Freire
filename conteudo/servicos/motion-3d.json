@@ -1,0 +1,84 @@
+{
+  "id": "motion-3d",
+  "ativo": true,
+  "categoria": "marketing",
+  "ordem": 100,
+  "peso": 2,
+  "selos": [
+    "novo"
+  ],
+  "nome": "Vídeos motion 3D",
+  "nomeCurto": "Vídeo motion 3D",
+  "rotuloAtalho": "Motion 3D",
+  "resumo": "Produto e marca em 3D, com luz e câmera de comercial.",
+  "promessa": "O comercial com cara de multinacional, feito para a sua marca.",
+  "cartaz": {
+    "script": "Vídeos motion",
+    "grande": "3D",
+    "canto": [
+      "Produto em 3D",
+      "Luz de estúdio",
+      "Comercial para Reels",
+      "Goioerê e região"
+    ],
+    "hora": "20:45"
+  },
+  "paraQuem": "Para lançamento de produto, vídeo institucional, abertura de evento ou tela de loja. Para a marca que quer aparecer no nível das grandes.",
+  "problema": "Filmar um comercial de produto exige estúdio, luz e equipe. Em 3D, o produto aparece perfeito, em qualquer cenário, girando, explodindo em peças ou mudando de cor, sem sair da tela.",
+  "inclui": [
+    "Roteiro e storyboard das cenas",
+    "Modelagem 3D do produto ou do logo",
+    "Cenário, luz e materiais realistas",
+    "Animação de câmera e de produto",
+    "Trilha, efeitos e finalização",
+    "Versões vertical e horizontal",
+    "Imagens em alta extraídas das cenas"
+  ],
+  "etapas": {
+    "diagnostico": "Definimos o que o vídeo precisa provar e onde ele vai passar.",
+    "estrategia": "Aprovamos storyboard e estilo de luz e material antes de renderizar.",
+    "desenvolvimento": "Modelamos, animamos e renderizamos, com prévias a cada fase.",
+    "otimizacao": "Cortamos versões curtas para anúncio a partir do material final."
+  },
+  "demo": {
+    "modelo": "motion-3d",
+    "tipo": "video",
+    "arquivos": [
+      "motion3d-produto",
+      "motion3d-logo"
+    ],
+    "lede": "O seu produto vira modelo 3D, ganha luz de estúdio e gira na tela como comercial de TV."
+  },
+  "preco": {
+    "inicial": 2400,
+    "recorrente": false,
+    "unidade": "por vídeo de até 20 s",
+    "unidadeCurta": "por vídeo"
+  },
+  "combinaCom": [
+    "produtos-3d",
+    "sites-3d",
+    "trafego-pago"
+  ],
+  "perguntas": [
+    {
+      "pergunta": "Preciso ter o modelo 3D do produto?",
+      "resposta": "Não. Modelamos a partir de fotos e medidas. Se você já tiver o arquivo, o valor cai."
+    },
+    {
+      "pergunta": "Dá para reaproveitar o modelo depois?",
+      "resposta": "Dá. O mesmo modelo serve para novos vídeos, para o site em 3D e para imagens de catálogo."
+    },
+    {
+      "pergunta": "O logo da empresa pode virar 3D?",
+      "resposta": "Pode, e é um dos pedidos mais comuns: vinheta de abertura para vídeos e telas."
+    }
+  ],
+  "cta": {
+    "especial": "mt2"
+  },
+  "seo": {
+    "title": "Vídeo 3D de produto e logo animado | Goioerê, PR | Amarus Freire",
+    "description": "Vídeos em motion 3D com modelagem, luz e câmera de comercial para lançamentos, produtos e marcas. A partir de R$ 2.400 por vídeo."
+  }
+}

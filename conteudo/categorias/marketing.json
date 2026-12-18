@@ -1,0 +1,62 @@
+{
+  "id": "marketing",
+  "ordem": 20,
+  "nome": "Marketing",
+  "numero": "02",
+  "frase": "Marca que se reconhece de longe e anúncio que se paga.",
+  "cartaz": {
+    "script": "Sua marca merece ser",
+    "grande": "lembrada."
+  },
+  "etapas": {
+    "diagnostico": "Olhamos sua marca, suas redes e seus concorrentes da região: onde você aparece e onde some.",
+    "estrategia": "Definimos mensagem, público, canais e calendário. Você aprova antes de qualquer peça sair.",
+    "desenvolvimento": "Produzimos vídeos, posts, criativos e campanhas, sempre com uma rodada de ajuste combinada.",
+    "otimizacao": "Medimos alcance, mensagens e custo por contato todo mês e trocamos o que não funciona."
+  },
+  "etapasDetalhe": {
+    "diagnostico": {
+      "tag": "Onde a sua marca aparece, e onde some",
+      "itens": [
+        "Suas redes, uma por uma",
+        "Concorrentes da região",
+        "Quem é o seu cliente",
+        "O que já funcionou"
+      ]
+    },
+    "estrategia": {
+      "tag": "A mensagem antes da peça",
+      "itens": [
+        "Mensagem e tom de voz",
+        "Canais e público",
+        "Calendário do mês",
+        "Você aprova antes de sair"
+      ]
+    },
+    "desenvolvimento": {
+      "tag": "Onde a marca ganha cara",
+      "itens": [
+        "Vídeos, posts e criativos",
+        "Padrão visual em tudo",
+        "Uma rodada de ajuste combinada",
+        "Publicação no dia certo"
+      ]
+    },
+    "otimizacao": {
+      "tag": "Todo mês, medindo",
+      "itens": [
+        "Alcance e mensagens",
+        "Custo por contato",
+        "Relatório mensal",
+        "Troca do que não funciona"
+      ]
+    }
+  },
+  "cta": {
+    "especial": "m1"
+  },
+  "seo": {
+    "title": "Marketing digital em Goioerê, PR | Vídeo motion, redes e tráfego | Amarus Freire",
+    "description": "Vídeos motion e motion 3D, gestão de redes sociais, criação de conteúdo, identidade visual, tráfego pago, Google Business Profile e criativos para empresas de Goioerê e região."
+  }
+}

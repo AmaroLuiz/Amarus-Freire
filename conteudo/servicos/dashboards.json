@@ -1,0 +1,84 @@
+{
+  "id": "dashboards",
+  "ativo": true,
+  "categoria": "software",
+  "ordem": 60,
+  "peso": 1,
+  "selos": [],
+  "nome": "Dashboards",
+  "nomeCurto": "Dashboard",
+  "rotuloAtalho": "Dashboards",
+  "resumo": "Os números da empresa numa tela só, atualizados sozinhos.",
+  "promessa": "Abra uma tela e saiba como a empresa está, sem montar planilha.",
+  "cartaz": {
+    "script": "Dashboards",
+    "grande": "Gerenciais",
+    "canto": [
+      "Vendas, caixa e estoque",
+      "Atualiza sozinho",
+      "No celular do dono",
+      "Goioerê e região"
+    ],
+    "hora": "07:30"
+  },
+  "paraQuem": "Para o dono que decide no feeling porque os números estão espalhados entre sistema, planilha, banco e redes, e juntar tudo leva um dia inteiro.",
+  "problema": "Relatório que precisa ser montado à mão chega atrasado ou não chega. O dashboard puxa os dados das fontes, atualiza sozinho e mostra o que importa: venda, margem, estoque, metas.",
+  "inclui": [
+    "Definição dos indicadores que realmente importam para o negócio",
+    "Conexão com sistema, planilhas, banco de dados ou APIs",
+    "Painel web com gráficos, filtros e comparação por período",
+    "Acesso por login no computador e no celular",
+    "Atualização automática dos dados",
+    "Alertas quando um número sai do esperado"
+  ],
+  "etapas": {
+    "diagnostico": "Listamos as perguntas que você faz toda semana e onde estão as respostas.",
+    "estrategia": "Escolhemos os indicadores e desenhamos o painel em papel antes de conectar.",
+    "desenvolvimento": "Conectamos as fontes, montamos os gráficos e validamos os números com você.",
+    "otimizacao": "Ajustamos indicadores e alertas conforme o painel vira rotina."
+  },
+  "foto": {
+    "arquivo": "/quem-somos/img/servicos/sistemas-720.webp",
+    "alt": "Painel de métricas com visualizações, curtidas, comentários e compartilhamentos do período"
+  },
+  "demo": {
+    "modelo": "dashboards",
+    "tipo": "sistema",
+    "variante": "dashboard",
+    "lede": "Vendas, caixa e estoque numa tela só, atualizada sozinha. Sem ninguém montar planilha."
+  },
+  "preco": {
+    "inicial": 2900,
+    "recorrente": false,
+    "mensalidade": {
+      "valor": 190,
+      "rotulo": "hospedagem e atualizações"
+    }
+  },
+  "combinaCom": [
+    "sistemas",
+    "integracoes",
+    "notificacoes"
+  ],
+  "perguntas": [
+    {
+      "pergunta": "Funciona com o sistema que eu já uso?",
+      "resposta": "Na maioria dos casos, sim: por API, exportação automática ou banco de dados. Confirmamos no diagnóstico."
+    },
+    {
+      "pergunta": "Por que não usar o Power BI?",
+      "resposta": "Dá para usar, e fazemos se fizer sentido. Um painel próprio sai mais simples para a equipe e não cobra licença por usuário."
+    },
+    {
+      "pergunta": "Os dados ficam seguros?",
+      "resposta": "Ficam em servidor com acesso por login e permissão por usuário. Cada pessoa vê só o que precisa."
+    }
+  ],
+  "cta": {
+    "especial": "padrao"
+  },
+  "seo": {
+    "title": "Dashboard de indicadores para empresas | Goioerê, PR | Amarus Freire",
+    "description": "Painéis web com vendas, estoque, margem e metas atualizados automaticamente a partir do seu sistema e planilhas. A partir de R$ 2.900."
+  }
+}

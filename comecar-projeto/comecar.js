@@ -19,20 +19,14 @@
   var brl = function (n) { return 'R$ ' + Number(n).toLocaleString('pt-BR', { maximumFractionDigits: 0 }); };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 
-  /* nomes curtos para as fichas e as peças */
-  var CURTO = {
-    'sistemas': 'Sistema por assinatura', 'sites': 'Site', 'sites-3d': 'Site 3D', 'produtos-3d': 'Produto em 3D',
-    'landing-pages': 'Landing page', 'dashboards': 'Dashboard', 'plataformas': 'Plataforma web', 'ecommerce': 'Loja virtual',
-    'motion': 'Vídeo motion', 'motion-3d': 'Vídeo motion 3D', 'gestao-redes': 'Gestão de redes', 'criacao-conteudo': 'Criação de conteúdo',
-    'identidade-visual': 'Identidade visual', 'estrategia-digital': 'Estratégia digital', 'trafego-pago': 'Tráfego pago',
-    'google-business': 'Google Business', 'criativos': 'Criativos', 'automacao-whatsapp': 'WhatsApp automático',
-    'automacao-leads': 'Automação de leads', 'integracoes': 'Integração de sistemas', 'fluxos-n8n': 'Fluxos com n8n',
-    'processos-internos': 'Processos internos', 'notificacoes': 'Notificações automáticas', 'integracao-apis': 'Integração com APIs'
-  };
-  var UNIDADE = {
-    'trafego-pago': 'gestão, sem a verba', 'motion': 'por vídeo', 'motion-3d': 'por vídeo',
-    'produtos-3d': 'por produto', 'criativos': '6 peças'
-  };
+  /* nomes curtos (fichas, peças e mensagem) e unidade curta do preço: vêm
+     dos dados de cada serviço ("nomeCurto" e "preco.unidadeCurta"). Só os
+     serviços ATIVOS chegam aqui. */
+  var CURTO = {}, UNIDADE = {};
+  D.servicos.forEach(function (s) {
+    if (s.nomeCurto) CURTO[s.id] = s.nomeCurto;
+    if (s.preco && s.preco.unidadeCurta) UNIDADE[s.id] = s.preco.unidadeCurta;
+  });
 
   var OBJETIVOS = [
     { id: 'encontrado', nome: 'Ser encontrado e levado a sério', texto: 'Site, Google e uma marca que passa confiança', sug: ['sites', 'google-business', 'identidade-visual'] },
@@ -52,6 +46,9 @@
 
   var porId = {};
   D.servicos.forEach(function (s) { porId[s.id] = s; });
+  /* serviço inativo sai das sugestões; o objetivo continua (sem sugestão,
+     o visitante monta à mão) */
+  OBJETIVOS.forEach(function (o) { o.sug = o.sug.filter(function (id) { return porId[id]; }); });
   var objPorId = {};
   OBJETIVOS.forEach(function (o) { objPorId[o.id] = o; });
 
@@ -290,7 +287,7 @@
     if (o && o.sug.length) {
       var falta = o.sug.filter(function (id) { return E.itens.indexOf(id) < 0; });
       caixa.hidden = false;
-      $('[data-sugestao-texto]').innerHTML = 'Para isso, costuma entrar: <b>' + o.sug.map(function (id) { return esc(CURTO[id]); }).join(', ') + '</b>.';
+      $('[data-sugestao-texto]').innerHTML = 'Para isso, costuma entrar: <b>' + o.sug.map(function (id) { return esc(CURTO[id] || porId[id].nome); }).join(', ') + '</b>.';
       var bt = $('[data-sugestao-bt]');
       bt.disabled = !falta.length;
       bt.textContent = falta.length ? 'Colocar na mesa' : 'Já está na mesa';

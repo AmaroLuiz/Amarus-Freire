@@ -1,0 +1,138 @@
+{
+  "seo": {
+    "title": "Amarus Freire | Marketing Digital e Sistemas Web em Goioerê, PR",
+    "description": "Sistemas web, marketing digital e automações sob medida para pequenas e médias empresas em Goioerê e região. Da estratégia ao suporte contínuo — fale com a Amarus Freire.",
+    "compartilhamento": {
+      "titulo": "",
+      "descricao": "Sistemas web, marketing digital e automações sob medida para pequenas e médias empresas em Goioerê e região."
+    },
+    "imagem": "/imagens/og-home.jpg",
+    "imagemAlt": "",
+    "noindex": false
+  },
+  "hero": {
+    "frase": "Toda **grande ideia** começa numa mesa.",
+    "temas": [
+      { "chave": "software", "nome": "Software", "frase": "Sites e sistemas sob medida para o seu negócio." },
+      { "chave": "marketing", "nome": "Marketing", "frase": "Presença e conteúdo que trazem cliente de verdade." },
+      { "chave": "automacao", "nome": "Automação", "frase": "WhatsApp e processos rodando sozinhos, 24 horas." }
+    ],
+    "titulo": "Sua empresa merece tecnologia de grande empresa.",
+    "subtitulo": "Sites, marketing e automação feitos sob medida.",
+    "botao": { "rotulo": "Pedir orçamento", "mensagem": "Olá! Vim pelo site e quero um orçamento." }
+  },
+  "dores": {
+    "eyebrow": "Reconhece isso?",
+    "itens": [
+      {
+        "titulo": "Sua equipe perde horas com trabalho manual.",
+        "texto": "Tarefas repetitivas consomem tempo, aumentam os erros e tiram sua equipe do que realmente precisa de atenção.",
+        "cartao": {
+          "cabecalho": "Tarefas da semana",
+          "tag": "repetidas",
+          "linhas": ["Copiar pedidos para a planilha", "Responder as mesmas dúvidas no WhatsApp", "Montar e enviar orçamentos à mão", "Conferir o estoque item por item"],
+          "rodape": "Amanhã, tudo de novo."
+        }
+      },
+      {
+        "titulo": "Seu cliente te procura no Google e acha o concorrente.",
+        "texto": "Quem está pronto para comprar pesquisa antes de chamar alguém. Sem um site e um perfil no Google bem feitos, ele encontra outra empresa primeiro, e você nem fica sabendo que perdeu a venda.",
+        "cartao": {
+          "cabecalho": "Busca no Google",
+          "tag": "exemplo ilustrativo",
+          "linhas": ["marcenaria em goioerê"],
+          "rodape": "Ele queria comprar de você. Comprou de quem apareceu."
+        }
+      },
+      {
+        "titulo": "Seu Instagram existe, mas não dá vontade de comprar.",
+        "texto": "Post solto, sem padrão e sem frequência passa a impressão de empresa parada. O cliente olha o perfil, não sente confiança e vai embora sem mandar mensagem.",
+        "cartao": {
+          "cabecalho": "Perfil da empresa",
+          "tag": "sem padrão",
+          "linhas": [],
+          "rodape": "Está lá. Mas não passa confiança."
+        }
+      }
+    ]
+  },
+  "solucoes": {
+    "titulo": "Nós resolvemos isso.",
+    "texto": "Três frentes, uma equipe só: o site traz o cliente, o Instagram passa confiança e o WhatsApp responde na hora.",
+    "_exemplo_parcial": "Só a frente Software está completa neste exemplo; Marketing e Automação têm a mesma forma.",
+    "frentes": [
+      {
+        "chave": "software",
+        "nome": "Software",
+        "texto": "Sites, landing pages e sistemas feitos para o jeito que a sua empresa funciona. Rápidos no celular e pensados para virar pedido no WhatsApp.",
+        "link": { "rotulo": "Ver serviços de software", "destino": "/servicos/software/" },
+        "opcoes": [
+          {
+            "nome": "Arquitetura",
+            "sobre": "Portfólio de casas e reunião marcada pelo WhatsApp",
+            "mensagem": "Olá! Vi o projeto Arquitetura no site da Amarus Freire e quero um site assim para a minha empresa.",
+            "filme": {
+              "selo": "Projeto de site",
+              "video": "",
+              "duracao": 15,
+              "quadros": [
+                { "arquivo": "/projetos/img/af-arquitetura/01.webp", "alt": "Abertura do site de arquitetura: casa moderna ao entardecer" },
+                { "arquivo": "/projetos/img/af-arquitetura/05.webp", "alt": "Página do projeto Casa Basalto no site de arquitetura" },
+                { "arquivo": "/projetos/img/af-arquitetura/02-celular.webp", "alt": "Site de arquitetura aberto no celular" }
+              ]
+            },
+            "fotos": [
+              { "arquivo": "/projetos/img/af-arquitetura/01.webp", "legenda": "Abertura", "segundo": 0 },
+              { "arquivo": "/projetos/img/af-arquitetura/05.webp", "legenda": "Casa Basalto", "segundo": 5 },
+              { "arquivo": "/projetos/img/af-arquitetura/02-celular.webp", "legenda": "No celular", "segundo": 10 }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "depoimentos": {
+    "kicker": "Caso real",
+    "titulo": "Quem trabalhou com a gente, conta.",
+    "itens": [
+      {
+        "nome": "Wagner",
+        "cargo": "Fundador · Lute Sistemas & Segurança",
+        "nota": 5,
+        "texto": "A Amarus Freire entendeu exatamente o que eu precisava, trouxe padrão e profissionalismo para minhas redes sociais e passou a cuidar de todo o meu conteúdo."
+      }
+    ]
+  },
+  "faq": {
+    "kicker": "Perguntas frequentes",
+    "titulo": "Ainda com dúvidas? A gente responde.",
+    "itens": [
+      {
+        "pergunta": "Quanto custa?",
+        "resposta": "Depende do serviço, e cada página de serviço mostra o valor de entrada. Alguns exemplos: perfil no Google a partir de {{preco:google-business}}, landing page a partir de {{preco:landing-pages}} e atendimento automático no WhatsApp a partir de {{preco:automacao-whatsapp}}. Depois de uma conversa, mandamos a proposta com o valor fechado, sem compromisso. [Ver todos os serviços](/servicos/)"
+      },
+      {
+        "pergunta": "Quanto tempo leva?",
+        "resposta": "Depende do que você precisa: um perfil no Google ou uma landing page ficam prontos bem antes de um sistema sob medida. O prazo exato vem escrito na proposta, junto com o preço, antes de você decidir qualquer coisa."
+      },
+      {
+        "pergunta": "Vocês atendem fora de Goioerê?",
+        "resposta": "Sim. Estamos em Goioerê desde {{site:fundacao}} e atendemos as cidades num raio de {{site:raioKm}} km. Se você está mais longe, fale com a gente: boa parte do trabalho é feita pelo WhatsApp e por chamada de vídeo."
+      },
+      {
+        "pergunta": "Quem vai me atender?",
+        "resposta": "A mesma equipe que faz o trabalho. Quem fala com você no WhatsApp é quem faz o seu site, o seu conteúdo ou a sua automação, sem atendente no meio. [Conheça a equipe](/quem-somos/)"
+      }
+    ]
+  },
+  "ctaFinal": {
+    "kicker": "Diagnóstico grátis",
+    "titulo": "Vamos fazer o cliente achar você primeiro?",
+    "subtitulo": "Mande uma mensagem e a gente olha o seu Google, o seu Instagram e o seu site, e responde com o que mudaria primeiro. Grátis e sem compromisso.",
+    "interruptor": "Modo grande empresa",
+    "botao": "Falar no WhatsApp agora",
+    "desligado": { "mensagem": "Olá! Vim pelo site da Amarus Freire e quero tirar meu projeto do papel.", "balao": "Oi! Quero tirar meu projeto do papel." },
+    "ligado": { "mensagem": "Olá! Liguei o modo grande empresa no site da Amarus Freire e quero tecnologia de grande empresa no meu negócio.", "balao": "Oi! Quero o modo grande empresa ligado aqui." },
+    "nota": "Conversa grátis no WhatsApp → proposta com preço e prazo → você acompanha tudo por um link"
+  }
+}

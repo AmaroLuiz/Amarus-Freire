@@ -1,0 +1,77 @@
+{
+  "id": "criativos",
+  "ativo": true,
+  "categoria": "marketing",
+  "ordem": 170,
+  "peso": 1,
+  "selos": [],
+  "nome": "Criativos para anúncios",
+  "nomeCurto": "Criativos",
+  "rotuloAtalho": "Criativos",
+  "resumo": "Peças feitas para parar o dedo e levar ao clique.",
+  "promessa": "A peça que faz a pessoa parar de rolar e chamar você.",
+  "cartaz": {
+    "script": "Criativos para",
+    "grande": "Anúncios",
+    "canto": [
+      "Feed, Stories e Reels",
+      "Versões para testar",
+      "Arte que para o dedo",
+      "Goioerê e região"
+    ],
+    "hora": "21:10"
+  },
+  "paraQuem": "Para quem já anuncia ou tem gestor de tráfego, mas usa sempre a mesma arte, e para quem vai começar a anunciar.",
+  "problema": "Em anúncio, o criativo é o que mais pesa no custo. Arte bonita não basta: precisa de gancho, oferta clara e formato certo para cada posição. E precisa de variações para testar.",
+  "inclui": [
+    "Pacote de 6 peças com variações de gancho",
+    "Formatos para feed, stories e Reels",
+    "Textos do anúncio junto com a arte",
+    "Versões em imagem e em vídeo curto",
+    "Organização para teste A/B",
+    "Ajuste a partir dos resultados das campanhas"
+  ],
+  "etapas": {
+    "diagnostico": "Entendemos a oferta, o público e o que já foi testado.",
+    "estrategia": "Escrevemos ganchos e ângulos diferentes para testar.",
+    "desenvolvimento": "Produzimos as peças em todos os formatos.",
+    "otimizacao": "Com os números, fazemos novas versões do que venceu."
+  },
+  "demo": {
+    "modelo": "criativos",
+    "tipo": "criativos",
+    "lede": "Três versões da mesma oferta, testadas lado a lado. A que vende mais fica no ar."
+  },
+  "preco": {
+    "inicial": 390,
+    "recorrente": false,
+    "unidade": "pacote com 6 peças",
+    "unidadeCurta": "6 peças"
+  },
+  "combinaCom": [
+    "trafego-pago",
+    "motion",
+    "landing-pages"
+  ],
+  "perguntas": [
+    {
+      "pergunta": "Vocês fazem para o meu gestor de tráfego?",
+      "resposta": "Fazemos. Entregamos já organizado para ele subir e testar."
+    },
+    {
+      "pergunta": "Tem vídeo no pacote?",
+      "resposta": "O pacote tem peças estáticas e vídeos curtos animados. Vídeos motion completos são o serviço de vídeo motion."
+    },
+    {
+      "pergunta": "Quantas vezes posso pedir ajuste?",
+      "resposta": "Uma rodada de ajuste por pacote. A melhor revisão, porém, é o resultado da campanha."
+    }
+  ],
+  "cta": {
+    "especial": "padrao"
+  },
+  "seo": {
+    "title": "Criativos para anúncios Meta e Google | Goioerê, PR | Amarus Freire",
+    "description": "Artes e vídeos curtos para anúncios, com ganchos diferentes e formatos para feed, stories e Reels, prontos para teste. A partir de R$ 390 o pacote."
+  }
+}

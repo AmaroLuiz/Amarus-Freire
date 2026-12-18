@@ -1,0 +1,74 @@
+{
+  "id": "trafego-pago",
+  "ativo": true,
+  "categoria": "marketing",
+  "ordem": 150,
+  "peso": 1,
+  "selos": [],
+  "nome": "Tráfego pago",
+  "nomeCurto": "Tráfego pago",
+  "rotuloAtalho": "Tráfego pago",
+  "resumo": "Anúncios no Meta e no Google, mirados em quem compra.",
+  "promessa": "Anúncio que chega em quem pode comprar, perto de você, e não em qualquer um.",
+  "cartaz": {
+    "canto": [
+      "Meta Ads",
+      "Google Ads",
+      "Relatório mensal",
+      "Goioerê e região"
+    ]
+  },
+  "paraQuem": "Para quem já impulsionou post e não viu retorno, e para quem precisa de mais contatos agora e não pode esperar o crescimento orgânico.",
+  "problema": "Impulsionar post é pagar para alcançar quem não vai comprar. Uma campanha bem montada tem objetivo, público, criativo e página certos, e mede o custo de cada contato.",
+  "inclui": [
+    "Configuração de conta, pixel e conversões",
+    "Campanhas no Meta Ads e no Google Ads",
+    "Segmentação por cidade, raio e interesse",
+    "Testes de público e de criativo",
+    "Acompanhamento semanal e ajustes",
+    "Relatório mensal com custo por contato"
+  ],
+  "etapas": {
+    "diagnostico": "Entendemos margem, ticket e quanto você pode pagar por cliente.",
+    "estrategia": "Definimos campanhas, públicos, verba e criativos necessários.",
+    "desenvolvimento": "Subimos as campanhas com rastreamento completo.",
+    "otimizacao": "Toda semana, cortamos o que gasta sem retorno e reforçamos o que funciona."
+  },
+  "demo": {
+    "modelo": "trafego-pago",
+    "tipo": "campanha",
+    "lede": "A mesma oferta, montada para cada lugar onde o seu cliente rola o dedo."
+  },
+  "preco": {
+    "inicial": 790,
+    "recorrente": true,
+    "unidade": "de gestão, sem a verba dos anúncios",
+    "unidadeCurta": "gestão, sem a verba"
+  },
+  "combinaCom": [
+    "criativos",
+    "landing-pages",
+    "motion"
+  ],
+  "perguntas": [
+    {
+      "pergunta": "A verba dos anúncios está inclusa?",
+      "resposta": "Não. A verba vai direto para o Meta e o Google, no seu cartão. O valor é da gestão."
+    },
+    {
+      "pergunta": "Quanto preciso investir em anúncio?",
+      "resposta": "Para cidades como Goioerê, dá para começar com R$ 20 a R$ 30 por dia. Indicamos o valor no diagnóstico."
+    },
+    {
+      "pergunta": "Vocês garantem resultado?",
+      "resposta": "Garantimos método, acompanhamento e transparência nos números. Quem garante venda antes de começar está chutando."
+    }
+  ],
+  "cta": {
+    "especial": "m2"
+  },
+  "seo": {
+    "title": "Gestão de tráfego pago Meta Ads e Google Ads | Goioerê, PR | Amarus Freire",
+    "description": "Campanhas no Meta Ads e no Google Ads com segmentação local, testes e relatório de custo por contato. Gestão a partir de R$ 790 por mês."
+  }
+}

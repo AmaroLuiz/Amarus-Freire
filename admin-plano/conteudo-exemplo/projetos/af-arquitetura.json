@@ -1,0 +1,51 @@
+{
+  "slug": "af-arquitetura",
+  "ativo": true,
+  "ordem": 10,
+  "exemplo": false,
+  "cliente": "Amarus Freire Arquitetura",
+  "titulo": "Site de arquitetura e interiores com portfólio de casas",
+  "categoria": "Sites",
+  "ano": 2026,
+  "cidade": "Goioerê",
+  "uf": "PR",
+  "capa": {
+    "arquivo": "/projetos/img/capa-af-arquitetura.webp",
+    "alt": "Página inicial do site Amarus Freire Arquitetura: uma casa moderna iluminada ao entardecer e o título Mais que um projeto. Um sonho com nome."
+  },
+  "descricao": "Site para um escritório de arquitetura e design de interiores em Goioerê: projetos selecionados com nome, cidade e ano, os serviços, o processo do primeiro café à entrega das chaves e o agendamento de reunião pelo WhatsApp.",
+  "servicos": [
+    "Site institucional",
+    "Portfólio de projetos",
+    "Textos",
+    "SEO local"
+  ],
+  "link": "https://amaroluiz.github.io/AFArquitetura/",
+  "telas": [
+    {
+      "arquivo": "/projetos/img/af-arquitetura/01.webp",
+      "legenda": "Abertura",
+      "formato": "computador"
+    },
+    {
+      "arquivo": "/projetos/img/af-arquitetura/02-celular.webp",
+      "legenda": "Abertura no celular",
+      "formato": "celular"
+    },
+    {
+      "arquivo": "/projetos/img/af-arquitetura/03.webp",
+      "legenda": "Manifesto",
+      "formato": "computador"
+    },
+    {
+      "arquivo": "/projetos/img/af-arquitetura/04.webp",
+      "legenda": "Projetos selecionados",
+      "formato": "computador"
+    },
+    {
+      "arquivo": "/projetos/img/af-arquitetura/05.webp",
+      "legenda": "Casa Basalto",
+      "formato": "computador"
+    }
+  ]
+}

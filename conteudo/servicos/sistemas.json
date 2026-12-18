@@ -1,0 +1,84 @@
+{
+  "id": "sistemas",
+  "ativo": true,
+  "categoria": "software",
+  "ordem": 10,
+  "peso": 3,
+  "selos": [
+    "prioridade"
+  ],
+  "nome": "Sistemas web por assinatura",
+  "nomeCurto": "Sistema por assinatura",
+  "rotuloAtalho": "Sistemas",
+  "resumo": "O sistema da sua empresa, do seu jeito, por um valor mensal.",
+  "promessa": "Um sistema feito para a sua rotina, que evolui todo mês junto com a empresa.",
+  "cartaz": {
+    "script": "Sistemas",
+    "grande": "Web",
+    "canto": [
+      "Feito para a sua rotina",
+      "No celular e no computador",
+      "Evolui todo mês",
+      "Goioerê e região"
+    ],
+    "hora": "09:12"
+  },
+  "paraQuem": "Para a empresa que roda na planilha, no caderno e no grupo de WhatsApp: pedidos, agenda, estoque, ordens de serviço, cadastro de clientes. Quando cresce, ninguém mais sabe onde está a informação certa.",
+  "problema": "Sistema pronto obriga você a trabalhar do jeito dele e cobra por módulo que você nunca usa. Sistema sob medida comprado de uma vez costuma ficar parado no primeiro ano. Na assinatura, você paga por mês, usa desde o início e o sistema continua sendo melhorado.",
+  "inclui": [
+    "Levantamento da rotina e desenho das telas antes de programar",
+    "Sistema web que abre no computador e no celular, com login por usuário",
+    "Cadastros, relatórios e permissões do jeito que a empresa trabalha",
+    "Hospedagem, backup diário e certificado de segurança inclusos",
+    "Horas mensais de evolução para novas telas e ajustes",
+    "Suporte direto pelo WhatsApp com quem programa",
+    "Exportação dos seus dados a qualquer momento"
+  ],
+  "etapas": {
+    "diagnostico": "Acompanhamos um dia da sua operação e listamos cada planilha, papel e retrabalho.",
+    "estrategia": "Desenhamos as telas principais e definimos o que entra na primeira versão.",
+    "desenvolvimento": "Entregamos a primeira versão usável rápido e ligamos sua equipe nela.",
+    "otimizacao": "Todo mês, novas telas e ajustes entram com as horas da assinatura."
+  },
+  "demo": {
+    "modelo": "sistemas",
+    "tipo": "sistema",
+    "variante": "ordens",
+    "lede": "A rotina da empresa num sistema só seu. Do balcão ao financeiro, no celular e no computador."
+  },
+  "preco": {
+    "inicial": 590,
+    "recorrente": true,
+    "implantacao": 2900
+  },
+  "combinaCom": [
+    "dashboards",
+    "automacao-whatsapp",
+    "processos-internos"
+  ],
+  "perguntas": [
+    {
+      "pergunta": "O que acontece se eu cancelar a assinatura?",
+      "resposta": "Você recebe seus dados exportados em planilha e o sistema fica disponível por 30 dias para a transição. TODO: confirmar regra de cancelamento."
+    },
+    {
+      "pergunta": "Por que assinatura em vez de comprar de uma vez?",
+      "resposta": "Porque um sistema parado envelhece. Na assinatura, hospedagem, segurança, suporte e melhorias estão no mesmo valor, e o custo de entrada fica muito menor."
+    },
+    {
+      "pergunta": "Quantos usuários posso ter?",
+      "resposta": "O plano inicial cobre até 5 usuários. Equipes maiores entram com um ajuste no valor mensal, combinado na proposta."
+    },
+    {
+      "pergunta": "Dá para começar pequeno?",
+      "resposta": "Dá, e é o recomendado. Começamos pelo processo que mais dói e o sistema cresce módulo a módulo."
+    }
+  ],
+  "cta": {
+    "especial": "as2"
+  },
+  "seo": {
+    "title": "Sistema web por assinatura em Goioerê, PR | Amarus Freire",
+    "description": "Sistema sob medida para pedidos, agenda, estoque e ordens de serviço, pago por mês, com hospedagem, suporte e evolução contínua. A partir de R$ 590 por mês."
+  }
+}

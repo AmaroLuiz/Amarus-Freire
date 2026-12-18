@@ -1,0 +1,84 @@
+{
+  "id": "integracoes",
+  "ativo": true,
+  "categoria": "automacao",
+  "ordem": 200,
+  "peso": 1,
+  "selos": [],
+  "nome": "Integrações entre sistemas",
+  "nomeCurto": "Integração de sistemas",
+  "rotuloAtalho": "Integrações",
+  "resumo": "Seus sistemas trocando dados sozinhos. Fim do retrabalho.",
+  "promessa": "O que entra num sistema aparece no outro. Sem ninguém digitar de novo.",
+  "cartaz": {
+    "script": "Integrações entre",
+    "grande": "Sistemas",
+    "canto": [
+      "Venda, estoque e nota",
+      "Sem digitar de novo",
+      "Planilha sempre em dia",
+      "Goioerê e região"
+    ],
+    "hora": "14:30"
+  },
+  "paraQuem": "Para a empresa que usa um sistema para vender, outro para emitir nota, uma planilha para estoque e alguém passando dado de um para o outro.",
+  "problema": "Digitar a mesma informação duas vezes custa horas e gera erro. A integração liga os sistemas e mantém tudo igual em todos os lugares.",
+  "inclui": [
+    "Levantamento dos sistemas e dos dados trocados",
+    "Conexão por API, planilha, banco ou arquivo",
+    "Sincronização automática nos horários certos",
+    "Tratamento de erros com aviso",
+    "Histórico de cada sincronização",
+    "Documentação da integração"
+  ],
+  "etapas": {
+    "diagnostico": "Listamos sistemas, dados repetidos e quem digita o quê.",
+    "estrategia": "Definimos qual sistema manda em cada dado e com que frequência.",
+    "desenvolvimento": "Conectamos e rodamos em paralelo ao processo manual até bater.",
+    "otimizacao": "Monitoramos as execuções e ajustamos quando um sistema muda."
+  },
+  "foto": {
+    "arquivo": "/quem-somos/img/servicos/automacao-720.webp",
+    "alt": "Fluxo no n8n ligando WhatsApp, uma condição e o banco de dados"
+  },
+  "demo": {
+    "modelo": "integracoes",
+    "tipo": "fluxo",
+    "variante": "integracoes",
+    "lede": "A venda entra uma vez. O estoque baixa, a nota sai e a planilha se atualiza sozinha."
+  },
+  "preco": {
+    "inicial": 1800,
+    "recorrente": false,
+    "mensalidade": {
+      "valor": 120,
+      "rotulo": "monitoramento"
+    }
+  },
+  "combinaCom": [
+    "integracao-apis",
+    "fluxos-n8n",
+    "dashboards"
+  ],
+  "perguntas": [
+    {
+      "pergunta": "E se o meu sistema não tiver API?",
+      "resposta": "Ainda dá, em muitos casos, por exportação de arquivo ou banco de dados. Avaliamos no diagnóstico."
+    },
+    {
+      "pergunta": "Se uma integração falhar, eu fico sabendo?",
+      "resposta": "Fica. Toda falha gera um aviso para nós e, se quiser, para você."
+    },
+    {
+      "pergunta": "Quanto tempo de trabalho isso economiza?",
+      "resposta": "Depende do volume. No diagnóstico, estimamos as horas economizadas com os números da sua empresa."
+    }
+  ],
+  "cta": {
+    "especial": "ig5"
+  },
+  "seo": {
+    "title": "Integração entre sistemas para empresas | Goioerê, PR | Amarus Freire",
+    "description": "Integração entre ERP, loja, planilhas, notas e CRM, com sincronização automática e aviso de erros. A partir de R$ 1.800."
+  }
+}

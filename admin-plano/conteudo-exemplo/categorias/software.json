@@ -1,0 +1,64 @@
+{
+  "id": "software",
+  "ordem": 10,
+  "nome": "Software",
+  "numero": "01",
+  "frase": "Sites e sistemas com cara de empresa grande.",
+  "cartaz": {
+    "script": "Sua empresa merece ir além do",
+    "grande": "possível"
+  },
+  "etapas": {
+    "diagnostico": "Entendemos como sua empresa vende e trabalha hoje: o que já existe, onde trava, o que o cliente procura.",
+    "estrategia": "Desenhamos telas, páginas e tecnologia antes de programar. Você aprova o plano e o valor por etapa.",
+    "desenvolvimento": "Construímos em ciclos curtos, com link de teste para você mexer em cada entrega.",
+    "otimizacao": "No ar, acompanhamos velocidade, erros e uso real, e seguimos evoluindo no plano mensal."
+  },
+  "etapasDetalhe": {
+    "diagnostico": {
+      "tag": "Onde tudo começa a fazer sentido",
+      "itens": [
+        "Conversa com quem usa no dia a dia",
+        "Levantamento do que já existe",
+        "Onde o processo trava",
+        "O que o seu cliente procura"
+      ]
+    },
+    "estrategia": {
+      "tag": "O plano antes do código",
+      "itens": [
+        "Telas e páginas desenhadas",
+        "Escolha da tecnologia",
+        "Escopo dividido em entregas",
+        "Valor fechado por etapa"
+      ]
+    },
+    "desenvolvimento": {
+      "tag": "Onde a ideia ganha forma",
+      "itens": [
+        "Entregas em ciclos curtos",
+        "Link de teste a cada ciclo",
+        "Ajustes com você junto",
+        "Testes no computador e no celular"
+      ]
+    },
+    "otimizacao": {
+      "tag": "No ar, e melhorando",
+      "itens": [
+        "Velocidade e erros monitorados",
+        "Backup e segurança em dia",
+        "Melhorias no plano mensal",
+        "Suporte pelo WhatsApp"
+      ]
+    }
+  },
+  "cta": {
+    "especial": "s2"
+  },
+  "seo": {
+    "title": "Software sob medida em Goioerê, PR | Sites, sistemas e 3D | Amarus Freire",
+    "description": "Sites, sistemas web por assinatura, sites 3D imersivos, produtos 3D, landing pages, dashboards e plataformas para pequenas e médias empresas de Goioerê e região. Preços a partir de R$ 1.500.",
+    "imagem": "/servicos/midia/og-software.jpg",
+    "noindex": false
+  }
+}

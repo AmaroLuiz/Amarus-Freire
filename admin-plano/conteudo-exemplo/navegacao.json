@@ -1,0 +1,31 @@
+{
+  "atalhos": [
+    { "rotulo": "Serviços", "destino": "/servicos/" },
+    { "rotulo": "Projetos", "destino": "/projetos/" },
+    { "rotulo": "Quem somos", "destino": "/quem-somos/" }
+  ],
+  "menu": [
+    { "rotulo": "Início", "destino": "/" },
+    { "rotulo": "Quem somos", "destino": "/quem-somos/" },
+    { "rotulo": "Serviços", "destino": "/servicos/" },
+    { "rotulo": "Caso real", "destino": "/#depoimentos" },
+    { "rotulo": "Contato", "destino": "#contato" }
+  ],
+  "menuDestaque": { "rotulo": "Nossos projetos", "destino": "/projetos/" },
+  "menuAcoes": {
+    "whatsapp": { "rotulo": "Agendar conversa", "mensagem": "Olá! Quero agendar uma conversa com a Amarus Freire." },
+    "comecar": { "rotulo": "Começar projeto" }
+  },
+  "rodape": {
+    "frase1": "Vamos construir o próximo passo do seu negócio?",
+    "frase2": "Chama no WhatsApp ou manda um e-mail.",
+    "links": [
+      { "rotulo": "Serviços", "destino": "/servicos/" },
+      { "rotulo": "Projetos", "destino": "/projetos/" },
+      { "rotulo": "Quem somos", "destino": "/quem-somos/" },
+      { "rotulo": "Começar projeto", "destino": "/comecar-projeto/" }
+    ],
+    "botao": { "rotulo": "Falar com a gente" },
+    "copyright": "Amarus Freire · Goioerê, PR. Todos os direitos reservados."
+  }
+}

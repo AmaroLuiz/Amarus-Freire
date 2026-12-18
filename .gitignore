@@ -5,3 +5,6 @@
 # quadros renderizados do Blender (~450 MB; gerados de novo por render-etapa8.ps1) e backups
 hero-mesa/blender/render/
 *.blend[0-9]
+
+# site montado pelo build (node ferramentas/build/construir.mjs); vai para a Hostinger pelo GitHub Actions
+_site/

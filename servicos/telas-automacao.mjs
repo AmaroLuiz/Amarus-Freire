@@ -3,6 +3,10 @@
    Peças de interface desenhadas em HTML (medidas em cqi, então a mesma
    peça serve no celular do hero e solta na colagem). Cada serviço monta
    o seu hero e a sua colagem a partir delas.
+   Os TEXTOS do cartaz (letra desenhada, palavra grande, canto, hora) e o
+   texto de apoio da colagem ficam no conteúdo de cada serviço
+   (conteudo/servicos/<id>.json: "cartaz" e "demo.lede"); aqui fica só o
+   desenho. Vale também para telas-marketing.mjs e telas-software.mjs.
    ===================================================================== */
 
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -136,9 +140,6 @@ function fluxo({ titulo, nos }) {
    ===================================================================== */
 export const AUTOMACAO = {
   'automacao-leads': {
-    titulo: ['Automação de', 'Leads'],
-    hora: '10:12',
-    canto: ['Formulário, Instagram e site', 'Qualifica sozinho', 'Cria no CRM', 'Avisa o vendedor'],
     tela: () => waConversa({
       rotulo: 'Exemplo de aviso automático de novo lead chegando para o vendedor no WhatsApp',
       contato: 'Robô de vendas', status: 'conta comercial', foto: 'robo',
@@ -149,7 +150,6 @@ export const AUTOMACAO = {
       ]
     }),
     colagem: {
-      lede: 'O contato preenche, o robô qualifica, registra e chama o vendedor certo. Em segundos.',
       pecas: [
         { classe: 'form', legenda: ['01', 'Formulário do site', 'o lead chega aqui'], vel: 6, html: formulario({ titulo: 'Peça seu orçamento', campos: [['Nome', 'Juliana Martins'], ['WhatsApp', '(44) 9 9912-3456'], ['O que precisa?', 'Site para a minha loja'], ['Quanto quer investir?', 'Até R$ 3.000']], botao: 'Enviar', ok: 'Recebido. Já vamos te chamar.' }) },
         { classe: 'conversa', legenda: ['02', 'Aviso para o vendedor', 'com tudo o que ele precisa'], vel: -10, html: '' },
@@ -163,9 +163,6 @@ export const AUTOMACAO = {
   },
 
   integracoes: {
-    titulo: ['Integrações entre', 'Sistemas'],
-    hora: '14:30',
-    canto: ['Venda, estoque e nota', 'Sem digitar de novo', 'Planilha sempre em dia', 'Goioerê e região'],
     tela: () => painel({ rotulo: 'Exemplo de pedidos sincronizados entre loja, estoque e nota fiscal', titulo: 'Pedidos', sub: 'sincronizado há 4 s', abas: ['Hoje', 'Semana', 'Mês'], itens: [
       { t: 'Pedido 2481', s: 'Loja online · 3 itens', tag: 'Nota emitida', cor: 'verde', v: 'R$ 389,90', h: 220, novo: true, ini: '#' },
       { t: 'Pedido 2480', s: 'Balcão · 1 item', tag: 'Estoque baixado', cor: 'azul', v: 'R$ 59,00', h: 220, ini: '#' },
@@ -174,7 +171,6 @@ export const AUTOMACAO = {
       { t: 'Pedido 2477', s: 'WhatsApp · 1 item', tag: 'Entregue', cor: 'cinza', v: 'R$ 89,90', h: 220, ini: '#' }
     ], rodape: 'Loja, estoque, nota e planilha conectados' }),
     colagem: {
-      lede: 'A venda entra uma vez. O estoque baixa, a nota sai e a planilha se atualiza sozinha.',
       pecas: [
         { classe: 'cod', legenda: ['01', 'A venda chega', 'da loja, do balcão ou do marketplace'], vel: 6, html: codigo({ metodo: 'POST', titulo: '/pedidos', status: '201 Criado', linhas: ['{', '  "pedido": 2481,', '  "canal": "loja online",', '  "itens": 3,', '  "total": 389.90,', '  "estoque": "baixado",', '  "nota_fiscal": "emitida"', '}'] }) },
         { classe: 'tela', legenda: ['02', 'Painel de pedidos', 'tudo no mesmo lugar'], vel: -10, html: '' },
@@ -184,9 +180,6 @@ export const AUTOMACAO = {
   },
 
   'fluxos-n8n': {
-    titulo: ['Fluxos com', 'n8n'],
-    hora: '03:00',
-    canto: ['Visual e auditável', 'Roda no seu servidor', 'Sem cobrança por tarefa', 'Goioerê e região'],
     tela: () => painel({ rotulo: 'Exemplo de execuções de fluxos automáticos durante a madrugada', titulo: 'Execuções', sub: 'enquanto você dormia', abas: ['Todas', 'Sucesso', 'Erro'], itens: [
       { t: 'Relatório diário', s: 'gatilho: todo dia, 03:00', tag: 'Sucesso', cor: 'verde', v: '1,2 s', h: 150, ini: '▶' },
       { t: 'Backup de pedidos', s: 'gatilho: todo dia, 02:30', tag: 'Sucesso', cor: 'verde', v: '4,8 s', h: 150, ini: '▶' },
@@ -195,7 +188,6 @@ export const AUTOMACAO = {
       { t: 'Sincronizar estoque', s: 'gatilho: a cada 15 min', tag: 'Sucesso', cor: 'verde', v: '0,9 s', h: 150, ini: '▶' }
     ], rodape: '1.284 execuções este mês, R$ 0 por tarefa' }),
     colagem: {
-      lede: 'Cada fluxo é um desenho que dá para ler. Roda no seu servidor e não cobra por tarefa.',
       pecas: [
         { classe: 'nos', legenda: ['01', 'O fluxo desenhado', 'cada passo à vista'], vel: 6, html: fluxo({ titulo: 'Novo pedido → nota → aviso', nos: [{ x: 14, y: 30, t: 'Gatilho', s: 'novo pedido', tipo: 'gatilho' }, { x: 40, y: 62, t: 'Se', s: 'pago?', tipo: 'se' }, { x: 64, y: 30, t: 'Emitir nota', s: 'API da prefeitura', tipo: 'acao' }, { x: 86, y: 62, t: 'WhatsApp', s: 'avisa o cliente', tipo: 'fim' }] }) },
         { classe: 'tela', legenda: ['02', 'Execuções da madrugada', 'tudo registrado'], vel: -10, html: '' },
@@ -205,9 +197,6 @@ export const AUTOMACAO = {
   },
 
   'processos-internos': {
-    titulo: ['Automação de', 'Processos'],
-    hora: '07:00',
-    canto: ['Relatório às 7h', 'Planilha que se preenche', 'Tarefa que se cobra', 'Goioerê e região'],
     tela: () => waConversa({
       rotulo: 'Exemplo de relatório diário chegando sozinho para o gestor no WhatsApp',
       contato: 'Relatórios da empresa', status: 'conta comercial', foto: 'robo',
@@ -218,7 +207,6 @@ export const AUTOMACAO = {
       ]
     }),
     colagem: {
-      lede: 'O que alguém fazia todo dia na mão agora acontece sozinho, no horário certo.',
       pecas: [
         { classe: 'plan', legenda: ['01', 'A planilha se preenche', 'junta os números da semana'], vel: 6, html: planilha({ arquivo: 'Fechamento semanal.xlsx', cols: ['Dia', 'Vendas', 'Pedidos'], linhas: [['Seg', 'R$ 9.870', '29'], ['Ter', 'R$ 11.240', '33'], ['Qua', 'R$ 12.480', '37'], ['Qui', 'R$ 10.910', '31'], ['Total', 'R$ 44.500', '130']], nova: 2 }) },
         { classe: 'conversa', legenda: ['02', 'Resumo no WhatsApp', 'todo dia às 7h'], vel: -10, html: '' },
@@ -228,16 +216,12 @@ export const AUTOMACAO = {
   },
 
   notificacoes: {
-    titulo: ['Notificações', 'Automáticas'],
-    hora: '08:00',
-    canto: ['Lembrete de horário', 'Cobrança no dia certo', 'Aviso de entrega', 'Goioerê e região'],
     tela: () => avisos({ hora: '8:00', data: 'segunda-feira, 15 de dezembro', itens: [
       { app: 'wa', de: 'Sua Empresa', quando: 'agora', t: 'Lembrete: seu horário é hoje às 14h. Responda 1 para confirmar ou 2 para remarcar.' },
       { app: 'wa', de: 'Sua Empresa', quando: '7:30', t: 'Seu pedido 2481 saiu para entrega. Chega até as 11h.' },
       { app: 'mail', de: 'Financeiro', quando: 'ontem', t: 'Sua fatura vence amanhã. O boleto está em anexo.' }
     ] }),
     colagem: {
-      lede: 'O aviso certo, para a pessoa certa, na hora certa. Sem ninguém precisar lembrar.',
       pecas: [
         { classe: 'conversa', legenda: ['01', 'Lembrete com resposta', 'o cliente confirma com um número'], vel: 6, html: waConversa({
           rotulo: 'Lembrete automático de horário no WhatsApp', contato: 'Sua Empresa', status: 'conta comercial',
@@ -254,9 +238,6 @@ export const AUTOMACAO = {
   },
 
   'integracao-apis': {
-    titulo: ['Integração com', 'APIs'],
-    hora: '16:45',
-    canto: ['Bancos e Pix', 'Marketplaces', 'Correios e frete', 'Goioerê e região'],
     tela: () => painel({ rotulo: 'Exemplo de pagamentos e pedidos chegando de serviços externos', titulo: 'Recebimentos', sub: 'atualizado em tempo real', abas: ['Hoje', 'Pix', 'Cartão', 'Marketplace'], itens: [
       { t: 'Pix recebido', s: 'Marina Costa · pedido 2481', tag: 'Baixado', cor: 'verde', v: '+ R$ 389,90', h: 160, novo: true, ini: 'P' },
       { t: 'Venda no marketplace', s: 'pedido ML-55821', tag: 'Importado', cor: 'azul', v: '+ R$ 214,50', h: 50, ini: 'M' },
@@ -264,7 +245,6 @@ export const AUTOMACAO = {
       { t: 'Cartão aprovado', s: 'Carlos Auto Peças', tag: 'Baixado', cor: 'verde', v: '+ R$ 1.120,00', h: 220, ini: 'C' }
     ], rodape: 'Banco, marketplace e Correios conectados' }),
     colagem: {
-      lede: 'Seu sistema conversa direto com o banco, o marketplace e os Correios. Sem copiar e colar.',
       pecas: [
         { classe: 'cod', legenda: ['01', 'O banco avisa', 'o Pix cai e o sistema já sabe'], vel: 6, html: codigo({ metodo: 'WEBHOOK', titulo: '/pix/recebido', status: '200 OK', linhas: ['{', '  "tipo": "pix",', '  "valor": 389.90,', '  "pagador": "Marina Costa",', '  "pedido": 2481,', '  "baixa_automatica": true', '}'] }) },
         { classe: 'tela', legenda: ['02', 'Recebimentos em tempo real', 'tudo baixado sozinho'], vel: -10, html: '' },

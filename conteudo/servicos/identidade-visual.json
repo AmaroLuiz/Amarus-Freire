@@ -1,0 +1,76 @@
+{
+  "id": "identidade-visual",
+  "ativo": true,
+  "categoria": "marketing",
+  "ordem": 130,
+  "peso": 1,
+  "selos": [],
+  "nome": "Identidade visual",
+  "nomeCurto": "Identidade visual",
+  "rotuloAtalho": "Identidade",
+  "resumo": "Logo, cores, fontes e regras. Uma marca que se reconhece.",
+  "promessa": "Uma marca que parece grande antes mesmo de a empresa ser.",
+  "cartaz": {
+    "script": "Identidade",
+    "grande": "Visual",
+    "canto": [
+      "Logo e símbolo",
+      "Cores e fontes",
+      "Manual de uso",
+      "Goioerê e região"
+    ],
+    "hora": "10:00"
+  },
+  "paraQuem": "Para quem está abrindo a empresa, para quem tem um logo feito às pressas e para quem cresceu e a marca ficou para trás.",
+  "problema": "Logo amador faz o cliente achar que o serviço também é. Uma identidade bem resolvida dá unidade a tudo: fachada, uniforme, rede social, site, cartão. E deixa de depender do gosto de cada fornecedor.",
+  "inclui": [
+    "Pesquisa de mercado e de concorrentes da região",
+    "Logo principal, versões e símbolo",
+    "Paleta de cores e fontes",
+    "Padrões gráficos e ícones de apoio",
+    "Manual da marca em PDF",
+    "Modelos para redes sociais, cartão e papelaria",
+    "Arquivos em todos os formatos"
+  ],
+  "etapas": {
+    "diagnostico": "Entrevistamos você sobre a empresa, os clientes e onde quer chegar.",
+    "estrategia": "Definimos o posicionamento e o conceito antes de desenhar.",
+    "desenvolvimento": "Apresentamos caminhos, refinamos o escolhido e aplicamos nas peças.",
+    "otimizacao": "Acompanhamos as primeiras aplicações para a marca não se perder no uso."
+  },
+  "demo": {
+    "modelo": "identidade-visual",
+    "tipo": "marca",
+    "lede": "Logo, cores e letras que conversam entre si. A empresa passa a parecer grande em todo lugar."
+  },
+  "preco": {
+    "inicial": 2200,
+    "recorrente": false
+  },
+  "combinaCom": [
+    "sites",
+    "gestao-redes",
+    "criativos"
+  ],
+  "perguntas": [
+    {
+      "pergunta": "Quantas opções de logo vocês apresentam?",
+      "resposta": "Dois caminhos bem pensados, não dez rascunhos. O escolhido passa por até duas rodadas de ajuste."
+    },
+    {
+      "pergunta": "Dá para só modernizar o logo atual?",
+      "resposta": "Dá. Às vezes a marca precisa de um ajuste, não de troca. Avaliamos no diagnóstico."
+    },
+    {
+      "pergunta": "Os arquivos ficam comigo?",
+      "resposta": "Ficam, em vetor e em todos os formatos, com os direitos de uso da sua empresa."
+    }
+  ],
+  "cta": {
+    "especial": "padrao"
+  },
+  "seo": {
+    "title": "Identidade visual e criação de logo em Goioerê, PR | Amarus Freire",
+    "description": "Logo, paleta, fontes, padrões gráficos e manual da marca para empresas de Goioerê e região. A partir de R$ 2.200."
+  }
+}

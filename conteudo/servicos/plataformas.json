@@ -1,0 +1,81 @@
+{
+  "id": "plataformas",
+  "ativo": true,
+  "categoria": "software",
+  "ordem": 70,
+  "peso": 1,
+  "selos": [],
+  "nome": "Plataformas web",
+  "nomeCurto": "Plataforma web",
+  "rotuloAtalho": "Plataformas",
+  "resumo": "O seu produto digital: área de cliente, portal, marketplace.",
+  "promessa": "Do rascunho ao produto digital no ar, com quem programa sentado com você.",
+  "cartaz": {
+    "script": "Plataformas",
+    "grande": "Web",
+    "canto": [
+      "Do rascunho ao ar",
+      "Login e pagamento",
+      "Escala com você",
+      "Goioerê e região"
+    ],
+    "hora": "20:30"
+  },
+  "paraQuem": "Para quem quer lançar um produto digital: área do cliente, portal de parceiros, sistema para vender como assinatura, marketplace regional, plataforma de cursos.",
+  "problema": "Uma plataforma tem muita peça: cadastro, pagamento, permissões, painel, e-mails. Sem método, o projeto atrasa e estoura o orçamento. Começamos pelo mínimo que já gera valor e crescemos a partir do uso real.",
+  "inclui": [
+    "Oficina de produto para definir a primeira versão",
+    "Protótipo navegável antes do código",
+    "Cadastro, login, perfis e permissões",
+    "Pagamentos e assinaturas, quando houver",
+    "Painel administrativo para sua equipe",
+    "Infraestrutura preparada para crescer",
+    "Documentação técnica entregue com o código"
+  ],
+  "etapas": {
+    "diagnostico": "Validamos a ideia: quem usa, o que paga e o que precisa existir no primeiro dia.",
+    "estrategia": "Prototipamos as telas e fatiamos o produto em entregas que já funcionam sozinhas.",
+    "desenvolvimento": "Construímos em ciclos de duas semanas, com demonstração ao fim de cada um.",
+    "otimizacao": "Com usuários reais, priorizamos o que eles usam e cortamos o que ninguém toca."
+  },
+  "demo": {
+    "modelo": "plataformas",
+    "tipo": "sistema",
+    "variante": "plataforma",
+    "lede": "A sua ideia vira produto digital no ar: login, pagamento, área do cliente e painel de controle."
+  },
+  "preco": {
+    "inicial": 12900,
+    "recorrente": false,
+    "mensalidade": {
+      "valor": 490,
+      "rotulo": "infraestrutura e evolução"
+    }
+  },
+  "combinaCom": [
+    "sistemas",
+    "integracao-apis",
+    "sites"
+  ],
+  "perguntas": [
+    {
+      "pergunta": "Vocês assinam contrato de confidencialidade?",
+      "resposta": "Assinamos. A ideia é sua e fica protegida desde a primeira conversa."
+    },
+    {
+      "pergunta": "O código fica comigo?",
+      "resposta": "Fica. Repositório, documentação e acessos são entregues para você. TODO: confirmar."
+    },
+    {
+      "pergunta": "Dá para lançar por partes?",
+      "resposta": "É o que recomendamos: uma primeira versão enxuta no ar, e o resto guiado pelo uso."
+    }
+  ],
+  "cta": {
+    "especial": "padrao"
+  },
+  "seo": {
+    "title": "Desenvolvimento de plataforma web e SaaS | Goioerê, PR | Amarus Freire",
+    "description": "Plataformas web, portais, áreas de cliente e produtos por assinatura, do protótipo ao lançamento, com código entregue para você. A partir de R$ 12.900."
+  }
+}
