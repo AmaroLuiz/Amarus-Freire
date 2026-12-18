@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
+Disallow: /teste-
+Disallow: /entradas/
+Disallow: /hero-mesa/
+Disallow: /ferramentas/
+Disallow: /projetos/teste-caminho/
 
 Sitemap: https://amarusfreire.com.br/sitemap.xml

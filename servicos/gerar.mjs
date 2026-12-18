@@ -486,6 +486,7 @@ ${corpo}
 ${rodape({ servicosAtual: headOpts.canonical === '/servicos/' })}
 
 ${scripts({ modulo, semCarregamento: headOpts.semCarregamento })}
+<script src="/js/aviso.js" defer></script>
 </body>
 
 </html>
