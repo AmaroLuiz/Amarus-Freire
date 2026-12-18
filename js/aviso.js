@@ -1,6 +1,6 @@
 /* Aviso de "site em desenvolvimento". Para tirar: apague o <script src="/js/aviso.js"> das páginas (e do servicos/gerar.mjs). */
 (function () {
-  var CHAVE = 'af-aviso-dev';
+  var CHAVE = 'af-aviso-dev-2';
   try { if (localStorage.getItem(CHAVE)) return; } catch (e) {}
 
   function montar() {
@@ -16,7 +16,7 @@
     ].join(';');
     el.innerHTML =
       '<span><strong style="color:#6E9CF5">Site em construção.</strong> ' +
-      'Algumas páginas ainda estão sendo finalizadas.</span>';
+      'Algumas páginas ainda estão sendo finalizadas, e os valores dos serviços ainda não são definitivos: podem mudar até o lançamento.</span>';
     var b = document.createElement('button');
     b.type = 'button';
     b.textContent = 'Entendi';
