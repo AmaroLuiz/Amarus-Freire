@@ -8,3 +8,10 @@ hero-mesa/blender/render/
 
 # site montado pelo build (node ferramentas/build/construir.mjs); vai para a Hostinger pelo GitHub Actions
 _site/
+
+# vídeos: dependências e renders intermediários do Remotion
+ferramentas/video/node_modules/
+ferramentas/video/out/
+
+# prints de conferência da fase 2; ficam só no computador
+admin-plano/fase2-prints/

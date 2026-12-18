@@ -87,7 +87,8 @@
             imagem: url(t.imagem),
             imagemPequena: t.imagemPequena ? url(t.imagemPequena) : '',
             legenda: t.legenda ? String(t.legenda) : '',
-            formato: t.formato === 'celular' ? 'celular' : ''
+            formato: t.formato === 'celular' ? 'celular' : '',
+            caminho: t.caminho === true
           };
         }) : []
       });

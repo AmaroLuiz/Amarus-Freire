@@ -100,7 +100,10 @@ export function criarCaminho({ raiz, projetos, abrir, whatsapp, rolar }) {
   /* ---------- telas em sequência, agrupadas por cliente ---------- */
   const telas = [];
   projetos.forEach(p => {
-    const lista = p.telas && p.telas.length ? p.telas
+    // no caminho, só as telas marcadas com caminho: true (ou as 5 primeiras)
+    const marcadas = (p.telas || []).filter(t => t.caminho);
+    const lista = marcadas.length ? marcadas
+      : p.telas && p.telas.length ? p.telas.slice(0, 5)
       : [{ imagem: p.capa, imagemPequena: p.capaPequena, legenda: p.titulo || p.cliente, formato: '' }];
     lista.forEach((t, ti) => telas.push({ p, t, ti, cel: t.formato === 'celular', src: t.imagemPequena || t.imagem }));
   });

@@ -59,6 +59,13 @@
                                            captura do site no celular,
                                            em pé (ex.: 860 x 1864). Ela
                                            ocupa a altura toda da tela.
+                            caminho        (opcional) escreva  caminho: true
+                                           nas 3 a 5 telas que devem
+                                           aparecer no caminho 3D da
+                                           página de projetos. Se
+                                           nenhuma for marcada, entram
+                                           as 5 primeiras. A página do
+                                           projeto mostra todas.
                           Dica: guarde as telas numa pasta com o nome do
                           projeto, ex.: projetos/img/loja-do-joao/01.webp
         exemplo           (opcional) true marca um projeto ilustrativo:
@@ -74,6 +81,34 @@
    ===================================================================== */
 
 window.PROJETOS = [
+  {
+    cliente: "Amarus Freire Agronomia",
+    titulo: "Site de lançamento de colheitadeira com máquina em 3D",
+    categoria: "Sites",
+    ano: 2026,
+    capa: "img/capa-af900.webp",
+    capaPequena: "img/capa-af900-800.webp",
+    descricaoDaImagem: "Página inicial do site da AF 900: uma colheitadeira de faróis acesos ao amanhecer no meio da lavoura e o título Apresentamos a AF 900.",
+    descricao: "Site de lançamento de uma colheitadeira para a safra 2027, contado pela rolagem: o mapa de vigor da lavoura, a colheita em andamento, a máquina aberta peça por peça em 3D, a escolha da cor e a reserva da demonstração.",
+    servicos: ["Site de lançamento", "Máquina em 3D", "Textos", "Reserva de demonstração"],
+    link: "https://af900.amarusfreire.com.br/",
+    telas: [
+      { imagem: "img/af900/01.webp", imagemPequena: "img/af900/01-960.webp", legenda: "Abertura", caminho: true },
+      { imagem: "img/af900/02-celular.webp", legenda: "Abertura no celular", formato: "celular", caminho: true },
+      { imagem: "img/af900/03.webp", imagemPequena: "img/af900/03-960.webp", legenda: "O talhão", caminho: true },
+      { imagem: "img/af900/04.webp", imagemPequena: "img/af900/04-960.webp", legenda: "Plataforma" },
+      { imagem: "img/af900/05-celular.webp", legenda: "Colheita no celular", formato: "celular" },
+      { imagem: "img/af900/06.webp", imagemPequena: "img/af900/06-960.webp", legenda: "Colheita" },
+      { imagem: "img/af900/07.webp", imagemPequena: "img/af900/07-960.webp", legenda: "Por dentro, peça por peça", caminho: true },
+      { imagem: "img/af900/08.webp", imagemPequena: "img/af900/08-960.webp", legenda: "Tecnologia" },
+      { imagem: "img/af900/09-celular.webp", legenda: "Peças no celular", formato: "celular" },
+      { imagem: "img/af900/10.webp", imagemPequena: "img/af900/10-960.webp", legenda: "Descarga" },
+      { imagem: "img/af900/11.webp", imagemPequena: "img/af900/11-960.webp", legenda: "Em números" },
+      { imagem: "img/af900/12-celular.webp", legenda: "Acabamentos no celular", formato: "celular" },
+      { imagem: "img/af900/13.webp", imagemPequena: "img/af900/13-960.webp", legenda: "Reserva da demonstração", caminho: true },
+      { imagem: "img/af900/14.webp", imagemPequena: "img/af900/14-960.webp", legenda: "Rodapé" }
+    ]
+  },
   {
     cliente: "Amarus Freire Arquitetura",
     titulo: "Site de arquitetura e interiores com portfólio de casas",
